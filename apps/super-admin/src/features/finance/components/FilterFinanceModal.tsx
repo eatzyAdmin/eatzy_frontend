@@ -7,6 +7,7 @@ import {
   RotateCcw, Clock, CreditCard, ArrowUpRight, ArrowDownLeft, Banknote, List, Receipt
 } from '@repo/ui/icons';
 import { createPortal } from 'react-dom';
+import { WalletTransactionType } from '@repo/types';
 
 interface FilterFinanceModalProps {
   isOpen: boolean;
@@ -15,20 +16,18 @@ interface FilterFinanceModalProps {
   activeQuery: string;
 }
 
-const TRANSACTION_TYPES = [
-  { label: 'Deposit', value: 'DEPOSIT', icon: <ArrowDownLeft size={20} />, theme: 'lime', desc: 'Inbound funds' },
-  { label: 'Withdrawal', value: 'WITHDRAWAL', icon: <ArrowUpRight size={20} />, theme: 'lime', desc: 'Outbound payouts' },
-  { label: 'Payment', value: 'PAYMENT', icon: <CreditCard size={20} />, theme: 'lime', desc: 'Sale transactions' },
-  { label: 'Refund', value: 'REFUND', icon: <RotateCcw size={20} />, theme: 'lime', desc: 'Credited reversals' },
-  { label: 'Earning', value: 'EARNING', icon: <CheckCircle size={20} />, theme: 'lime', desc: 'Commission accruals' },
-  { label: 'Top Up', value: 'TOP_UP', icon: <Clock size={20} />, theme: 'lime', desc: 'Balance replenishment' },
-];
+const TRANSACTION_TYPES = Object.values(WalletTransactionType).map(value => ({
+  label: value.toLowerCase().replaceAll('_', ' '),
+  value,
+  icon: <Receipt size={20} />,
+  theme: 'lime',
+  desc: 'Transaction type',
+}));
 
 const STATUS_CONFIG = [
   { key: 'SUCCESS', label: 'Success', icon: <CheckCircle size={20} />, theme: 'lime' },
   { key: 'PENDING', label: 'Pending', icon: <Clock size={20} />, theme: 'amber' },
   { key: 'FAILED', label: 'Failed', icon: <AlertCircle size={20} />, theme: 'red' },
-  { key: 'COMPLETED', label: 'Completed', icon: <CheckCircle size={20} />, theme: 'lime' },
 ];
 
 export default function FilterFinanceModal({

@@ -30,6 +30,7 @@ export type DriverActiveOrder = {
   id: string;
   phase: DriverOrderPhase; // PICKUP or DELIVERY
   orderStatus?: string;
+  workflowStatus?: string;
   pickup: { name: string; address: string; lng: number; lat: number };
   dropoff: { name?: string; address: string; lng: number; lat: number };
   driverLocation: { lng: number; lat: number };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type JSX } from "react";
 import SectionWrapper from "./SectionWrapper";
 
 type Cat = { title: string; color: string; icon: JSX.Element; bg: string };

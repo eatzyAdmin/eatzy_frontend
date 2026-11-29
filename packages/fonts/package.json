@@ -11,7 +11,7 @@
     "check-types": "tsc --noEmit"
   },
   "devDependencies": {
-    "next": "14.2.33",
+    "next": "15.5.28",
     "typescript": "5.9.2",
     "@repo/typescript-config": "workspace:*"
   },

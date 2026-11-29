@@ -111,6 +111,19 @@ test('offline publish is not queued or replayed after reconnect', () => {
   assert.equal(socket.publish('/chat', {}), false);
 });
 
+test('transport closing during publish returns failure without crashing or replaying the message', () => {
+  const { socket, transport } = fixture();
+  socket.activate(); transport.connect();
+  const publish = transport.publish.bind(transport);
+  transport.publish = () => { transport.close(); throw new Error('transport closed'); };
+  assert.equal(socket.publish('/chat', { message: 'draft' }), false);
+  transport.publish = publish;
+  transport.connect();
+  assert.equal(transport.sent.length, 0);
+  assert.equal(socket.publish('/chat', { message: 'retry' }), true);
+  assert.equal(transport.sent.length, 1);
+});
+
 test('frames from an unsubscribed wire cannot reach a new listener at the same destination', () => {
   const { socket, transport } = fixture();
   let calls = 0;

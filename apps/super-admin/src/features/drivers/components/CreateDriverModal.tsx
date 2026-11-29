@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from '@repo/ui/motion';
 import {
   X, User, Search, Bike as BikeIcon, CheckCircle, ChevronRight,
   ShieldCheck, AlertCircle
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { LoadingSpinner, useNotification } from '@repo/ui';
 import { userApi } from '@repo/api';
 

@@ -1,4 +1,13 @@
-import type { AddToCartRequest, CartItem } from '@repo/types';
+import type { AddToCartRequest, CartItem, OptionGroup } from '@repo/types';
+
+export function validMenuSelection(groups: OptionGroup[], selections: Record<string, Set<string>>): boolean {
+  return groups.every(group => {
+    const selected = selections[group.id] ?? new Set<string>();
+    const minimum = typeof group.minSelect === 'number' ? group.minSelect : group.required ? 1 : 0;
+    if (selected.size < minimum || (typeof group.maxSelect === 'number' && selected.size > group.maxSelect)) return false;
+    return Array.from(selected).every(id => group.options.some(option => option.id === id && option.isAvailable !== false));
+  });
+}
 
 type Choice = { id: string | number };
 type Customization = {

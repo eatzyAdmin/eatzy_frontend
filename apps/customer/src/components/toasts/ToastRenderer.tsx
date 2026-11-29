@@ -2,7 +2,7 @@
 
 import { Check } from "@repo/ui";
 import { motion } from "@repo/ui/motion";
-import { Heart, HeartOff, AlertCircle, Store, Bike, ChevronRight, Trash2, MessageSquare } from "lucide-react";
+import { Heart, HeartOff, AlertCircle, Store, Bike, ChevronRight, Trash2, MessageSquare } from "@repo/ui/icons";
 import { SileoOptions } from "sileo";
 
 export type ToastActionType =

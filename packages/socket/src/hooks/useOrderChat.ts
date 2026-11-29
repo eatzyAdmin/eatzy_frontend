@@ -57,19 +57,17 @@ export function useOrderChat(
 
   const sendMessage = useCallback((text: string) => {
     if (!connected || !orderId) return false;
-    publish(`/app/chat/${orderId}`, {
+    return publish(`/app/chat/${orderId}`, {
       message: text,
       messageType: "TEXT"
     });
-    return true;
   }, [connected, orderId, publish]);
 
   const sendTypingStatus = useCallback((isTyping: boolean) => {
     if (!connected || !orderId) return false;
-    publish(`/app/typing/${orderId}`, {
+    return publish(`/app/typing/${orderId}`, {
       message: isTyping ? "TYPING" : "STOPPED"
     });
-    return true;
   }, [connected, orderId, publish]);
 
   return {

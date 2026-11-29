@@ -176,7 +176,7 @@ export default function MobileReviews({
                 </h1>
                 {unrepliedCount > 0 ? (
                   <span className="inline-block mt-0.5 px-2 py-0.5 rounded-lg bg-gray-200 text-gray-700 text-[10px] font-semibold uppercase tracking-tight">
-                    {unrepliedCount} unreplied
+                    {unrepliedCount} unreplied shown
                   </span>
                 ) : (
                   <p className="text-[10px] font-medium text-gray-500 mt-0.5 line-clamp-1">

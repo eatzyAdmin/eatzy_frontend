@@ -1,5 +1,5 @@
 import { motion } from "@repo/ui/motion";
-import { ChevronRight, Plus } from "lucide-react";
+import { ChevronRight, Plus } from "@repo/ui/icons";
 import { ImageWithFallback } from "@repo/ui";
 
 interface TopRestaurant {

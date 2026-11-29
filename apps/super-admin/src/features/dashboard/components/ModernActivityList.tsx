@@ -1,6 +1,6 @@
 import { formatDistanceToNow } from "date-fns";
 import { vi } from "date-fns/locale";
-import { ShoppingBag, Store, Truck, Users, AlertCircle } from "lucide-react";
+import { ShoppingBag, Store, Truck, Users, AlertCircle } from "@repo/ui/icons";
 
 interface Activity {
   id: string;

@@ -18,11 +18,7 @@ import { WalletTransactionType, WalletTransactionStatus, WalletDisplayStatus } f
 export interface WalletResponse {
   id: number;
   balance: number;
-  user: {
-    id: number;
-    email: string;
-    name: string;
-  };
+  userId: number;
 }
 
 /**
@@ -34,7 +30,7 @@ export interface WalletTransactionResponse {
     id: number;
     user: {
       id: number;
-      name: string;
+      name: string | null;
     };
   };
   order: {

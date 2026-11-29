@@ -26,6 +26,8 @@ export type Order = {
   driverLocation: LngLat & { name?: string };
   items: OrderItem[];
   subtotal: number;
+  restaurantCommissionAmount?: number | null;
+  restaurantNetEarning?: number | null;
   fee: number;
   discount: number;
   total: number;

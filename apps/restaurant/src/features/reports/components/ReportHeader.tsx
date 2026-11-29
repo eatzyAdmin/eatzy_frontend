@@ -7,7 +7,6 @@ import {
   Calendar,
   ChevronDown,
   FileSpreadsheet,
-  FileText,
   BarChart3,
   TrendingUp,
   ShoppingBag,
@@ -27,7 +26,7 @@ interface ReportHeaderProps {
   startDate: Date;
   endDate: Date;
   onDateChange: (start: Date, end: Date) => void;
-  onExport: (type: 'excel' | 'pdf') => void;
+  onExport: () => void;
 }
 
 const MonthPicker = ({
@@ -190,29 +189,18 @@ export default function ReportHeader({
                   className="absolute top-full right-0 mt-2 w-48 bg-white rounded-2xl border border-gray-100 shadow-xl overflow-hidden z-40 p-1"
                 >
                   <button
-                    onClick={() => { onExport('excel'); setIsExportOpen(false); }}
+                    onClick={() => { onExport(); setIsExportOpen(false); }}
                     className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors text-left"
                   >
                     <div className="p-1.5 rounded-lg bg-green-50 text-green-600">
                       <FileSpreadsheet className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="block text-sm font-bold text-gray-900">Excel</span>
-                      <span className="block text-[10px] font-medium text-gray-400">Spreadsheet .xlsx</span>
+                      <span className="block text-sm font-bold text-gray-900">Chi tiết đơn (CSV)</span>
+                      <span className="block text-[10px] font-medium text-gray-400">Khoảng ngày đang chọn · tối đa 500 đơn</span>
                     </div>
                   </button>
-                  <button
-                    onClick={() => { onExport('pdf'); setIsExportOpen(false); }}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors text-left"
-                  >
-                    <div className="p-1.5 rounded-lg bg-red-50 text-red-600">
-                      <FileText className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="block text-sm font-bold text-gray-900">PDF</span>
-                      <span className="block text-[10px] font-medium text-gray-400">Document .pdf</span>
-                    </div>
-                  </button>
+
                 </motion.div>
               )}
             </AnimatePresence>
@@ -380,29 +368,18 @@ export default function ReportHeader({
                     className="absolute top-full right-0 mt-2 w-48 bg-white rounded-2xl border border-gray-100 shadow-xl overflow-hidden z-40 p-1"
                   >
                     <button
-                      onClick={() => { onExport('excel'); setIsExportOpen(false); }}
+                      onClick={() => { onExport(); setIsExportOpen(false); }}
                       className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors text-left"
                     >
                       <div className="p-1.5 rounded-lg bg-green-50 text-green-600">
                         <FileSpreadsheet className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="block text-sm font-bold text-gray-900">Excel</span>
-                        <span className="block text-[10px] font-medium text-gray-400">Spreadsheet .xlsx</span>
+                        <span className="block text-sm font-bold text-gray-900">Chi tiết đơn (CSV)</span>
+                        <span className="block text-[10px] font-medium text-gray-400">Khoảng ngày đang chọn · tối đa 500 đơn</span>
                       </div>
                     </button>
-                    <button
-                      onClick={() => { onExport('pdf'); setIsExportOpen(false); }}
-                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors text-left"
-                    >
-                      <div className="p-1.5 rounded-lg bg-red-50 text-red-600">
-                        <FileText className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <span className="block text-sm font-bold text-gray-900">PDF</span>
-                        <span className="block text-[10px] font-medium text-gray-400">Document .pdf</span>
-                      </div>
-                    </button>
+
                   </motion.div>
                 )}
               </AnimatePresence>

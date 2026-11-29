@@ -1,95 +1,58 @@
 'use client';
 
-import React from 'react';
-import {
-  FileText, CheckCircle, Calendar, CreditCard, Hash, User,
-  Wallet, Info
-} from 'lucide-react';
-import { WalletTransactionResponse } from '@repo/types';
-import { ExportDataModal, ColumnGroup } from '@repo/ui';
+import { useEffect, useRef, useState } from 'react';
+import { FINANCE_EXPORT_COLUMNS, FINANCE_EXPORT_LIMIT, type FinanceExportScope } from '../financeExport';
 
-// Define Column Groups Configuration for Finance
-const COLUMN_GROUPS: Record<string, ColumnGroup> = {
-  general: {
-    label: 'Transaction Details',
-    icon: <Hash className="w-4 h-4" />,
-    columns: [
-      { key: 'id', label: 'Reference ID', icon: <Hash className="w-3 h-3" /> },
-      { key: 'createdAt', label: 'Process Date', icon: <Calendar className="w-3 h-3" /> },
-      { key: 'transactionType', label: 'Entry Type', icon: <Info className="w-3 h-3" /> },
-      { key: 'status', label: 'Audit Status', icon: <CheckCircle className="w-3 h-3" /> }
-    ]
-  },
-  account: {
-    label: 'Account Identity',
-    icon: <User className="w-4 h-4" />,
-    columns: [
-      { key: 'userName', label: 'Owner Name', icon: <User className="w-3 h-3" /> },
-      { key: 'description', label: 'Audit Log', icon: <FileText className="w-3 h-3" /> }
-    ]
-  },
-  financial: {
-    label: 'Ledger Impact',
-    icon: <CreditCard className="w-4 h-4" />,
-    columns: [
-      { key: 'amount', label: 'Transferred Amount', icon: <CreditCard className="w-3 h-3" /> },
-      { key: 'balanceAfter', label: 'Running Balance', icon: <Wallet className="w-3 h-3" /> }
-    ]
-  }
-};
-
-interface FinanceExportModalProps {
+interface Props {
   isOpen: boolean;
   onClose: () => void;
-  onExport: (format: 'pdf' | 'excel', scope: 'current' | 'all', columns: string[]) => Promise<void>;
-  previewData?: WalletTransactionResponse[];
+  onExport: (scope: FinanceExportScope, columns: string[]) => Promise<void>;
 }
 
-const FinanceExportModal: React.FC<FinanceExportModalProps> = ({
-  isOpen,
-  onClose,
-  onExport,
-  previewData = []
-}) => {
-  const formatCell = (item: WalletTransactionResponse, key: string) => {
-    if (key === 'id') return `TX-${item.id.toString().padStart(6, '0')}`;
-    if (key === 'amount') return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.amount);
-    if (key === 'balanceAfter') return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.balanceAfter);
-    if (key === 'createdAt') return new Date(item.createdAt).toLocaleDateString('vi-VN');
-    if (key === 'userName') return item.wallet.user.name;
-    if (key === 'transactionType') return item.transactionType.replace('_', ' ');
-    if (key === 'status') {
-      const status = item.status as string;
-      return (
-        <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${status === 'SUCCESS' || status === 'COMPLETED' ? 'bg-lime-100 text-lime-700' :
-          status === 'FAILED' || status === 'CANCELLED' ? 'bg-red-100 text-red-700' :
-            status === 'PENDING' ? 'bg-amber-100 text-amber-700' :
-              'bg-gray-100 text-gray-700'
-          }`}>
-          {status}
-        </span>
-      );
-    }
-    return (item as any)[key];
+export default function FinanceExportModal({ isOpen, onClose, onExport }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [scope, setScope] = useState<FinanceExportScope>('current');
+  const [columns, setColumns] = useState<string[]>(Object.keys(FINANCE_EXPORT_COLUMNS));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const exporting = useRef(false);
+  useEffect(() => {
+    if (isOpen) { setError(''); dialog.current?.showModal(); }
+    else dialog.current?.close();
+  }, [isOpen]);
+
+  const submit = async () => {
+    if (exporting.current || !columns.length) return;
+    exporting.current = true;
+    setBusy(true);
+    setError('');
+    try { await onExport(scope, columns); onClose(); }
+    catch (failure) { setError(failure instanceof Error ? failure.message : 'Export failed. Please retry.'); }
+    finally { exporting.current = false; setBusy(false); }
   };
 
   return (
-    <ExportDataModal<WalletTransactionResponse>
-      isOpen={isOpen}
-      onClose={onClose}
-      title="FINANCE REPORT"
-      columnGroups={COLUMN_GROUPS}
-      previewData={previewData}
-      onExport={onExport}
-      formatCell={formatCell}
-      scopeLabels={{
-        current: { title: 'Current View', desc: 'Export based on current filters' },
-        all: { title: 'All History', desc: 'Export platform ledger history' }
-      }}
-      successMessage="Platform ledger has been exported successfully."
-      errorMessage="An error occurred while generating audit report."
-    />
+    <dialog ref={dialog} aria-labelledby="finance-export-title"
+      onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}
+      className="w-full max-w-xl rounded-3xl p-8 backdrop:bg-black/40">
+      <h2 id="finance-export-title" className="text-2xl font-bold">Export ledger CSV</h2>
+      <p className="mt-2 text-sm text-gray-600">UTF-8 CSV, opens in Excel. Maximum {FINANCE_EXPORT_LIMIT} rows; narrow filters for larger results. Values may change while the report is fetched.</p>
+      <fieldset disabled={busy} className="my-5 space-y-2">
+        <legend className="font-bold">Scope</legend>
+        <label className="block"><input type="radio" name="ledger-export-scope" checked={scope === 'current'} onChange={() => setScope('current')} /> Current filters and search (including unloaded pages)</label>
+        <label className="block"><input type="radio" name="ledger-export-scope" checked={scope === 'all'} onChange={() => setScope('all')} /> All history (up to {FINANCE_EXPORT_LIMIT} rows)</label>
+      </fieldset>
+      <fieldset disabled={busy} className="grid grid-cols-2 gap-3">
+        <legend className="mb-2 font-bold">Columns</legend>
+        {Object.entries(FINANCE_EXPORT_COLUMNS).map(([key, label]) => (
+          <label key={key}><input type="checkbox" checked={columns.includes(key)} onChange={() => setColumns(previous => previous.includes(key) ? previous.filter(value => value !== key) : [...previous, key])} /> {label}</label>
+        ))}
+      </fieldset>
+      {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
+      <div className="mt-6 flex justify-end gap-4">
+        <button disabled={busy} onClick={onClose} className="rounded-xl border px-4 py-2">Cancel</button>
+        <button disabled={busy || !columns.length} onClick={submit} className="rounded-xl bg-gray-900 px-4 py-2 text-white disabled:opacity-50">{busy ? 'Exporting…' : 'Download CSV'}</button>
+      </div>
+    </dialog>
   );
-};
-
-export default FinanceExportModal;
+}

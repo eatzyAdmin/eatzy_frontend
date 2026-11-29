@@ -8,7 +8,7 @@ import AddressFormModal from "../modals/AddressFormModal";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 export default function SavedAddressesSection() {
-  const { addresses, isLoading, createAddress, updateAddress, deleteAddress, isCreating, isUpdating, isDeleting } = useCustomerAddresses();
+  const { addresses, isLoading, isError, refetch, createAddress, updateAddress, deleteAddress, isCreating, isUpdating, isDeleting } = useCustomerAddresses();
   const { confirm } = useSwipeConfirmation();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingAddress, setEditingAddress] = useState<IAddress | null>(null);
@@ -92,6 +92,8 @@ export default function SavedAddressesSection() {
         <div className="grid grid-cols-1 gap-2 md:gap-4">
           {isLoading ? (
             <SavedAddressesShimmer cardCount={3} />
+          ) : isError ? (
+            <div role="alert" className="py-8 text-center"><p>Không tải được địa chỉ.</p><button onClick={() => void refetch()} className="mt-2 underline">Thử lại</button></div>
           ) : addresses.length === 0 ? (
             <EmptyState
               icon={MapPin}

@@ -7,7 +7,7 @@ import {
   RotateCcw, Wallet, ArrowUpRight, ArrowDownLeft,
   Calendar, User, Clock, CheckCircle2, XCircle, Info, ChevronRight,
   Eye, Receipt, Activity, Banknote
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { DataTable, useSwipeConfirmation, SearchPopup, TableHeader } from '@repo/ui';
 import { WalletTransactionResponse, WalletTransactionStatus, WalletTransactionType } from '@repo/types';
 import FilterFinanceModal from './FilterFinanceModal';
@@ -148,7 +148,7 @@ export default function FinanceTable({
         onClear={() => onSearch('')}
         title="Finance Search"
         fields={[
-          { key: 'term', label: 'Universal Search', placeholder: 'Search by ID, User, Type or Description...', icon: Search },
+          { key: 'term', label: 'Transaction Search', placeholder: 'Search type or description...', icon: Search },
         ]}
       />
 

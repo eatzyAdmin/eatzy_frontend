@@ -8,7 +8,6 @@ import type { Order, OrderItem } from "@repo/types";
 import { useSwipeConfirmation } from "@repo/ui";
 import { format } from "date-fns";
 import { vi } from "date-fns/locale";
-import { useRestaurantCommission } from "@/features/store";
 import { useMobileBackHandler } from "@/hooks/useMobileBackHandler";
 
 interface MobileOrderDrawerProps {
@@ -41,15 +40,14 @@ export default function MobileOrderDrawer({
 }: MobileOrderDrawerProps) {
   const { confirm } = useSwipeConfirmation();
   const [showRejectReasons, setShowRejectReasons] = useState(false);
-  const { commissionRate } = useRestaurantCommission();
 
   // Close drawer when user presses back button on mobile
   useMobileBackHandler(open, onClose);
 
   if (!order) return null;
 
-  const systemCommission = order.subtotal * (commissionRate / 100);
-  const netProfit = order.subtotal - systemCommission;
+  const systemCommission = order.restaurantCommissionAmount;
+  const netProfit = order.restaurantNetEarning;
 
   const handleConfirmOrder = () => {
     onConfirm(order.id);
@@ -130,7 +128,7 @@ export default function MobileOrderDrawer({
                 <div className="text-center flex-1 border-r border-white/10 px-2">
                   <div className="text-[9px] text-white/40 font-semibold uppercase tracking-[0.2em] mb-1">Earning</div>
                   <div className="text-lg font-bold text-primary font-anton leading-none">
-                    {formatVnd(netProfit)}
+                    {netProfit == null ? 'Pending settlement' : formatVnd(netProfit)}
                   </div>
                 </div>
                 <div className="text-center flex-1 border-r border-white/10 px-2">
@@ -307,17 +305,17 @@ export default function MobileOrderDrawer({
                     <span className="text-sm font-bold text-white/80">{formatVnd(order.subtotal)}</span>
                   </div>
                   <div className="flex justify-between items-center text-red-400">
-                    <span className="text-xs font-bold uppercase tracking-widest">Commission Fee ({commissionRate}%)</span>
-                    <span className="text-sm font-bold">-{formatVnd(systemCommission)}</span>
+                    <span className="text-xs font-bold uppercase tracking-widest">Settled Commission</span>
+                    <span className="text-sm font-bold">{systemCommission == null ? 'Pending settlement' : `-${formatVnd(systemCommission)}`}</span>
                   </div>
 
                   <div className="h-px bg-white/5 my-4" />
 
                   <div className="flex justify-between items-end">
                     <div>
-                      <span className="block text-[9px] font-black text-primary uppercase tracking-[0.2em] mb-1">Your Net Profit</span>
+                      <span className="block text-[9px] font-black text-primary uppercase tracking-[0.2em] mb-1">Your Net Income</span>
                       <span className="text-3xl font-bold font-anton text-white leading-none">
-                        {formatVnd(netProfit)}
+                        {netProfit == null ? 'Pending settlement' : formatVnd(netProfit)}
                       </span>
                     </div>
 

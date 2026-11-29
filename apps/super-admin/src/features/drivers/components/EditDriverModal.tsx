@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect, type ComponentType } from 'react';
+import { useState, useEffect } from 'react';
 import DriverKycReview from './DriverKycReview';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from '@repo/ui/motion';
 import {
-  X, Bike,
+  X, Bike, type LucideIcon,
   ShieldCheck, User, FileText, Wallet, ChevronRight, CheckCircle, Trash2
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { ImageWithFallback, LoadingSpinner, useNotification } from '@repo/ui';
 import { DriverProfile, DriverStatus, VerificationStatus, UpdateDriverProfileDto } from '@repo/types';
 import { makeDriverProfilePatch } from '@repo/api';
@@ -128,7 +128,7 @@ export default function EditDriverModal({ driver, isOpen, onClose, onSave, onRev
     );
   };
 
-  const TabButton = ({ id, label, icon: Icon }: { id: typeof activeTab, label: string, icon: ComponentType<{ size?: number; className?: string }> }) => (
+  const TabButton = ({ id, label, icon: Icon }: { id: typeof activeTab, label: string, icon: LucideIcon }) => (
     <button
       onClick={() => setActiveTab(id)}
       className={`flex items-center gap-3 px-6 py-4 rounded-2xl transition-all border-2

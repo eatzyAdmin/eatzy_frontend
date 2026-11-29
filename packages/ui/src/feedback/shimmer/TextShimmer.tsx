@@ -1,4 +1,4 @@
-import { motion, HTMLMotionProps } from 'framer-motion';
+import { motion, HTMLMotionProps, type MotionStyle } from 'framer-motion';
 
 export type TextShimmerProps = {
   width?: string | number;
@@ -83,7 +83,7 @@ const TextShimmer = ({
 
   // Convert width/height to style object
   const getStyle = () => {
-    const style: React.CSSProperties = {};
+    const style: MotionStyle = {};
 
     if (typeof width === 'number') {
       style.width = `${width}px`;

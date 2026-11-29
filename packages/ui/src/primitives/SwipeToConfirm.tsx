@@ -33,6 +33,7 @@ export function SwipeToConfirm({
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const knobRef = useRef<HTMLDivElement | null>(null);
   const initialPos = useRef<number | null>(null);
+  const wasLoading = useRef(isLoading);
   const [sliderWidth, setSliderWidth] = useState(0);
 
   useEffect(() => {
@@ -47,6 +48,16 @@ export function SwipeToConfirm({
   useEffect(() => {
     if (disabled && !isLoading && !isComplete) reset();
   }, [disabled, isLoading, isComplete]);
+
+  useEffect(() => {
+    // A settled request must allow the next step, or a retry after failure.
+    if (wasLoading.current && !isLoading) {
+      setIsDragging(false);
+      initialPos.current = null;
+      reset();
+    }
+    wasLoading.current = isLoading;
+  }, [isLoading]);
 
   const startDrag = (e: React.MouseEvent | React.TouchEvent) => {
     if (disabled || isComplete || isLoading) return;

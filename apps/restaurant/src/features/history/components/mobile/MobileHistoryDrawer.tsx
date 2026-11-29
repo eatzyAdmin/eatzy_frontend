@@ -319,11 +319,11 @@ export default function MobileHistoryDrawer({ open, order, onClose }: MobileHist
 
                       <div className="p-5 space-y-3.5">
                         <div className="flex justify-between items-center text-sm">
-                          <span className="text-gray-500 font-medium">Subtotal</span>
+                          <span className="text-gray-500 font-medium">Food Subtotal</span>
                           <span className="font-bold text-gray-900">{formatCurrency(order.netIncome + order.platformFee)}</span>
                         </div>
                         <div className="flex justify-between items-center text-sm">
-                          <span className="text-gray-500 font-medium">Platform Commission (15%)</span>
+                          <span className="text-gray-500 font-medium">Settled Commission</span>
                           <span className="font-bold text-red-550">-{formatCurrency(order.platformFee)}</span>
                         </div>
 

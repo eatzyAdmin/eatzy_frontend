@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MapPin, ShieldCheck, Lock } from 'lucide-react';
+import { Phone, MapPin, ShieldCheck, Lock } from '@repo/ui/icons';
 import { ImageWithFallback } from '@repo/ui';
 import { ResCustomerProfileDTO } from '@repo/types';
 

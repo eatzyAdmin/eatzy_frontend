@@ -2,7 +2,7 @@
 
 import { motion } from '@repo/ui/motion';
 import { SystemParameter } from '@repo/types';
-import { Edit2, Wallet, Truck, Activity, Clock, Sliders } from 'lucide-react';
+import { Edit2, Wallet, Truck, Activity, Clock, Sliders } from '@repo/ui/icons';
 import { CONFIG_METADATA } from '../constants';
 
 const GROUP_TITLES = {

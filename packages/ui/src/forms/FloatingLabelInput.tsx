@@ -16,7 +16,7 @@ const FloatingLabelInput = forwardRef<HTMLInputElement, FloatingLabelInputProps>
     const [showPassword, setShowPassword] = useState(false);
     const internalRef = useRef<HTMLInputElement>(null);
 
-    const inputRef = (ref as React.RefObject<HTMLInputElement>) || internalRef;
+    const inputRef = (ref as React.RefObject<HTMLInputElement | null>) || internalRef;
 
     useEffect(() => {
       const currentValue = value || inputRef.current?.value || '';

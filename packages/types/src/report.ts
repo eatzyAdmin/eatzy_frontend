@@ -2,11 +2,16 @@
 export type ReportOrderStatus =
     | 'PENDING'
     | 'CONFIRMED'
+    | 'PLACED'
     | 'PREPARING'
     | 'READY'
     | 'DELIVERING'
+    | 'DRIVER_ASSIGNED'
+    | 'PICKED_UP'
+    | 'ARRIVED'
     | 'DELIVERED'
-    | 'CANCELLED';
+    | 'CANCELLED'
+    | 'REJECTED';
 
 export type ReportPaymentStatus = 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
 export type ReportPaymentMethod = 'CASH' | 'MOMO' | 'ZALOPAY' | 'VNPAY' | 'CARD';

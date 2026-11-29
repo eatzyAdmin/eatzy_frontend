@@ -1,6 +1,6 @@
 "use client";
 import React, { Suspense } from "react";
-import { SocketProvider } from "@repo/socket";
+import { SocketProvider, InboxRefreshBridge } from "@repo/socket";
 import { sileo } from "@/components/DynamicIslandToast";
 import { getAccessToken } from "@repo/api";
 import { GlobalMessageSubscriber } from "./GlobalMessageSubscriber";
@@ -64,6 +64,7 @@ export function SocketInitializer({ children }: { children: React.ReactNode }) {
       }}
     >
       <Suspense fallback={null}>
+        <InboxRefreshBridge />
         <GlobalMessageSubscriber />
       </Suspense>
       {children}

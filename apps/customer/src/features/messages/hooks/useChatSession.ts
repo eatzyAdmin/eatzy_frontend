@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { chatApi, orderApi } from '@repo/api';
-import { useOrderChat } from '@repo/socket';
+import { useOrderChat, mergeChatHistory } from '@repo/socket';
 import { ChatMessage } from '../data/mockMessages';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useChatTyping } from './useChatTyping';
@@ -18,6 +18,9 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
   const [isError, setIsError] = useState(false);
   const [stickyOrder, setStickyOrder] = useState<any>(null);
   const [retryTrigger, setRetryTrigger] = useState(0);
+  const messagesRef = useRef(localMessages);
+  messagesRef.current = localMessages;
+  const scopeRef = useRef("");
 
   const refetch = useCallback(() => {
     setRetryTrigger(prev => prev + 1);
@@ -38,6 +41,14 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
 
   // Load message history & order context from API if active order
   useEffect(() => {
+    let cancelled = false;
+    const idsAtRequest = new Set(messagesRef.current.map(message => message.id));
+    const scope = `${user?.id}:${orderId}`;
+    if (scopeRef.current !== scope) {
+      scopeRef.current = scope;
+      setLocalMessages([]);
+      setStickyOrder(null);
+    }
     if (orderId) {
       setIsLoading(true);
       setIsError(false);
@@ -45,7 +56,7 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
       // Fetch order details to populate header card if needed (independent)
       orderApi.getOrderById(orderId)
         .then(res => {
-          if (res.statusCode === 200 && res.data) {
+          if (!cancelled && res.statusCode === 200 && res.data) {
             const ord = res.data;
             const card = {
               orderId: ord.id.toString(),
@@ -66,7 +77,7 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
       // Fetch chat history
       chatApi.getOrderChatHistory(orderId)
         .then(res => {
-          if (res.statusCode === 200 && res.data) {
+          if (!cancelled && res.statusCode === 200 && res.data) {
             const fetched = res.data.map((m: any, idx: number) => ({
               id: m.id?.toString() || `msg-${m.timestamp || ''}-${idx}`,
               senderId: isDriverApp 
@@ -76,13 +87,13 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
               timestamp: m.timestamp || new Date().toISOString(),
               isMe: isDriverApp ? (m.senderType === "DRIVER") : (m.senderType === "CUSTOMER")
             }));
-            setLocalMessages(fetched);
+            setLocalMessages(current => mergeChatHistory(fetched, current, idsAtRequest));
 
             // Mark all messages as read on backend and dispatch event
             if (user?.id) {
               chatApi.markAsRead(orderId, user.id)
                 .then(() => {
-                  if (typeof window !== 'undefined') {
+                  if (!cancelled && typeof window !== 'undefined') {
                     window.dispatchEvent(new CustomEvent("messagesMarkedAsRead", { detail: { orderId } }));
                   }
                 })
@@ -92,10 +103,10 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
         })
         .catch(err => {
           console.error("Error loading chat history:", err);
-          setIsError(true);
+          if (!cancelled) setIsError(true);
         })
         .finally(() => {
-          setIsLoading(false);
+          if (!cancelled) setIsLoading(false);
         });
     } else {
       setLocalMessages([]);
@@ -103,6 +114,7 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
       setStickyOrder(null);
       setIsError(false);
     }
+    return () => { cancelled = true; };
   }, [chatId, orderId, isDriverApp, retryTrigger, user?.id]);
 
   // Setup WebSocket connection
@@ -120,8 +132,7 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
     setLocalMessages(prev => {
       // Prevent duplicate messages
       const exists = prev.some(m => 
-        m.text === mappedMsg.text && 
-        Math.abs(new Date(m.timestamp).getTime() - new Date(mappedMsg.timestamp).getTime()) < 3000
+        m.isMe === mappedMsg.isMe && m.text === mappedMsg.text && m.timestamp === mappedMsg.timestamp
       );
       if (exists) return prev;
       return [...prev, mappedMsg];
@@ -139,17 +150,19 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
     }
   }, [isDriverApp, user?.id, orderId]);
 
-  const { sendMessage, sendTypingStatus } = useOrderChat(orderId, onMessageReceived);
+  const { connected, sendMessage, sendTypingStatus } = useOrderChat(orderId, onMessageReceived);
+
+  // Backfill messages sent before subscription readiness or while disconnected.
+  useEffect(() => { if (connected) refetch(); }, [connected, refetch]);
 
   const { partnerIsTyping, handleUserTyping } = useChatTyping({
     orderId,
     isDriverApp
   });
 
-  // Send message action with optimistic update
-  const handleSendMessage = useCallback((text: string) => {
-    if (!text.trim()) return;
-
+  // A successful publish means handed to the transport, not acknowledged by the server.
+  const handleSendMessage = useCallback((text: string): boolean => {
+    if (!text.trim() || !orderId || !sendMessage(text)) return false;
     const newMessage: ChatMessage = {
       id: `temp-${Date.now()}`,
       text,
@@ -157,31 +170,13 @@ export function useChatSession({ chatId, initialMessages, isDriverApp = false }:
       isMe: true,
       timestamp: new Date().toISOString(),
     };
-
-    // Optimistically add to list
-    setLocalMessages(prev => [...prev, { ...newMessage, status: 'sending' } as any]);
-
-    if (orderId) {
-      const success = sendMessage(text);
-      if (success) {
-        if (typeof window !== 'undefined') {
-          window.dispatchEvent(new CustomEvent("messageSent", {
-            detail: { orderId, text, timestamp: newMessage.timestamp }
-          }));
-        }
-        setTimeout(() => {
-          setLocalMessages(prev => prev.map(m =>
-            m.id === newMessage.id ? { ...m, status: 'sent' } as any : m
-          ));
-        }, 300);
-      } else {
-        setLocalMessages(prev => prev.map(m =>
-          m.id === newMessage.id ? { ...m, status: 'failed' } as any : m
-        ));
-      }
-    } else {
-      console.warn("Cannot send message: no active orderId.");
+    setLocalMessages(prev => [...prev, newMessage]);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent("messageSent", {
+        detail: { orderId, text, timestamp: newMessage.timestamp }
+      }));
     }
+    return true;
   }, [orderId, sendMessage]);
 
   return {

@@ -36,6 +36,7 @@ export * from "./restaurant/mappers/restaurant.mapper";
 
 // Order module exports
 export { orderApi } from "./order";
+export type { AdminDashboard, AdminDashboardStats } from "./order/order.api";
 export * from "./order/mappers/order.mapper";
 
 // Wallet module exports
@@ -43,3 +44,5 @@ export { walletApi } from "./wallet";
 export * from "./wallet/mappers/wallet.mapper";
 
 export { chatApi } from "./chat";
+export { notificationApi, type InboxNotification, type NotificationPage } from "./notification";
+export { toVoucherWriteRequest, type VoucherFormInput } from "./voucher-write";

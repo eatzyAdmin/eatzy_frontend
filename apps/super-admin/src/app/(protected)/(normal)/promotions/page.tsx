@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Plus, Tag } from 'lucide-react';
+import { Plus, Tag } from '@repo/ui/icons';
 import { usePromotions } from '@/features/promotions/hooks/usePromotions';
 import PromotionsTable from '@/features/promotions/components/PromotionsTable';
 import CreatePromotionModal from '@/features/promotions/components/CreatePromotionModal';

@@ -7,17 +7,18 @@ import { driverProfileError } from "@repo/api";
 import { sileo } from "@/components/DynamicIslandToast";
 
 export const useDriverProfile = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const queryClient = useQueryClient();
 
   const { data, isLoading, isError, error, refetch } = useQuery<DriverProfile | undefined>({
-    queryKey: ["driver", "profile", "me"],
+    queryKey: ["driver", "profile", "me", user?.id],
     queryFn: async () => {
       const res = await getMyDriverProfile();
       return res.data;
     },
-    enabled: isAuthenticated,
-    staleTime: 5 * 60 * 1000,
+    enabled: isAuthenticated && !!user?.id,
+    staleTime: 2000,
+    refetchInterval: 2000,
   });
 
   const updateProfileMutation = useMutation({

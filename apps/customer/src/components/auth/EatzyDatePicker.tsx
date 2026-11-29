@@ -26,7 +26,8 @@ export default function EatzyDatePicker({
 
   useEffect(() => {
     if (value) {
-      const d = new Date(value);
+      const [day, month, year] = value.split("/").map(Number);
+      const d = new Date(year, month - 1, day);
       if (!isNaN(d.getTime())) {
         setSelectedDate(d);
         setCurrentMonth(d);
@@ -59,7 +60,7 @@ export default function EatzyDatePicker({
   const handleDateClick = (day: number) => {
     const newDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), day);
     setSelectedDate(newDate);
-    const dateStr = newDate.toISOString().split("T")[0]; // YYYY-MM-DD
+    const dateStr = `${String(day).padStart(2, "0")}/${String(currentMonth.getMonth() + 1).padStart(2, "0")}/${currentMonth.getFullYear()}`;
     onChange(dateStr);
     setIsOpen(false);
   };
@@ -131,7 +132,16 @@ export default function EatzyDatePicker({
               
               <div className="text-sm font-black text-black uppercase tracking-widest flex gap-2">
                 <span>{monthNames[currentMonth.getMonth()]}</span>
-                <span className="text-gray-200">{currentMonth.getFullYear()}</span>
+                <select
+                  aria-label="Birth year"
+                  value={currentMonth.getFullYear()}
+                  onChange={(event) => setCurrentMonth(new Date(Number(event.target.value), currentMonth.getMonth(), 1))}
+                  className="bg-transparent text-gray-700"
+                >
+                  {Array.from({ length: new Date().getFullYear() - 1899 }, (_, index) => new Date().getFullYear() - index).map(year => (
+                    <option key={year} value={year}>{year}</option>
+                  ))}
+                </select>
               </div>
 
               <button

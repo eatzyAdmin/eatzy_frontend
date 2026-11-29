@@ -1,4 +1,5 @@
 export * from "./providers/ThemeProvider";
+export { NotificationInboxButton } from "./notifications/NotificationInboxButton";
 export * from "./providers/SwipeConfirmationProvider";
 export * from "./primitives/Button";
 export * from "./tokens";

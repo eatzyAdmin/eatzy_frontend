@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from '@repo/ui/motion';
 import { createPortal } from 'react-dom';
-import { X, User, MapPin, Calendar, CheckCircle, Save, Phone, Mail } from 'lucide-react';
+import { X, User, MapPin, Calendar, CheckCircle, Save, Phone, Mail } from '@repo/ui/icons';
 import { useNotification, useSwipeConfirmation, DotsLoader, Edit, PremiumDatePicker, PremiumAddressPicker } from '@repo/ui';
 import { ResCustomerProfileDTO } from '@repo/types';
 import { format } from 'date-fns';

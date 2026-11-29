@@ -1,5 +1,5 @@
 import React from 'react';
-import { User, Mail, Bike, Star, ShieldCheck, AlertCircle, X, Info, Lock } from 'lucide-react';
+import { User, Mail, Bike, Star, ShieldCheck, AlertCircle, X, Info, Lock } from '@repo/ui/icons';
 import { DriverProfile, VerificationStatus } from '@repo/types';
 
 interface GetVerificationBadgeProps {

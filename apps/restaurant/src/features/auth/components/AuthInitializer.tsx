@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { notificationApi } from "@repo/api";
+import { NotificationInboxButton } from "@repo/ui";
 import { usePathname, useRouter } from "next/navigation";
 import { sileo } from "@/components/DynamicIslandToast";
 import { useAuth } from "../hooks/useAuth";
@@ -8,7 +10,7 @@ import { useAuth } from "../hooks/useAuth";
 const PUBLIC_PATHS = ["/login", "/register", "/forgot-password"];
 
 export const AuthInitializer = () => {
-  const { isError, isLoading } = useAuth();
+  const { user, isError, isLoading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -28,5 +30,6 @@ export const AuthInitializer = () => {
     }
   }, [isError, isLoading, pathname, router]);
 
-  return null;
+  return user && !isError && !isLoading && !PUBLIC_PATHS.some(path => pathname.startsWith(path))
+    ? <NotificationInboxButton key={user.id} source={notificationApi} /> : null;
 };

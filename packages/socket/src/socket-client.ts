@@ -110,7 +110,12 @@ export class SocketClient {
 
   publish(destination: string, body: unknown): boolean {
     if (!this.connected) return false;
-    this.client.publish({ destination, body: JSON.stringify(body) });
-    return true;
+    try {
+      this.client.publish({ destination, body: JSON.stringify(body) });
+      return true;
+    } catch {
+      // The transport can close between the readiness check and publish.
+      return false;
+    }
   }
 }

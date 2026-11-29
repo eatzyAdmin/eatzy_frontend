@@ -7,7 +7,7 @@ import {
   X, Building2, MapPin, Phone, Info, Star,
   Image as ImageIcon, ArrowRight, CheckCircle,
   AlertCircle, Percent, Clock, Play, Pause, Lock, ShieldCheck
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import {
   LoadingSpinner, useNotification, ImageWithFallback
 } from '@repo/ui';

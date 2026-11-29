@@ -78,10 +78,10 @@ export function usePromotions(search?: string, filterStr?: string) {
     mutationFn: (id: number) => voucherApi.deleteVoucher(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['promotions'] });
-      showNotification({ message: 'Campaign deleted successfully', type: 'success', format: "Campaign has been deleted." });
+      showNotification({ message: 'Campaign deactivated successfully', type: 'success', format: "Campaign and usage history have been retained." });
     },
     onError: (err: any) => {
-      showNotification({ message: err.message || 'Failed to delete campaign', type: 'error', format: `${err.message}` });
+      showNotification({ message: err.message || 'Failed to deactivate campaign', type: 'error', format: `${err.message}` });
     }
   });
 

@@ -8,7 +8,6 @@ import type { Order, OrderItem } from '@repo/types';
 import { useSwipeConfirmation } from '@repo/ui';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import { useRestaurantCommission } from '@/features/store';
 import '@repo/ui/styles/scrollbar.css';
 
 interface OrderDrawerProps {
@@ -33,12 +32,11 @@ const REJECTION_REASONS = [
 export default function OrderDrawer({ open, order, onClose, onConfirm, onReject, onComplete, loading = false }: OrderDrawerProps) {
   const { confirm } = useSwipeConfirmation();
   const [showRejectReasons, setShowRejectReasons] = useState(false);
-  const { commissionRate } = useRestaurantCommission();
 
   if (!order) return null;
 
-  const systemCommission = order.subtotal * (commissionRate / 100);
-  const netProfit = order.subtotal - systemCommission;
+  const systemCommission = order.restaurantCommissionAmount;
+  const netProfit = order.restaurantNetEarning;
 
   const handleConfirmOrder = () => {
     onConfirm(order.id);
@@ -323,15 +321,15 @@ export default function OrderDrawer({ open, order, onClose, onConfirm, onReject,
                         <span className="font-bold text-gray-900">{formatVnd(order.subtotal)}</span>
                       </div>
                       <div className="flex justify-between items-center text-sm text-red-500">
-                        <span className="font-medium">System Commission ({commissionRate}%)</span>
-                        <span className="font-bold">-{formatVnd(systemCommission)}</span>
+                        <span className="font-medium">Settled Commission</span>
+                        <span className="font-bold">{systemCommission == null ? 'Pending settlement' : `-${formatVnd(systemCommission)}`}</span>
                       </div>
 
                       <div className="h-px bg-gray-100 my-2" />
 
                       <div className="flex justify-between items-center">
-                        <span className="font-bold text-[#1A1A1A] text-base">Net Profit</span>
-                        <span className="font-anton text-2xl text-primary">{formatVnd(netProfit)}</span>
+                        <span className="font-bold text-[#1A1A1A] text-base">Net Income</span>
+                        <span className="font-anton text-2xl text-primary">{netProfit == null ? 'Pending settlement' : formatVnd(netProfit)}</span>
                       </div>
                     </div>
                   </div>

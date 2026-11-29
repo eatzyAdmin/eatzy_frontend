@@ -6,7 +6,7 @@ import {
   CheckCircle2, Clock, XCircle,
   Package, Store, MapPin,
   ShieldCheck, Banknote, AlertCircle
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { WalletTransactionResponse, OrderResponse, isWalletCreditType, WalletTransactionStatus, WalletDisplayStatus } from '@repo/types';
 import { orderApi } from '@repo/api';
 import { createPortal } from 'react-dom';
@@ -141,7 +141,7 @@ export default function TransactionDetailsModal({
                     </div>
                     <div>
                       <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1 block">Account Owner</span>
-                      <span className="font-anton text-[#1A1A1A] uppercase tracking-tight text-base">{tx.wallet.user.name}</span>
+                      <span className="font-anton text-[#1A1A1A] uppercase tracking-tight text-base">{(tx.wallet.user.name ?? `User #${tx.wallet.user.id}`)}</span>
                     </div>
                   </div>
                   <div className="bg-white rounded-[28px] p-5 border border-gray-100 shadow-sm flex items-center gap-4">

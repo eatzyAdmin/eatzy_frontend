@@ -1,5 +1,5 @@
 import { motion } from "@repo/ui/motion";
-import { MoreHorizontal } from "lucide-react";
+import { MoreHorizontal } from "@repo/ui/icons";
 
 interface OrderGoalCardProps {
   completedOrders: number;

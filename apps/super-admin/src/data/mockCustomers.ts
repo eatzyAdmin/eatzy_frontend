@@ -1,10 +1,11 @@
-import type { Customer } from '@repo/types';
+// Legacy UI fixtures have their own shape; backend DTOs remain in @repo/types.
+export type MockCustomer = (typeof mockCustomers)[number];
 
 /**
  * Mock customer data for Eatzy Super Admin
  * Each customer is manually defined with realistic data
  */
-export const mockCustomers: Customer[] = [
+export const mockCustomers = [
   {
     id: 1,
     fullName: 'Nguyễn Văn An',
@@ -304,32 +305,32 @@ export const mockCustomers: Customer[] = [
     totalOrders: 29,
     totalSpent: 4000000
   }
-];
+] satisfies Array<{ status: "active" | "disabled" } & Record<string, unknown>>;
 
 /**
  * Get customer by ID
  */
-export function getCustomerById(id: number): Customer | undefined {
+export function getCustomerById(id: number): MockCustomer | undefined {
   return mockCustomers.find((customer) => customer.id === id);
 }
 
 /**
  * Get customers by status
  */
-export function getCustomersByStatus(status: Customer['status']): Customer[] {
+export function getCustomersByStatus(status: MockCustomer['status']): MockCustomer[] {
   return mockCustomers.filter((customer) => customer.status === status);
 }
 
 /**
  * Get active customers
  */
-export function getActiveCustomers(): Customer[] {
+export function getActiveCustomers(): MockCustomer[] {
   return getCustomersByStatus('active');
 }
 
 /**
  * Get disabled customers
  */
-export function getDisabledCustomers(): Customer[] {
+export function getDisabledCustomers(): MockCustomer[] {
   return getCustomersByStatus('disabled');
 }

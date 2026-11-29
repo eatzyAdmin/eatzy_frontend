@@ -1,11 +1,11 @@
 import { motion } from "@repo/ui/motion";
-import { LucideIcon } from "lucide-react";
+import { LucideIcon } from "@repo/ui/icons";
 
 interface MetricCardProps {
   label: string;
   value: string;
   subValue: string;
-  trend: number;
+  trend: number | null;
   color: "blue" | "orange" | "purple" | "green";
   icon: LucideIcon;
   delay?: number;
@@ -45,9 +45,9 @@ export function MetricCard({ label, value, subValue, trend, color, icon: Icon, d
         <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl w-fit">
           <Icon size={24} className="text-white" />
         </div>
-        <div className="flex items-center gap-1 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium">
+        {trend !== null && <div className="flex items-center gap-1 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium">
           <span>{trend > 0 ? "+" : ""}{trend}%</span>
-        </div>
+        </div>}
       </div>
 
       <div className="relative z-10">

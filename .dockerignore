@@ -1,17 +1,23 @@
-Dockerfile
-    .dockerignore
-node_modules
-npm - debug.log
-README.md
-    .next
-    .git
-    .gitignore
-    .env *.local
-dist
-    .turbo
-    .DS_Store
-    *.pem
-        .vscode
-        .idea
-coverage
-    *.log
+**/node_modules
+**/.next
+**/.turbo
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.log
+**/coverage
+**/dist
+.vscode
+.idea
+.DS_Store
+build
+docs
+**/*.md

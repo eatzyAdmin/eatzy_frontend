@@ -8,11 +8,11 @@ import { useEffect } from "react";
  * This includes pushing live location updates when online.
  */
 export default function GlobalSocketHandlers() {
-  const { status } = useDriverStatus();
+  const { status, isOnline } = useDriverStatus();
   const { connected } = useSocket();
 
-  // Push location updates if status is AVAILABLE or UNAVAILABLE (busy delivering)
-  const shouldTrack = status?.toUpperCase() === "AVAILABLE" || status?.toUpperCase() === "UNAVAILABLE";
+  // Share the availability rule with the online toggle, including BUSY deliveries.
+  const shouldTrack = isOnline;
 
   useDriverLocationUpdate(shouldTrack);
 
@@ -28,7 +28,7 @@ export default function GlobalSocketHandlers() {
     } else {
       console.warn("⚠️ ⚡ Background Location Tracking: INACTIVE (Lý do: Status không phải AVAILABLE)");
     }
-  }, [shouldTrack, status]);
+  }, [shouldTrack, status, connected]);
 
   return null;
 }

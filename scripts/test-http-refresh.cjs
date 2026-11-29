@@ -28,6 +28,48 @@ const response = (config, data) => ({ status: 200, statusText: 'OK', headers: {}
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; };
 
+test('successful response from a previous account cannot populate the new account UI', async () => {
+  const gate = deferred();
+  const api = client(async config => {
+    await gate.promise;
+    return response(config, { data: { email: 'previous-account@example.test' } });
+  });
+  const pending = api.http.get('/api/v1/auth/account');
+  await tick();
+  api.setAccessToken('new-account');
+  gate.resolve();
+  await assert.rejects(pending, error => error.message.includes('Session changed'));
+  assert.equal(api.getAccessToken(), 'new-account');
+});
+
+test('each app sends a fixed cookie namespace on login, refresh, retry and logout', async () => {
+  const previous = process.env.NEXT_PUBLIC_EATZY_APP;
+  try {
+    for (const app of ['customer', 'driver', 'restaurant', 'admin', 'super-admin']) {
+      process.env.NEXT_PUBLIC_EATZY_APP = app;
+      const seen = [];
+      const api = client(async config => {
+        assert.equal(config.headers.get('X-Eatzy-App'), app);
+        seen.push(config.url);
+        if (config.url.endsWith('/refresh')) return response(config, { access_token: 'new' });
+        if (config.url === '/private' && config.headers.get('Authorization') === 'Bearer old') {
+          return unauthorized(config);
+        }
+        return response(config, {});
+      });
+      await api.http.post('/api/v1/auth/login', {});
+      await api.http.get('/private');
+      await api.http.post('/api/v1/auth/logout');
+      assert.deepEqual(seen, ['/api/v1/auth/login', '/private', '/api/v1/auth/refresh', '/private', '/api/v1/auth/logout']);
+      const config = fs.readFileSync(path.resolve(__dirname, `../apps/${app}/next.config.mjs`), 'utf8');
+      assert.ok(config.includes(`NEXT_PUBLIC_EATZY_APP: '${app}'`));
+    }
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_EATZY_APP;
+    else process.env.NEXT_PUBLIC_EATZY_APP = previous;
+  }
+});
+
 test('ten concurrent failures share refresh, send only cookie credentials and retry', async () => {
   let refreshes = 0;
   const gate = deferred();

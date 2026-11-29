@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from "react";
-import { Search, Star, Sparkles, CheckCircle2, MessageSquare, Map, Tag, ChefHat, ChevronDown, Send, X } from "@repo/ui/icons";
+import { Search, Star, CheckCircle2, MessageSquare, ChevronDown, Send, X } from "@repo/ui/icons";
 import { ImageWithFallback, ReviewItemShimmer, ReviewStatsShimmer, TextShimmer, useLoading } from "@repo/ui";
 import { motion, AnimatePresence } from "@repo/ui/motion";
 import { useMyRestaurantReviews, useReplyToReview } from "@/features/store/hooks";
@@ -35,6 +35,7 @@ export default function ReviewsPage() {
   const {
     reviews,
     isLoading,
+    error,
     totalReviews,
     averageRating,
     ratingDistribution,
@@ -61,15 +62,6 @@ export default function ReviewsPage() {
       orderId: String(review.order.id),
     }));
   }, [reviews]);
-
-  const categories = [
-    { label: "Taste", score: averageRating, icon: ChefHat },
-    { label: "Accuracy", score: averageRating, icon: CheckCircle2 },
-    { label: "Service", score: averageRating, icon: Sparkles },
-    { label: "Communication", score: averageRating, icon: MessageSquare },
-    { label: "Location", score: averageRating, icon: Map },
-    { label: "Value", score: averageRating, icon: Tag },
-  ];
 
   const ratingDistributionDisplay = useMemo(() => {
     const total = totalReviews || 1;
@@ -118,6 +110,12 @@ export default function ReviewsPage() {
 
   if (!mounted) return null;
 
+  if (error) return <section role="alert" className="p-8 space-y-4">
+    <h1 className="text-2xl font-bold">Reviews unavailable</h1>
+    <p>We could not load the reviews and overall ratings. Please retry.</p>
+    <button onClick={refetch} className="rounded-xl bg-black text-white px-4 py-3">Retry</button>
+  </section>;
+
   if (isMobile) {
     return (
       <MobileReviews
@@ -156,7 +154,7 @@ export default function ReviewsPage() {
             </span>
             {unrepliedCount > 0 && (
               <span className="px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-700 text-[10px] font-bold uppercase tracking-wider">
-                {unrepliedCount} unreplied
+                {unrepliedCount} unreplied shown
               </span>
             )}
           </div>
@@ -233,26 +231,6 @@ export default function ReviewsPage() {
                 ))}
               </div>
 
-              {/* Categories */}
-              <div className="space-y-4 pt-6 border-t-2 border-dashed border-gray-100">
-                <h4 className="font-anton font-bold text-[#1A1A1A] uppercase text-lg">Detailed Scores</h4>
-                <div className="grid grid-cols-1 gap-3">
-                  {categories.map((cat) => {
-                    const Icon = cat.icon;
-                    return (
-                      <div key={cat.label} className="flex items-center justify-between p-3 bg-gray-50 rounded-2xl border border-gray-100">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-gray-700 shadow-sm">
-                            <Icon className="w-4 h-4" strokeWidth={2} />
-                          </div>
-                          <span className="text-sm font-bold text-gray-700 uppercase tracking-wide">{cat.label}</span>
-                        </div>
-                        <span className="font-anton text-lg text-[#1A1A1A]">{cat.score.toFixed(1).replace('.', ',')}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
             </div>
           </div>
         )}
@@ -270,7 +248,7 @@ export default function ReviewsPage() {
                     <h2 className="text-3xl font-anton font-bold text-[#1A1A1A]">
                       {filteredReviews.length}
                     </h2>
-                    <span className="text-sm font-bold text-gray-400 uppercase tracking-wider">Customer Reviews</span>
+                    <span className="text-sm font-bold text-gray-400 uppercase tracking-wider">Recent Customer Reviews</span>
                   </div>
                 )}
 

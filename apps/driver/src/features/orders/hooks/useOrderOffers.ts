@@ -54,6 +54,7 @@ export default function useOrderOffers(online: boolean) {
         id: active.id.toString(),
         phase: (active.orderStatus === 'PICKED_UP' || active.orderStatus === 'ARRIVED') ? 'DELIVERY' : 'PICKUP',
         orderStatus: active.orderStatus,
+        workflowStatus: active.workflowStatus,
         pickup: {
           name: active.restaurant.name,
           address: active.restaurant.address || '',
@@ -78,6 +79,7 @@ export default function useOrderOffers(online: boolean) {
         earnings: {
           orderId: active.id.toString(),
           orderSubtotal: active.subtotal,
+          orderItemsCount: active.orderItems.reduce((total, item) => total + item.quantity, 0),
           deliveryFee: active.deliveryFee,
           driverCommissionAmount: active.driverCommissionAmount ?? null,
           driverNetEarning: active.driverNetEarning ?? null,

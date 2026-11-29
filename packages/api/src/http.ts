@@ -29,6 +29,9 @@ http.interceptors.request.use((config: SessionRequest) => {
     throw new SessionChangedError("Session changed before request retry");
   }
   config._authGeneration = tokenGeneration;
+  // Explicit build-time namespace: cookies are shared across localhost ports.
+  const app = process.env.NEXT_PUBLIC_EATZY_APP;
+  if (app) config.headers.set("X-Eatzy-App", app);
   if (usesOwnCredentials(config.url)) config.headers.delete("Authorization");
   else if (accessToken) config.headers.set("Authorization", `Bearer ${accessToken}`);
   return config;
@@ -70,7 +73,13 @@ function refreshAccessToken(): Promise<string> {
 }
 
 http.interceptors.response.use(
-  (response) => response.data ?? response,
+  (response) => {
+    const request = response.config as SessionRequest;
+    if (request._authGeneration !== undefined && request._authGeneration !== tokenGeneration) {
+      throw new SessionChangedError("Session changed while response was in flight");
+    }
+    return response.data ?? response;
+  },
   async (error: AxiosError) => {
     const request = error.config as SessionRequest | undefined;
     if (request && error.response?.status === 401 && !request._retry && !usesOwnCredentials(request.url)) {

@@ -21,7 +21,7 @@ export interface UseInfiniteScrollOptions {
 
 export interface UseInfiniteScrollResult {
   /** Ref to attach to the sentinel element at bottom of list */
-  sentinelRef: React.RefObject<HTMLDivElement>;
+  sentinelRef: React.RefObject<HTMLDivElement | null>;
 }
 
 // ======== Hook ========

@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useTransactions } from '@/features/finance/hooks/useTransactions';
 import FinanceTable from '@/features/finance/components/FinanceTable';
-import { Plus, Download, TrendingUp, Wallet, ArrowUpRight, ArrowDownLeft } from 'lucide-react';
+import { Plus, Download, TrendingUp, Wallet, ArrowUpRight, ArrowDownLeft } from '@repo/ui/icons';
 import FinanceExportModal from '@/features/finance/components/FinanceExportModal';
+import { walletApi } from '@repo/api';
+import { loadFinanceExport, financeCsv, downloadFinanceCsv, type FinanceExportScope } from '@/features/finance/financeExport';
 
 export default function FinancePage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -46,10 +48,12 @@ export default function FinancePage() {
     }));
   };
 
-  const handleExport = async (format: 'pdf' | 'excel', scope: 'current' | 'all', columns: string[]) => {
-    // Audit log for simulation - in real app, we'd trigger a backend download or use a lib like xlsx/jspdf
-    console.log(`Exporting ${scope} audit as ${format} with columns:`, columns);
-    await new Promise(resolve => setTimeout(resolve, 2000));
+  const handleExport = async (scope: FinanceExportScope, columns: string[]) => {
+    const rows = await loadFinanceExport(walletApi.getAllTransactions, {
+      ...(scope === 'current' ? { search: searchTerm.trim() || undefined, filter: filterStr || undefined } : {}),
+      sort: `${sortConfig.field},${sortConfig.direction}`,
+    });
+    downloadFinanceCsv(financeCsv(rows, columns));
   };
 
   return (
@@ -99,7 +103,6 @@ export default function FinancePage() {
         isOpen={isExportOpen}
         onClose={() => setIsExportOpen(false)}
         onExport={handleExport}
-        previewData={transactions.slice(0, 10)}
       />
     </div>
   );

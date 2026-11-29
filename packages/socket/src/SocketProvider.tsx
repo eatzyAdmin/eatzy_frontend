@@ -5,7 +5,7 @@ import { SocketClient, SocketConfig } from "./socket-client";
 interface SocketContextType {
   connected: boolean;
   subscribe: <T = unknown>(destination: string, callback: (data: T) => void) => () => void;
-  publish: (destination: string, body: unknown) => void;
+  publish: (destination: string, body: unknown) => boolean;
 }
 
 const SocketContext = createContext<SocketContextType | null>(null);
@@ -60,7 +60,7 @@ export function SocketProvider({ children, url, token, onConnect, onDisconnect, 
     return () => subscription?.unsubscribe();
   }, [connection]);
   const publish = useCallback((destination: string, body: unknown) => {
-    connection?.client.publish(destination, body);
+    return connection?.client.publish(destination, body) ?? false;
   }, [connection]);
   const connected = !!connection && state?.client === connection.client && state.connected;
   const value = useMemo(() => ({ connected, subscribe, publish }), [connected, subscribe, publish]);

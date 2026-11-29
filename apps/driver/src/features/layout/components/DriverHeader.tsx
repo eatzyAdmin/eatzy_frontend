@@ -3,6 +3,10 @@
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "@repo/ui/motion";
 import { BellRing, Landmark, MessageSquare } from "@repo/ui/icons";
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { orderApi } from "@repo/api";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 
 import { useBottomNav } from "@/app/(protected)/(normal)/context/BottomNavContext";
 
@@ -10,6 +14,26 @@ export default function DriverHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const { isHeaderVisible } = useBottomNav();
+  const { user } = useAuth();
+  const income = useQuery({
+    queryKey: ["driver-total-earnings", user?.id],
+    enabled: !!user?.id,
+    queryFn: async () => {
+      const result = await orderApi.getDriverTotalEarnings(user!.id);
+      const total = result.data?.totalEarnings;
+      if (typeof total !== 'number' || !Number.isFinite(total)) throw new Error('Invalid earnings response');
+      return total;
+    },
+    staleTime: 10000,
+    refetchInterval: 30000,
+    refetchOnWindowFocus: true,
+  });
+  useEffect(() => {
+    if (!user?.id) return;
+    const refresh = () => { void income.refetch(); };
+    window.addEventListener('eatzy:inbox-refresh', refresh);
+    return () => window.removeEventListener('eatzy:inbox-refresh', refresh);
+  }, [user?.id, income.refetch]);
 
   // Navigation Logic
   const isHome = pathname === "/home" || pathname === "/";
@@ -68,9 +92,9 @@ export default function DriverHeader() {
           transition={{ delay: 0.15 }}
           className="flex flex-col items-end pr-1"
         >
-          <span className={`text-[9px] font-anton font-extrabold uppercase tracking-[0.2em] leading-none mb-0.5 ${isHome ? 'text-gray-400' : 'text-gray-400'}`}>Today's Income</span>
+          <span className={`text-[9px] font-anton font-extrabold uppercase tracking-[0.2em] leading-none mb-0.5 ${isHome ? 'text-gray-400' : 'text-gray-400'}`}>Total Income</span>
           <div className={`flex items-center gap-1 font-anton font-bold tracking-tighter leading-none ${isHome ? 'text-gray-600' : 'text-gray-800'}`}>
-            <span className="text-md">1.285.000 ₫</span>
+            <span className="text-md" title={income.isError ? 'Không tải được thu nhập' : 'Tổng thu nhập từ các đơn đã hoàn tất quyết toán'}>{income.data === undefined || income.isError ? '—' : new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(income.data)}</span>
           </div>
         </motion.div>
       </div>

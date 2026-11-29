@@ -7,6 +7,8 @@ const statusConfig: Record<string, { label: string; color: string; bg: string; i
   PENDING: { label: "Pending", color: "text-gray-700", bg: "bg-gray-200/30", iconBg: "bg-gray-200/40" },
   PLACED: { label: "Placed", color: "text-amber-700", bg: "bg-amber-200/30", iconBg: "bg-amber-200/40" },
   PREPARING: { label: "Preparing", color: "text-amber-700", bg: "bg-amber-200/30", iconBg: "bg-amber-200/40" },
+  DRIVER_ASSIGNED: { label: "Driver assigned", color: "text-amber-700", bg: "bg-amber-200/30", iconBg: "bg-amber-200/40" },
+  REJECTED: { label: "Rejected", color: "text-red-700", bg: "bg-red-50/95", iconBg: "bg-red-200/40" },
   READY: { label: "Ready", color: "text-amber-700", bg: "bg-amber-200/30", iconBg: "bg-amber-200/40" },
   PICKED_UP: { label: "Picked Up", color: "text-amber-700", bg: "bg-amber-200/30", iconBg: "bg-amber-200/40" },
   ARRIVED: { label: "Arrived", color: "text-lime-700", bg: "bg-lime-200/30", iconBg: "bg-lime-200/40" },
@@ -21,7 +23,7 @@ interface StickyOrderHeaderCardProps {
 }
 
 export const StickyOrderHeaderCard = ({ order, compact = false, onClick }: StickyOrderHeaderCardProps) => {
-  const config = statusConfig[order.status] || statusConfig.PENDING;
+  const config = statusConfig[order.status] || { ...statusConfig.PENDING, label: order.status || 'Unknown' };
 
   if (compact) {
     return (

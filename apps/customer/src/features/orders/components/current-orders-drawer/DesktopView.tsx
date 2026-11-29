@@ -23,7 +23,7 @@ interface DesktopViewProps {
   handleCancelOrder: () => void;
   handleConfirmCancel: (reason: string) => void;
   cancellationReasons: string[];
-  detailsContainerRef: React.RefObject<HTMLDivElement>;
+  detailsContainerRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export default function DesktopView({

@@ -119,7 +119,7 @@ export function useDriverStatus(): UseDriverStatusResult {
 
   // Computed values
   const status = query.data || null;
-  const isOnline = status?.toUpperCase() === "AVAILABLE" || status?.toUpperCase() === "UNAVAILABLE";
+  const isOnline = ["AVAILABLE", "UNAVAILABLE", "BUSY"].includes(status?.toUpperCase() ?? "");
   const isUpdating = onlineMutation.isPending || offlineMutation.isPending;
 
   // Actions

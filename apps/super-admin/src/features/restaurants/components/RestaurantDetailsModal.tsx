@@ -7,7 +7,7 @@ import {
   Percent, Globe, ShieldCheck, ExternalLink,
   ChevronRight, Calendar, User, Mail,
   Play, Pause
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { ImageWithFallback, LoadingSpinner } from '@repo/ui';
 import { Restaurant } from '@repo/types';
 import { createPortal } from 'react-dom';

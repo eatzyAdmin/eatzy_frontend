@@ -18,25 +18,15 @@ export const useTransactions = ({
   pageSize = 10,
 }: UseTransactionsProps = {}) => {
   return useInfiniteQuery({
-    queryKey: ['transactions', searchTerm, filter, sortField, sortDirection],
-    queryFn: async ({ pageParam = 0 }) => {
+    queryKey: ['transactions', searchTerm, filter, sortField, sortDirection, pageSize],
+    queryFn: async ({ pageParam = 1 }) => {
       const params: any = {
         page: pageParam,
         size: pageSize,
       };
 
-      let filterQuery = '';
-      if (searchTerm) {
-        filterQuery += `(description ~ '%${searchTerm}%' or transactionType ~ '%${searchTerm}%' or wallet.user.name ~ '%${searchTerm}%')`;
-      }
-
-      if (filter) {
-        filterQuery += filterQuery ? ` and (${filter})` : filter;
-      }
-
-      if (filterQuery) {
-        params.filter = filterQuery;
-      }
+      if (searchTerm?.trim()) params.search = searchTerm.trim();
+      if (filter) params.filter = filter;
 
       if (sortField) {
         params.sort = `${sortField},${sortDirection || 'desc'}`;
@@ -49,7 +39,7 @@ export const useTransactions = ({
       return (res.data ?? {
         result: [],
         meta: {
-          page: 0,
+          page: 1,
           pageSize: pageSize,
           pages: 0,
           total: 0,
@@ -59,8 +49,8 @@ export const useTransactions = ({
     getNextPageParam: (lastPage) => {
       const { meta } = lastPage;
       if (!meta) return undefined;
-      return meta.page < meta.pages ? meta.page : undefined;
+      return meta.page < meta.pages ? meta.page + 1 : undefined;
     },
-    initialPageParam: 0,
+    initialPageParam: 1,
   });
 };

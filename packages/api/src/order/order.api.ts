@@ -10,11 +10,30 @@ import type {
 export type OrderPage = { result: OrderResponse[]; meta: { page: number; pages: number; total: number; pageSize: number } };
 export type OrderPageParams = { page?: number; size?: number; filter?: string };
 
+export interface AdminDashboardStats {
+  totalRevenue: number; todayRevenue: number; revenueGrowth: number | null;
+  totalOrders: number; todayOrders: number; orderGrowth: number | null;
+  activeOrders: number; completedOrders: number; totalCustomers: number;
+  totalRestaurants: number; activeDrivers: number; userGrowth: number | null;
+  averageOrderValue: number;
+}
+export interface AdminDashboard {
+  timezone: string; generatedAt: string; stats: AdminDashboardStats;
+  revenueChartData: { date: string; label: string; value: number }[];
+  orderTrendData: { date: string; label: string; value: number }[];
+  topRestaurants: { id: string; name: string; revenue: number; type: string; image: string }[];
+  recentActivities: { id: string; type: 'order'; description: string; timestamp: string; status: string }[];
+}
+
 /**
  * Order API endpoints
  * Handles order creation, retrieval, and management
  */
 export const orderApi = {
+  getAdminDashboard: () =>
+    http.get<IBackendRes<AdminDashboard>>('/api/v1/orders/dashboard') as unknown as Promise<IBackendRes<AdminDashboard>>,
+  getDriverTotalEarnings: (driverId: number) =>
+    http.get<IBackendRes<{ totalEarnings: number }>>(`/api/v1/earnings/driver/${driverId}/total`) as unknown as Promise<IBackendRes<{ totalEarnings: number }>>,
   /**
    * Calculate delivery fee
    * POST /api/v1/orders/delivery-fee

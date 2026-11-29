@@ -9,7 +9,7 @@ import { useMemo, useCallback } from 'react';
 
 export const restaurantReviewKeys = {
   all: ['restaurant-reviews'] as const,
-  byTarget: (targetName: string) => [...restaurantReviewKeys.all, 'target', targetName] as const,
+  byTarget: (targetId: number) => [...restaurantReviewKeys.all, 'target', targetId] as const,
 };
 
 // ======== Type Conversion ========
@@ -54,7 +54,7 @@ export interface UseRestaurantReviewsResult {
  * Hook to fetch reviews for a restaurant with backend filtering and sorting
  */
 export function useRestaurantReviews(
-  restaurantName: string | null,
+  restaurantId: number | null,
   params: {
     search?: string;
     rating?: number | null;
@@ -65,7 +65,7 @@ export function useRestaurantReviews(
   const queryClient = useQueryClient();
   const { enabled = true } = options;
   const { search, rating, sort } = params;
-  const isValidName = restaurantName !== null && restaurantName.length > 0;
+  const isValidId = restaurantId !== null && Number.isSafeInteger(restaurantId) && restaurantId > 0;
 
   // Map UI sort values to Spring Data sort format
   const getSortString = (uiSort?: string) => {
@@ -78,12 +78,12 @@ export function useRestaurantReviews(
   };
 
   const query = useQuery({
-    queryKey: [...restaurantReviewKeys.byTarget(restaurantName || ''), search, rating, sort],
+    queryKey: [...restaurantReviewKeys.byTarget(restaurantId || 0), search, rating, sort],
     queryFn: async () => {
-      if (!restaurantName) throw new Error('Restaurant name is required to load reviews');
+      if (!isValidId) throw new Error('Restaurant ID is required to load reviews');
 
       // Build spring-filter string
-      let filter = `reviewTarget:'restaurant' and targetName:'${restaurantName.replace(/'/g, "\\'")}'`;
+      let filter = `reviewTarget:'restaurant' and targetId:${restaurantId}`;
 
       if (rating) {
         filter += ` and rating:${rating}`;
@@ -110,9 +110,9 @@ export function useRestaurantReviews(
 
       return response.data.result;
     },
-    enabled: enabled && isValidName,
-    staleTime: 5 * 60 * 1000,
-    placeholderData: (previousData) => previousData, // Keep data while fetching for smoother UX
+    enabled: enabled && isValidId,
+    staleTime: 2000,
+    refetchInterval: 2000,
   });
 
   const reviews = useMemo(() =>

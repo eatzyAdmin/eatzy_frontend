@@ -6,6 +6,8 @@ export const walletApi = {
     return http.get<IBackendRes<WalletResponse>>("/api/v1/wallets/my-wallet") as unknown as Promise<IBackendRes<WalletResponse>>;
   },
   getMyWalletTransactions: (params?: {
+    search?: string;
+    transactionId?: number;
     filter?: string;
     page?: number;
     size?: number;
@@ -16,18 +18,10 @@ export const walletApi = {
     }) as unknown as Promise<WalletTransactionsBackendRes>;
   },
   getWalletByUserId: (userId: number) => {
-    return http.get<IBackendRes<WalletResponse>>(`/api/v1/wallets/user/${userId}`) as unknown as Promise<IBackendRes<WalletResponse>>;
-  },
-  getWalletById: (id: number) => {
-    return http.get<IBackendRes<WalletResponse>>(`/api/v1/wallets/${id}`) as unknown as Promise<IBackendRes<WalletResponse>>;
-  },
-  addBalance: (id: number, amount: number) => {
-    return http.put<IBackendRes<WalletResponse>>(`/api/v1/wallets/${id}/add-balance`, amount) as unknown as Promise<IBackendRes<WalletResponse>>;
-  },
-  subtractBalance: (id: number, amount: number) => {
-    return http.put<IBackendRes<WalletResponse>>(`/api/v1/wallets/${id}/subtract-balance`, amount) as unknown as Promise<IBackendRes<WalletResponse>>;
+    return http.get<IBackendRes<WalletResponse | null>>(`/api/v1/wallets/user/${userId}`) as unknown as Promise<IBackendRes<WalletResponse | null>>;
   },
   getAllTransactions: (params?: {
+    search?: string;
     filter?: string;
     page?: number;
     size?: number;

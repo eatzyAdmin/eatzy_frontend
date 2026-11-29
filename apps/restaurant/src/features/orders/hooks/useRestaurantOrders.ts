@@ -22,7 +22,7 @@ const ACTIVE_ORDER_STATUSES = [
 /**
  * Map OrderResponse from API to Order type used by UI components
  */
-function mapOrderResponseToOrder(response: OrderResponse): Order {
+export function mapOrderResponseToOrder(response: OrderResponse): Order {
   return {
     id: String(response.id),
     code: `#${response.id}`,
@@ -51,6 +51,8 @@ function mapOrderResponseToOrder(response: OrderResponse): Order {
       restaurantId: String(response.restaurant?.id ?? 0),
     })),
     subtotal: response.subtotal ?? 0,
+    restaurantCommissionAmount: response.restaurantCommissionAmount ?? null,
+    restaurantNetEarning: response.restaurantNetEarning ?? null,
     fee: response.deliveryFee ?? 0,
     discount: response.discountAmount ?? 0,
     total: response.totalAmount ?? 0,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wallet, User, Calendar, CheckCircle2, Clock, AlertCircle, Info, ArrowUpRight, ArrowDownLeft } from 'lucide-react';
+import { Wallet, User, Calendar, CheckCircle2, Clock, AlertCircle, Info, ArrowUpRight, ArrowDownLeft } from '@repo/ui/icons';
 import { WalletTransactionResponse, WalletTransactionStatus } from '@repo/types';
 import { format } from 'date-fns';
 
@@ -67,7 +67,7 @@ export const getFinanceColumns = () => {
                 </span>
               </div>
               <div className="flex items-center gap-2 text-xs text-gray-400 font-medium">
-                <User size={10} /> {tx.wallet.user.name}
+                <User size={10} /> {(tx.wallet.user.name ?? `User #${tx.wallet.user.id}`)}
                 <div className="w-1 h-1 rounded-full bg-gray-300" />
                 <span className="truncate max-w-[150px]">{tx.description}</span>
               </div>

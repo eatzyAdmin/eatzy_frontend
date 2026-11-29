@@ -10,7 +10,7 @@ export interface UseScrollVisibilityOptions {
   /** Callback when visibility changes */
   onVisibilityChange?: (visible: boolean) => void;
   /** Optional container ref to listen to instead of window */
-  containerRef?: React.RefObject<HTMLElement>;
+  containerRef?: React.RefObject<HTMLElement | null>;
 }
 
 export interface UseScrollVisibilityResult {

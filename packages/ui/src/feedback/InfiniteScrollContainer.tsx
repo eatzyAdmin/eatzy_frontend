@@ -10,7 +10,7 @@ export interface InfiniteScrollContainerProps {
   children: ReactNode;
 
   /** Ref from useInfiniteScroll hook */
-  sentinelRef: React.RefObject<HTMLDivElement>;
+  sentinelRef: React.RefObject<HTMLDivElement | null>;
 
   /** Whether initial loading is in progress */
   isLoading?: boolean;

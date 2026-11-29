@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from '@repo/ui/motion';
-import { Search, Bike, ShieldCheck, Edit, Trash2, Lock } from 'lucide-react';
+import { Search, Bike, ShieldCheck, Edit, Trash2, Lock } from '@repo/ui/icons';
 import { DataTable, useSwipeConfirmation, SearchPopup, TableHeader } from '@repo/ui';
 import { DriverProfile, UpdateDriverProfileDto } from '@repo/types';
 import FilterDriverModal from './FilterDriverModal';

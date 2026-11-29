@@ -2,7 +2,9 @@ const backendUrl = (process.env.BACKEND_URL || (process.env.NODE_ENV === 'develo
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { NEXT_PUBLIC_EATZY_APP: 'admin' },
   output: 'standalone',
+  experimental: { cpus: 2 },
   async rewrites() {
     return [{ source: '/api/proxy/:path*', destination: `${backendUrl}/:path*` }];
   },
@@ -11,7 +13,7 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   images: {
     remotePatterns: [

@@ -80,6 +80,7 @@ export default function CurrentOrderPanel({ order, onExpandedChange }: { order: 
   };
 
   const currentStage = (order.orderStatus as keyof typeof stageConfig) || 'DRIVER_ASSIGNED';
+  const workflowPending = order.workflowStatus?.endsWith('_PENDING') === true;
   const { title, buttonText, action } = stageConfig[currentStage] || stageConfig['DRIVER_ASSIGNED'];
 
   const paymentMethodLabel = {
@@ -89,7 +90,7 @@ export default function CurrentOrderPanel({ order, onExpandedChange }: { order: 
   }[order.paymentMethod] || order.paymentMethod;
 
   const handleButtonClick = async () => {
-    if (isProcessing) return;
+    if (isProcessing || workflowPending) return;
     setIsProcessing(true);
     try {
       await action();
@@ -102,7 +103,7 @@ export default function CurrentOrderPanel({ order, onExpandedChange }: { order: 
   };
 
   const handleNavigation = () => {
-    const destination = (currentStage === 'DRIVER_ASSIGNED') ? order.pickup : order.dropoff;
+    const destination = order.phase === 'PICKUP' ? order.pickup : order.dropoff;
     if (!destination) return;
     const url = `https://www.google.com/maps/dir/?api=1&destination=${destination.lat},${destination.lng}&travelmode=driving`;
     window.open(url, '_blank');
@@ -247,7 +248,7 @@ export default function CurrentOrderPanel({ order, onExpandedChange }: { order: 
                   <div className="space-y-1 px-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <h3 className="text-md font-bold text-[#1A1A1A] tracking-tighter truncate leading-tight shrink-0">
-                        {currentStage === 'DRIVER_ASSIGNED' ? order.pickup?.name : "Giao cho khách"}
+                        {order.phase === 'PICKUP' ? order.pickup?.name : "Giao cho khách"}
                       </h3>
                       <div className="flex items-center gap-2 text-[13px] font-medium text-gray-400 min-w-0 overflow-hidden">
                         <span className="opacity-30 flex-shrink-0">•</span>
@@ -260,7 +261,7 @@ export default function CurrentOrderPanel({ order, onExpandedChange }: { order: 
                       </div>
                     </div>
                     <p className="text-[13px] text-gray-400 line-clamp-1 opacity-60">
-                      {currentStage === 'DRIVER_ASSIGNED' ? order.pickup?.address : order.dropoff?.address}
+                      {order.phase === 'PICKUP' ? order.pickup?.address : order.dropoff?.address}
                     </p>
                   </div>
                 </motion.div>
@@ -361,9 +362,10 @@ export default function CurrentOrderPanel({ order, onExpandedChange }: { order: 
                       {/* Swipe action */}
                       <div className="pb-0">
                         <SwipeToConfirm
-                          text={currentStage === 'DRIVER_ASSIGNED' ? "Chờ nhà hàng chuẩn bị" : buttonText}
+                          key={`${order.id}:${currentStage}`}
+                          text={workflowPending ? 'Đang xử lý đơn hàng' : currentStage === 'DRIVER_ASSIGNED' ? "Chờ nhà hàng chuẩn bị" : buttonText}
                           onComplete={handleButtonClick}
-                          disabled={isProcessing || currentStage === 'DRIVER_ASSIGNED'}
+                          disabled={isProcessing || workflowPending || currentStage === 'DRIVER_ASSIGNED'}
                           isLoading={isProcessing}
                           type={currentStage === 'DRIVER_ASSIGNED' ? "warning" : "primary"}
                         />

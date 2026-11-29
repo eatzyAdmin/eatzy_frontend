@@ -15,6 +15,7 @@ function load(relative, http) {
   mod.require = id => {
     if (id === '../http') return { http };
     if (id === './mappers/dish.mapper') return load('mappers/dish.mapper.ts');
+    if (id === './mappers/menu-category.mapper') return load('mappers/menu-category.mapper.ts');
     throw new Error(`Unexpected runtime dependency: ${id}`);
   };
   mod._compile(compiled, file);
@@ -28,6 +29,29 @@ function wire() {
       menuOptions: [{ id: 8, name: 'Regular', priceAdjustment: 0, available: false }] }] };
 }
 const mapper = () => load('mappers/dish.mapper.ts');
+
+test('category create omits UI IDs and sends the chosen restaurant reference', async () => {
+  let sent;
+  const { menuCategoryApi } = load('menu-category.api.ts', { post: async (url, body) => {
+    sent = { url, body };
+    return { statusCode: 201, data: { id: 88, name: body.name, restaurant: body.restaurant, displayOrder: body.displayOrder } };
+  }});
+  const draft = { id: 'cat-ui-temporary', name: 'New category', restaurantId: '999', displayOrder: 4 };
+  const result = await menuCategoryApi.createCategory(draft, 1);
+  assert.equal(sent.url, '/api/v1/dish-categories');
+  assert.deepEqual(sent.body, { name: 'New category', restaurant: { id: 1 }, displayOrder: 4 });
+  assert.equal(Object.hasOwn(sent.body, 'id'), false);
+  assert.equal(draft.id, 'cat-ui-temporary');
+  assert.equal(result.statusCode, 201);assert.equal(result.data.id, '88');
+});
+test('category update keeps the persisted ID required by the update contract', async () => {
+  let sent;
+  const { menuCategoryApi } = load('menu-category.api.ts', { put: async (url, body) => {
+    sent = { url, body };return { statusCode: 200, data: body };
+  }});
+  await menuCategoryApi.updateCategory({ id: '88', name: 'Edited', restaurantId: '1', displayOrder: 4 }, 1);
+  assert.equal(sent.url, '/api/v1/dish-categories');assert.equal(sent.body.id, 88);assert.equal(sent.body.restaurant.id, 1);
+});
 
 test('read maps actual Java group, limits, option price and availability fields', () => {
   const dish = mapper().mapBackendDishToFrontend(wire());

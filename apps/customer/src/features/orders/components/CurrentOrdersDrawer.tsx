@@ -114,10 +114,12 @@ export default function CurrentOrdersDrawer({ open, onClose }: { open: boolean; 
       onConfirm: async () => {
         if (!activeOrder) return;
         try {
-          await orderApi.cancelOrder(activeOrder.id, reason);
+          const result = await orderApi.cancelOrder(activeOrder.id, reason);
           hideLoading();
-          sileo.success({
-            title: `Đơn hàng tại ${activeOrder.restaurant?.name} đã được hủy`,
+          const cancelled = result.data?.workflowStatus === 'CANCELLED';
+          const notify = cancelled ? sileo.success : sileo.info;
+          notify({
+            title: cancelled ? `Đơn hàng tại ${activeOrder.restaurant?.name} đã được hủy` : 'Đang xử lý hủy đơn',
             description: `Hủy đơn hàng #${activeOrder.id}`,
             actionType: "order_cancel",
           } as any);

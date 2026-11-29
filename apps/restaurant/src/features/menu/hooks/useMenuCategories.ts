@@ -167,9 +167,11 @@ export function useMenuCategories(
         sileo.success({ title: 'Cập nhật danh mục thành công!' });
       }
     },
-    onError: (error: Error) => {
+    onError: async (error: Error) => {
+      // These are separate CRUD requests: an earlier request may already have committed.
+      await queryClient.invalidateQueries({ queryKey });
       if (showNotifications) {
-        sileo.error({ title: 'Cập nhật thất bại', description: error.message });
+        sileo.error({ title: 'Cập nhật chưa hoàn tất', description: `${error.message || 'Không thể lưu danh mục.'} Vui lòng kiểm tra danh mục đã tải lại trước khi lưu tiếp.` });
       }
     },
   });

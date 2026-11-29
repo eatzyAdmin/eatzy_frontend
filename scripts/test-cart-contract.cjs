@@ -15,7 +15,26 @@ const helperModule = new Module(helperPath);
 helperModule._compile(ts.transpileModule(fs.readFileSync(helperPath, 'utf8'), {
  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText, helperPath);
-const { selectedMenuOptions, addCartItem } = helperModule.exports;
+const { selectedMenuOptions, addCartItem, validMenuSelection } = helperModule.exports;
+
+test('required option groups must contain available choices within their limits', () => {
+ const groups = [{ id:'rice',minSelect:1,maxSelect:1,options:[{id:'1',isAvailable:true},{id:'2',isAvailable:false}] }];
+ assert.equal(validMenuSelection(groups,{}),false);
+ assert.equal(validMenuSelection(groups,{rice:new Set(['1'])}),true);
+ assert.equal(validMenuSelection(groups,{rice:new Set(['2'])}),false);
+ assert.equal(validMenuSelection(groups,{rice:new Set(['1','2'])}),false);
+});
+test('a removed or newly unavailable selection cannot silently satisfy a required group', () => {
+ const group = { id:'utensils',required:true,options:[{id:'3',isAvailable:true}] };
+ assert.equal(validMenuSelection([group],{utensils:new Set(['unknown'])}),false);
+ assert.equal(validMenuSelection([group],{utensils:new Set(['3'])}),true);
+ assert.equal(validMenuSelection([{...group,options:[{id:'3',isAvailable:false}]}],{utensils:new Set(['3'])}),false);
+});
+test('optional groups may be empty and legacy choices without availability remain compatible', () => {
+ const groups = [{ id:'soup',minSelect:0,maxSelect:1,options:[{id:'4'}] }];
+ assert.equal(validMenuSelection(groups,{}),true);
+ assert.equal(validMenuSelection(groups,{soup:new Set(['4'])}),true);
+});
 
 test('one pasta choice exposed as both addon and group sends only one menu option', () => {
  const options = selectedMenuOptions({ addons: [{ id: '42' }], groups: [{ options: [{ id: '42' }] }] });

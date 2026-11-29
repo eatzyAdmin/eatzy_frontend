@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from '@repo/ui/motion';
-import { X, Save, AlertCircle, Info } from 'lucide-react';
+import { X, Save, AlertCircle, Info } from '@repo/ui/icons';
 import { SystemParameter } from '@repo/types';
 import { Button, DotsLoader } from '@repo/ui';
 import { CONFIG_METADATA } from '../constants';

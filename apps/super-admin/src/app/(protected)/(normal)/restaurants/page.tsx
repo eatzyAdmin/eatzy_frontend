@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Plus, Building2 } from 'lucide-react';
+import { Plus, Building2 } from '@repo/ui/icons';
 import { useRestaurants } from '@/features/restaurants/hooks/useRestaurants';
 import RestaurantsTable from '@/features/restaurants/components/RestaurantsTable';
 import CreateRestaurantModal from '@/features/restaurants/components/CreateRestaurantModal';
