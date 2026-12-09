@@ -42,3 +42,6 @@ export { walletApi } from "./wallet";
 export * from "./wallet/mappers/wallet.mapper";
 
 export { chatApi } from "./chat";
+
+// Eatzy Advisor + vận hành quán
+export * from "./advisor";
