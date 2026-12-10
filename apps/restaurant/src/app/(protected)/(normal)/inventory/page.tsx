@@ -4,12 +4,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { opsApi, type IngredientDTO, type OpeningHoursDTO } from '@repo/api';
 import { useLoading } from '@repo/ui';
+import RecipeEditor from '@/features/inventory/RecipeEditor';
+import { ClosuresTab, ShiftsTab } from '@/features/inventory/StaffTabs';
 
 const DOW = ['', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
 const money = (v?: number | null) => (v == null ? '—' : `${Math.round(v).toLocaleString('vi-VN')}đ`);
 const num = (v?: number | null) => (v == null ? '—' : Math.round(v).toLocaleString('vi-VN'));
 
-type Tab = 'stock' | 'cost' | 'hours';
+type Tab = 'stock' | 'recipe' | 'cost' | 'hours' | 'shifts' | 'closures';
 
 export default function InventoryPage() {
   const { hide } = useLoading();
@@ -20,7 +22,9 @@ export default function InventoryPage() {
 
   const ingredients = useQuery({ queryKey: ['ops', 'ingredients'], queryFn: opsApi.ingredients });
   const stock = useQuery({ queryKey: ['ops', 'stock'], queryFn: opsApi.stock });
-  const dishOps = useQuery({ queryKey: ['ops', 'dishOps'], queryFn: opsApi.dishOps, enabled: tab === 'cost' });
+  const dishOps = useQuery({ queryKey: ['ops', 'dishOps'], queryFn: opsApi.dishOps, enabled: tab === 'cost' || tab === 'recipe' });
+  const bom = useQuery({ queryKey: ['ops', 'bom'], queryFn: opsApi.bom, enabled: tab === 'recipe' });
+  const [recipeDish, setRecipeDish] = useState<number | null>(null);
   const hours = useQuery({ queryKey: ['ops', 'hours'], queryFn: opsApi.hours, enabled: tab === 'hours' });
   const [draftHours, setDraftHours] = useState<OpeningHoursDTO[] | null>(null);
   useEffect(() => { if (hours.data) setDraftHours(hours.data); }, [hours.data]);
@@ -44,7 +48,30 @@ export default function InventoryPage() {
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-8 md:pl-32 space-y-5">
       <h1 className="text-2xl font-bold text-gray-900">Kho & vận hành</h1>
-      <div className="flex gap-2">{tabBtn('stock', 'Tồn kho nguyên liệu')}{tabBtn('cost', 'Giá vốn món')}{tabBtn('hours', 'Giờ mở cửa')}</div>
+      <div className="flex flex-wrap gap-2">{tabBtn('stock', 'Tồn kho nguyên liệu')}{tabBtn('recipe', 'Nguyên liệu theo món')}{tabBtn('cost', 'Giá vốn món')}{tabBtn('hours', 'Giờ mở cửa')}{tabBtn('shifts', 'Ca làm')}{tabBtn('closures', 'Ngày nghỉ')}</div>
+
+      {tab === 'recipe' && (
+        <div className="grid md:grid-cols-[260px_1fr] gap-4">
+          <ul className="bg-white rounded-2xl border border-gray-100 p-2 text-sm self-start">
+            {(dishOps.data ?? []).map((d) => {
+              const count = (bom.data ?? []).filter((l) => l.dishId === d.dishId).length;
+              return (
+                <li key={d.dishId}>
+                  <button onClick={() => setRecipeDish(d.dishId)} className={`w-full text-left rounded-xl px-3 py-2 ${recipeDish === d.dishId ? 'bg-[#78C841]/15' : 'hover:bg-gray-50'}`}>
+                    <span className="block text-gray-900">{d.name}</span>
+                    <span className={`text-xs ${count ? 'text-gray-400' : 'text-amber-600'}`}>{count ? `${count} nguyên liệu` : 'chưa khai'}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="bg-white rounded-2xl border border-gray-100 p-5">
+            {recipeDish == null ? <p className="text-sm text-gray-500">Chọn một món ở danh sách để xem hoặc khai nguyên liệu.</p> : <RecipeEditor dishId={recipeDish} />}
+          </div>
+        </div>
+      )}
+      {tab === 'shifts' && <ShiftsTab />}
+      {tab === 'closures' && <ClosuresTab />}
 
       {tab === 'stock' && (
         <div className="bg-white rounded-2xl border border-gray-100 p-5 overflow-x-auto">

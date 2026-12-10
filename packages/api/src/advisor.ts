@@ -153,6 +153,29 @@ export interface DishOpsDTO {
   active: boolean | null;
 }
 
+export interface BomLineDTO {
+  dishId?: number;
+  ingredientId: number;
+  qtyPerPortion: number;
+  wastePct?: number;
+}
+
+export interface StaffShiftDTO {
+  id?: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  role: string;
+  headcount: number;
+  hourlyWage: number;
+}
+
+export interface ClosureDTO {
+  id?: number;
+  closureDate: string;
+  reason?: string;
+}
+
 type Wrapped<T> = { data: T };
 const my = "/api/v1/restaurants/my";
 const unwrap = async <T>(p: Promise<unknown>) => ((await p) as Wrapped<T>).data;
@@ -163,6 +186,14 @@ export const opsApi = {
   receipt: (ingredientId: number, qty: number, unitCost?: number) => unwrap(http.post(`${my}/inventory/receipts`, { ingredientId, qty, unitCost })),
   stocktake: (ingredientId: number, qty: number) => unwrap(http.post(`${my}/inventory/stocktakes`, { ingredientId, qty })),
   waste: (ingredientId: number, qty: number, note?: string) => unwrap(http.post(`${my}/inventory/waste`, { ingredientId, qty, note })),
+  saveIngredient: (body: IngredientDTO) => unwrap<IngredientDTO>(http.post(`${my}/inventory/ingredients`, body)),
+  bom: () => unwrap<(BomLineDTO & { dishId: number })[]>(http.get(`${my}/inventory/bom`)),
+  saveBom: (dishId: number, lines: BomLineDTO[]) => unwrap<BomLineDTO[]>(http.put(`${my}/inventory/bom/${dishId}`, lines)),
+  shifts: () => unwrap<StaffShiftDTO[]>(http.get(`${my}/shifts`)),
+  saveShifts: (rows: StaffShiftDTO[]) => unwrap<StaffShiftDTO[]>(http.put(`${my}/shifts`, rows)),
+  closures: () => unwrap<ClosureDTO[]>(http.get(`${my}/closures`)),
+  addClosure: (body: ClosureDTO) => unwrap<ClosureDTO>(http.post(`${my}/closures`, body)),
+  removeClosure: (id: number) => unwrap<void>(http.delete(`${my}/closures/${id}`)),
   variance: (from: string, to: string) =>
     unwrap<{ ingredientId: number; name: string; theoretical: number; actual: number; diff: number; diffRate: number }[]>(http.get(`${my}/inventory/variance?from=${from}&to=${to}`)),
   hours: () => unwrap<OpeningHoursDTO[]>(http.get(`${my}/opening-hours`)),
