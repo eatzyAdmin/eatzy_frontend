@@ -14,6 +14,8 @@ const CAT_COLOR: Record<string, string> = {
   PRICING: 'bg-violet-100 text-violet-700', HOURS: 'bg-teal-100 text-teal-700', MENU: 'bg-lime-100 text-lime-700',
 };
 const DOW = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
+const TONE_LABEL: Record<string, string> = { friendly: 'thân thiện', formal: 'lịch sự' };
+const viDate = (iso: string) => iso.split('-').reverse().join('/');
 const money = (v: number) => `${Math.round(v).toLocaleString('vi-VN')}đ`;
 const num = (v: number) => Math.round(v).toLocaleString('vi-VN');
 
@@ -68,7 +70,7 @@ export default function AdvisorPage() {
       <header className="rounded-3xl p-6 text-white" style={{ background: 'linear-gradient(135deg,#78C841,#4c9a2a)' }}>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-white/80 text-sm"><Sparkles className="w-4 h-4" /> Cố vấn AI · {b.as_of}</div>
+            <div className="flex items-center gap-2 text-white/80 text-sm"><Sparkles className="w-4 h-4" /> Cố vấn AI · {viDate(b.as_of)}</div>
             <h1 className="text-2xl font-bold mt-1">{b.restaurant_name}</h1>
             <p className="mt-2 text-white/95 whitespace-pre-line">{b.narration}</p>
             {b.weather && <p className="mt-2 text-sm text-white/80">{b.weather}</p>}
@@ -124,7 +126,7 @@ export default function AdvisorPage() {
               ))}
             </tbody>
           </table>
-          <p className="mt-2 text-xs text-gray-400">“Hiện tại” là mức trung bình 7 ngày × 1,1. Với món dễ hỏng, số chuẩn bị cân giữa nguy cơ hết hàng và hao hụt.</p>
+          <p className="mt-2 text-xs text-gray-400">“Hiện tại” là mức trung bình 7 ngày × 1,1. Với món dễ hỏng, số chuẩn bị cân giữa nguy cơ hết hàng và hao hụt. Dấu “—” là món đóng sẵn, không cần chuẩn bị trước.</p>
         </Card>
 
         <Card title="Nguyên liệu cần đặt">
@@ -143,7 +145,7 @@ export default function AdvisorPage() {
       <Card title="Đánh giá của khách" right={<span className="text-sm text-gray-500">{b.reviews.summary.n} đánh giá / 28 ngày · {b.reviews.summary.avg_rating ?? '—'}★</span>}>
         {b.reviews.alerts.length === 0 ? <p className="text-sm text-gray-500">Chưa thấy vấn đề nào tăng bất thường.</p> : (
           <div className="space-y-2 mb-4">{b.reviews.alerts.map((a) => (
-            <div key={a.code} className="rounded-lg bg-rose-50 p-3 text-sm"><b>{a.label}</b>: {(a.recent_rate * 100).toFixed(0)}% đánh giá gần đây nhắc tới (trước đó {(a.baseline_rate * 100).toFixed(0)}%), từ {a.first_seen}. Gợi ý: {a.actions[0]}</div>
+            <div key={a.code} className="rounded-lg bg-rose-50 p-3 text-sm"><b>{a.label}</b>: {(a.recent_rate * 100).toFixed(0)}% đánh giá gần đây nhắc tới (trước đó {(a.baseline_rate * 100).toFixed(0)}%), từ {viDate(a.first_seen)}. Gợi ý: {a.actions[0]}</div>
           ))}</div>
         )}
         <h3 className="text-sm font-medium text-gray-700 mb-2">Nháp phản hồi chờ bạn duyệt</h3>
@@ -154,7 +156,7 @@ export default function AdvisorPage() {
               <p className="mt-1 text-gray-900">{d.draft}</p>
               <div className="mt-2 flex items-center gap-3 text-xs text-gray-400">
                 <button className="text-[#4c9a2a] font-medium" onClick={() => navigator.clipboard?.writeText(d.draft)}>Sao chép</button>
-                <span>giọng: {d.tone}</span>{!d.checks.no_compensation_promise && <span className="text-rose-500">có lời hứa bồi thường, hãy sửa</span>}
+                <span>giọng: {TONE_LABEL[d.tone] ?? d.tone}</span>{!d.checks.no_compensation_promise && <span className="text-rose-500">có lời hứa bồi thường, hãy sửa</span>}
               </div>
             </div>
           ))}
@@ -175,9 +177,10 @@ export default function AdvisorPage() {
           {b.hours.missed.length === 0 && b.hours.low_hours.length === 0 && <p className="text-sm text-gray-500">Chưa thấy khung giờ cần điều chỉnh.</p>}
           <ul className="text-sm space-y-1.5">
             {b.hours.missed.slice(0, 3).map((m, i) => <li key={i}>{DOW[m.dow]} {m.hour}h đóng cửa nhưng có ~{m.views_per_week} lượt xem/tuần (ước ~{m.est_orders_per_week} đơn, {money(m.est_profit_per_week)} lãi gộp)</li>)}
+            {b.hours.low_hours.length > 0 && <li className="text-gray-500">Khung giờ đang lỗ (lãi gộp không đủ trả ca):</li>}
             {b.hours.low_hours.slice(0, 3).map((m, i) => <li key={`l${i}`}>{m.hour}h: lãi gộp trung bình {money(m.avg_gross_profit)}/giờ thấp hơn chi phí ca {money(m.staff_cost_per_hour)}</li>)}
           </ul>
-          {b.hours.assumptions && <p className="mt-2 text-xs text-gray-400">{b.hours.assumptions}</p>}
+          {b.hours.missed.length > 0 && b.hours.assumptions && <p className="mt-2 text-xs text-gray-400">{b.hours.assumptions}</p>}
         </Card>
       </div>
 
