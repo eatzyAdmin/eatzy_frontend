@@ -592,6 +592,13 @@ Báo cáo Overview tính tỷ lệ hoàn thành/hủy/đang xử lý từ số �
 
 ## Bàn giao tích hợp web tháng 12/2026
 
+### Build web và deploy lên VM
+
+- Restaurant dùng `apps/restaurant/src/sw.ts` làm mã nguồn service worker. Serwist tạo `apps/restaurant/public/sw.js` khi build. Git và Docker bỏ qua bản sinh trên máy dev. Turbo lưu file này cùng output build để Docker nhận đủ file khi dùng lại cache.
+- Pull request vào `main` chạy kiểm thử contract và TypeScript cho Customer, Driver, Restaurant và Super Admin. Push vào `main` hoặc chạy workflow thủ công trên `main` sẽ build bốn image sau khi kiểm thử đạt.
+- Đặt `BACKEND_URL` và `NEXT_PUBLIC_WS_URL` trong GitHub Actions Variables trước khi build cho môi trường mới. `BACKEND_URL` trỏ đến API gateway Next.js cần kết nối. `NEXT_PUBLIC_WS_URL` là URL HTTPS của endpoint `/ws` mà trình duyệt truy cập được. Hai giá trị đi vào bản build.
+- Bước SSH dùng `SERVER_IP`, `SERVER_USER`, `SERVER_SSH_KEY` và `SERVER_SSH_PORT` trong GitHub Actions Secrets. Máy đích cần Docker Compose và file cấu hình tại `$HOME/projects/eatzy_frontend`.
+
 - Cập nhật backend cùng đợt trước khi bật frontend. Order Service cung cấp thời hạn lời mời, Communication Service cung cấp đọc toàn bộ inbox, Restaurant Service cung cấp món đại diện và ảnh bìa. Chi tiết phía service nằm trong `docs/FRONTEND_MOBILE_HANDOFF.md` của repo backend.
 - Trạng thái `ARRIVED` giữ đơn đang giao và báo tài xế đã đến điểm giao. Chỉ `DELIVERED` hoàn tất bước giao hàng. Nếu tài xế nhận khi đơn đã `READY`, dùng trạng thái xác nhận lời mời trong DTO để cập nhật giao diện ngay cả khi mã trạng thái đơn giữ nguyên.
 - Màn hình Driver dùng chung vị trí gần nhất trong phiên khi điều hướng qua Home, Settings và History. Timeout định vị tạm thời vẫn giữ điểm đã biết trên bản đồ. Customer chỉ vẽ vị trí hiện tại khi nhận tọa độ thiết bị. Tâm bản đồ mặc định có thể ở Bến Thành trong khi chưa có kết quả định vị.

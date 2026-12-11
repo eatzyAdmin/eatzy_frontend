@@ -1,6 +1,7 @@
 **/node_modules
 **/.next
 **/.turbo
+apps/restaurant/public/sw.js
 .git
 .env
 .env.*
