@@ -8,21 +8,16 @@ import { useSocket } from "../SocketProvider";
  * 
  * @param onReceive Callback function when a notification is received
  */
-export function useOrderNotifications(onReceive: (data: any) => void) {
-  const { connected, subscribe, unsubscribe } = useSocket();
+export function useOrderNotifications<T = unknown>(onReceive: (data: T) => void, onConnected?: () => void) {
+  const { connected, subscribe } = useSocket();
 
   useEffect(() => {
-    if (!connected) return;
+    return subscribe("/user/queue/orders", onReceive);
+  }, [subscribe, onReceive]);
 
-    // Standard queue for order-related notifications from the backend
-    const destination = "/user/queue/orders";
-    
-    subscribe(destination, onReceive);
-
-    return () => {
-      unsubscribe(destination);
-    };
-  }, [connected, subscribe, unsubscribe, onReceive]);
+  useEffect(() => {
+    if (connected) onConnected?.();
+  }, [connected, onConnected]);
 
   return { connected };
 }

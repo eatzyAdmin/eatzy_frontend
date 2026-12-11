@@ -1,4 +1,4 @@
-import { Client, IFrame, IMessage, StompSubscription } from '@stomp/stompjs';
+import { Client, IFrame, IMessage, StompSubscription, TickerStrategy } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 
 export interface SocketConfig {
@@ -17,14 +17,18 @@ export class SocketClient {
   private epoch = 0;
   private ready = false;
   private enabled = false;
+  private resumeInFlight: Promise<void> | null = null;
 
   constructor(config: SocketConfig) {
     this.client = new Client({
       webSocketFactory: () => new SockJS(config.url),
       connectHeaders: config.token ? { Authorization: `Bearer ${config.token}` } : {},
       reconnectDelay: 5000,
-      heartbeatIncoming: 4000,
-      heartbeatOutgoing: 4000,
+      connectionTimeout: 10000,
+      heartbeatIncoming: 20000,
+      heartbeatOutgoing: 20000,
+      heartbeatToleranceMultiplier: 3,
+      heartbeatStrategy: TickerStrategy.Worker,
       onConnect: (frame) => {
         if (!this.enabled) return;
         this.epoch++;
@@ -56,6 +60,16 @@ export class SocketClient {
   activate() {
     this.enabled = true;
     this.client.activate();
+  }
+
+  resume() {
+    if (!this.enabled || this.connected || this.client.webSocket || this.resumeInFlight) return;
+    // Skip a pending reconnect delay when the browser wakes up with no transport.
+    this.resumeInFlight = this.client.deactivate().then(() => {
+      if (this.enabled) this.client.activate();
+    }).finally(() => {
+      this.resumeInFlight = null;
+    });
   }
 
   deactivate() {

@@ -8,6 +8,7 @@ interface Page { items: InboxEntry[]; nextBeforeId: number | null; hasMore: bool
 export interface InboxSource {
   list: (beforeId?: number, size?: number) => Promise<{ data?: Page }>;
   markRead: (id: number) => Promise<void>;
+  markAllRead: () => Promise<void>;
 }
 export interface InboxState {
   items: InboxEntry[]; cursor: number | null; hasMore: boolean; busy: boolean; error: string;
@@ -59,5 +60,17 @@ export class InboxController {
       this.update({ items: this.state.items.map(item => item.id === id ? { ...item, readAt: item.readAt ?? new Date().toISOString() } : item) });
     } catch { this.update({ error: 'Không đánh dấu đã đọc được. Vui lòng thử lại.' }); }
     finally { this.reading.delete(id); }
+  }
+
+  async markAllRead() {
+    if (this.disposed) return;
+    try {
+      await this.source.markAllRead();
+    } catch {
+      await this.load();
+      this.update({ error: 'Không đánh dấu tất cả đã đọc được.' });
+      return;
+    }
+    await this.load();
   }
 }

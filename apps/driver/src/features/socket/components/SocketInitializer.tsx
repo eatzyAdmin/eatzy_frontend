@@ -1,9 +1,8 @@
 "use client";
-import React, { Suspense } from "react";
+import React, { Suspense, useSyncExternalStore } from "react";
 import { SocketProvider, InboxRefreshBridge } from "@repo/socket";
-import { useAuthStore } from "@repo/store";
 import { sileo } from "@/components/DynamicIslandToast";
-import { getAccessToken } from "@repo/api";
+import { getAccessToken, subscribeAccessToken } from "@repo/api";
 import { GlobalMessageSubscriber } from "./GlobalMessageSubscriber";
 
 /**
@@ -11,28 +10,12 @@ import { GlobalMessageSubscriber } from "./GlobalMessageSubscriber";
  * Provides the shared SocketProvider with the driver's current token and backend URL.
  */
 export function SocketInitializer({ children }: { children: React.ReactNode }) {
-  // Use local state for token to ensure it stays in sync with API memory
-  const [token, setToken] = React.useState<string | null>(null);
+  const token = useSyncExternalStore(subscribeAccessToken, getAccessToken, () => null);
   const isWarningShown = React.useRef(false);
 
-  // Sync token from API memory since Zustand doesn't persist it across refreshes
-  React.useEffect(() => {
-    // Initial sync
-    setToken(getAccessToken());
-
-    // Check for token updates every 2 seconds (e.g. after refresh/login)
-    const interval = setInterval(() => {
-      const currentToken = getAccessToken();
-      if (currentToken !== token) {
-        setToken(currentToken);
-      }
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, [token]);
-
   // WebSocket connects through API Gateway → routed to eatzy-communication-service
-  const WS_URL = process.env.NEXT_PUBLIC_WS_URL || (process.env.NODE_ENV === "development" ? "http://localhost:8080/ws" : "https://eatzy-be.hoanduong.net/ws");
+  const devHost = typeof window === "undefined" ? "localhost" : window.location.hostname;
+  const WS_URL = process.env.NEXT_PUBLIC_WS_URL || (process.env.NODE_ENV === "development" ? `http://${devHost}:8080/ws` : "https://eatzy-be.hoanduong.net/ws");
 
   return (
     <SocketProvider

@@ -3,7 +3,7 @@ import type { RestaurantWithMenu } from '../hooks/useSearch';
 
 /**
  * Maps a RestaurantMagazine DTO from the backend to the UI-friendly RestaurantWithMenu format.
- * This includes generating placeholder dishes if none are provided and assigning a layout type.
+ * Keep the real menu and assign a layout type.
  * 
  * @param magazine The restaurant magazine data from API
  * @param layoutIndex Index to determine layout type (1-10)
@@ -21,13 +21,13 @@ export function mapMagazineToRestaurantWithMenu(
     displayOrder: idx + 1,
   }));
 
-  let dishes: Dish[] = (magazine.category || []).flatMap(cat =>
+  const dishes: Dish[] = (magazine.category || []).flatMap(cat =>
     (cat.dishes || []).map(dish => ({
       id: String(dish.id),
       name: dish.name,
       description: dish.description || '',
       price: dish.price,
-      imageUrl: dish.imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',
+      imageUrl: dish.imageUrl?.trim() || '',
       restaurantId: String(magazine.id),
       menuCategoryId: String(cat.id),
       availableQuantity: 100,
@@ -35,22 +35,6 @@ export function mapMagazineToRestaurantWithMenu(
       rating: magazine.averageRating || 4.5,
     }))
   );
-
-  // Fallback: If no dishes, create a placeholder dish to prevent UI errors
-  if (dishes.length === 0) {
-    dishes = [{
-      id: `placeholder-${magazine.id}`,
-      name: magazine.name,
-      description: magazine.description || 'Explore the dishes here',
-      price: 0,
-      imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',
-      restaurantId: String(magazine.id),
-      menuCategoryId: 'default',
-      availableQuantity: 0,
-      isAvailable: true,
-      rating: magazine.averageRating || 4.5,
-    }];
-  }
 
   const restaurant: Restaurant = {
     id: magazine.id,
@@ -61,7 +45,7 @@ export function mapMagazineToRestaurantWithMenu(
     rating: magazine.averageRating || 0,
     address: magazine.address,
     description: magazine.description,
-    imageUrl: magazine.avatarUrl || magazine.coverImageUrl || dishes[0]?.imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800',
+    imageUrl: magazine.coverImageUrl || magazine.avatarUrl || '',
     avatarUrl: magazine.avatarUrl,
     coverImageUrl: magazine.coverImageUrl,
     reviewCount: (magazine.oneStarCount || 0) + (magazine.twoStarCount || 0) +

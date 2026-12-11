@@ -28,6 +28,22 @@ const response = (config, data) => ({ status: 200, statusText: 'OK', headers: {}
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; };
 
+test('access token subscribers see rotation and logout without waiting for a timer', async () => {
+  const api = client(async config => {
+    if (config.url.endsWith('/refresh')) return response(config, { access_token: 'rotated' });
+    if (config.headers.get('Authorization') === 'Bearer old') return unauthorized(config);
+    return response(config, {});
+  });
+  const tokens = [];
+  const unsubscribe = api.subscribeAccessToken(() => tokens.push(api.getAccessToken()));
+  await api.http.get('/private');
+  api.setAccessToken('rotated');
+  api.setAccessToken(null);
+  unsubscribe();
+  api.setAccessToken('new-login');
+  assert.deepEqual(tokens, ['rotated', null]);
+});
+
 test('successful response from a previous account cannot populate the new account UI', async () => {
   const gate = deferred();
   const api = client(async config => {

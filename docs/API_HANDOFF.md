@@ -30,7 +30,7 @@ Cập nhật 27/11 (source đã sửa, chưa nghiệm thu image dashboard): thê
 
 Màn đơn nhà hàng phải dùng `restaurantCommissionAmount` và `restaurantNetEarning` từ response; thiếu số quyết toán hiển thị pending. Không tính lại bằng commission hiện tại: đơn có voucher #58 subtotal 35.000đ/discount 3.500đ có net thực tế 28.000đ. Trường và URL đơn cũ giữ nguyên.
 
-Cập nhật 26/11 cho đợt chốt demo (chưa nghiệm thu browser đầy đủ): web có hộp thông báo bền vững từ `GET /api/v1/notifications?beforeId=&size=50` và `PUT /api/v1/notifications/{id}/read` (204). Phân trang theo cursor, chống lặp bằng `notificationId`; tải lại khi reconnect và xóa state khi đổi tài khoản. Customer/driver nhận tín hiệu làm mới từ socket; restaurant/super-admin hiện có polling/focus/online. Backend giữ thông báo 30 ngày. Đây không phải thay đổi repo mobile.
+Cập nhật 26/11 cho đợt chốt demo (chưa nghiệm thu browser đầy đủ): web có hộp thông báo bền vững từ `GET /api/v1/notifications?beforeId=&size=50` và `PUT /api/v1/notifications/{id}/read` (204). Phân trang theo cursor, chống lặp bằng `notificationId`; tải lại khi reconnect và xóa state khi đổi tài khoản. Customer, Driver và Restaurant nhận tín hiệu làm mới từ Socket. Super-admin làm mới qua polling và khi lấy lại focus hoặc kết nối mạng. Backend giữ thông báo 30 ngày. Đây không phải thay đổi repo mobile.
 
 Finance super-admin xuất CSV UTF-8 thật từ API ledger hiện có, giữ search/filter và giới hạn 500 dòng, không có endpoint PDF/XLSX mới. Header driver dùng `GET /api/v1/earnings/driver/{driverId}/total`, `data.totalEarnings` là **tổng thu nhập**, không phải riêng hôm nay. Rating đồng bộ nội bộ bằng stable ID/revision; DTO review và URL public giữ nguyên. Rollout rating cần cập nhật cùng Interaction/Auth/Restaurant và migration mới; review legacy thiếu target ID chưa được suy đoán/backfill.
 
@@ -536,7 +536,7 @@ Tối ưu backend 23/11: các trang `/api/v1/users`, `/api/v1/customer-profiles`
 - Mỗi item: `{id,notification,createdAt,readAt}`. `notification` giữ các field socket hiện có (`type`, `message`, `timestamp`, `destination`, `orderId`, `orderStatus`, `data` hoặc `title`,`severity`) và thêm `notificationId` trùng `id`. Các field tùy loại thông báo; không giả định mọi thông báo đều có orderId.
 - `PUT /api/v1/notifications/{id}/read`: đánh dấu đã đọc, trả **204 không body**. Gọi lặp giữ thời điểm đọc đầu tiên. ID không tồn tại/khác chủ cùng trả 204, không tiết lộ chủ khác. Web có `notificationApi.list()`/`markRead()` trong `@repo/api`.
 - Order/system notification từ Kafka được lưu SQL trước khi đẩy socket. Inbox giữ 30 ngày, cleanup mỗi lượt tối đa 500 bản ghi. Chat/GPS không lưu trong inbox này; chat tiếp tục có lịch sử riêng.
-- Socket vẫn có thể giao lặp: client dùng `notificationId` để gộp với inbox; không suy luận trạng thái đơn hiện tại từ thứ tự thông báo cũ, hãy tải lại Order API. API hỗ trợ phục hồi offline; màn hình inbox/reconnect tự động của web/mobile chưa được nối trong đợt này.
+- Socket vẫn có thể giao lặp: client dùng `notificationId` để gộp với inbox; không suy luận trạng thái đơn hiện tại từ thứ tự thông báo cũ, hãy tải lại Order API. Web Customer, Driver và Restaurant làm mới inbox khi kết nối lại. Xem contract cập nhật đơn ngày 10/12 bên dưới.
 - Chống trùng theo `event-id` outbox và người nhận; event cũ thiếu header dùng topic/partition/offset. Khi replay DLT phải giữ header `event-id`; nếu thiếu, bản sao ở offset mới có thể tạo notification mới. Retention cũng là giới hạn lưu dedup, không cam kết chống replay vô thời hạn hoặc email exactly-once.
 
 Gateway trả envelope Java 503 khi không kết nối được downstream, 504 khi timeout. Không tự gửi lại lệnh tạo/sửa dữ liệu khi nhận các lỗi này: timeout có thể xảy ra sau khi backend đã commit. Với Order, kiểm tra trạng thái hoặc gửi lại đúng Idempotency-Key của intent cũ. DTO danh sách user không đổi sau tối ưu projection. Driver BUSY phải tiếp tục gửi GPS và dùng go-offline khi tắt trạng thái; backend vẫn từ chối offline nếu đang giữ đơn.
@@ -566,3 +566,37 @@ Order API trả `driverNetEarning`, `driverCommissionAmount`, `restaurantNetEarn
 Nghiệm thu cuối29/11: UI giao66 và đánh giá quán/tài xế thành công; UI rating quán tự hội tụ sau tạo/sửa/xóa trong1,803/1,808/1,348giây. CSV xuất từ UI có11dòng,4đơn giao/7hủy, GMV214.500đ, khớp DB. 39 regression FE và typecheck5app đạt. Không đổi API để thực hiện các sửa UI này; không sửa repo mobile trong đợt này.
 
 Báo cáo Overview tính tỷ lệ hoàn thành/hủy/đang xử lý từ số đơn tương ứng, không suy ra hoàn thành bằng `100% - hủy`. Lỗi dependency hiển thị thông báo và Thử lại; đã thử dừng/khôi phục Interaction trên môi trường demo và tải lại thành công. Không hiển thị tăng trưởng giả.
+
+## 2026-12-10 · Contract cập nhật đơn qua WebSocket
+
+- Restaurant và Driver kết nối SockJS/STOMP qua Gateway `/ws` với access JWT ở frame `CONNECT`. Cả hai đăng ký `/user/queue/orders` của người dùng đã xác thực. Restaurant cũng dùng tín hiệu Socket để làm mới inbox thông báo như Customer và Driver.
+- Sự kiện đơn là tín hiệu làm mới. Hai app lấy trạng thái hiện tại từ `GET /api/v1/orders/my-restaurant` hoặc `GET /api/v1/orders/my-driver`. Cùng một sự kiện có thể đến nhiều lần. Đơn ở `READY` vẫn có thể phát sự kiện với trạng thái cũ và mới giống nhau khi tài xế xác nhận nhận đơn.
+- Làm mới danh sách trên mỗi sự kiện, sau STOMP `CONNECTED`, khi quay lại tab và khi mạng kết nối lại. HTTP polling dự phòng mỗi 5 giây khi mất Socket và đối soát mỗi 30 giây khi đang kết nối, theo cơ chế ưu tiên tab đang hiển thị của React Query.
+- Socket sống ở layout cấp app. Điều hướng giữa màn hình hoặc ẩn tab không chủ động đóng kết nối. Client dùng Web Worker cho heartbeat gửi đi khi broker có thương lượng, thiết lập thời hạn handshake và khôi phục subscription khi kết nối lại. Trình duyệt hoặc hệ điều hành có thể tạm ngưng tab. Khi trang hoạt động lại, client ưu tiên thử kết nối ngay nếu transport đã mất, đồng thời lấy lại trạng thái qua HTTP.
+- Thay đổi access token qua đăng nhập, đăng xuất hoặc HTTP refresh được chuyển tới Socket ngay qua subscription nội bộ. JWT cũ và phiên đã thu hồi vẫn chịu kiểm tra của backend.
+- Order DTO thêm `assignedAt` và `driverOfferExpiresAt` dạng ISO 8601 hoặc `null`. `assignedAt` có giá trị khi tài xế đang được mời xác nhận, kể cả đơn `READY`. Sau khi tài xế nhận, hai giá trị về `null` và Driver chuyển đơn sang giao diện đang chạy. Restaurant phân biệt *Awaiting acceptance* và *Driver accepted*.
+- Bộ đếm dùng `driverOfferExpiresAt` cùng thời hạn với job backend. Với backend cũ thiếu field, UI dùng 30 giây kể từ khi hiện lời mời. Khi số giây về 0, UI chờ trạng thái cập nhật từ server. Backend tiếp tục tự nhận theo cấu hình và nút vuốt tiếp tục gửi xác nhận thủ công.
+- Cách kiểm tra tích hợp: để Restaurant mở ở tab nền, nhận một đơn ở Driver rồi quay lại Restaurant. Trạng thái phải cập nhật mà không tải lại trang. Sau đó ngắt mạng, kết nối lại và kiểm tra một lần cập nhật. Trong Driver, bộ đếm của cùng lời mời tiếp tục giảm khi dữ liệu được làm mới.
+
+## 2026-12-11 · Chuông thông báo
+
+- Customer, Driver và Restaurant mở inbox từ chuông trong giao diện chính. Chuông nạp dữ liệu sau khi xác thực tài khoản và đặt lại state khi đổi user. API phân trang, đánh dấu đã đọc và tín hiệu làm mới từ WebSocket dùng contract inbox ở trên.
+- Chuông Restaurant nằm ở góc trái dưới từ breakpoint `md` và ở đầu thanh tiêu đề, phía trái, trên màn hình nhỏ. Hai vị trí dùng cùng một nút và cùng trạng thái inbox.
+- Khi mở chuông Customer, Driver, Restaurant hoặc Super Admin, frontend gọi `PUT /api/v1/notifications/read-all` rồi tải lại inbox. API trả `204` và đánh dấu các mục hiện có trong 30 ngày của tài khoản xác thực, kể cả các trang chưa tải. Mục đến sau lần đánh dấu vẫn hiện là chưa đọc.
+- Customer và Driver mở màn hình chat qua mục **Tin nhắn** trong cùng hộp thông báo. Tại Customer, badge bao gồm tin chat chưa đọc và các mục inbox chưa đọc đã tải.
+
+## Khung giới thiệu thực đơn trong kết quả Customer
+
+- API tìm quán gần trả tối đa 10 món có thật cho mỗi nhà hàng trên trang kết quả trong trường `category[].dishes`. ID nhóm có thể là `null` đối với món chưa phân nhóm. Ảnh món có thể rỗng.
+- Concept sử dụng các món thật theo thứ tự trả về, với số thẻ tùy bố cục. Quán có thực đơn rỗng hiện thông tin nhà hàng và lối vào thực đơn. Khung chưa có ảnh dùng biểu tượng trung tính.
+
+## Bàn giao tích hợp web tháng 12/2026
+
+- Cập nhật backend cùng đợt trước khi bật frontend. Order Service cung cấp thời hạn lời mời, Communication Service cung cấp đọc toàn bộ inbox, Restaurant Service cung cấp món đại diện và ảnh bìa. Chi tiết phía service nằm trong `docs/FRONTEND_MOBILE_HANDOFF.md` của repo backend.
+- Trạng thái `ARRIVED` giữ đơn đang giao và báo tài xế đã đến điểm giao. Chỉ `DELIVERED` hoàn tất bước giao hàng. Nếu tài xế nhận khi đơn đã `READY`, dùng trạng thái xác nhận lời mời trong DTO để cập nhật giao diện ngay cả khi mã trạng thái đơn giữ nguyên.
+- Màn hình Driver dùng chung vị trí gần nhất trong phiên khi điều hướng qua Home, Settings và History. Timeout định vị tạm thời vẫn giữ điểm đã biết trên bản đồ. Customer chỉ vẽ vị trí hiện tại khi nhận tọa độ thiết bị. Tâm bản đồ mặc định có thể ở Bến Thành trong khi chưa có kết quả định vị.
+- Để test trên iPhone/iPad, dùng HTTPS được thiết bị tin cậy cho web và URL Socket tương thích HTTPS. `BACKEND_URL` là địa chỉ Gateway Next gọi được ở phía server. `NEXT_PUBLIC_WS_URL` là địa chỉ SockJS mà trình duyệt truy cập được, có đường dẫn `/ws`. Khi không có override trong dev, Customer, Driver và Restaurant lấy hostname từ trang hiện tại và dùng cổng Gateway 8080. Khai báo origin của web trong `APP_ALLOWED_ORIGINS` phía backend.
+- Popup tin nhắn dùng vùng hành động trả lời/đóng hợp lệ trong Sileo. Kiểm tra gửi hai chiều, mở popup, vào lịch sử hội thoại và mở chuông khi còn thông báo ở trang chưa tải. Mở chuông đánh dấu inbox đã đọc, còn đọc hội thoại được xử lý khi vào phòng chat.
+- Kiểm tra Customer trên màn hình nhỏ và rộng với quán có nhiều món, quán có món thiếu ảnh và quán có thực đơn rỗng. Thẻ món lấy tên, giá và ảnh món từ menu của chính quán. Kiểm tra thêm toast đặt đơn và dấu tiền của dòng `PAYMENT_RECEIVED` trong Super Admin.
+- Thiết lập frontend với Node 22 và pnpm 9. Chạy `pnpm install --frozen-lockfile` rồi `pnpm dev` từ thư mục gốc frontend. Các script `test:socket`, `test:inbox`, `test:notifications`, `test:http` và `test:orders` nằm trong `package.json` gốc.
+- Mật khẩu, token, keystore và dữ liệu test chỉnh trực tiếp trong Docker/MariaDB được quản lý riêng cho từng môi trường. Việc cập nhật code không mang theo thay đổi cục bộ như số dư ví, dữ liệu đơn đã xóa hoặc URL ảnh đã sửa trực tiếp trong DB.

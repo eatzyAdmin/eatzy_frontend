@@ -2,7 +2,7 @@
 import type { Restaurant, Dish, MenuCategory } from '@repo/types';
 import { Star } from '@repo/ui/icons';
 import { useHoverHighlight, HoverHighlightOverlay, useTapRipple, TapRippleOverlay, useLoading } from '@repo/ui';
-import { ImageWithFallback } from '@repo/ui';
+import MagazineImage from './MagazineImage';
 import { useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -16,7 +16,7 @@ interface Props {
 // Layout 3: "Look At This Plate" feature style
 export default function MagazineLayout3({ restaurant, dishes, menuCategories }: Props) {
   const hero = dishes[0];
-  const secondary = dishes.slice(1, 4);
+  const secondary = dishes.slice(1, 5);
   const { containerRef, rect, style, moveHighlight, clearHover } = useHoverHighlight<HTMLDivElement>();
   const { containerRef: tapRef, ripple, triggerTap } = useTapRipple<HTMLDivElement>();
   const { show } = useLoading();
@@ -77,11 +77,10 @@ export default function MagazineLayout3({ restaurant, dishes, menuCategories }: 
 
           <div onMouseEnter={(e) => moveHighlight(e, { borderRadius: 40, backgroundColor: 'rgba(0,0,0,0.06)', opacity: 1, scaleEnabled: true, scale: 1.02 })} className="col-span-1 md:col-span-7 relative z-10">
             <div className="relative aspect-[5/6] md:aspect-[3/4] overflow-hidden mb-8 rounded-[40px] shadow-2xl bg-gray-100 group">
-              <ImageWithFallback
+              <MagazineImage
                 src={hero.imageUrl}
                 alt={hero.name}
-                fill
-                placeholderMode="horizontal"
+
                 className="object-cover transition-transform duration-[2s] group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
@@ -110,7 +109,7 @@ export default function MagazineLayout3({ restaurant, dishes, menuCategories }: 
         </div>
 
         {/* Bottom row - secondary dishes */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 gap-y-4 md:gap-10 md:gap-y-10 mt-4 md:mt-16 pt-6 md:pt-16 border-t-[3px] border-black">
+        <div className="grid grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(175px,1fr))] gap-3 gap-y-4 md:gap-10 md:gap-y-10 mt-4 md:mt-16 pt-6 md:pt-16 border-t-[3px] border-black">
           {secondary.map((dish, idx) => (
             <motion.div
               key={dish.id}
@@ -122,11 +121,10 @@ export default function MagazineLayout3({ restaurant, dishes, menuCategories }: 
               className="relative z-10 group"
             >
               <div className="relative aspect-square overflow-hidden mb-2 md:mb-6 rounded-[32px] shadow-lg border border-gray-100 bg-white">
-                <ImageWithFallback
+                <MagazineImage
                   src={dish.imageUrl}
                   alt={dish.name}
-                  fill
-                  placeholderMode="horizontal"
+
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute bottom-4 right-4 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-xl">

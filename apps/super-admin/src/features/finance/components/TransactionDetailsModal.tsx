@@ -123,7 +123,7 @@ export default function TransactionDetailsModal({
                   </div>
                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mb-1">{tx.transactionType.replace('_', ' ')}</p>
                   <h2 className={`text-5xl font-anton tracking-tighter ${isCredit ? 'text-lime-600' : 'text-orange-600'}`}>
-                    {isCredit ? '+' : '-'}{new Intl.NumberFormat('vi-VN').format(tx.amount)}đ
+                    {isCredit ? '+' : '-'}{new Intl.NumberFormat('vi-VN').format(Math.abs(tx.amount))}đ
                   </h2>
                   <div className="mt-4 flex items-center justify-center gap-4">
                     <div className="flex flex-col items-center">

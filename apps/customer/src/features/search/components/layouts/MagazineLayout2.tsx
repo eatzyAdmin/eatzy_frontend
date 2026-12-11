@@ -2,7 +2,7 @@
 import type { Restaurant, Dish, MenuCategory } from '@repo/types';
 import { Star } from '@repo/ui/icons';
 import { useHoverHighlight, HoverHighlightOverlay, useTapRipple, TapRippleOverlay, useLoading } from '@repo/ui';
-import { ImageWithFallback } from '@repo/ui';
+import MagazineImage from './MagazineImage';
 import { useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -15,14 +15,6 @@ interface Props {
 
 // Layout 2: Multi-column editorial with asymmetric grid
 export default function MagazineLayout2({ restaurant, dishes }: Props) {
-  // Rule: If the last row only has 1 dish (count % 3 === 1), hide that row (unless it's the only row and we want to show something)
-  const effectiveDishes = (dishes.length > 1 && dishes.length % 3 === 1)
-    ? dishes.slice(0, -1)
-    : dishes;
-
-  const col1 = effectiveDishes.filter((_, idx) => idx % 3 === 0);
-  const col2 = effectiveDishes.filter((_, idx) => idx % 3 === 1);
-  const col3 = effectiveDishes.filter((_, idx) => idx % 3 === 2);
   const { containerRef, rect, style, moveHighlight, clearHover } = useHoverHighlight<HTMLDivElement>();
   const { containerRef: tapRef, ripple, triggerTap } = useTapRipple<HTMLDivElement>();
   const { show } = useLoading();
@@ -83,124 +75,34 @@ export default function MagazineLayout2({ restaurant, dishes }: Props) {
           ref={setRefs}
           onMouseLeave={clearHover}
           onClick={(e) => { triggerTap(e); setTimeout(() => { show('Opening restaurant details'); router.push(`/restaurants/${restaurant.slug}`); }, 300); }}
-          className="relative grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-12 lg:gap-16 cursor-pointer"
+          className="relative grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-12 lg:grid-cols-3 lg:gap-16 cursor-pointer"
         >
           <HoverHighlightOverlay rect={rect} style={style} preset="tail" />
           <TapRippleOverlay ripple={ripple} />
 
-          {/* Desktop Column 1 / Mobile Shared List Part 1 */}
-          <div className="space-y-10 md:space-y-20">
-            {col1.map((dish, idx) => {
-              const originalIdx = dishes.indexOf(dish);
-              return (
-                <motion.div
-                  key={dish.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: originalIdx * 0.1 }}
-                  viewport={{ once: true }}
-                  onMouseEnter={(e) => moveHighlight(e, { borderRadius: 32, backgroundColor: 'rgba(0,0,0,0.06)', opacity: 1, scaleEnabled: true, scale: 1.05, paddingX: 12, paddingY: 6 })}
-                  className="relative z-10 group"
-                >
-                  <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden mb-4 md:mb-6 rounded-[28px] md:rounded-[32px] shadow-lg bg-gray-50 border border-gray-100">
-                    <ImageWithFallback src={dish.imageUrl} alt={dish.name} fill placeholderMode="horizontal" className="object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
-                  </div>
-                  <div className="flex flex-col gap-1 md:gap-3 px-1 md:px-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] md:text-xs font-anton font-bold text-gray-300">#{String(originalIdx + 1).padStart(2, '0')}</span>
-                      </div>
-                      <div className="font-anton font-semibold text-lg md:text-2xl text-amber-600">
-                        {(dish.price / 1000).toFixed(0)}K
-                      </div>
-                    </div>
-                    <h3 className="text-lg md:text-3xl font-anton font-bold uppercase tracking-tight text-black line-clamp-1">
-                      {dish.name}
-                    </h3>
-                    <p className="md:block text-gray-500 text-xs md:text-sm font-medium leading-relaxed line-clamp-2">
-                      {dish.description}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+          {dishes.map((dish, index) => (
+            <motion.div
+              key={dish.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: (index % 3) * 0.1 }}
+              viewport={{ once: true }}
+              onMouseEnter={(event) => moveHighlight(event, { borderRadius: 32, backgroundColor: 'rgba(0,0,0,0.06)', opacity: 1, scaleEnabled: true, scale: 1.05, paddingX: 12, paddingY: 6 })}
+              className="relative z-10 min-w-0 group"
+            >
+              <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden mb-4 md:mb-6 rounded-[28px] md:rounded-[32px] shadow-lg bg-gray-50 border border-gray-100">
+                <MagazineImage src={dish.imageUrl} alt={dish.name} className="object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
+              </div>
+              <div className="px-1 md:px-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-anton text-base md:text-2xl text-black uppercase leading-tight">{dish.name}</h3>
+                  <span className="shrink-0 font-anton text-base md:text-xl text-amber-700">{(dish.price / 1000).toFixed(0)}K</span>
+                </div>
+                <p className="mt-2 text-xs md:text-sm text-gray-500 line-clamp-2">{dish.description}</p>
+              </div>
+            </motion.div>
+          ))}
 
-          {/* Desktop Column 2 / Mobile Shared List Part 2 */}
-          <div className="space-y-10 md:space-y-20 md:pt-32">
-            {col2.map((dish, idx) => {
-              const originalIdx = dishes.indexOf(dish);
-              return (
-                <motion.div
-                  key={dish.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: originalIdx * 0.1 }}
-                  viewport={{ once: true }}
-                  onMouseEnter={(e) => moveHighlight(e, { borderRadius: 32, backgroundColor: 'rgba(0,0,0,0.06)', opacity: 1, scaleEnabled: true, scale: 1.05, paddingX: 12, paddingY: 6 })}
-                  className="relative z-10 group"
-                >
-                  <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden mb-4 md:mb-6 rounded-[28px] md:rounded-[32px] shadow-lg bg-gray-50 border border-gray-100">
-                    <ImageWithFallback src={dish.imageUrl} alt={dish.name} fill placeholderMode="horizontal" className="object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
-                  </div>
-                  <div className="flex flex-col gap-1 md:gap-3 px-1 md:px-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] md:text-xs font-anton font-bold text-gray-300">#{String(originalIdx + 1).padStart(2, '0')}</span>
-                      </div>
-                      <div className="font-anton font-semibold text-lg md:text-2xl text-amber-600">
-                        {(dish.price / 1000).toFixed(0)}K
-                      </div>
-                    </div>
-                    <h3 className="text-lg md:text-3xl font-anton font-bold uppercase tracking-tight text-black line-clamp-1">
-                      {dish.name}
-                    </h3>
-                    <p className="md:block text-gray-500 text-xs md:text-sm font-medium leading-relaxed line-clamp-2">
-                      {dish.description}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Column 3 (Desktop Only - mobile content falls into col1/col2 naturally) */}
-          <div className="hidden md:block space-y-12 md:space-y-20 pt-16">
-            {col3.map((dish, idx) => {
-              const originalIdx = dishes.indexOf(dish);
-              return (
-                <motion.div
-                  key={dish.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: originalIdx * 0.1 }}
-                  viewport={{ once: true }}
-                  onMouseEnter={(e) => moveHighlight(e, { borderRadius: 32, backgroundColor: 'rgba(0,0,0,0.06)', opacity: 1, scaleEnabled: true, scale: 1.05, paddingX: 12, paddingY: 6 })}
-                  className="relative z-10 group"
-                >
-                  <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden mb-6 rounded-[32px] shadow-lg bg-gray-50 border border-gray-100">
-                    <ImageWithFallback src={dish.imageUrl} alt={dish.name} fill placeholderMode="horizontal" className="object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
-                  </div>
-                  <div className="flex flex-col gap-3 px-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-anton font-bold text-gray-300">#{String(originalIdx + 1).padStart(2, '0')}</span>
-                      </div>
-                      <div className="font-anton font-semibold text-xl md:text-2xl text-amber-600">
-                        {(dish.price / 1000).toFixed(0)}K
-                      </div>
-                    </div>
-                    <h3 className="text-xl md:text-3xl font-anton font-bold uppercase tracking-tight text-black line-clamp-1">
-                      {dish.name}
-                    </h3>
-                    <p className="hidden md:block text-gray-500 text-sm font-medium leading-relaxed line-clamp-2">
-                      {dish.description}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
       </div>
     </motion.article>

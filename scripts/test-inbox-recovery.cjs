@@ -14,6 +14,19 @@ const item = id => ({ id, notification: { notificationId: id, message: `Order ${
 const page = (ids, cursor = null) => ({ data: { items: ids.map(item), nextBeforeId: cursor, hasMore: cursor !== null } });
 const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; };
 
+test('opening as read displays confirmed read receipts and preserves newly arrived unread items', async () => {
+  const calls = [];
+  const latest = page([2, 1]);
+  latest.data.items[1].readAt = '2026-11-26T10:01:00Z';
+  const controller = new InboxController({
+    list: async () => { calls.push('list'); return latest; },
+    markAllRead: async () => { calls.push('mark-all'); },
+  }, () => {});
+  await controller.markAllRead();
+  assert.deepEqual(calls, ['mark-all', 'list']);
+  assert.deepEqual(controller.state.items.filter(row => !row.readAt).map(row => row.id), [2]);
+});
+
 test('login loads newest, cursor loads history, notification IDs deduplicate', async () => {
   const calls = [];
   const controller = new InboxController({ list: async before => {

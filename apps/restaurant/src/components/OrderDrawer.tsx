@@ -185,7 +185,7 @@ export default function OrderDrawer({ open, order, onClose, onConfirm, onReject,
                           <div className="flex-grow">
                             <div className="text-[10px] font-bold text-gray-400 uppercase mb-0.5">Status</div>
                             <div className={`text-xs font-bold ${order.driverLocation?.name ? 'text-blue-600' : 'text-yellow-600'}`}>
-                              {order.driverLocation?.name ? 'Active' : 'Finding driver'}
+                              {order.driverAcceptance === 'PENDING' ? 'Awaiting acceptance' : order.driverLocation?.name ? 'Driver accepted' : 'Finding driver'}
                             </div>
                           </div>
                         </div>

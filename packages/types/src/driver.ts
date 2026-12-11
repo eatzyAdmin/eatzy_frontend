@@ -24,6 +24,7 @@ export type DriverOrderOffer = {
   pickup: { name: string; address: string; lng: number; lat: number };
   dropoff: { name?: string; address: string; lng: number; lat: number };
   expireSeconds: number; // 30s countdown
+  expiresAt?: string | null;
 };
 
 export type DriverActiveOrder = {

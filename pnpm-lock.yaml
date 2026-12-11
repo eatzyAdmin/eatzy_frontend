@@ -284,6 +284,9 @@ importers:
       '@repo/lib':
         specifier: workspace:*
         version: link:../../packages/lib
+      '@repo/socket':
+        specifier: workspace:*
+        version: link:../../packages/socket
       '@repo/store':
         specifier: workspace:*
         version: link:../../packages/store

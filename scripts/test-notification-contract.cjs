@@ -24,10 +24,12 @@ test('inbox cursor and read commands preserve backend contracts and do not send 
   assert.equal(await api.list(), page);
   assert.equal(await api.list(42, 20), page);
   assert.equal(await api.markRead(17), undefined);
+  assert.equal(await api.markAllRead(), undefined);
   assert.deepEqual(calls, [
     ['GET', '/api/v1/notifications', { params: { beforeId: undefined, size: 50 } }],
     ['GET', '/api/v1/notifications', { params: { beforeId: 42, size: 20 } }],
     ['PUT', '/api/v1/notifications/17/read'],
+    ['PUT', '/api/v1/notifications/read-all'],
   ]);
 });
 

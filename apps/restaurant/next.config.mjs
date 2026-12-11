@@ -12,7 +12,7 @@ const nextConfig = {
   env: { NEXT_PUBLIC_EATZY_APP: 'restaurant' },
   output: 'standalone',
   experimental: { cpus: 2 },
-  transpilePackages: ["@repo/ui", "@repo/models", "@repo/api"],
+  transpilePackages: ["@repo/ui", "@repo/models", "@repo/api", "@repo/socket"],
   eslint: {
     ignoreDuringBuilds: true,
   },

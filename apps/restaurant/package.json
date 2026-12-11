@@ -13,6 +13,7 @@
     "@repo/fonts": "workspace:*",
     "@repo/hooks": "workspace:*",
     "@repo/lib": "workspace:*",
+    "@repo/socket": "workspace:*",
     "@repo/store": "workspace:*",
     "@repo/types": "workspace:*",
     "@repo/ui": "workspace:*",

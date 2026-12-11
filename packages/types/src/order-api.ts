@@ -51,7 +51,8 @@ export type OrderResponse = {
   cancellationReason?: string;
   createdAt: string;
   preparingAt?: string;
-  assignedAt?: string;
+  assignedAt?: string | null;
+  driverOfferExpiresAt?: string | null;
   deliveredAt?: string;
   totalTripDuration?: number;
   orderItems: OrderItemResponse[];

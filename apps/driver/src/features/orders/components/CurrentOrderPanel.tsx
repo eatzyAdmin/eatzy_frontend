@@ -14,6 +14,7 @@ import { useBottomNav } from "@/app/(protected)/(normal)/context/BottomNavContex
 import OrderDetailsView from "./OrderDetailsView";
 import { ArrowLeft, User, List, Receipt } from "@repo/ui/icons";
 import { useOrderChatCount } from "../../messages/hooks/useOrderChatCount";
+import { sileo } from "@/components/DynamicIslandToast";
 
 export default function CurrentOrderPanel({ order, onExpandedChange }: { order: DriverActiveOrder, onExpandedChange?: (expanded: boolean) => void }) {
   const router = useRouter();
@@ -96,7 +97,10 @@ export default function CurrentOrderPanel({ order, onExpandedChange }: { order: 
       await action();
       queryClient.invalidateQueries({ queryKey: orderOffersKeys.all });
     } catch (error) {
-      console.error("Failed to update order status:", error);
+      const message = error && typeof error === "object" && "message" in error && typeof error.message === "string"
+        ? error.message
+        : "Vui lòng kiểm tra trạng thái đơn rồi thử lại.";
+      sileo.error({ title: "Không thể cập nhật đơn hàng", description: message });
     } finally {
       setIsProcessing(false);
     }

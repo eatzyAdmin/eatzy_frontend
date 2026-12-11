@@ -210,7 +210,7 @@ export default function MobileOrderDrawer({
                       {order.driverLocation?.name || "Searching for driver..."}
                     </div>
                     <div className="text-[10px] text-blue-400 font-semibold mt-0.5 uppercase tracking-wider">
-                      {order.driverLocation?.name ? "Active & Heading" : "Awaiting Acceptance"}
+                      {order.driverAcceptance === "PENDING" ? "Awaiting acceptance" : order.driverLocation?.name ? "Driver accepted" : "Finding driver"}
                     </div>
                   </div>
                 </div>

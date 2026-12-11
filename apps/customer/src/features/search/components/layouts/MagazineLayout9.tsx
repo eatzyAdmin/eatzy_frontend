@@ -1,6 +1,6 @@
 ﻿import { motion } from '@repo/ui/motion';
 import type { Restaurant, Dish, MenuCategory } from '@repo/types';
-import { ImageWithFallback } from '@repo/ui';
+import MagazineImage from './MagazineImage';
 import { useHoverHighlight, HoverHighlightOverlay, useTapRipple, TapRippleOverlay, useLoading } from '@repo/ui';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
@@ -9,7 +9,7 @@ import { Star } from '@repo/ui/icons';
 
 export default function MagazineLayout9({ restaurant, dishes, menuCategories }: { restaurant: Restaurant; dishes: Dish[]; menuCategories: MenuCategory[]; }) {
   const lead = dishes[0];
-  const others = dishes.slice(1, 4);
+  const others = dishes.slice(1, 5);
   const catMap = Object.fromEntries((menuCategories || []).map((c) => [c.id, c.name]));
   const { containerRef, rect, style, moveHighlight, clearHover } = useHoverHighlight<HTMLDivElement>();
   const { containerRef: tapRef, ripple, triggerTap } = useTapRipple<HTMLDivElement>();
@@ -38,11 +38,10 @@ export default function MagazineLayout9({ restaurant, dishes, menuCategories }: 
       {/* Image Section - Diagonal Split */}
       <div className="relative md:absolute inset-0 w-full h-[300px] md:h-full overflow-hidden">
         <div className="absolute inset-0 md:clip-path-[polygon(30%_0,100%_0,100%_100%,0_100%)] w-full h-full bg-gray-100">
-          <ImageWithFallback
+          <MagazineImage
             src={lead?.imageUrl || ''}
             alt={lead?.name || ''}
-            fill
-            placeholderMode="horizontal"
+
             className="object-cover transition-transform duration-[3s] group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-transparent hidden md:block" />
@@ -90,11 +89,10 @@ export default function MagazineLayout9({ restaurant, dishes, menuCategories }: 
           {others.map((d, idx) => (
             <div key={d.id} onMouseEnter={(e) => moveHighlight(e, { borderRadius: 24, backgroundColor: 'rgba(0,0,0,0.06)', opacity: 1, scaleEnabled: true, scale: 1.05 })} className="flex items-start gap-4 md:gap-6 relative z-10 cursor-pointer group/item">
               <div className="relative w-16 h-16 md:w-20 md:h-20 flex-shrink-0 overflow-hidden rounded-[24px] shadow-sm border border-gray-100 bg-gray-50 mt-1">
-                <ImageWithFallback
+                <MagazineImage
                   src={d.imageUrl}
                   alt={d.name}
-                  fill
-                  placeholderMode="horizontal"
+
                   className="object-cover transition-transform duration-700 group-hover/item:scale-110"
                 />
               </div>

@@ -146,20 +146,10 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
 
       if (initialUnreadCount.current > 0) {
         let below = 0;
-        const msgList = localMessages;
-        const totalUnread = initialUnreadCount.current;
-        const unreadStartIndex = msgList.length - totalUnread;
-
-        for (let i = unreadStartIndex; i < msgList.length; i++) {
-          const msg = msgList[i];
+        const unreadMessages = localMessages.slice(-initialUnreadCount.current);
+        for (const msg of unreadMessages) {
           const el = document.getElementById(`msg-container-${msg.id}`);
-          if (el) {
-            if (el.offsetTop > scrollTop + clientHeight - 40) {
-              below++;
-            }
-          } else {
-            below = totalUnread;
-          }
+          if (el && el.offsetTop > scrollTop + clientHeight - 40) below++;
         }
         setUnreadBelowCount(below);
       } else {
@@ -168,9 +158,12 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
     };
 
     container.addEventListener('scroll', onScroll);
-    setTimeout(onScroll, 200);
+    const timer = setTimeout(onScroll, 200);
 
-    return () => container.removeEventListener('scroll', onScroll);
+    return () => {
+      clearTimeout(timer);
+      container.removeEventListener('scroll', onScroll);
+    };
   }, [localMessages, isLoading]);
 
   return (
@@ -322,7 +315,7 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
                   );
 
                   const isSameGroupNext = isSamePersonNext && isWithinOneMinuteNext && !isNextNewDay;
-                  const isFirstUnread = initialUnreadCount.current > 0 && idx === localMessages.length - initialUnreadCount.current;
+                  const isFirstUnread = initialUnreadCount.current > 0 && idx === Math.max(0, localMessages.length - initialUnreadCount.current);
 
                   const getDateLabel = (date: Date) => {
                     const today = new Date();

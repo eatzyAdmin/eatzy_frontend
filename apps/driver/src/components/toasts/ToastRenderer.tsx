@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "@repo/ui";
+import { ChatToastActions, Check } from "@repo/ui";
 import { motion } from "@repo/ui/motion";
 import { AlertCircle, Store, Bike, ChevronRight, Trash2, Wallet, User } from "lucide-react";
 import { SileoOptions } from "sileo";
@@ -20,6 +20,7 @@ export interface ExtendedToastOptions extends SileoOptions {
   avatarUrl?: string;
   onViewOrder?: () => void;
   onReply?: () => void;
+  onDismiss?: () => void;
   dishOptions?: string[];
 }
 
@@ -166,33 +167,7 @@ export function renderCustomDescription(opts: ExtendedToastOptions) {
             </div>
           </div>
 
-          <div className="flex gap-2 mt-1">
-            <motion.button
-              whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.15)" }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => {
-                opts.onReply?.();
-                // Close the toast
-                const clearBtn = document.querySelector('[data-sileo-clear]');
-                if (clearBtn) (clearBtn as HTMLElement).click();
-              }}
-              className="flex-1 py-2.5 rounded-xl bg-white/10 border border-white/5 text-white font-bold text-xs transition-all hover:bg-white/20"
-            >
-              Trả lời
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => {
-                // Just dismiss
-                const clearBtn = document.querySelector('[data-sileo-clear]');
-                if (clearBtn) (clearBtn as HTMLElement).click();
-              }}
-              className="px-4 py-2.5 rounded-xl bg-transparent text-white/50 font-bold text-xs transition-all hover:text-white"
-            >
-              Bỏ qua
-            </motion.button>
-          </div>
+          <ChatToastActions onReply={opts.onReply} onDismiss={opts.onDismiss} />
         </div>
       );
 

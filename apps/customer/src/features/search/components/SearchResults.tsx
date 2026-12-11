@@ -1,4 +1,5 @@
 import { motion } from '@repo/ui/motion';
+import Link from 'next/link';
 import { useMemo, useCallback, useRef } from 'react';
 import type { RestaurantWithMenu } from '../hooks/useSearch';
 import { useBottomNav } from '@/features/navigation/context/BottomNavContext';
@@ -110,6 +111,15 @@ export default function SearchResults({
 
   const renderLayout = useCallback((item: RestaurantWithMenu) => {
     const { restaurant, dishes, menuCategories, layoutType, distance } = item;
+    if (!dishes.length) {
+      return (
+        <Link key={restaurant.id} href={`/restaurants/${restaurant.slug}`} className="block rounded-3xl border border-gray-200 bg-white px-5 py-5 md:px-8">
+          <h2 className="font-anton text-2xl text-gray-900">{restaurant.name}</h2>
+          {restaurant.description && <p className="mt-2 text-sm text-gray-600">{restaurant.description}</p>}
+          <span className="mt-3 inline-block text-sm font-semibold text-gray-900 underline underline-offset-2">Xem nhà hàng</span>
+        </Link>
+      );
+    }
     const props = { restaurant, dishes, menuCategories, distance };
 
     switch (layoutType) {

@@ -1,6 +1,7 @@
 "use client";
 
-import { Check } from "@repo/ui";
+import { useEffect, useRef } from "react";
+import { ChatToastActions, Check } from "@repo/ui";
 import { motion } from "@repo/ui/motion";
 import { Heart, HeartOff, AlertCircle, Store, Bike, ChevronRight, Trash2, MessageSquare } from "@repo/ui/icons";
 import { SileoOptions } from "sileo";
@@ -28,7 +29,26 @@ export interface ExtendedToastOptions extends SileoOptions {
   avatarUrl?: string;
   onViewOrder?: () => void;
   onReply?: () => void;
+  onDismiss?: () => void;
   dishOptions?: string[];
+}
+
+function ViewOrderAction({ onViewOrder }: { onViewOrder: () => void }) {
+  const label = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    // Sileo already renders a button as the outer toast element.
+    const toast = label.current?.closest("[data-sileo-toast]");
+    if (!toast) return;
+    toast.addEventListener("click", onViewOrder);
+    return () => toast.removeEventListener("click", onViewOrder);
+  }, [onViewOrder]);
+
+  return (
+    <span className="block w-full py-3 rounded-2xl bg-white/10 border border-white/5 text-white font-bold text-sm transition-all hover:bg-white/20">
+      Xem đơn hàng
+    </span>
+  );
 }
 
 export function renderCustomDescription(opts: ExtendedToastOptions) {
@@ -168,26 +188,12 @@ export function renderCustomDescription(opts: ExtendedToastOptions) {
                 {opts.title || "Pizza 4P's"}
               </h4>
               <p className="text-white/60 text-[13px] mt-1 font-medium">
-                Đang tìm tài xế phù hợp...
+                {opts.description || "Đang tìm tài xế phù hợp..."}
               </p>
             </div>
           </div>
 
-          <div className="space-y-3">
-            <motion.button
-              whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.15)" }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => {
-                opts.onViewOrder?.();
-                // Tự động clear toast khi nhấn nút
-                const clearBadge = document.querySelector('[data-sileo-clear]');
-                if (clearBadge) (clearBadge as HTMLElement).click();
-              }}
-              className="w-full py-3 rounded-2xl bg-white/10 border border-white/5 text-white font-bold text-sm transition-all hover:bg-white/20"
-            >
-              Xem đơn hàng
-            </motion.button>
-          </div>
+          {opts.onViewOrder && <ViewOrderAction onViewOrder={opts.onViewOrder} />}
         </div>
       );
 
@@ -389,33 +395,7 @@ export function renderCustomDescription(opts: ExtendedToastOptions) {
             </div>
           </div>
 
-          <div className="flex gap-2 mt-1">
-            <motion.button
-              whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.15)" }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => {
-                opts.onReply?.();
-                // Close the toast
-                const clearBtn = document.querySelector('[data-sileo-clear]');
-                if (clearBtn) (clearBtn as HTMLElement).click();
-              }}
-              className="flex-1 py-2.5 rounded-xl bg-white/10 border border-white/5 text-white font-bold text-xs transition-all hover:bg-white/20"
-            >
-              Trả lời
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => {
-                // Just dismiss
-                const clearBtn = document.querySelector('[data-sileo-clear]');
-                if (clearBtn) (clearBtn as HTMLElement).click();
-              }}
-              className="px-4 py-2.5 rounded-xl bg-transparent text-white/50 font-bold text-xs transition-all hover:text-white"
-            >
-              Bỏ qua
-            </motion.button>
-          </div>
+          <ChatToastActions onReply={opts.onReply} onDismiss={opts.onDismiss} />
         </div>
       );
 

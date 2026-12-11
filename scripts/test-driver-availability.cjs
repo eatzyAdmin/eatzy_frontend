@@ -68,21 +68,27 @@ test('held-order validation is displayed without a success toast or optimistic o
 });
 
 test('background GPS uses the same online state, including BUSY deliveries', () => {
-  const source = path.resolve(__dirname, '../apps/driver/src/app/(protected)/(normal)/components/GlobalSocketHandlers.tsx');
-  for (const [status, isOnline] of [['BUSY', true], ['AVAILABLE', true], ['OFFLINE', false]]) {
-    const tracking = [];
-    const mod = new Module(source);
-    mod.require = name => {
-      if (name === '@repo/socket') return { useSocket: () => ({ connected: true }),
-        useDriverLocationUpdate: value => tracking.push(value) };
-      if (name.includes('useDriverStatus')) return { useDriverStatus: () => ({ status, isOnline }) };
-      if (name === 'react') return { useEffect: () => {} };
-      throw new Error(name);
-    };
-    mod._compile(ts.transpileModule(fs.readFileSync(source, 'utf8'), {
-      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
-    }).outputText, source);
-    mod.exports.default();
-    assert.deepEqual(tracking, [isOnline]);
+  const source = path.resolve(__dirname, '../apps/driver/src/app/(protected)/(normal)/context/DriverLocationContext.tsx');
+  const tracking = [];
+  let status;
+  let isOnline;
+  let pathname;
+  const mod = new Module(source);
+  mod.require = name => {
+    if (name === '@repo/socket') return { useDriverLocationUpdate: (...args) => tracking.push(args) };
+    if (name.includes('useDriverStatus')) return { useDriverStatus: () => ({ status, isOnline }) };
+    if (name === 'next/navigation') return { usePathname: () => pathname };
+    if (name === 'react') return { createContext: () => ({ Provider: Symbol() }) };
+    if (name === 'react/jsx-runtime') return { jsx: () => null };
+    throw new Error(name);
+  };
+  mod._compile(ts.transpileModule(fs.readFileSync(source, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText, source);
+  for ([status, isOnline] of [['BUSY', true], ['AVAILABLE', true], ['UNAVAILABLE', true], ['OFFLINE', false]]) {
+    for (pathname of ['/home', '/settings', '/history']) {
+      mod.exports.DriverLocationProvider({ children: null });
+      assert.deepEqual(tracking.pop(), [isOnline, undefined, pathname === '/home'], `${status} on ${pathname}`);
+    }
   }
 });

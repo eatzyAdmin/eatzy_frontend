@@ -1,16 +1,28 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
 let accessToken: string | null = null;
+const accessTokenListeners = new Set<() => void>();
 let tokenGeneration = 0;
 let refreshInFlight: Promise<string> | null = null;
 type SessionRequest = InternalAxiosRequestConfig & { _retry?: boolean; _authGeneration?: number };
 class SessionChangedError extends Error {}
 
 export const setAccessToken = (token: string | null) => {
-  accessToken = token;
   tokenGeneration++;
+  updateAccessToken(token);
 };
 export const getAccessToken = () => accessToken;
+
+export function subscribeAccessToken(listener: () => void) {
+  accessTokenListeners.add(listener);
+  return () => { accessTokenListeners.delete(listener); };
+}
+
+function updateAccessToken(token: string | null) {
+  if (accessToken === token) return;
+  accessToken = token;
+  accessTokenListeners.forEach((listener) => listener());
+}
 
 const usesOwnCredentials = (url = "") => {
   const path = url.split("?")[0];
@@ -48,7 +60,7 @@ function refreshAccessToken(): Promise<string> {
       if (generation !== tokenGeneration) throw new SessionChangedError("Session changed during refresh");
       if (typeof token !== "string" || !token.trim()) throw new Error("Refresh response has no access token");
       // Automatic rotation preserves the account generation; explicit login/logout changes it.
-      accessToken = token;
+      updateAccessToken(token);
       return token;
     } catch (error) {
       if (generation !== tokenGeneration && !(error instanceof SessionChangedError)) {

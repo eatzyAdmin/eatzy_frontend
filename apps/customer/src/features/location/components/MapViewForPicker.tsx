@@ -59,7 +59,7 @@ export default function MapViewForPicker({
   useEffect(() => {
     let cancelled = false;
 
-    if (!navigator.geolocation) return;
+    if (!window.isSecureContext || !navigator.geolocation) return;
 
     navigator.geolocation.getCurrentPosition(
       (p) => {
@@ -73,16 +73,7 @@ export default function MapViewForPicker({
           onPickupChange?.(next);
         }
       },
-      () => {
-        // Fallback to HCMC center
-        if (cancelled) return;
-        const fallback = { lng: 106.6981, lat: 10.7726 };
-        setUserPos(fallback);
-        if (!pickupPos) {
-          setPickupPosState(fallback);
-          onPickupChange?.(fallback);
-        }
-      },
+      undefined,
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
     );
 

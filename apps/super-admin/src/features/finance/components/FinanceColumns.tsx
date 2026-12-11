@@ -1,10 +1,10 @@
 import React from 'react';
 import { Wallet, User, Calendar, CheckCircle2, Clock, AlertCircle, Info, ArrowUpRight, ArrowDownLeft } from '@repo/ui/icons';
-import { WalletTransactionResponse, WalletTransactionStatus } from '@repo/types';
+import { isWalletCreditType, WalletTransactionResponse, WalletTransactionStatus } from '@repo/types';
 import { format } from 'date-fns';
 
 export const getTransactionTypeStyle = (type: string) => {
-  const isCredit = ['DEPOSIT', 'REFUND', 'DELIVERY_EARNING', 'RESTAURANT_EARNING', 'EARNING', 'TOP_UP'].includes(type);
+  const isCredit = isWalletCreditType(type);
   return {
     isCredit,
     color: isCredit ? 'text-lime-600 bg-lime-50 border-lime-100' : 'text-orange-600 bg-orange-50 border-orange-100',
@@ -50,8 +50,8 @@ export const getFinanceColumns = () => {
     {
       label: 'TRANSACTION & ENTITY',
       key: 'id',
-      formatter: (_: any, tx: WalletTransactionResponse) => {
-        const typeStyle = getTransactionTypeStyle(tx.transactionType as string);
+      formatter: (_: unknown, tx: WalletTransactionResponse) => {
+        const typeStyle = getTransactionTypeStyle(tx.transactionType);
         return (
           <div className="flex items-center gap-4 py-3 group/info">
             <div className="relative shrink-0 transition-transform duration-300 group-hover:scale-105">
@@ -79,13 +79,13 @@ export const getFinanceColumns = () => {
     {
       label: 'FINANCIAL IMPACT',
       key: 'amount',
-      formatter: (_: any, tx: WalletTransactionResponse) => {
-        const typeStyle = getTransactionTypeStyle(tx.transactionType as string);
+      formatter: (_: unknown, tx: WalletTransactionResponse) => {
+        const typeStyle = getTransactionTypeStyle(tx.transactionType);
         return (
           <div className="py-2 flex items-center gap-6">
             <div className="flex flex-col">
               <div className={`flex items-center gap-1.5 mb-0.5 font-anton text-lg ${typeStyle.isCredit ? 'text-lime-600' : 'text-orange-600'}`}>
-                {typeStyle.isCredit ? '+' : '-'}{new Intl.NumberFormat('vi-VN').format(tx.amount)}đ
+                {typeStyle.isCredit ? '+' : '-'}{new Intl.NumberFormat('vi-VN').format(Math.abs(tx.amount))}đ
               </div>
               <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Transaction Value</span>
             </div>

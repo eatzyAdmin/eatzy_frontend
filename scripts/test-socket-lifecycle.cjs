@@ -8,9 +8,9 @@ const ts = require('typescript');
 function fixture(callbacks = {}) {
   let transport;
   class Client {
-    active = false; connected = false; wires = []; sent = [];
+    active = false; connected = false; wires = []; sent = []; activations = 0;
     constructor(config) { this.config = config; transport = this; }
-    activate() { this.active = true; }
+    activate() { this.active = true; this.activations++; }
     deactivate() { this.active = false; this.connected = false; return Promise.resolve(); }
     connect() { this.connected = true; this.config.onConnect({}); }
     close() { this.connected = false; this.config.onWebSocketClose({}); }
@@ -29,7 +29,7 @@ function fixture(callbacks = {}) {
   const full = path.resolve(__dirname, '../packages/socket/src/socket-client.ts');
   const mod = new Module(full);
   mod.require = id => {
-    if (id === '@stomp/stompjs') return { Client };
+    if (id === '@stomp/stompjs') return { Client, TickerStrategy: { Worker: 'worker' } };
     if (id === 'sockjs-client') return class SockJS {};
     throw new Error(id);
   };
@@ -160,4 +160,26 @@ test('STOMP ERROR invalidates readiness and retains subscriptions for the next c
   transport.close(); transport.connect();
   transport.wires.at(-1).callback({ body: '{}' });
   assert.equal(calls, 1);
+});
+
+test('returning to a tab preserves a healthy socket and resumes a lost one without dropping listeners', async () => {
+  const { socket, transport } = fixture();
+  let calls = 0;
+  socket.subscribe('/user/queue/orders', () => calls++);
+  socket.activate(); transport.connect();
+  socket.resume();
+  assert.equal(transport.activations, 1);
+  transport.close();
+  socket.resume(); socket.resume();
+  await new Promise(setImmediate);
+  assert.equal(transport.activations, 2);
+  transport.connect();
+  transport.wires.at(-1).callback({ body: '{}' });
+  assert.equal(calls, 1);
+
+  transport.close();
+  socket.resume();
+  await socket.deactivate();
+  assert.equal(transport.active, false);
+  assert.equal(transport.activations, 2);
 });

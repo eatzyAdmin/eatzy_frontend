@@ -10,7 +10,6 @@ import {
   History,
   Star,
   Store,
-  TrendingUp,
   Wallet,
   User,
   LogOut,
@@ -18,7 +17,8 @@ import {
 } from '@repo/ui/icons';
 import RestaurantNavItem from '../../../components/RestaurantNavItem';
 import BottomNav from '../../../components/BottomNav';
-import { ProfileShimmer, NavItemShimmer, useSwipeConfirmation } from '@repo/ui';
+import { NotificationInboxButton, ProfileShimmer, NavItemShimmer, useSwipeConfirmation } from '@repo/ui';
+import { notificationApi } from '@repo/api';
 import { useAuth } from '../../../features/auth/hooks/useAuth';
 import { useLogout } from '../../../features/auth/hooks/useLogout';
 
@@ -83,8 +83,8 @@ function RestaurantLayoutContent({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex bg-[#F7F7F7] md:bg-gray-50">
       <div
-        className={`nav-container liquid-glass-container hidden md:flex rounded-3xl flex-col transition-all duration-500 ease-out backdrop-blur-sm shadow-2xl ${navHovered ? "w-72 bottom-6 top-6" : "w-20 bottom-24 top-24"
-          } fixed left-6 z-50 overflow-hidden`}
+        className={`nav-container liquid-glass-container hidden md:flex rounded-3xl flex-col transition-all duration-500 ease-out backdrop-blur-sm shadow-2xl ${navHovered ? "w-72 top-6" : "w-20 top-24"
+          } fixed bottom-24 left-6 z-50 overflow-hidden`}
         style={{
           background: navHovered
             ? "linear-gradient(135deg, rgba(120, 200, 65, 0.15) 0%, rgba(180, 229, 13, 0.1) 50%, rgba(120, 200, 65, 0.08) 100%)"
@@ -179,7 +179,7 @@ function RestaurantLayoutContent({ children }: { children: ReactNode }) {
         )}
 
         {/* Navigation items */}
-        <div className="relative flex-1 py-6 px-3 flex flex-col overflow-hidden">
+        <div className="relative min-h-0 flex-1 py-6 px-3 overflow-y-auto">
           <div className={`mb-4 ${navHovered ? "px-4" : "text-center"}`}>
             <p className="text-xs text-gray-600 uppercase font-medium mb-3 drop-shadow-sm whitespace-nowrap overflow-hidden tracking-wider">
               {navHovered ? "Quản lý nhà hàng" : "QL"}
@@ -220,7 +220,7 @@ function RestaurantLayoutContent({ children }: { children: ReactNode }) {
 
         {/* Bottom section - Logout */}
         <div
-          className="relative p-4 border-t border-white/30"
+          className="relative shrink-0 p-4 border-t border-white/30"
           style={{
             background:
               "linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%)",
@@ -247,7 +247,16 @@ function RestaurantLayoutContent({ children }: { children: ReactNode }) {
       </div >
 
       <div className="flex-1 ml-0 md:ml-28 pb-0 md:pb-0 flex flex-col overflow-x-hidden max-w-full">
-        {/* Header Removed */}
+        <header className="flex shrink-0 items-center gap-3 border-b border-gray-200/60 bg-white/70 px-4 py-2.5 backdrop-blur-md md:contents">
+          {user?.id && (
+            <NotificationInboxButton
+              key={user.id}
+              source={notificationApi}
+              className="relative h-10 w-10 rounded-2xl border-gray-200/70 bg-gray-50 text-gray-700 hover:bg-gray-100 md:fixed md:bottom-8 md:left-8 md:z-[60] md:h-14 md:w-14 md:rounded-[24px] md:bg-white/90 md:shadow-lg md:backdrop-blur-md"
+            />
+          )}
+          <span className="font-anton text-2xl tracking-tight text-gray-600 md:hidden">my.<span className="text-gray-900">Eatzy</span></span>
+        </header>
         <div className="flex-1 overflow-x-hidden max-w-full">{children}</div>
         <BottomNav />
       </div>

@@ -2,10 +2,10 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "@repo/ui/motion";
-import { BellRing, Landmark, MessageSquare } from "@repo/ui/icons";
+import { NotificationInboxButton } from "@repo/ui";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { orderApi } from "@repo/api";
+import { notificationApi, orderApi } from "@repo/api";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 
 import { useBottomNav } from "@/app/(protected)/(normal)/context/BottomNavContext";
@@ -37,7 +37,6 @@ export default function DriverHeader() {
 
   // Navigation Logic
   const isHome = pathname === "/home" || pathname === "/";
-  const isProfileOrSettings = pathname?.includes("/profile") || pathname?.includes("/settings");
   const isHidden = pathname?.includes("/history") || pathname?.includes("/wallet") || pathname?.includes("/messages");
 
   if (isHidden) return null;
@@ -69,14 +68,14 @@ export default function DriverHeader() {
       <div className="flex items-center justify-between">
         {/* Left Section: Menu-like behavior with Logo */}
         <div className="flex items-center gap-3">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => router.push("/messages")}
-            className={`w-10 h-10 rounded-2xl border flex items-center justify-center transition-colors ${headerStyles.button}`}
-          >
-            <BellRing strokeWidth={2.3} className={`w-5 h-5 ${isHome ? 'text-gray-500' : 'text-gray-900'}`} />
-          </motion.button>
+          {user?.id && (
+            <NotificationInboxButton
+              key={user.id}
+              source={notificationApi}
+              messages={{ onOpen: () => router.push("/messages") }}
+              className={`relative h-10 w-10 rounded-2xl ${headerStyles.button}`}
+            />
+          )}
 
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
             <h1 className={`text-2xl font-black font-anton tracking-tight ${headerStyles.logo}`}>

@@ -24,6 +24,7 @@ export type Order = {
   deliveryLocation: LngLat & { address?: string };
   restaurantLocation: LngLat & { name?: string };
   driverLocation: LngLat & { name?: string };
+  driverAcceptance?: "PENDING" | "ACCEPTED";
   items: OrderItem[];
   subtotal: number;
   restaurantCommissionAmount?: number | null;

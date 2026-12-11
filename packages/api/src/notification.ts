@@ -32,4 +32,5 @@ export const notificationApi = {
   // 204 has no envelope/body. Ownership is derived from the bearer session.
   markRead: (id: number) =>
     http.put(`/api/v1/notifications/${id}/read`).then(() => undefined),
+  markAllRead: () => http.put("/api/v1/notifications/read-all").then(() => undefined),
 };

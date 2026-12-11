@@ -43,7 +43,16 @@ export function SocketProvider({ children, url, token, onConnect, onDisconnect, 
     if (!connection) return;
     connection.lifecycle.enabled = true;
     connection.client.activate();
+    const resume = () => {
+      if (document.visibilityState === "visible") connection.client.resume();
+    };
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("pageshow", resume);
+    window.addEventListener("online", resume);
     return () => {
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("pageshow", resume);
+      window.removeEventListener("online", resume);
       connection.lifecycle.enabled = false;
       void connection.client.deactivate();
     };

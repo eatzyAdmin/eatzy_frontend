@@ -40,17 +40,20 @@ export function useCreateOrder(options: UseCreateOrderOptions = {}) {
       // Invalidate cart queries since cart items become order
       queryClient.invalidateQueries({ queryKey: ["carts"] });
 
-      sileo.success({
-        title: options.restaurantName || "Đặt hàng thành công",
-        description: data?.workflowStatus && data.workflowStatus !== "ACTIVE"
-          ? `Đã nhận đơn #${data.id}, hệ thống đang xử lý. Theo dõi trạng thái trong đơn hàng của bạn.`
+      const awaitingPayment = data?.workflowStatus === "WAITING_PAYMENT";
+      const initializing = data?.workflowStatus === "INITIATE_PENDING";
+      const notify = awaitingPayment || initializing ? sileo.info : sileo.success;
+      notify({
+        title: options.restaurantName || (awaitingPayment || initializing ? "Đã tiếp nhận đơn" : "Đặt hàng thành công"),
+        description: awaitingPayment || initializing
+          ? `Đã nhận đơn #${data?.id}. ${awaitingPayment ? "Vui lòng hoàn tất thanh toán." : "Hệ thống đang xử lý đơn."}`
           : `Mã đơn hàng: #ORD-${data?.id || "001"}`,
         actionType: "order_place",
         avatarUrl: options.avatarUrl,
         onViewOrder: () => {
           window.dispatchEvent(new CustomEvent("openOrdersDrawer"));
         },
-      } as any);
+      });
 
       // If VNPAY payment, redirect to payment URL
       if (data?.vnpayPaymentUrl) {
