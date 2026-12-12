@@ -1,0 +1,22 @@
+services:
+  customer:
+    image: ${DOCKERHUB_USER:?}/eatzy_frontend_customer:${EATZY_RELEASE_TAG:?}
+    ports: ["127.0.0.1:3001:3000"]
+    restart: unless-stopped
+  driver:
+    image: ${DOCKERHUB_USER:?}/eatzy_frontend_driver:${EATZY_RELEASE_TAG:?}
+    ports: ["127.0.0.1:3003:3000"]
+    restart: unless-stopped
+  restaurant:
+    image: ${DOCKERHUB_USER:?}/eatzy_frontend_restaurant:${EATZY_RELEASE_TAG:?}
+    ports: ["127.0.0.1:3004:3000"]
+    restart: unless-stopped
+  super-admin:
+    image: ${DOCKERHUB_USER:?}/eatzy_frontend_super-admin:${EATZY_RELEASE_TAG:?}
+    ports: ["127.0.0.1:3002:3000"]
+    restart: unless-stopped
+
+networks:
+  default:
+    external: true
+    name: eatzy-cloud
