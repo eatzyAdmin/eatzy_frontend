@@ -1,6 +1,10 @@
 # Eatzy web → mobile: thay đổi API và hợp đồng tích hợp
 
-Ngày bàn giao gốc:05/11/2026, cập nhật cuối29/11/2026. Đối chiếu với source backend/frontend trên nhánh `work/from-main`, so với `main` local trước bàn giao. Bản tổng hợp trạng thái cuối đặt trong **repo backend: `docs/FRONTEND_MOBILE_HANDOFF.md`**; team mobile đọc bản đó trước, tài liệu này giữ chi tiết và lịch sử phía web. Không yêu cầu dùng lại React hook/model giao diện web. Các ví dụ ID chỉ minh họa, phải lấy ID thật từ API/seed. Trước commit bàn giao29/11 đã chạy đủ22script contract/regression FE:139/139test đạt; đây không phải nghiệm thu app mobile.
+**Bàn giao gốc 05/11/2026 · Cập nhật tài liệu 13/12/2026**
+
+Phạm vi đối chiếu là frontend `main` tại `561d21e`. Commit `0cb64b1` chứa đợt tích hợp web tháng 12. Hai commit sau đó cập nhật service worker Restaurant và pipeline Azure. Xem [giao diện và hành vi theo từng app](#giao-diện-và-hành-vi-theo-từng-app) và [build web và deploy lên VM](#build-web-và-deploy-lên-vm).
+
+Tài liệu `docs/FRONTEND_MOBILE_HANDOFF.md` trong repo backend là điểm bắt đầu cho team mobile. Tài liệu này ghi chi tiết API và hành vi giao diện web để đối chiếu. Mobile có thể triển khai bằng component và state riêng. ID trong ví dụ chỉ dùng minh họa. Đợt kiểm tra web ngày 29/11 đạt 139/139 test ở 22 script. Lượt GitHub Actions frontend [48923755163](https://github.com/eatzyAdmin/eatzy_frontend/actions/runs/48923755163) đạt bước kiểm tra và phát hành bản Azure tháng 12. Hai mốc này là kiểm tra web.
 
 ## 1. Các việc mobile cần cập nhật trước
 
@@ -598,6 +602,20 @@ Báo cáo Overview tính tỷ lệ hoàn thành/hủy/đang xử lý từ số �
 - Pull request vào `main` chạy kiểm thử contract và TypeScript cho Customer, Driver, Restaurant và Super Admin. Push vào `main` hoặc chạy workflow thủ công trên `main` sẽ build bốn image sau khi kiểm thử đạt.
 - Đặt `BACKEND_URL` và `NEXT_PUBLIC_WS_URL` trong GitHub Actions Variables trước khi build cho môi trường mới. `BACKEND_URL` trỏ đến API gateway Next.js cần kết nối. `NEXT_PUBLIC_WS_URL` là URL HTTPS của endpoint `/ws` mà trình duyệt truy cập được. Hai giá trị đi vào bản build.
 - Sau khi đẩy đủ bốn image, Actions công bố tag tại release `azure-demo`. VM dùng Compose ở `/opt/eatzy/frontend`, kéo đúng tag, kiểm tra bốn trang và service worker Restaurant rồi ghi phiên bản đã chạy. Caddy kết thúc TLS và Cổng Gateway dùng mạng Docker chung.
+
+### Giao diện và hành vi theo từng app
+
+| App | Giao diện cần đối chiếu | Dữ liệu và trạng thái cần giữ |
+| --- | --- | --- |
+| Customer | Search giữ các bố cục giới thiệu quán và lấp thẻ bằng món thật. Quán thiếu ảnh món dùng biểu tượng trung tính. Quán chưa có món vẫn có lối vào thực đơn. Slider hai quán hiển thị được quán bên cạnh ở cả hai phía. | Lấy tên, giá và ảnh từ `category[].dishes`. Tiến trình báo tài xế đã đến ở `ARRIVED` và chỉ đánh dấu giao xong ở `DELIVERED`. |
+| Customer | Checkout dùng thông báo đang xử lý khi đơn mới được tiếp nhận. Bộ chọn địa chỉ vẫn cho nhập địa chỉ hoặc chọn trên bản đồ nếu không lấy được vị trí qua HTTPS. | `WAITING_PAYMENT` nhắc hoàn tất thanh toán. `INITIATE_PENDING` báo hệ thống đang xử lý. Chỉ vẽ chấm vị trí thiết bị khi có tọa độ thực. |
+| Driver | Home, Settings và History dùng chung vị trí gần nhất trong phiên. Bản đồ đơn chỉ vẽ các chặng đủ dữ liệu. Lời mời hiện đếm ngược và có thao tác vuốt nhận đơn. Nút cập nhật đơn hiển thị thông báo lỗi từ server khi có. | Đếm theo `driverOfferExpiresAt`. Giữ điểm đã biết khi định vị timeout tạm thời. Bỏ geometry chưa có tọa độ và khóa thao tác theo trạng thái Saga đang xử lý. |
+| Restaurant | Chuông dùng góc trái dưới trên màn hình rộng và thanh đầu trang trên màn hình nhỏ. Thẻ đơn và drawer cập nhật trạng thái tài xế. Drawer phân biệt `Finding driver`, `Awaiting acceptance` và `Driver accepted`. | Dùng `driverAcceptance` và thông tin tài xế để phân biệt lời mời đang chờ và tài xế đã nhận, kể cả khi đơn vẫn là `READY`. |
+| Super Admin | Tiêu đề app là **Eatzy Admin**. Cột số tiền và cửa sổ chi tiết phân biệt giao dịch ghi có và ghi nợ. | `PAYMENT_RECEIVED` là ghi có. Giao diện dùng loại giao dịch để chọn dấu và màu, rồi định dạng trị tuyệt đối của số tiền. |
+
+Customer, Driver, Restaurant và Super Admin đánh dấu inbox đã đọc khi mở chuông. Customer và Driver vào chat qua mục **Tin nhắn** và có thể mở hội thoại từ popup. Xem [contract thông báo](#2026-12-11--chuông-thông-báo) và [contract cập nhật đơn](#2026-12-10--contract-cập-nhật-đơn-qua-websocket) để nối các hành vi này với API.
+
+### Checklist tích hợp
 
 - Cập nhật backend cùng đợt trước khi bật frontend. Order Service cung cấp thời hạn lời mời, Communication Service cung cấp đọc toàn bộ inbox, Restaurant Service cung cấp món đại diện và ảnh bìa. Chi tiết phía service nằm trong `docs/FRONTEND_MOBILE_HANDOFF.md` của repo backend.
 - Trạng thái `ARRIVED` giữ đơn đang giao và báo tài xế đã đến điểm giao. Chỉ `DELIVERED` hoàn tất bước giao hàng. Nếu tài xế nhận khi đơn đã `READY`, dùng trạng thái xác nhận lời mời trong DTO để cập nhật giao diện ngay cả khi mã trạng thái đơn giữ nguyên.
