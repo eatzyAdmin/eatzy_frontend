@@ -102,7 +102,7 @@ function ch13() {
   if (A.wape_with_weather !== undefined) rows.push(['Thời tiết (CH1)', 'Không cải thiện đo được', 'Giới hạn do mô phỏng cùng khu vực']);
   if (sp.gain_pct !== undefined) rows.push(['Chuẩn bị (CH2)', `Lãi ${sgn(sp.gain_pct)}%`, 'Nhỏ, chưa có ý nghĩa thống kê']);
   if (scen.length) rows.push(['Phát hiện sự cố', `Trễ ${Math.min(...scen.map(([, v]) => v.delay_days).filter(x => x != null))}–${Math.max(...scen.map(([, v]) => v.delay_days).filter(x => x != null))} ngày; nhầm ${pct(inc.false_alarm_rate, 0)}`, 'Tốt; sự cố do mô phỏng cài']);
-  if (sh.ga_a_flagged_by_cutoff) rows.push(['Hao hụt', `Bắt sự cố ở mốc cuối; ${sh.flags_in_other_restaurants} cờ ở quán khác`, 'Chậm; cần cải thiện']);
+  if (sh.ga_a_flagged_by_cutoff) rows.push(['Hao hụt', `Hai kỳ kiểm kê: ${sh.s9.two_period['Đùi gà'].delay_days} ngày; CUSUM: ${sh.s9.cusum['Đùi gà'].delay_days} ngày (cờ ở quán khác: ${sh.flags_final_state_other_restaurants.two_period} và ${sh.flags_final_state_other_restaurants.cusum})`, 'Đã cải thiện bằng CUSUM']);
   if (ex.micro) rows.push(['Trích xuất', `F1 ${num(ex.micro.f1, 3)}`, 'Cận trên (văn bản sinh từ mẫu)']);
   if (el.dishes) rows.push(['Độ co giãn', `${el.reliable}/${el.dishes} món tin cậy, MAE ${num(el.mae_reliable, 3)}`, 'Hạn chế dữ liệu thay đổi giá']);
   for (const k of extra) rows.push([k, 'Xem bảng kết quả bổ sung', '—']);
