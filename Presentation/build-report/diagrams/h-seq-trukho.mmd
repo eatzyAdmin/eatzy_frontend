@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant S as OrderService
+  participant OB as order outbox
+  participant K as Kafka
+  participant L as OrderStatusStockListener
+  participant O as OpsService
+  participant DB as MariaDB (restaurant)
+  S->>S: đổi trạng thái đơn, ghi mốc thời gian
+  S->>OB: ghi order_status_events_topic (cùng giao dịch)
+  OB->>K: bộ phát outbox gửi sự kiện
+  K->>L: sự kiện DELIVERED
+  L->>O: consumeForOrder(đơn, món, số phần)
+  O->>DB: đã có CONSUMPTION cho đơn này?
+  alt đã có
+    O-->>L: 0 (bỏ qua, idempotent)
+  else chưa có
+    O->>DB: ghi stock_transactions CONSUMPTION cho từng nguyên liệu
+    O->>DB: cập nhật ingredient_stock
+    O-->>L: số nguyên liệu đã trừ
+  end

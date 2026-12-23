@@ -1,0 +1,30 @@
+flowchart TB
+  OWNER["Chủ quán"] --> FE["Ứng dụng Next.js<br/>/advisor, /inventory"]
+  FE --> GW["API Gateway"]
+  GW -->|"/api/v1/ai/**"| AI
+  GW -->|"/api/v1/restaurants/my/**"| REST["restaurant-service<br/>(vận hành quán)"]
+  subgraph AI["eatzy-ai-service (FastAPI)"]
+    direction TB
+    RT["Tuyến API + xác thực JWT"]
+    AN["Bộ phân tích<br/>dự báo, kho, đánh giá,<br/>giá, thực đơn, giờ"]
+    LLM["Mô-đun LLM<br/>đa tác tử, phản biện"]
+    RT --> AN
+    RT --> LLM
+    LLM --> AN
+  end
+  AUTH["auth-service<br/>(JWKS)"]
+  REDIS[("Redis<br/>hạn mức, đệm")]
+  DB[("MariaDB<br/>eatzy_*_db, eatzy_ai_db")]
+  WX["Open-Meteo"]
+  GEM["Gemini API<br/>(tùy chọn)"]
+  ORD["order-service"]
+  KAFKA(("Kafka"))
+  RT -.-> AUTH
+  RT -.-> REDIS
+  AN --> DB
+  AN -.-> WX
+  LLM -.-> GEM
+  REST --> DB
+  ORD --> DB
+  ORD --> KAFKA
+  KAFKA --> REST

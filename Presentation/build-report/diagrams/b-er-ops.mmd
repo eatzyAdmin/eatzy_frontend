@@ -1,0 +1,39 @@
+erDiagram
+  dishes ||--o{ dish_ingredients : "định mức"
+  ingredients ||--o{ dish_ingredients : "dùng trong"
+  suppliers ||--o{ ingredients : "cung cấp"
+  ingredients ||--|| ingredient_stock : "tồn"
+  ingredients ||--o{ stock_transactions : "biến động"
+  dishes {
+    bigint id PK
+    bigint restaurant_id
+    decimal cost_price
+    varchar perishability
+  }
+  suppliers {
+    bigint id PK
+    int lead_time_days
+  }
+  ingredients {
+    bigint id PK
+    bigint supplier_id FK
+    varchar unit
+    decimal unit_cost
+  }
+  dish_ingredients {
+    bigint id PK
+    bigint dish_id FK
+    bigint ingredient_id FK
+    decimal qty_per_portion
+  }
+  ingredient_stock {
+    bigint ingredient_id PK
+    decimal on_hand_qty
+  }
+  stock_transactions {
+    bigint id PK
+    bigint ingredient_id FK
+    enum type
+    decimal qty
+    datetime ts
+  }

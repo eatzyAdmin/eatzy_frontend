@@ -1,0 +1,20 @@
+// refs.js - tài liệu tham khảo của phần Advisor (đánh số tiếp sau các tài liệu của Đồ án 1)
+module.exports = [
+    'G. Ke et al., “LightGBM: A Highly Efficient Gradient Boosting Decision Tree,” Advances in Neural Information Processing Systems 30 (NeurIPS), 2017.',
+    'M. Khouja, “The single-period (news-vendor) problem: literature review and suggestions for future research,” Omega, vol. 27, no. 5, pp. 537–553, 1999.',
+    'E. A. Silver, D. F. Pyke and D. J. Thomas, Inventory and Production Management in Supply Chains, 4th ed., CRC Press, 2016.',
+    'M. L. Kasavana and D. I. Smith, Menu Engineering: A Practical Guide to Menu Analysis, Hospitality Publications, 1982.',
+    'R. Agrawal, T. Imieliński and A. Swami, “Mining association rules between sets of items in large databases,” ACM SIGMOD Record, vol. 22, no. 2, pp. 207–216, 1993.',
+    'R. J. Hyndman and A. B. Koehler, “Another look at measures of forecast accuracy,” International Journal of Forecasting, vol. 22, no. 4, pp. 679–688, 2006.',
+    'T. Gneiting and A. E. Raftery, “Strictly proper scoring rules, prediction, and estimation,” Journal of the American Statistical Association, vol. 102, no. 477, pp. 359–378, 2007.',
+    'S. Makridakis, E. Spiliotis and V. Assimakopoulos, “The M5 competition: Background, organization, and implementation,” International Journal of Forecasting, vol. 38, no. 4, pp. 1325–1336, 2022.',
+    'J. G. MacKinnon and H. White, “Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties,” Journal of Econometrics, vol. 29, no. 3, pp. 305–325, 1985.',
+    'A. C. Cameron and P. K. Trivedi, Regression Analysis of Count Data, 2nd ed., Cambridge University Press, 2013.',
+    'VLSP 2018 Shared Task: Aspect Based Sentiment Analysis, Vietnamese Language and Speech Processing Workshop, 2018.',
+    'Open-Meteo, “Historical Weather API,” https://open-meteo.com/en/docs/historical-weather-api (truy cập 12/2026).',
+    'S. Newman, Building Microservices, 2nd ed., O’Reilly Media, 2021.',
+    'C. Richardson, Microservices Patterns, Manning Publications, 2018 (mẫu Transactional Outbox).',
+    'H. R. Varian, Intermediate Microeconomics: A Modern Approach, W. W. Norton, 2014 (độ co giãn của cầu).',
+    'D. C. Montgomery và G. C. Runger, Applied Statistics and Probability for Engineers, Wiley, 2014 (kiểm định hai tỷ lệ).',
+    'N. Agrawal và S. A. Smith, “Estimating negative binomial demand for retail inventory management with unobservable lost sales,” Naval Research Logistics, vol. 43, no. 6, pp. 839–861, 1996.',
+  ];

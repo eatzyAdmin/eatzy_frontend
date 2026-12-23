@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"wrappingWidth": 700, "padding": 5}}}%%
+flowchart TD
+  S([Bắt đầu: tính cảnh báo cho quán tại ngày xét]) --> L["Với mỗi mã trong 13 mã: k1 = số lượt nhắc ở cửa sổ gần<br/>Tải đánh giá có chữ không muộn hơn ngày xét, trích mã vấn đề<br/>cửa sổ gần: 14 ngày, cửa sổ nền: 56 ngày liền trước"]
+  L --> E{"k1 >= 4 lượt?"}
+  E -- Không --> O
+  E -- Có --> Z["Tính z kiểm định hai tỷ lệ (cửa sổ gần so với nền)"]
+  Z --> K2{"z >= 2,5?"}
+  K2 -- Không --> O
+  K2 -- Có --> A["Tạo cảnh báo: tỷ lệ gần, tỷ lệ nền, ngày đầu tiên<br/>gắn nguyên nhân, hành động, câu hỏi kiểm tra từ sổ tay"]
+  A --> O["Sắp xếp giảm dần theo z"]
+  O --> R([Trả danh sách cảnh báo])

@@ -1,0 +1,51 @@
+classDiagram
+  direction LR
+  class forecast {
+    <<module>>
+    +predict()
+    +evaluate()
+    +newsvendor()
+  }
+  class inventory {
+    <<module>>
+    +purchasing()
+    +variance()
+    +cusum()
+  }
+  class reviews {
+    <<module>>
+    +analyze_text()
+    +alerts()
+    +draft_replies()
+  }
+  class pricing {
+    <<module>>
+    +elasticities()
+    +promo_ideas()
+  }
+  class menu {
+    <<module>>
+    +matrix()
+    +combos()
+  }
+  class hours {
+    <<module>>
+    +analyze()
+  }
+  class data {
+    <<module>>
+    +demand_table()
+    +daily_sales()
+  }
+  class db {
+    <<module>>
+    +q()
+    +run()
+  }
+  inventory ..> forecast
+  pricing ..> forecast
+  forecast ..> data
+  hours ..> data
+  menu ..> data
+  reviews ..> data
+  data ..> db

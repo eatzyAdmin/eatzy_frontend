@@ -1,0 +1,22 @@
+%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant FE as Next.js<br/>inventory/page.tsx
+  participant GW as API<br/>Gateway
+  participant OC as OpsController
+  participant OS as OpsService
+  participant DB as MySQL<br/>restaurant_db
+  FE->>GW: POST .../restaurants/my/<br/>inventory/receipts
+  GW->>OC: chuyển tiếp
+  OC->>OC: setType(RECEIPT)
+  OC->>OS: record(rid từ token, giao dịch)
+  OS->>DB: tìm Ingredient theo id
+  alt không tồn tại hoặc quán khác
+    OS-->>FE: IdInvalidException
+  else hợp lệ
+    OS->>DB: insert stock_transactions<br/>(ts, đơn giá mặc định)
+    OS->>DB: ingredient_stock.on_hand<br/>= on_hand + qty
+    OS-->>FE: 200 StockTransaction
+    FE->>GW: GET .../inventory/stock
+    GW->>OC: chuyển tiếp
+    OC-->>FE: tồn kho mới
+  end

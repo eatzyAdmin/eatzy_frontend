@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"wrappingWidth": 700, "padding": 5}}}%%
+flowchart TD
+  S([Bắt đầu: tính hao hụt cho quán]) --> L["Đọc giao dịch kho, chia mỗi nguyên liệu thành các kỳ giữa hai lần kiểm kê<br/>tỷ lệ hao hụt kỳ = - (số đếm - tồn lý thuyết) / lượng tiêu hao"]
+  L --> W{"Có từ 6 kỳ?"}
+  W -- Không --> O
+  W -- Có --> Z["z = (tỷ lệ kỳ này - trung vị các kỳ trước) / (1,4826 x MAD), sàn 0,01<br/>cộng dồn một phía C = max(0, C + z - 0,5)"]
+  Z --> H{"C > 5 và vượt nền 3 điểm?"}
+  H -- Có --> A["Đánh dấu cảnh báo hao hụt"]
+  H -- Không --> O
+  A --> O["Sắp xếp theo tỷ lệ hao hụt hai kỳ gần nhất"]
+  O --> RES([Trả danh sách nguyên liệu kèm chuỗi kỳ])

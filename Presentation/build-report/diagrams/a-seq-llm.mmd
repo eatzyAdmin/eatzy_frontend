@@ -1,0 +1,38 @@
+%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant C as Client
+  participant R as routes_llm<br/>chat_llm
+  participant A as agents<br/>run_multi
+  participant G as GeminiClient
+  participant T as tools.TOOLS
+  participant CR as critic
+  C->>R: POST .../advisor/chat/llm<br/>{message, mode, critic}
+  R->>R: current_restaurant, tối đa 1000 ký tự<br/>Budget 24 lần gọi, 80.000 token
+  alt chưa có khóa API
+    R-->>C: 503
+  else có khóa
+    R->>A: run_multi(client, rid, message)
+    A->>G: điều phối (schema JSON)
+    G-->>A: tối đa 3 chuyên gia
+    loop mỗi chuyên gia
+      A->>G: chọn công cụ (schema JSON)
+      G-->>A: calls: tool, days, horizon
+      A->>T: run(rid, args)<br/>chỉ công cụ của chuyên gia
+      T-->>A: kết quả đã cắt gọn
+      A->>G: viết phát hiện
+    end
+    A->>G: người viết gộp,<br/>trích dẫn [tên_công_cụ]
+    G-->>A: bản nháp
+    A->>CR: verify(đáp án, kết quả công cụ)
+    loop tối đa 2 vòng nếu còn số sai
+      CR-->>A: số không có nguồn
+      A->>G: viết lại theo phản biện
+      A->>CR: verify lại
+    end
+    opt vẫn còn số sai
+      A->>CR: redact: lược bỏ số
+    end
+    A-->>R: answer, critic, tools, trace, usage
+    R-->>C: 200 JSON
+  end
+  Note over A,G: LLM lỗi giữa chừng: dùng chat.answer,<br/>trả fallback = true

@@ -1,0 +1,31 @@
+%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor CQ as Chủ quán
+  participant FE as Next.js<br/>advisor/page.tsx
+  participant GW as API<br/>Gateway
+  participant AI as eatzy-ai-<br/>service
+  participant AS as auth-<br/>service
+  participant DB as MySQL
+  CQ->>FE: Mở trang Cố vấn AI
+  FE->>GW: GET /api/v1/ai/advisor/<br/>briefing (Bearer JWT)
+  GW->>AI: Path=/api/v1/ai/**
+  AI->>AS: lấy JWKS (lần đầu)
+  AS-->>AI: khóa công khai
+  AI->>DB: restaurants where<br/>owner_id = user.id
+  alt không sở hữu quán
+    AI-->>FE: 403
+  else có quán
+    alt refresh hoặc chưa có<br/>_cache[(quán, ngày)]
+      AI->>DB: đọc đơn, đánh giá,<br/>kho, định mức
+      AI->>AI: briefing.build:<br/>ghép việc, sắp theo priority
+      opt có GOOGLE_API_KEY
+        AI->>AI: narrate: gọi Gemini
+      end
+      AI->>DB: insert advisor_report,<br/>upsert action_audit PROPOSED
+    end
+    AI-->>FE: 200 JSON bản tin
+    FE->>GW: GET .../advisor/actions<br/>?status=PROPOSED
+    GW->>AI: chuyển tiếp
+    AI-->>FE: việc chờ quyết định
+  end
+  FE-->>CQ: Bản tin, việc nên làm,<br/>chuẩn bị hôm nay

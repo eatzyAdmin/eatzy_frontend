@@ -1,0 +1,14 @@
+flowchart TB
+  A["order-service"] --> DB1[("eatzy_order_db<br/>orders, order_items")]
+  A -->|"Kafka: order_status_events_topic<br/>(trạng thái DELIVERED)"| R["restaurant-service<br/>trừ kho theo định mức"]
+  R --> DB2[("eatzy_restaurant_db<br/>stock_transactions,<br/>ingredient_stock")]
+  S["Bộ mô phỏng"] --> DB3[("eatzy_ai_db<br/>browse_hourly,<br/>dish_stock_snapshot")]
+  DB1 --> D
+  DB2 --> D
+  DB3 --> D
+  W["Open-Meteo"] --> D
+  D["eatzy-ai-service<br/>data.py dựng bảng nhu cầu<br/>và các mô hình phân tích"] --> B["briefing.py<br/>bản tin và hành động"]
+  B --> DB4[("eatzy_ai_db<br/>advisor_report, action_audit")]
+  B --> API["routes.py<br/>/api/v1/ai/advisor/*"]
+  D --> API
+  API --> UI["Giao diện chủ quán"]

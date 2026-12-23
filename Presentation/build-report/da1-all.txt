@@ -1,0 +1,3031 @@
+0 Default  ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH
+1 Default  TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
+2 Default [IMG] KHOA CÔNG NGHỆ PHẦN MỀM
+3 Default [IMG] 
+4 Default  BÁO CÁO ĐỒ ÁN 1
+5 Default  ĐỀ TÀI: PHÁT TRIỂN NỀN TẢNG GIAO ĐỒ ĂN TRỰC TUYẾN SỬ DỤNG KIẾN TRÚC MICROSERVICES
+[TABLE]
+6 Default  GVHD:
+7 Default  ThS. Đặng Việt Dũng
+8 Default  Sinh viên thực hiện
+[TABLE]
+9 Default  STT
+10 Default  Họ và tên
+11 Default  MSSV
+12 Default  1
+13 Default  Nguyễn Hoàng Hiến 
+14 Default  23520461
+15 Default  2
+16 Default  Dương Đình Hiếu 
+17 Default  23520474
+18 rtejustify   Tp. Hồ Chí Minh, 06/2026 
+19 TOCHeading  MỤC LỤC
+20 TOC1  Chương 1:TỔNG QUAN ĐỀ TÀI14
+21 TOC2  1.1Bối cảnh và động lực nghiên cứu14
+22 TOC2  1.2Thách thức hiện tại15
+23 TOC2  1.3Mục tiêu đề tài18
+24 TOC3  1.3.1Các vấn đề cốt lõi cần giải quyết18
+25 TOC3  1.3.2Lợi ích thực tiễn mang lại cho các bên liên quan18
+26 TOC2  1.4Đối tượng và phạm vi đề tài19
+27 TOC3  1.4.1Đối tượng sử dụng hệ thống19
+28 TOC3  1.4.2Phạm vi chức năng của hệ thống20
+29 TOC3  1.4.3Giới hạn đề tài (Không thực hiện)20
+30 TOC2  1.5Tổng quan công nghệ sử dụng21
+31 TOC3  1.5.1Công nghệ Frontend: Monorepo với Turborepo &amp; pnpm22
+32 TOC3  1.5.2Công nghệ Backend: Microservices với Spring Boot &amp; Spring Cloud22
+33 TOC3  1.5.3Công nghệ AI &amp; RAG: Python FastAPI &amp; Google Gemini SDK22
+34 TOC3  1.5.4Cơ sở dữ liệu và Message Broker23
+35 TOC2  1.6Đóng góp của đề tài (Contributions)23
+36 TOC3  1.6.1Xây dựng bộ đặc tả yêu cầu phần mềm (SRS) chuẩn hóa cho hệ sinh thái đa bên23
+37 TOC3  1.6.2Thiết kế kiến trúc vi dịch vụ hướng sự kiện (Event-driven Microservices) tối ưu24
+38 TOC3  1.6.3Phát triển bộ thuật toán định giá động và xếp hạng đề xuất thông minh25
+39 TOC3  1.6.4Xây dựng cơ chế ký quỹ tài chính kiểm soát rủi ro giao dịch tiền mặt (COD)28
+40 TOC3  1.6.5Hiện thực hóa hệ thống cố vấn tri thức tạo sinh (RAG) hỗ trợ ra quyết định đa phương diện28
+41 TOC2  1.7Cấu trúc báo cáo nghiên cứu29
+42 TOC1  Chương 2:PHÂN TÍCH HỆ THỐNG (OBJECT-ORIENTED ANALYSIS - OOA)31
+43 TOC2  2.1Yêu cầu chức năng (Functional Requirements)31
+44 TOC3  2.1.1Yêu cầu chức năng của Khách hàng (Customer Web App)31
+45 TOC3  2.1.2Yêu cầu chức năng của Đối tác Tài xế (Driver Web App)32
+46 TOC3  2.1.3Yêu cầu chức năng của Đối tác Nhà hàng (Restaurant Portal)34
+47 TOC3  2.1.4Yêu cầu chức năng của Quản trị viên (Super-Admin Dashboard)35
+48 TOC2  2.2Yêu cầu phi chức năng (Non-functional Requirements)36
+49 TOC3  2.2.1An toàn và Bảo mật (Security &amp; Access Control)36
+50 TOC3  2.2.2Hiệu năng và Khả năng chịu tải (Performance &amp; Scalability)37
+51 TOC3  2.2.3Độ sẵn sàng và Khả năng chịu lỗi (Availability &amp; Fault Tolerance)37
+52 TOC3  2.2.4Giao diện và Khả năng tương thích (Usability &amp; Compatibility)37
+53 TOC2  2.3Biểu đồ Use Case (Use Case Diagram)38
+54 TOC3  2.3.1Sơ đồ Use Case dành cho Customer (Khách hàng đặt món ăn)38
+55 TOC3  2.3.2Sơ đồ Use Case dàn cho Driver (Đối tác Tài xế)39
+56 TOC3  2.3.3Sơ đồ Use Case dành cho Restaurant Owner (Đối tác Cửa hàng)41
+57 TOC3  2.3.4Sơ đồ Use Case dành cho Admin (Quản trị Hệ thống)43
+58 TOC3  2.3.5Sơ đồ Use Case dành cho System Actor (Các tác nhân hệ thống)45
+59 TOC2  2.4Một số Use Case tiêu biểu của hệ thống:46
+60 TOC3  2.4.1Đặt hàng và Thanh toán (Place Order / Checkout)46
+61 TOC3  2.4.2Track Order Status (Theo dõi trạng thái đơn hàng)52
+62 TOC3  2.4.3Adjust Menu Use Case (Điều chỉnh Menu)58
+63 TOC3  2.4.4Manage Availability for Restaurant Owner Use Case (Quản lý trạng thái sẵn sàng cho Đối tác Cửa hàng)64
+64 TOC3  2.4.5Recommended Items Use Case (Gợi ý món ăn/nhà hàng phù hợp)69
+65 TOC3  2.4.6Generate Driver Performance Report Use Case (Tạo báo cáo Hiệu suất dành cho Đối tác Tài xế)71
+66 TOC3  2.4.7RAG Generate Query Use Case (Hỏi đáp trợ lý AI)77
+67 TOC1  Chương 3:THIẾT KẾ HỆ THỐNG80
+68 TOC2  3.1Thiết kế kiến trúc tổng thể và cơ chế giao tiếp liên dịch vụ80
+69 TOC3  3.1.1API Gateway và mô hình quản trị bảo mật tập trung80
+70 TOC3  3.1.2Cơ chế giao tiếp lai (Hybrid Communication Pattern)81
+71 TOC2  3.2Thiết kế cấu trúc tĩnh hệ thống theo Thiết kế hướng miền (DDD)81
+72 TOC3  3.2.1Phân tích thiết kế tĩnh các miền cốt lõi82
+73 TOC2  3.3Mô hình hóa hành vi động của hệ thống (Dynamic Behavioral Modeling)84
+74 TOC3  3.3.1Luồng xử lý Giao dịch ký quỹ COD bất đồng bộ (Saga Choreography)84
+75 TOC3  3.3.2Luồng xử lý Trợ lý ảo AI &amp; RAG Engine truy vấn tri thức85
+76 TOC2  3.4Áp dụng các Mẫu thiết kế hướng đối tượng (GoF Design Patterns)86
+77 TOC3  3.4.1Mẫu thiết kế Trạng thái (State Pattern) - Quản lý Vòng đời Đơn hàng86
+78 TOC3  3.4.2Mẫu thiết kế Chiến lược (Strategy Pattern) - Định giá động và Thanh toán đa kênh87
+79 TOC3  3.4.3Mẫu thiết kế Mặt tiền (Facade Pattern) - Điều phối tạo đơn hàng liên dịch vụ88
+80 TOC1  Chương 4:THIẾT KẾ CƠ SỞ DỮ LIỆU89
+81 TOC2  4.1Tổng quan kiến trúc cơ sơ dữ liệu89
+82 TOC2  4.2Chi tiết các cơ sở dữ liệu thành phần90
+83 TOC3  4.2.1Cơ sở dữ liệu: eatzy_auth_db (Auth &amp; User Service)90
+84 TOC3  4.2.2Cơ sở dữ liệu: eatzy_restaurant_db (Restaurant Service)98
+85 TOC3  4.2.3Cơ sở dữ liệu: eatzy_order_db (Order Service)105
+86 TOC3  4.2.4Cơ sở dữ liệu: eatzy_cart_db (Cart Service)112
+87 TOC3  4.2.5Cơ sở dữ liệu: eatzy_payment_db (Payment Service)114
+88 TOC3  4.2.6Cơ sở dữ liệu: eatzy_interaction_db (Interaction &amp; Analytics Service)119
+89 TOC3  4.2.7Cơ sở dữ liệu: eatzy_communication_db (Communication &amp; Notification Service)122
+90 TOC3  4.2.8Cơ sở dữ liệu: eatzy_system_config_db (System Config Service)123
+91 TOC2  4.3Mối quan hệ dữ liệu liên dịch vụ (Cross-Domain Relationships)124
+92 TOC2  4.4Cơ chế đồng bộ dữ liệu &amp; nhất quán cuối (Event Driven Sync via Kafka)125
+93 TOC2  4.5Tối ưu hệ thống với Redis127
+94 TOC3  4.5.1Phân phối và Tìm kiếm tài xế theo tọa độ (Driver Geo-Location)127
+95 TOC3  4.5.2Caching dữ liệu tĩnh và Quản lý phiên thanh toán127
+96 TOC1  Chương 5:THIẾT KẾ GIAO DIỆN128
+97 TOC2  5.1Tổng quan kiến trúc Frontend &amp; Hệ thống thiết kế128
+98 TOC2  5.2Hệ thống thiết kế đồng bộ (Design System)129
+99 TOC3  5.2.1Bảng màu hệ thống (Color Palette)129
+100 TOC3  5.2.2Kiểu chữ (Typography)129
+101 TOC2  5.3Chi tiết các giao diện ứng dụng129
+102 TOC3  5.3.1Ứng dụng khách hàng (Customer app)129
+103 TOC3  5.3.2Ứng dụng Tài xế (Driver App)147
+104 TOC3  5.3.3Kênh Quản lý của Đối tác Nhà hàng (Restaurant App)153
+105 TOC3  5.3.4Giao diện Quản trị viên (Admin App)165
+106 TOC2  5.4Cơ chế kết nối Real-time cho Giao diện171
+107 TOC2  5.5Trải nghiệm người dùng và tối ưu hóa hiệu năng172
+108 TOC1  Chương 6:CÀI ĐẶT VÀ KIỂM THỬ HỆ THỐNG173
+109 TOC2  6.1Cài đặt môi trường và khởi chạy hệ thống173
+110 TOC3  6.1.1Yêu cầu môi trường hệ thống173
+111 TOC3  6.1.2Quy trình cài đặt và khởi chạy các dịch vụ  trung gian173
+112 TOC3  6.1.3Khởi chạy các Microservices Backend (Spring Boot)174
+113 TOC3  6.1.4Khởi chạy AI Service (FastAPI)175
+114 TOC3  6.1.5Khởi chạy các ứng dụng Frontend (Next.js Monorepo)176
+115 TOC2  6.2Kịch bản kiểm thử hệ thống (System E2E Testing)176
+116 TOC3  6.2.1Kịch bản 1: Đăng ký, tải hồ sơ pháp lý tài xế và phê duyệt tài xế176
+117 TOC3  6.2.2Kịch bản 2: Luồng đặt đồ ăn - Tìm kiếm tài xế qua vị trí GPS - Giao hàng &amp; Hạch toán dòng tiền177
+118 TOC3  6.2.3Kịch bản 3: Phân tích nhận xét khách hàng bằng trí tuệ nhân tạo (AI Insights)179
+119 TOC2  6.3Đánh giá chung kết quả kiểm thử180
+120 TOC2  6.4Kiểm thử phi chức năng và Đánh giá hiệu năng chịu tải181
+121 TOC2  Để chứng minh kiến trúc Microservices hướng sự kiện kết hợp mô hình lưu trữ phân tán thực sự giải quyết được b
+122 TOC3  6.4.1Kịch bản giả lập tải cao (Load Testing Configuration)181
+123 TOC3  6.4.2Kết quả đo lường thực nghiệm hiệu năng hệ thống181
+124 TOC3  6.4.3Đánh giá cơ chế tự phục hồi lỗi (Circuit Breaker Resilience)182
+125 TOC1  Chương 7:KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN184
+126 TOC2  7.1Kết luận184
+127 TOC3  7.1.1Những kết quả đạt được184
+128 TOC3  7.1.2Những mặt hạn chế còn tồn tại186
+129 TOC2  7.2Hướng phát triển trong tương lai187
+130 TOC3  7.2.1Nâng cấp Hạ tầng kỹ thuật, Bảo mật và Vận hành (DevOps &amp; Security)187
+131 TOC3  7.2.2Tối ưu hóa Thuật toán và Nghiệp vụ nâng cao189
+132 TOC3  7.2.3Mở rộng ứng dụng Trí tuệ nhân tạo (AI &amp; Machine Learning)189
+133 - [PB] 
+134 -  TÓM TẮT
+135 -  Trong kỷ nguyên số hóa và sự bùng nổ của mô hình dịch vụ theo yêu cầu (On-demand Delivery), nhu cầu về một nền
+136 -  Hệ thống được phát triển dựa trên kiến trúc phân tán hiện đại, tách biệt hoàn toàn giữa hai lớp Front-end và B
+137 -[N]  Hệ thống Front-end: Sử dụng kiến trúc Monorepo quản lý bởi Turborepo và công cụ pnpm workspace, phát triển trê
+138 -[N]  Hệ thống Back-end: Được xây dựng theo mô hình Microservices phân tán sử dụng Java Spring Boot 3.x kết hợp với 
+139 -  Để giải quyết bài toán vận hành phức tạp trong thực tế, hệ thống tích hợp các giải pháp hạ tầng tiên tiến: 
+140 -[N]  Xử lý Geospatial Engine: Sử dụng Redis Geospatial Index để quản lý và cập nhật liên tục tọa độ GPS của tài xế 
+141 -[N]  Truyền tin thời gian thực (Real-time Messaging): Kết hợp WebSockets và Apache Kafka làm Event Broker phân tán,
+142 -[N]  Hạch toán tài chính: Tích hợp cổng thanh toán VNPay và hệ thống Ví điện tử nội bộ (Eatzy Wallet), tự động tính
+143 -[N]  Tích hợp Trí tuệ nhân tạo (GenAI): Xây dựng dịch vụ eatzy-ai-service bằng Python FastAPI kết hợp mô hình ngôn 
+144 -  Kết quả thực nghiệm cho thấy hệ thống vận hành ổn định, cấu trúc module rõ ràng, giao diện trực quan, đáp ứng 
+145 - [PB] 
+146 -  DANH MỤC BẢNG
+147 TableofFigures  Bảng 1: Thống kê tiềm năng thị trường qua các giai đoạn phát triển14
+148 TableofFigures  Bảng 2: Các thuộc tính cần thiết của hệ thống17
+149 TableofFigures  Bảng 3: Các yêu cầu chức năng tương ứng với từng tác nhân hệ thống23
+150 TableofFigures  Bảng 4: Các hệ số thành phần và biên trị số25
+151 TableofFigures  Bảng 5: Yêu cầu chức năng của Khách hàng31
+152 TableofFigures  Bảng 6: Yêu cầu chức năng của Đối tác Tài xế32
+153 TableofFigures  Bảng 7: Yêu cầu chức năng của Đối tác Nhà hàng34
+154 TableofFigures  Bảng 8: Yêu cầu chức năng của Quản trị viên35
+155 TableofFigures  Bảng 9: Luồng xử lý chính của Use Case Place Order50
+156 TableofFigures  Bảng 10: Use Case Description cho Track Order Status51
+157 TableofFigures  Bảng 11: Mô tả luồng hoạt động của Use Case Track Order Status57
+158 TableofFigures  Bảng 12: Use Case Description của Adjust Menu Use Case58
+159 TableofFigures  Bảng 13: Luồng hoạt động của Adjust Menu Use Case63
+160 TableofFigures  Bảng 14: Use Case Description cho Manage Availability for Restaurant Owner Use Case64
+161 TableofFigures  Bảng 15: Mô tả luồng hoạt động của Manage Availability for Restaurant Owner Use Case68
+162 TableofFigures  Bảng 16: Use Case Description cho Recommended Items Use Case68
+163 TableofFigures  Bảng 17: Use Case Description cho Generate Driver Performance Report71
+164 TableofFigures  Bảng 18:Chi tiết Luồng hoạt động của Generate Driver Performance Report Use Case76
+165 TableofFigures  Bảng 19: Use Case Description cho RAG Generate Query77
+166 TableofFigures  Bảng 20: Bảng Users90
+167 TableofFigures  Bảng 21: Bảng Roles90
+168 TableofFigures  Bảng 22: Bảng permissions91
+169 TableofFigures  Bảng 23: Bảng trung gian permission_role91
+170 TableofFigures  Bảng 24: Bảng customer_profiles92
+171 TableofFigures  Bảng 25: Bảng driver_profiles95
+172 TableofFigures  Bảng 26: Bảng addresses96
+173 TableofFigures  Bảng 27: Bảng email_verification96
+174 TableofFigures  Bảng 28: Sơ đồ dữ liệu Restaurant98
+175 TableofFigures  Bảng 29: Bảng restaurants100
+176 TableofFigures  Bảng 30: Bảng restaurant_types101
+177 TableofFigures  Bảng 31: Bảng trung gian restaurant_restaurant_type101
+178 TableofFigures  Bảng 32: Bảng dish_categories102
+179 TableofFigures  Bảng 33: Bảng dishes103
+180 TableofFigures  Bảng 34: Bảng menu_option_groups103
+181 TableofFigures  Bảng 35: Bảng menu_options104
+182 TableofFigures  Bảng 36: Tổng quan kiến trúc cơ sở dữ liệu Order Service105
+183 TableofFigures  Bảng 37: Bảng orders108
+184 TableofFigures  Bảng 38: Bảng order_items108
+185 TableofFigures  Bảng 39: Bảng order_item_options109
+186 TableofFigures  Bảng 40: Bảng voucher_order109
+187 TableofFigures  Bảng 41: Bảng order_earnings_summary111
+188 TableofFigures  Bảng 42: Bảng carts112
+189 TableofFigures  Bảng 43: Bảng cart_items112
+190 TableofFigures  Bảng 44: Bảng cart_items_options113
+191 TableofFigures  Bảng 45: Tổng quan cơ sở dữ liệu Payment Service114
+192 TableofFigures  Bảng 46: Bảng wallets115
+193 TableofFigures  Bảng 47: wallet_transactions116
+194 TableofFigures  Bảng 48: Bảng vouchers118
+195 TableofFigures  Bảng 49: Bảng voucher_restaurant118
+196 TableofFigures  Bảng 50: Bảng reviews119
+197 TableofFigures  Bảng 51: Bảng favorites119
+198 TableofFigures  Bảng 52: Bảng user_type_scores120
+199 TableofFigures  Bảng 53: Bảng user_restaurant_scores121
+200 TableofFigures  Bảng 54: Bảng chat_messages122
+201 TableofFigures  Bảng 55: Bảng system_configuration123
+202 TableofFigures  Bảng 56: Data Coupling Map124
+203 TableofFigures  Bảng 57: Luồng nghiệp vụ chính tương tác giữa các CSDL125
+204 TableofFigures  Bảng 58: Kết quả đánh giá chung kiểm thử179
+205 TableofFigures  Bảng 59: Kết quả đo lương thực nghiệm hiệu năng hệ thống181
+206 - [PB] 
+207 -  DANH MỤC HÌNH ẢNH
+208 TableofFigures  Hình 1: Tổng quan công nghệ sử dụng hệ thống21
+209 TableofFigures  Hình 2: Sơ đồ Use Case cho Customer39
+210 TableofFigures  Hình 3: Sơ đồ Use Case cho Driver41
+211 TableofFigures  Hình 4: Sơ đồ Use Case cho Restaurant Owner43
+212 TableofFigures  Hình 5: Sơ đồ Use Case cho Admin45
+213 TableofFigures  Hình 6: Sơ đồ Use Case cho System Actor46
+214 TableofFigures  Hình 7: Use Case Description cho Place Order Use Case47
+215 TableofFigures  Hình 8: Activity Diagram của Place Order Use Case48
+216 TableofFigures  Hình 9: Sequence Diagram cho Use Case Place Order49
+217 TableofFigures  Hình 10: Activity Diagram của Use Case Track Order Status53
+218 TableofFigures  Hình 11: Sequence Diagram cho Use Track Order Status54
+219 TableofFigures  Hình 12: Activity Diagram của Adjust Menu Use Case59
+220 TableofFigures  Hình 13: Sequence Diagram của Adjust Menu Use Case60
+221 TableofFigures  Hình 14: Activity Diagram cho Manage Availability for Restaurant Owner Use Case65
+222 TableofFigures  Hình 15: Sequence Diagram cho Manage Availability for Restaurant Owner Use Case66
+223 TableofFigures  Hình 16: Activity Diagram cho Recommended Items Use Case70
+224 TableofFigures  Hình 17: Sequence Diagram cho Recommended Items Use Case71
+225 TableofFigures  Hình 18: Activity Diagram cho Generate Driver Performance Report73
+226 TableofFigures  Hình 19: Sequence Diagram cho Generate Driver Performance Report Use Case74
+227 TableofFigures  Hình 20: Activity Diagram cho RAG Generate Query78
+228 TableofFigures  Hình 21: Sequence Diagram cho RAG Generate Query Use Case79
+229 TableofFigures  Hình 22: Sơ đồ kiến trúc tổng thể hệ thống80
+230 TableofFigures  Hình 23: Một số Miền nghiệp vụ chính và Quan hệ giữa chúng82
+231 TableofFigures  Hình 24: Luồng xử lý giao dịch COD ký quỹ Bất đồng bộ85
+232 TableofFigures  Hình 25: Luồng xử lý Trợ lý ảo AI &amp; RAG Engine truy vấn tri thức86
+233 TableofFigures  Hình 26: Class Diagram cho Quản lý Trạng thái Đơn hàng87
+234 TableofFigures  Hình 27: Tổng quan kiến trúc cơ sở dữ liệu89
+235 TableofFigures  Hình 28: Tổng quan kiến trúc Frontend128
+236 TableofFigures  Hình 29: Màn hình Đăng nhập130
+237 TableofFigures  Hình 30: Màn hình Đăng nhập (Mobile)131
+238 TableofFigures  Hình 31: Màn hình trang Home app Customer132
+239 TableofFigures  Hình 32: Màn hình Trang Home app Customer (Mobile)133
+240 TableofFigures  Hình 33: Màn hình chi tiết cửa hàng134
+241 TableofFigures  Hình 34: Giao diện các thẻ món ăn134
+242 TableofFigures  Hình 35: Màn hình tùy chỉnh món ăn135
+243 TableofFigures  Hình 36: Màn hình chi tiết của hàng (mobile)136
+244 TableofFigures  Hình 37: Màn hình Checkout137
+245 TableofFigures  Hình 38: Màn hình áp dụng Voucher137
+246 TableofFigures  Hình 39: Màn hình Checkout (mobile)138
+247 TableofFigures  Hình 40: Màn hình áp dụng Voucher và chọn phương thức thanh toán (mobile)139
+248 TableofFigures  Hình 41: Bảng đồ theo dõi thời gian thực140
+249 TableofFigures  Hình 42: Theo dõi trạng thái real-time (mobile)141
+250 TableofFigures  Hình 43: Màn hình Yêu thích142
+251 TableofFigures  Hình 44: Màn hình Yêu thích (mobile)143
+252 TableofFigures  Hình 45: Màn hình lịch sử đơn hàng144
+253 TableofFigures  Hình 46: Chi tiết thẻ Lịch sử đơn hàng144
+254 TableofFigures  Hình 47: Màn hình chi tiết đơn hàng (mobile)145
+255 TableofFigures  Hình 48: Màn hình nhắn tin146
+256 TableofFigures  Hình 49: Màn hình tin nhắn (mobile)147
+257 TableofFigures  Hình 50: Màn hình trực tuyến và nhận đơn149
+258 TableofFigures  Hình 51: Màn hình ví Tài xế150
+259 TableofFigures  Hình 52: Màn hình lịch sử đơn hàng của Tài xế151
+260 TableofFigures  Hình 53: Màn hình Profile &amp; Thông tin cá nhân152
+261 TableofFigures  Hình 54: Màn hình thông tin phương tiện &amp; Tài khoảng ngân hàng153
+262 TableofFigures  Hình 55: Màn hình Đơn hàng154
+263 TableofFigures  Hình 56: Màn hình chi tiết đơn hàng154
+264 TableofFigures  Hình 57: Màn hình đơn hàng và chi tiết đơn hàng (mobile)155
+265 TableofFigures  Hình 58: Màn hình Quản lý thực đơn156
+266 TableofFigures  Hình 59: Màn hình tạo nhóm món ăn156
+267 TableofFigures  Hình 60: Màn hình thêm món157
+268 TableofFigures  Hình 61: Màn hình sửa món ăn157
+269 TableofFigures  Hình 62: Màn hình Quản lý Thực đơn (mobile)158
+270 TableofFigures  Hình 63: Màn hình Quản lý đánh giá khách hàng159
+271 TableofFigures  Hình 64: Màn hình Quản lý đánh giá (mobile)160
+272 TableofFigures  Hình 65: Màn hình Doanh thu Overview161
+273 TableofFigures  Hình 66: Màn hình Revenue Reports162
+274 TableofFigures  Hình 67: Màn hình Menu Report162
+275 TableofFigures  Hình 68: Màn hình Review Report163
+276 TableofFigures  Hình 69: Màn hình Overview &amp; Revenue Report (mobile)164
+277 TableofFigures  Hình 70: Màn hình Menu &amp; Review Report165
+278 TableofFigures  Hình 71: Màn hình Dashboard Tổng quan166
+279 TableofFigures  Hình 72: Màn hình Quản lý Cửa hàng166
+280 TableofFigures  Hình 73: Màn hình Quản lý Tài xế167
+281 TableofFigures  Hình 74: Màn hình Quản lý Khách hàng168
+282 TableofFigures  Hình 75: Màn hình Quản lý khuyến mãi169
+283 TableofFigures  Hình 76: Màn hình tạo Voucher169
+284 TableofFigures  Hình 77: Màn hình phân bổ nhà hàng được áp dụng voucher170
+285 TableofFigures  Hình 78: Màn hình Danh sách cấu hình hệ thống171
+286 TableofFigures  Hình 79: Màn hình chỉnh sửa Cấu hình hệ thống171
+287 TableofFigures  Hình 80: Sơ đồ cơ chế kết nối Real-time cho giao diện172
+288 TableofFigures  Hình 81: Kịch bản Kiểm thử Luồng đặt đồ ăn - Tìm kiếm vị trí tài xế - Giao hàng178
+289 Heading1 [PB] TỔNG QUAN ĐỀ TÀI
+290 Heading2  Bối cảnh và động lực nghiên cứu
+291 -  Sự bùng nổ của nền kinh tế số kết hợp với tiến trình đô thị hóa diễn ra mạnh mẽ tại Việt Nam đã thiết lập một 
+292 -  Sự phát triển mạnh mẽ của thị trường giao nhận thức ăn trực tuyến tại Việt Nam không diễn ra ngẫu nhiên mà là 
+[TABLE]
+293 -  Chỉ số thị trường
+294 -  Giá trị thống kê
+295 -  Nguồn dữ liệu và ý nghĩa thực tiễn
+296 -  Quy mô thị trường năm 2020
+297 -  38 triệu USD
+298 -  Báo cáo từ Euromonitor International, đánh dấu giai đoạn tăng trưởng ban đầu.1
+299 -  Quy mô thị trường năm 2023
+300 -  449 triệu USD
+301 -  Nghiên cứu từ Kantar TNS, minh chứng cho sự bùng nổ vượt bậc của thị trường.1
+302 -  Tốc độ tăng trưởng bình quân
+303 -  28,5% / năm
+304 -  Động lực phát triển then chốt nằm ở khu vực Đông Nam Á, trong đó Việt Nam là thị trường trọng điểm.1
+305 -  Tỷ lệ phổ cập Internet
+306 -  79,1% dân số
+307 -  Cơ sở dữ liệu người dùng khổng lồ sẵn sàng tiếp cận các dịch vụ trên nền tảng số.2
+308 Caption  Bảng 1: Thống kê tiềm năng thị trường qua các giai đoạn phát triển
+309 -  Sự thay đổi sâu sắc trong hành vi tiêu dùng buộc các đơn vị kinh doanh truyền thống phải nhanh chóng chuyển đổ
+310 -  Trong bối cảnh đó, việc thiết lập một hệ thống công nghệ có khả năng kết nối và điều phối đồng bộ bốn thực thể
+311 Heading2  Thách thức hiện tại
+312 -  Một hệ thống giao nhận thức ăn trực tuyến vận hành trong môi trường thực tế phải đối mặt với những ràng buộc k
+313 -[N]  Tính đồng thời cực hạn và sự biến động lưu lượng theo chu kỳ: Hệ thống thường xuyên đối mặt với các đỉnh tải (
+314 -[N]  Ràng buộc thời gian thực và điều phối logistics đa bên: Quy trình từ khi khách hàng nhấn nút thanh toán cho đế
+315 -[N]  Duy trì tính nhất quán dữ liệu phân tán (Distributed Data Consistency): Khi chuyển dịch từ kiến trúc nguyên kh
+316 -  Thuộc tính hệ thống
+317 -  Kiến trúc nguyên khối truyền thống (Monolith)
+318 -  Kiến trúc vi dịch vụ hướng sự kiện đề xuất
+319 -  Tác động cụ thể đến hệ thống giao đồ ăn
+320 -  Quản trị dữ liệu
+321 -  Cơ sở dữ liệu tập trung duy nhất, dễ xảy ra tranh chấp khóa (lock) dữ liệu khi có hàng nghìn giao dịch đồng th
+322 -  Cơ sở dữ liệu riêng biệt cho từng dịch vụ (Database-per-Microservice).7
+323 -  Cô lập hoàn toàn dữ liệu khách hàng, thực đơn, và thanh toán; tránh lỗi dây chuyền.8
+324 -  Giao tiếp giữa các thành phần
+325 -  Gọi hàm nội bộ trực tiếp trong bộ nhớ, liên kết chặt chẽ (tight coupling) giữa các thành phần.8
+326 -  Giao tiếp bất đồng bộ qua Message Broker (Kafka/RabbitMQ) kết hợp REST/gRPC.10
+327 -  Đơn hàng được tiếp nhận tức thời; các dịch vụ xử lý hóa đơn, thống kê chạy ngầm mà không chặn luồng đặt hàng.8
+328 -  Khả năng phục hồi lỗi (Resilience)
+329 -  Một lỗi nhỏ ở module thống kê hoặc báo cáo có thể làm sập toàn bộ ứng dụng lớn.
+330 -  Khả năng tự phục hồi nhờ các dịch vụ độc lập, hỗ trợ cơ chế ngắt mạch (Circuit Breaker).4
+331 -  Khi dịch vụ đề xuất món ăn gặp sự cố, khách hàng vẫn có thể tìm kiếm, đặt món và thanh toán bình thường.3
+332 -  Khả năng mở rộng hệ thống
+333 -  Phải nâng cấp phần cứng (Scale-up) cho toàn bộ khối ứng dụng lớn, chi phí cao và hiệu suất thấp.
+334 -  Mở rộng độc lập theo chiều ngang (Scale-out) từng dịch vụ cụ thể thông qua Docker/Kubernetes.7
+335 -  Cho phép tăng gấp 10 lần tài nguyên cho dịch vụ định vị tài xế vào giờ cao điểm mà không cần scale các dịch vụ
+336 Caption  Bảng 2: Các thuộc tính cần thiết của hệ thống
+337 Heading2  Mục tiêu đề tài 
+338 -  Để giải quyết triệt để các thách thức kỹ thuật và thực tiễn nêu trên, Web App Eatzy ra đời hướng tới các mục t
+339 Heading3  Các vấn đề cốt lõi cần giải quyết
+340 ListParagraph[N]  Xóa bỏ rào cản thông tin giữa khách hàng và nhà hàng: Khắc phục tình trạng khách hàng phải đọc hàng trăm bình 
+341 ListParagraph[N]  Giải phóng chủ cửa hàng khỏi các phân tích dữ liệu thủ công phức tạp: Thay thế việc chủ quán phải tự thống kê 
+342 ListParagraph[N]  Tối ưu hóa khả năng chịu tải và tính sẵn sàng của hệ thống: Loại bỏ các lỗi nghẽn hệ thống thường gặp ở kiến t
+343 ListParagraph[N]  Đảm bảo an toàn tài chính cho mô hình thu hộ (COD): Ngăn chặn rủi ro tài xế bùng tiền thu hộ hoặc nhà hàng bị 
+344 Heading3  Lợi ích thực tiễn mang lại cho các bên liên quan
+345 -  Đối với Khách hàng (Customers):
+346 -[N]  Tiết kiệm thời gian chọn món thông qua trợ lý ảo hỗ trợ truy vấn thông tin ẩm thực và tóm tắt đánh giá tự động
+347 -[N]  Yên tâm về mặt tài chính và minh bạch về mặt thông tin nhờ khả năng theo dõi vị trí tài xế trực quan thời gian
+348 -  Đối với Đối tác Nhà hàng (Restaurant Partners):
+349 -[N]  Sở hữu một "Cố vấn kinh doanh AI" (AI Business Analyst) hỗ trợ phân tích hiệu quả thực đơn (Menu Engineering),
+350 -[N]  Dự báo chính xác lượng đơn hàng theo thời tiết, sự kiện để chủ động chuẩn bị nguyên liệu, giảm thiểu hư hỏng v
+351 -[N]  Tự động hóa chăm sóc khách hàng bằng cách gợi ý soạn thảo phản hồi feedback thông minh.1
+352 -  Đối với Đối tác Tài xế (Drivers):
+353 -[N]  Tối ưu hóa hành trình di chuyển nhờ thuật toán tìm đường thông minh từ Mapbox, tăng hiệu suất giao hàng và thu
+354 -[N]  Rút tiền nhanh chóng và quản lý tài chính an toàn qua ví điện tử nội bộ EATZYPAY.1
+355 -  Đối với Quản trị viên (Super Administrators):
+356 -[N]  Có công cụ điều phối dòng tiền, phê duyệt đối tác, cấu hình động các tham số hệ thống toàn sàn (phí ship, comm
+357 Heading2  Đối tượng và phạm vi đề tài
+358 Heading3   Đối tượng sử dụng hệ thống
+359 -  Hệ thống được thiết kế dưới dạng một nền tảng đa bên (Multi-tenant Platform) phục vụ đồng thời bốn nhóm tác nh
+360 -[N]  Khách hàng (Customers): Người dùng cuối có nhu cầu tìm kiếm, đặt món ăn, thanh toán, trò chuyện và tương tác v
+361 -[N]  Đối tác Tài xế (Drivers): Lực lượng trực tiếp nhận đơn, thực hiện giao nhận hàng, định vị dẫn đường và quản lý
+362 -[N]  Đối tác Nhà hàng (Restaurant Owners): Các đơn vị cung cấp dịch vụ ẩm thực, quản lý thực đơn, xử lý quy trình c
+363 -[N]  Quản trị viên hệ thống (Super Administrators): Ban điều hành có quyền lực cao nhất, quản lý tài khoản đối tác,
+364 Heading3  Phạm vi chức năng của hệ thống
+365 -  Hệ thống giới hạn và tập trung nghiên cứu, hiện thực hóa các phân hệ chức năng sau :
+366 -[N]  Hệ thống giao nhận cốt lõi: Quản lý tài khoản, tích hợp bảo mật mã hóa JWT; quy trình đặt món, thanh toán đa k
+367 -[N]  Hệ thống RAG hỗ trợ ra quyết định: Xây dựng Pipeline RAG kết nối kho dữ liệu thực đơn và đánh giá khách hàng đ
+368 -[N]  Cơ chế quản trị tài chính: Thiết lập luồng ký quỹ tự động từ ví tài xế khi nhận đơn COD để bảo đảm an toàn tài
+369 Heading3  Giới hạn đề tài (Không thực hiện)
+370 -  Trong khuôn khổ đề tài, hệ thống sẽ loại trừ các nội dung sau:
+371 -[N]  Không phát triển ứng dụng di động Native (Android/iOS): Toàn bộ 4 ứng dụng dành cho 4 tác nhân được triển khai
+372 -[N]  Giới hạn phạm vi tri thức của mô hình RAG: Trợ lý ảo AI chỉ trả lời các câu hỏi dựa trên kho tri thức nội bộ đ
+373 -[N]  Không tích hợp phần cứng tại cửa hàng: Hệ thống không kết nối trực tiếp với các thiết bị IoT hoặc máy in hóa đ
+374 -[N]  Chưa tối ưu hóa phân tuyến gom đơn nâng cao (Batching): Đề tài chỉ xử lý ghép đôi đơn hàng 1-1 giữa khách hàng
+375 Heading2  Tổng quan công nghệ sử dụng
+376 -  Hệ thống Eatzy được thiết kế dựa trên các công nghệ phần mềm hiện đại, tuân thủ mô hình tách biệt cao (decoupl
+377 - [IMG] 
+378 Caption  Hình 1: Tổng quan công nghệ sử dụng hệ thống
+379 Heading3  Công nghệ Frontend: Monorepo với Turborepo &amp; pnpm
+380 ListParagraph[N]  Công nghệ lựa chọn: Next.js, React, TypeScript, TailwindCSS.1
+381 ListParagraph[N]  Lý do lựa chọn: Turborepo kết hợp pnpm workspaces giúp quản lý mã nguồn tập trung (Monorepo), tối ưu hóa thời 
+382 Heading3  Công nghệ Backend: Microservices với Spring Boot &amp; Spring Cloud
+383 ListParagraph[N]  Công nghệ lựa chọn: Java/Kotlin (Spring Boot 3.x), Netflix Eureka, Spring Cloud Gateway.1
+384 ListParagraph[N]  Lý do lựa chọn: Kiến trúc Microservices phân rã bài toán lớn thành các dịch vụ nghiệp vụ chuyên biệt (Auth, Or
+385 Heading3  Công nghệ AI &amp; RAG: Python FastAPI &amp; Google Gemini SDK
+386 ListParagraph[N]  Công nghệ lựa chọn: Python FastAPI, Google Gemini API (Model gemini-2.5-flash), ChromaDB (Vector Database).1
+387 ListParagraph[N]  Lý do lựa chọn: FastAPI là một web framework của Python có hiệu năng xử lý bất đồng bộ (Asynchronous) cực tốt,
+388 Heading3  Cơ sở dữ liệu và Message Broker
+389 ListParagraph[N]  PostgreSQL: Hệ quản trị cơ sở dữ liệu quan hệ mạnh mẽ, được phân tách riêng cho từng Microservice (Database-pe
+390 ListParagraph[N]  Redis: Được sử dụng làm bộ nhớ đệm (Cache) tốc độ cao, hỗ trợ lưu trữ chỉ mục địa lý (Geospatial Index) để tìm
+391 ListParagraph[N]  Apache Kafka: Hệ thống trung chuyển thông điệp phân tán (Event Broker) đóng vai trò xương sống cho kiến trúc h
+392 Heading2  Đóng góp của đề tài (Contributions)
+393 -  Đề tài này mang lại những đóng góp về mặt thiết kế hệ thống phân tán chịu tải cao lẫn giải pháp ứng dụng trí t
+394 Heading3  Xây dựng bộ đặc tả yêu cầu phần mềm (SRS) chuẩn hóa cho hệ sinh thái đa bên
+395 -  Đề tài đã hoàn thiện một bộ tài liệu đặc tả yêu cầu phần mềm (SRS) chi tiết và khoa học, chuẩn hóa toàn bộ quy
+[TABLE]
+396 -  Phân hệ ứng dụng
+397 -  Tác nhân chính
+398 -  Chức năng nghiệp vụ then chốt được đặc tả trong SRS
+399 -  Ứng dụng Khách hàng
+400 -  Khách hàng (Customer)
+401 -  Khám phá ẩm thực qua đề xuất cá nhân hóa, quản lý giỏ hàng đa nhà hàng, áp dụng voucher giảm giá hai tầng, tha
+402 -  Ứng dụng Tài xế
+403 -  Tài xế giao hàng (Driver)
+404 -  Đăng ký hồ sơ pháp lý trực tuyến, bật/tắt trạng thái hoạt động trực tuyến, tiếp nhận đơn hàng dựa trên vị trí 
+405 -  Cổng thông tin Nhà hàng
+406 -  Chủ cửa hàng (Restaurant Owner)
+407 -  Quản lý thông tin doanh nghiệp, cập nhật trạng thái hoạt động, quản lý thực đơn và danh mục món ăn, cập nhật s
+408 -  Hệ thống Quản trị
+409 -  Quản trị viên (Admin)
+410 -  Phê duyệt hồ sơ đối tác tài xế và nhà hàng, cấu hình các tham số hệ thống toàn cục (tỷ lệ hoa hồng, bán kính t
+411 Caption  Bảng 3: Các yêu cầu chức năng tương ứng với từng tác nhân hệ thống
+412 Heading3  Thiết kế kiến trúc vi dịch vụ hướng sự kiện (Event-driven Microservices) tối ưu
+413 -  Đề tài cung cấp một bản thiết kế kiến trúc hệ thống phân tán hoàn chỉnh, giải quyết triệt để bài toán chịu tải
+414 Heading3  Phát triển bộ thuật toán định giá động và xếp hạng đề xuất thông minh
+415 -  Đề tài đã nghiên cứu, cài đặt thành công các công thức toán học tiên tiến để giải quyết các bài toán tối ưu hó
+416 -[N] [IMG] Thuật toán định giá động phí giao hàng thời gian thực (Dynamic Delivery Fee Engine): Phí giao hàng cuối cùng (
+417 - [IMG] 
+418 - [IMG] Trong đó, hệ số nhân tăng cường  được xác định thông qua việc nhân hợp thành của ba hệ số thành phần độc lập n
+419 - [IMG] 
+420 -  Các hệ số thành phần và biên trị số được định nghĩa chặt chẽ trong quy tắc nghiệp vụ của hệ thống 1:
+[TABLE]
+421 -  Hệ số thành phần
+422 -  Ký hiệu
+423 -  Quy tắc kích hoạt và giá trị biên định nghĩa trong hệ thống
+424 -  Hệ số thời tiết
+425 - [IMG] 
+426 - [IMG] Bằng  khi thời tiết khô ráo, tự động tăng lên mức từ  đến  khi tích hợp dữ liệu thời tiết thời gian thực ghi n
+427 -  Hệ số giờ cao điểm
+428 - [IMG] 
+429 - [IMG] Bằng  vào giờ thấp điểm, tự động áp dụng mức cố định  trong các khung giờ vàng có nhu cầu ăn uống cao bao gồm 
+430 -  Hệ số cung - cầu
+431 - [IMG] 
+432 -  Được tính toán dựa trên tỷ lệ tức thời giữa số lượng đơn hàng chưa được gán tài xế và số lượng tài xế trực tuy
+433 - [IMG] 
+434 - [IMG] • Nếu 
+435 - [IMG] • Nếu 
+436 - [IMG] Trị số  được giới hạn tối đa ở mức .1
+437 Caption  Bảng 4: Các hệ số thành phần và biên trị số
+438 - [IMG] Sự kết hợp này đảm bảo phí giao hàng phản ánh trung thực biến động của thị trường, đồng thời hệ số  tổng hợp đ
+439 -[N] [IMG] Thuật toán xếp hạng đề xuất cửa hàng cá nhân hóa (Personalized Recommendation Engine): Hệ thống ứng dụng chiến
+440 - [IMG] 
+441 -  Các điểm số thành phần được tính toán một cách độc lập thông qua các thuật toán con chuyên biệt 1:
+442 -[N] [IMG]  (Trọng số 40%): Điểm ưu tiên danh mục ẩm thực, tính toán dựa trên mức độ quan tâm của người dùng (tần suất tì
+443 -[N] [IMG]  (Trọng số 30%): Điểm thân thuộc, phản ánh số lượng đơn hàng thành công và mức độ tương tác tốt của khách hàng
+444 -[N] [IMG]  (Trọng số 20%): Điểm khoảng cách di chuyển thực tế, được chuẩn hóa tuyến tính nghịch đảo dựa trên khoảng cách
+445 - [IMG] 
+446 -[N] [IMG]  (Trọng số 10%): Điểm chất lượng nhà hàng, được ánh xạ trực tiếp từ điểm số đánh giá trung bình cộng đồng () c
+447 - [IMG] 
+448 -  Sự kết hợp của bộ chỉ số đa chiều này giúp nâng cao đáng kể độ chính xác của danh sách gợi ý hiển thị trên màn
+449 Heading3  Xây dựng cơ chế ký quỹ tài chính kiểm soát rủi ro giao dịch tiền mặt (COD)
+450 -  Nhằm giải quyết triệt để rủi ro mất mát tài chính và nợ xấu phát sinh từ phương thức thanh toán tiền mặt (COD)
+451 -  Khi tài xế chấp nhận một đơn hàng COD, hệ thống sẽ thực hiện một giao dịch khóa quỹ (hold balance) tự động trê
+452 Heading3  Hiện thực hóa hệ thống cố vấn tri thức tạo sinh (RAG) hỗ trợ ra quyết định đa phương diện
+453 -  Đề tài đã xây dựng và tích hợp một Pipeline RAG (Retrieval-Augmented Generation) hoàn chỉnh kết hợp sức mạnh c
+454 -[N]  Trợ lý chọn món thông thái cho Khách hàng: Cho phép người dùng đặt các câu hỏi tự nhiên về thực đơn hoặc tóm t
+455 -[N]  Cố vấn chiến lược kinh doanh cho Nhà hàng (AI Business Analyst): Phân tích sâu các yếu tố doanh số bán hàng, đ
+456 Heading2  Cấu trúc báo cáo nghiên cứu 
+457 -  Để trình bày một cách khoa học, mạch lạc toàn bộ quá trình nghiên cứu, thiết kế, triển khai và đánh giá hệ thố
+458 -[N]  Chương 1: Tổng quan đề tài: Giới thiệu bối cảnh thực tiễn bùng nổ của thị trường giao đồ ăn trực tuyến tại Việ
+459 -[N]  Chương 2: Cơ sở lý thuyết và kiến trúc hệ thống: Trình bày chi tiết các nền tảng lý thuyết cốt lõi được ứng dụ
+460 -[N]  Chương 3: Phân tích và đặc tả yêu cầu hệ thống: Đi sâu vào phân tích nghiệp vụ chi tiết của toàn bộ hệ thống; 
+461 -[N]  Chương 4: Thiết kế cơ sở dữ liệu và hiện thực hóa thuật toán: Thiết kế chi tiết sơ đồ thực thể liên kết (ERD) 
+462 -[N]  Chương 5: Thực nghiệm và đánh giá kết quả: Minh họa chi tiết các giao diện chức năng đã được xây dựng hoàn thi
+463 - [PB] 
+464 Heading1  PHÂN TÍCH HỆ THỐNG (OBJECT-ORIENTED ANALYSIS - OOA)
+465 -  Chương này tập trung vào việc làm rõ hệ thống làm cái gì (What) thông qua các kỹ thuật phân tích hướng đối tượ
+466 Heading2  Yêu cầu chức năng (Functional Requirements)
+467 -  Hệ thống Eatzy được chia tách rõ ràng thành bốn phân hệ ứng dụng (Customer Web App, Driver Web App, Restaurant
+468 Heading3  Yêu cầu chức năng của Khách hàng (Customer Web App)
+469 -  Phân hệ phục vụ nhu cầu ăn uống và tương tác thông minh của người tiêu dùng:
+[TABLE]
+470 -  Mã yêu cầu
+471 -  Tên chức năng
+472 -  Mô tả chi tiết nghiệp vụ
+473 -  FR-CUS-01
+474 -  Đăng ký &amp; Đăng nhập
+475 -  Đăng ký tài khoản mới bằng số điện thoại, xác thực OTP qua Email/SMS.1 Hỗ trợ đăng nhập qua JWT.1
+476 -  FR-CUS-02
+477 -  Khám phá &amp; Tìm kiếm
+478 -  Tìm kiếm nhà hàng và món ăn theo từ khóa, danh mục.1 Hiển thị danh sách cửa hàng lân cận dựa trên GPS.1
+479 -  FR-CUS-03
+480 -  Đề xuất cá nhân hóa
+481 -  Sắp xếp danh sách nhà hàng hiển thị dựa trên điểm số tổng hợp của thuật toán PersonalizedRankingStrategy (40% 
+482 -  FR-CUS-04
+483 -  Quản lý Giỏ hàng
+484 -  Thêm món ăn vào giỏ hàng, tùy chỉnh tùy chọn (menu options như size, topping), tăng giảm số lượng, và tự động 
+485 -  FR-CUS-05
+486 -  Áp dụng Khuyến mãi
+487 -  Tự động đề xuất và cho phép khách hàng áp dụng đồng thời mã giảm giá hai tầng (1 Voucher vận chuyển toàn sàn +
+488 -  FR-CUS-06
+489 -  Đặt hàng &amp; Thanh toán
+490 -  Xác nhận địa chỉ nhận hàng trên bản đồ số, tính toán phí giao hàng động và lựa chọn 3 phương thức thanh toán: 
+491 -  FR-CUS-07
+492 -  Theo dõi Đơn hàng
+493 -  Theo dõi trực quan trạng thái chuẩn bị của nhà hàng và live GPS của tài xế di chuyển trên bản đồ Mapbox GL JS 
+494 -  FR-CUS-08
+495 -  Trò chuyện (Chat)
+496 -  Trò chuyện trực tiếp bằng tin nhắn văn bản với tài xế đang giao đơn hàng thông qua kết nối WebSockets.1
+497 -  FR-CUS-09
+498 -  Đánh giá &amp; Phản hồi
+499 -  Đánh giá từ 1 đến 5 sao và viết nhận xét chi tiết cho nhà hàng (chất lượng món ăn) và tài xế (thái độ giao hàn
+500 -  FR-CUS-10
+501 -  Trợ lý RAG Chatbot
+502 -  Hỏi đáp tự nhiên bằng ngôn ngữ tự nhiên để tóm tắt review quán hoặc giải đáp thắc mắc nguyên liệu món ăn (ví d
+503 Caption  Bảng 5: Yêu cầu chức năng của Khách hàng
+504 Heading3  Yêu cầu chức năng của Đối tác Tài xế (Driver Web App)
+505 -  Phân hệ hỗ trợ tối đa lực lượng giao vận hoàn thành vòng đời đơn hàng và quản lý tài chính 1:
+[TABLE]
+506 -  Mã yêu cầu
+507 -  Tên chức năng
+508 -  Mô tả chi tiết nghiệp vụ
+509 -  FR-DRI-01
+510 -  Onboarding &amp; Đăng ký
+511 -  Đăng ký hồ sơ đối tác tài xế trực tuyến, tải lên ảnh GPLX, CCCD, và biển số xe để chờ Admin phê duyệt.1
+512 -  FR-DRI-02
+513 -  Tải trạng thái khả dụng
+514 -  Toggles trạng thái Online/Offline. Khi Online, thiết bị liên tục gửi tọa độ GPS lên hệ thống (Redis GEO) để nh
+515 -  FR-DRI-03
+516 -  Tiếp nhận Đơn hàng
+517 -  Nhận thông báo ping đơn hàng mới từ hệ thống điều phối với đồng hồ đếm ngược (countdown timer 30 giây) để bấm 
+518 -  FR-DRI-04
+519 -  Ký quỹ Đơn COD
+520 -  Đối với đơn hàng chọn thanh toán COD, hệ thống tự động khóa quỹ (hold balance) ví tài xế một khoản bằng giá tr
+521 -  FR-DRI-05
+522 -  Bản đồ &amp; Dẫn đường
+523 -  Hiển thị lộ trình di chuyển tối ưu trên nền bản đồ Mapbox Directions API (Vị trí tài xế -&gt; Nhà hàng -&gt; Đ
+524 -  FR-DRI-06
+525 -  Cập nhật Trạng thái
+526 -  Chuyển đổi trạng thái đơn hàng qua các mốc: Đã đến nhà hàng -&gt; Đã lấy món -&gt; Đã đến nơi -&gt; Giao hàng 
+527 -  FR-DRI-07
+528 -  Quản lý Thu nhập
+529 -  Theo dõi số dư ví EATZYPAY, xem lịch sử các cuốc xe đã hoàn thành, chi tiết tiền ship nhận được, phí commissio
+530 Caption  Bảng 6: Yêu cầu chức năng của Đối tác Tài xế
+531 Heading3  Yêu cầu chức năng của Đối tác Nhà hàng (Restaurant Portal)
+532 -  Phân hệ hỗ trợ chủ quán tối ưu hóa quy trình chế biến bận rộn và ra quyết định kinh doanh nhờ AI:
+[TABLE]
+533 -  Mã yêu cầu
+534 -  Tên chức năng
+535 -  Mô tả chi tiết nghiệp vụ
+536 -  FR-RES-01
+537 -  Quản lý Cửa hàng
+538 -  Cập nhật thông tin quán, số điện thoại, ảnh đại diện, ảnh bìa, tọa độ định vị và trạng thái đóng/mở cửa hoạt đ
+539 -  FR-RES-02
+540 -  Quản lý Thực đơn
+541 -  Tạo danh mục món ăn, thêm món mới (tên, giá, mô tả, ảnh), bật/tắt trạng thái "Còn món/Hết món" để cập nhật nga
+542 -  FR-RES-03
+543 -  Xử lý Đơn hàng
+544 -  Nhận đơn hàng mới từ hệ thống với chuông cảnh báo thời gian thực, xem chi tiết món ăn tùy chọn và bấm xác nhận
+545 -  FR-RES-04
+546 -  Báo cáo Doanh thu
+547 -  Xem thống kê số lượng đơn hàng, doanh số bán hàng, biểu đồ tăng trưởng doanh thu theo ngày, tuần, tháng.1
+548 -  FR-RES-05
+549 -  Quản lý Ví đối tác
+550 -  Theo dõi số dư ví tích lũy của quán (nhận tiền tự động sau khi đơn hàng chuyển sang trạng thái thành công) và 
+551 -  FR-RES-06
+552 -  AI Business Analyst
+553 -  RAG chatbot phân tích dữ liệu bán hàng kết hợp thời tiết, sự kiện để đưa ra lời khuyên chuẩn bị nguyên liệu và
+554 -  FR-RES-07
+555 -  Sentiment Insights
+556 -  AI phân tích sâu các phản hồi tiêu cực của khách hàng, gom nhóm và đề xuất hành động cụ thể cho công thức món 
+557 -  FR-RES-08
+558 -  Smart Auto-Reply
+559 -  Tự động hóa soạn thảo nội dung phản hồi đánh giá của khách hàng một cách thông minh và lịch sự dựa trên ngữ cả
+560 Caption  Bảng 7: Yêu cầu chức năng của Đối tác Nhà hàng
+561 Heading3  Yêu cầu chức năng của Quản trị viên (Super-Admin Dashboard)
+562 -  Kênh điều hành trung tâm kiểm soát toàn bộ vòng đời vận hành và hạch toán dòng tiền:
+[TABLE]
+563 -  Mã yêu cầu
+564 -  Tên chức năng
+565 -  Mô tả chi tiết nghiệp vụ
+566 -  FR-ADM-01
+567 -  Phê duyệt Đối tác
+568 -  Phê duyệt hoặc từ chối hồ sơ đăng ký của các đối tác nhà hàng mới và các đối tác tài xế mới dựa trên tài liệu 
+569 -  FR-ADM-02
+570 -  Quản lý Người dùng
+571 -  Khóa hoặc mở khóa tài khoản người dùng, tài xế, nhà hàng khi phát hiện vi phạm chính sách hoặc có gian lận gia
+572 -  FR-ADM-03
+573 -  Cấu hình tham số hệ thống
+574 -  Điều chỉnh động tỷ lệ hoa hồng (commission rate), bán kính quét tìm tài xế, phí ship cơ bản, phí cộng thêm mỗi
+575 -  FR-ADM-04
+576 -  Quản lý Khuyến mãi
+577 -  Tạo mới, kích hoạt hoặc deactive các chương trình khuyến mãi, voucher giảm giá toàn sàn dành cho khách hàng.1
+578 -  FR-ADM-05
+579 -  Giám sát Đơn hàng
+580 -  Theo dõi trực quan trạng thái của mọi đơn hàng đang diễn ra trên sàn, can thiệp xử lý hủy đơn hoặc điều phối l
+581 -  FR-ADM-06
+582 -  Quản lý Tài chính
+583 -  Kiểm soát luồng đối soát dòng tiền từ ví hệ thống, thực hiện phê duyệt các lệnh yêu cầu rút tiền của đối tác t
+584 -  FR-ADM-07
+585 -  Báo cáo hệ thống
+586 -  Xuất các báo cáo phân tích tài chính toàn diện, tăng trưởng người dùng, hiệu suất giao hàng của tài xế và doan
+587 Caption  Bảng 8: Yêu cầu chức năng của Quản trị viên
+588 Heading2  Yêu cầu phi chức năng (Non-functional Requirements)
+589 -  Để đảm bảo khả năng vận hành ổn định trong môi trường phân tán cao và lưu lượng truy cập lớn, hệ thống Eatzy p
+590 Heading3  An toàn và Bảo mật (Security &amp; Access Control)
+591 ListParagraph[N]  Phân quyền truy cập dựa trên vai trò (RBAC): Hệ thống bắt buộc phải xác thực mọi yêu cầu thông qua API Gateway
+592 ListParagraph[N]  Mã hóa dữ liệu: Toàn bộ thông tin nhạy cảm của người dùng (mật khẩu) bắt buộc phải được mã hóa một chiều bằng 
+593 ListParagraph[N]  Che giấu thông tin nhạy cảm (Data Masking): Số điện thoại của khách hàng và tài xế phải được che giấu một phần
+594 ListParagraph[N]  Tính toàn vẹn dữ liệu (Tamper-Proofing): Hệ thống bắt buộc phải tính toán lại toàn bộ đơn giá món ăn, phí giao
+595 Heading3  Hiệu năng và Khả năng chịu tải (Performance &amp; Scalability)
+596 ListParagraph[N]  Thời gian phản hồi (Latency): API Gateway phải đảm bảo định tuyến và phản hồi các yêu cầu truy vấn thông thườn
+597 ListParagraph[N]  Khả năng xử lý đồng thời: Hệ thống phải đáp ứng tốt lưu lượng hoạt động đồng thời (Concurrency) tối thiểu của 
+598 ListParagraph[N]  Tối ưu hóa bộ nhớ đệm: Sử dụng bộ nhớ đệm Redis lưu trữ Geospatial Index cho tọa độ tài xế online nhằm đảm bảo
+599 ListParagraph[N]  Khả năng mở rộng ngang (Horizontal Scalability): Hệ thống kiến trúc vi dịch vụ phải sẵn sàng cho việc đóng gói
+600 Heading3  Độ sẵn sàng và Khả năng chịu lỗi (Availability &amp; Fault Tolerance)
+601 ListParagraph[N]  Độ sẵn sàng liên tục: Đảm bảo hệ thống hoạt động liên tục 24/7 với tỷ lệ uptime tối thiểu là 99.9%.1
+602 ListParagraph[N]  Khả năng cô lập lỗi (Resilience): Áp dụng mẫu thiết kế ngắt mạch (Circuit Breaker) tại API Gateway.5 Khi dịch 
+603 ListParagraph[N]  Tính nhất quán dữ liệu cuối cùng (Eventual Consistency): Trong kiến trúc Database-per-Microservice, sự đồng bộ
+604 Heading3  Giao diện và Khả năng tương thích (Usability &amp; Compatibility)
+605 ListParagraph[N]  Responsive Web Design: Mặc dù không phát triển Native App, giao diện Next.js của Customer App và Driver App ph
+606 ListParagraph[N]  Khả năng tự hồi phục mạng (Offline-first / Recovery): Ứng dụng di động của tài xế phải có cơ chế lưu trữ cục b
+607 Heading2  Biểu đồ Use Case (Use Case Diagram)
+608 -  Để có cái nhìn trực quan và chuẩn hóa về ranh giới hệ thống cũng như mối quan hệ giữa các tác nhân và các chức
+609 Heading3  Sơ đồ Use Case dành cho Customer (Khách hàng đặt món ăn)
+610 -  Khách hàng là người trực tiếp sử dụng dịch vụ nên hệ thống cung cấp cho họ các tính năng xuyên suốt hành trình
+611 -[N]  Tìm kiếm và khám phá món ăn: Khách hàng có thể tìm kiếm nhà hàng, tra cứu các món ăn cụ thể, xem menu và thông
+612 -[N]  Đặt hàng và thanh toán: Khách hàng có quyền thêm món vào giỏ hàng, tiến hành đặt hàng và linh hoạt chọn hình t
+613 -[N]  Theo dõi và tương tác: Khách hàng kiểm tra được trạng thái đơn hàng theo thời gian thực, có thể nhắn tin trực 
+614 -[N]  Quản lý chi tiêu và lịch sử: Khách hàng xem lại được danh sách các đơn hàng đã đặt trong quá khứ, theo dõi tổn
+615 -[N]  Đánh giá và yêu thích: Khách hàng có quyền chấm sao, viết nhận xét về món ăn của nhà hàng hoặc thái độ của tài
+616 -  Chi tiết về các luồng tính năng và mối quan hệ của Khách hàng được mô tả cụ thể trong sơ đồ sau:
+617 - [IMG] 
+618 Caption  Hình 2: Sơ đồ Use Case cho Customer
+619 Heading3  Sơ đồ Use Case dàn cho Driver (Đối tác Tài xế)
+620 -  Đối với các tài xế đối tác, ứng dụng cung cấp bộ công cụ tối ưu để họ chạy cuốc và quản lý nguồn thu nhập:
+621 -[N]  Xử lý đơn hàng được giao: Tài xế có quyền xem danh sách các đơn hàng đang có quanh khu vực, lựa chọn bấm "Nhận
+622 -[N]  Bản đồ điều hướng: Tài xế sử dụng bản đồ tích hợp ngay trong app để định vị đường đi và hệ thống tự động gợi ý
+623 -[N]  Liên lạc với khách: Tài xế có thể nhắn tin hoặc gọi điện trực tiếp cho khách hàng để xác nhận địa chỉ hoặc báo
+624 -[N]  Quản lý ví và thu nhập: Tài xế theo dõi được lịch sử các chuyến xe đã chạy, xem bảng tổng hợp thu nhập theo ng
+625 -[N]  Quản lý hồ sơ: Tài xế tự cập nhật thông tin cá nhân, tải lên các giấy tờ pháp lý cần thiết (bằng lái, CCCD) và
+626 -  Chi tiết về các luồng tính năng và mối quan hệ của Tài xế được mô tả cụ thể trong sơ đồ sau:
+627 - [IMG] 
+628 Caption  Hình 3: Sơ đồ Use Case cho Driver
+629 Heading3  Sơ đồ Use Case dành cho Restaurant Owner (Đối tác Cửa hàng)
+630 -  Chủ quán ăn sở hữu một trình quản lý riêng để thiết lập gian hàng và kiểm soát quy trình chế biến trực tuyến:
+631 -[N]  Hồ sơ nhà hàng: Chủ quán tự nộp hồ sơ đăng ký mở gian hàng, quản lý thông tin hiển thị của quán (tên, địa chỉ,
+632 -[N]  Quản lý món ăn (Menu): Nhà hàng có toàn quyền thêm món mới, sửa giá cả/hình ảnh, xóa món hoặc chủ động chỉnh s
+633 -[N]  Tung chương trình khuyến mãi: Chủ quán có thể tự tạo mã giảm giá (voucher), sửa đổi, xóa mã, điều chỉnh số lượ
+634 -[N]  Xử lý đơn hàng đến: Nhà hàng tiếp nhận các đơn hàng mới từ khách, cập nhật trạng thái chuẩn bị món, theo dõi x
+635 -[N]  Báo cáo doanh thu: Xem biểu đồ và số liệu bán hàng theo mốc thời gian, đồng thời có thể xuất file báo cáo để k
+636 -[N]  Chăm sóc khách hàng: Xem tất cả các bài đánh giá, chấm sao của khách để bấm trả lời (phản hồi bình luận) và nh
+637 -  Chi tiết về các luồng tính năng và mối quan hệ của Chủ nhà hàng được mô tả cụ thể trong sơ đồ sau:
+638 - [IMG] 
+639 Caption  Hình 4: Sơ đồ Use Case cho Restaurant Owner
+640 Heading3  Sơ đồ Use Case dành cho Admin (Quản trị Hệ thống)
+641 -  Admin là người có quyền lực cao nhất, chịu trách nhiệm điều phối toàn diện hoạt động của hệ thống:
+642 -[N]  Kiểm soát nhà hàng: Admin có quyền phê duyệt/tử chối yêu cầu đăng ký của các quán ăn mới, tìm kiếm thông tin q
+643 -[N]  Quản lý người dùng (Khách &amp; Tài xế): Admin tra cứu được hồ sơ của toàn bộ khách hàng và tài xế trên hệ thố
+644 -[N]  Giám sát vận hành &amp; Doanh thu: Admin theo dõi được tất cả các đơn hàng đang chạy trên hệ thống (biết rõ đơ
+645 -[N]  Quản lý chiến dịch lớn: Admin tự tạo và quản lý các mã giảm giá áp dụng cho toàn sàn (Voucher hệ thống).
+646 -[N]  Cấu hình toàn bộ hệ thống: Admin có quyền cài đặt các giới hạn của đơn hàng (giá tối thiểu/tối đa), thiết lập 
+647 -  Chi tiết về các luồng tính năng và mối quan hệ của Quản trị viên được mô tả cụ thể trong sơ đồ sau:
+648 - [IMG] 
+649 Caption  Hình 5: Sơ đồ Use Case cho Admin
+650 Heading3  Sơ đồ Use Case dành cho System Actor (Các tác nhân hệ thống)
+651 -  Đây là các tính năng xử lý ngầm bằng thuật toán thông minh của máy chủ mà không cần con người can thiệp thủ cô
+652 -[N]  Tính toán giá linh hoạt (Dynamic Pricing): Hệ thống tự động tính toán phí ship dựa trên khoảng cách, đồng thời
+653 -[N]  Chống gian lận (Fraud Detection): App tự động quét và phát hiện các hành vi bất thường (ví dụ: tạo tài khoản ả
+654 -[N]  Gợi ý cá nhân hóa (Recommendation): Dựa vào thói quen ăn uống của từng khách, hệ thống tự động đề xuất các nhà
+655 -[N]  Gửi thông báo tự động (Notification): Tự động bắn thông báo (Push Notification) về điện thoại của khách hàng, 
+656 -[N]  Xử lý dữ liệu (Analytics): Tự động gom toàn bộ dữ liệu đơn hàng để tính toán, phân tích và xuất ra các biểu đồ
+657 - [IMG] 
+658 Caption  Hình 6: Sơ đồ Use Case cho System Actor
+659 Heading2  Một số Use Case tiêu biểu của hệ thống:
+660 Heading3  Đặt hàng và Thanh toán (Place Order / Checkout)
+661 -  Đây là Use Case quan trọng nhất của hệ thống giao nhận thức ăn, đòi hỏi sự đồng bộ nghiêm ngặt của nhiều dịch 
+[TABLE]
+662 -  Name
+663 -  Place Order 
+664 -  Description
+665 -  This use case allows the Customer to finalize their food selection, confirm delivery details, apply promotiona
+666 -  Actor
+667 -  Customer
+668 -  Trigger
+669 -[N]  The Customer clicks the "Checkout" button from the cart view.
+670 -  Pre-condition
+671 -[N]  The Customer is logged into the application.
+672 -[N]  The Customer has added at least one dish to their cart from a selected restaurant.
+673 -  Post-condition
+674 -[N]  An order record is created and stored in the database with a unique Order ID.
+675 -[N]  Dish quantities are updated/decreased in the restaurant's menu.
+676 -[N]  Notifications are sent to the Restaurant and prioritized Drivers.
+677 Caption  Hình 7: Use Case Description cho Place Order Use Case
+678 -  Activity Diagram (rút gọn) của Use Case Place Order &amp; Checkout được mô tả trong hình sau:
+679 - [IMG] 
+680 Caption  Hình 8: Activity Diagram của Place Order Use Case
+681 -  Sequence Diagram (rút gọn) của Use Case Place Order &amp; Checkout được mô tả trong hình sau:
+682 - [IMG] 
+683 Caption  Hình 9: Sequence Diagram cho Use Case Place Order
+684 -  Luồng xử lý chính của Use Case Place Order &amp; Checkout được mô tả trong bảng sau:
+[TABLE]
+685 -  Bước
+686 -  Hành động của tác nhân (Actor)
+687 -  Phản hồi của hệ thống (System)
+688 -  1
+689 -  Khách hàng mở giỏ hàng và nhấn nút "Thanh toán" (Checkout) từ giao diện giỏ hàng.1
+690 -  Hệ thống hiển thị giao diện Checkout chứa danh sách món, địa chỉ giao hàng mặc định, và phí ship tạm tính.1
+691 -  2
+692 -  Khách hàng chọn thay đổi địa chỉ nhận hàng trên bản đồ số.1
+693 -  Hệ thống gọi Mapbox API tính khoảng cách thực tế và cập nhật lại phí giao hàng động thông qua thuật toán Dynam
+694 -  3
+695 -  Khách hàng nhấn chọn "Áp dụng mã giảm giá" (Vouchers).1
+696 - [IMG] Hệ thống truy vấn VOUCHER_DB, tự động lọc và hiển thị danh sách các voucher hợp lệ thỏa mãn điều kiện .1
+697 -  4
+698 -  Khách hàng chọn áp dụng 1 Voucher toàn sàn và 1 Voucher nhà hàng, chọn phương thức thanh toán "Ví EATZYPAY" và
+699 -  Hệ thống tiến hành khóa giao diện, gửi yêu cầu tạo đơn hàng an toàn (POST /api/v1/orders) kèm thông tin vouche
+700 -  5
+701 -  Server thực hiện xác thực chéo: truy vấn giá gốc của món từ RESTAURANT_DB, tính lại khoảng cách thực tế để kiể
+702 -  6
+703 -  Hệ thống kiểm tra số dư ví EATZYPAY của khách hàng.1 Vì số dư đủ, hệ thống lập tức trừ tiền ví khách, cập nhật
+704 -  7
+705 -  Hệ thống trả về mã đơn hàng thành công, xóa dữ liệu giỏ hàng hiện tại và chuyển hướng khách hàng sang màn hình
+706 -  8
+707 -  Hệ thống phát sự kiện OrderCreatedEvent lên Kafka để dịch vụ liên quan gửi thông báo real-time có chuông báo đ
+708 Caption  Bảng 9: Luồng xử lý chính của Use Case Place Order
+709 -  Luồng rẽ nhánh (Alternative Flows):
+710 ListParagraph[N]  Rẽ nhánh 4.a: Khách hàng chọn phương thức thanh toán VNPay: Hệ thống không trừ tiền ví nội bộ mà gọi tới Payme
+711 ListParagraph[N]  Rẽ nhánh 4.b: Khách hàng chọn phương thức thanh toán tiền mặt COD: Hệ thống tạo đơn hàng ở trạng thái PENDING 
+712 ListParagraph[N]  Rẽ nhánh 6.a: Số dư ví EATZYPAY của khách hàng không đủ: Hệ thống hủy bỏ giao dịch, không tạo đơn hàng mới, gi
+713 Heading3  Track Order Status (Theo dõi trạng thái đơn hàng)
+714 -  Use Case Description được mô tả trong bảng sau:
+[TABLE]
+715 -  Name
+716 -  Track Order Status
+717 -  Description
+718 -  This use case allows the Customer to monitor the real-time progress of their active order, including the prepa
+719 -  Actor
+720 -  Customer
+721 -  Trigger
+722 -[N]  The customer opens the app after placing an order or clicks the "Track Order" button from a push notification.
+723 -  Pre-condition
+724 -[N]  The customer is logged into the system.
+725 -[N]  An active order exists for this customer account.
+726 -  Post-condition
+727 -[N]  The customer views the current status and estimated arrival time.
+728 -[N]  Live tracking is provided once the food is with the driver.
+729 Caption  Bảng 10: Use Case Description cho Track Order Status
+730 -  Activity Diagram của Use Case Track Order Status được mô tả trong hình sau:
+731 - [IMG] 
+732 Caption  Hình 10: Activity Diagram của Use Case Track Order Status
+733 -  Sequence Diagram của Use Case Track Order Status được mô tả trong hình sau:
+734 - [IMG] 
+735 Caption  Hình 11: Sequence Diagram cho Use Track Order Status
+736 -  Luồng hoạt động của Use Case này được mô tả trong bảng sau:
+[TABLE]
+737 -  Activity
+738 -  BR Code
+739 -  Description
+740 -  (1-3)
+741 -  BR464
+742 -  Access Rules:
+743 -  [actorCustomer] accesses the application and lands on [viewCustomerHome].
+744 -  [viewCustomerHome] displays:
+745 -[N]  [sectionActiveOrder]
+746 -[N]  [btnTrackOrder] (visible only when an active order exists)
+747 -[N]  Order-related notification entry points
+748 -  When [btnTrackOrder] is clicked or a tracking notification is opened, the system proceeds to retrieve active o
+749 -  (4-5)
+750 -  BR465
+751 -  Processing Rules:
+752 -  [viewCustomerHome] sends a request to [svcOrderController] to retrieve the current active order for the logged
+753 -  [svcOrderController] queries [dbOrder] to:
+754 -[N]  Locate the active order
+755 -[N]  Validate customer ownership
+756 -  (5.1)
+757 -  BR466
+758 -  Exception Rules:
+759 -  If [dbOrder] returns no active order:
+760 -[N]  [svcOrderController] responds with NO_ACTIVE_ORDER
+761 -[N]  [viewCustomerHome] displays:
+762 -[N]  [lblNoActiveOrderMessage]
+763 -[N]  Message text: "No active orders"
+764 -[N]  [viewLiveTracking] must not be opened
+765 -  (5.2-8)
+766 -  BR467
+767 -  Processing Rules:
+768 -  If an active order exists, [svcOrderController] retrieves:
+769 -[N]  Order ID
+770 -[N]  Order items
+771 -[N]  Current order status
+772 -[N]  Restaurant information
+773 -[N]  Assigned driver information (if available)
+774 -[N]  Estimated delivery time
+775 -  The system opens [viewLiveTracking].
+776 -  (8)
+777 -  BR468
+778 -  Displaying Rules:
+779 -  [viewLiveTracking] initializes and displays the following components:
+780 -  Order Information
+781 -[N]  [lblOrderId]
+782 -[N]  [lblOrderStatus]
+783 -[N]  [lblEstimatedDeliveryTime]
+784 -  Restaurant Information
+785 -[N]  [lblRestaurantName]
+786 -[N]  [lblRestaurantAddress]
+787 -  Driver Information (conditional)
+788 -[N]  [lblDriverName]
+789 -[N]  [lblDriverVehicle]
+790 -[N]  [btnContactDriver]
+791 -  Order Timeline
+792 -[N]  [timelineOrderStatus]
+793 -  (9-11)
+794 -  BR469
+795 -  Processing Rules:
+796 -  [viewLiveTracking] subscribes to real-time order status updates via [svcOrderController].
+797 -  [svcOrderController] listens to status changes from [dbOrder] and pushes updates to the UI.
+798 -  (11.x-12.x)
+799 -  BR470
+800 -  Displaying Rules:
+801 -  UI behavior must follow the current order status:
+802 -  Placed / Accepted
+803 -[N]  [lblOrderStatusText] = "Restaurant is preparing your order"
+804 -[N]  [mapOrderTracking] displays restaurant location only
+805 -  Preparing
+806 -[N]  [lblOrderStatusText] = "Food is being prepared"
+807 -[N]  [progressPreparation] is shown
+808 -  Ready
+809 -[N]  [lblOrderStatusText] = "Order ready – waiting for driver pickup"
+810 -  Picked Up
+811 -[N]  [lblOrderStatusText] = "Driver is on the way"
+812 -[N]  [mapLiveTracking] is activated
+813 -  Delivered
+814 -[N]  [lblOrderStatusText] = "Order delivered!"
+815 -[N]  [lblDeliveredTime] is displayed
+816 -[N]  [btnRateOrder] is enabled
+817 -  Canceled
+818 -[N]  [lblOrderStatusText] = "Order canceled"
+819 -[N]  [lblCancellationReason]
+820 -[N]  [lblRefundStatus]
+821 -  (13-15)
+822 -  BR471
+823 -  Processing Rules:
+824 -  When order status transitions to Picked Up:
+825 -[N]  [svcOrderController] requests driver location from [svcLocationController]
+826 -[N]  Driver GPS location is retrieved from [dbOrder]
+827 -[N]  [mapLiveTracking] updates driver position continuously
+828 -[N]  [txtEstimatedArrivalTime] is recalculated dynamically
+829 -  (11.5)
+830 -  BR472
+831 -  Displaying Rules:
+832 -  After delivery completion:
+833 -[N]  [btnRateOrder] becomes available
+834 -[N]  [btnRateDriver] becomes available
+835 -[N]  Review interaction is optional
+836 -  (14)
+837 -  BR473
+838 -  Processing Rules:
+839 -  Within [viewLiveTracking], [actorCustomer] may:
+840 -[N]  Click [btnContactRestaurant] to open restaurant chat
+841 -[N]  Click [btnContactDriver] to open driver chat or call
+842 -[N]  Take no action and continue tracking
+843 Caption  Bảng 11: Mô tả luồng hoạt động của Use Case Track Order Status
+844 Heading3  Adjust Menu Use Case (Điều chỉnh Menu)
+845 -  Use Case Description được trình bày trong bảng sau:
+[TABLE]
+846 -  Name
+847 -  Adjust Menu
+848 -  Description
+849 -  This use case allows the Restaurant Owner to select one of the core management functions (Add, Edit, View Deta
+850 -  Actor
+851 -  Restaurant Owner.
+852 -  Trigger
+853 -[N]  The owner clicks on the "Menu Management" section within the Restaurant Owner Dashboard.
+854 -  Pre-condition
+855 -[N]  The Restaurant Owner is logged into the system dashboard.
+856 -[N]  The restaurant has been approved and is active on the platform.
+857 -  Post-condition
+858 -[N]  The system redirects the owner to the specific activity or function they selected to execute.
+859 Caption  Bảng 12: Use Case Description của Adjust Menu Use Case
+860 -  Activity Diagram được mô tả trong sơ đồ sau:
+861 - [IMG] 
+862 Caption  Hình 12: Activity Diagram của Adjust Menu Use Case
+863 -  Sequence Diagram được mô tả trong sơ đồ sau:
+864 - [IMG] 
+865 Caption  Hình 13: Sequence Diagram của Adjust Menu Use Case
+866 -  Luồng hoạt động của Use Case được mô tả trong sơ đồ sau:
+[TABLE]
+867 -  Activity
+868 -  BR Code
+869 -  Description
+870 -  (1-2)
+871 -  BR152
+872 -  Displaying Rules:
+873 -[N]  When the Admin accesses the Restaurant Management section, the system displays the Restaurant Management Scree
+874 -[N]  The screen contains search input controls [txtRestaurantName], [txtRestaurantId], [txtLocation], and the searc
+875 -[N]  At this step, the system only performs UI rendering and does not interact with the controller or database.
+876 -       (3-4)
+877 -  BR153
+878 -  Processing Rules:
+879 -[N]  When the Admin enters search criteria such as restaurant name, ID, or location and clicks the Search button [b
+880 -[N]  The RestaurantManagementView prepares the search request.
+881 -  (5-9)
+882 -  BR154
+883 -  Processing Rules:
+884 -[N]  The RestaurantManagementView sends the search request to the backend by invoking searchRestaurants(criteria) i
+885 -[N]  The controller queries the RESTAURANT_DB using findRestaurantsByCriteria(criteria).
+886 -[N]  The database searches for matching restaurant records and returns the result list to the controller, which the
+887 -  (9)
+888 -  BR155
+889 -  Displaying Rules:
+890 -[N]  The system displays the restaurant search results list view within RestaurantManagementView.
+891 -[N]  Each restaurant item is shown in a selectable list [lstRestaurantResults].
+892 -  (10)
+893 -  BR156
+894 -  Processing Rules:
+895 -  When the Admin selects a restaurant from the search results list, the system prepares to retrieve detailed inf
+896 -  (11-13)
+897 -  BR157
+898 -  Processing Rules:
+899 -[N]  The RestaurantManagementView requests restaurant details by invoking getRestaurantDetails(restaurantId) in Men
+900 -[N]  The controller queries the RESTAURANT_DB using findRestaurantById(restaurantId).
+901 -[N]  The database returns the restaurant details, which are forwarded back to RestaurantManagementView.
+902 -  (13)
+903 -  BR158
+904 -  Displaying Rules:
+905 -[N]  After receiving restaurant details, the system displays the Restaurant Profile Screen through the RestaurantPr
+906 -[N]  The profile screen presents restaurant information and available management sections.
+907 -  (14)
+908 -  BR159
+909 -  Processing Rules:
+910 -  When the Admin clicks the Menu Management section button [btnMenuManagement], the system initiates the menu re
+911 -  (15-17)
+912 -  BR160
+913 -  Processing Rules:
+914 -[N]  The RestaurantProfileView requests menu data by invoking getMenuByRestaurant(restaurantId) in MenuController.
+915 -[N]  The controller queries the MENU_DB using findDishesByRestaurant(restaurantId).
+916 -[N]  The database retrieves the dish list and returns it to the controller, which forwards the data back to the vie
+917 -  (17)
+918 -  BR161
+919 -  Displaying Rules:
+920 -[N]  The system displays the Menu Management Screen through the MenuManagementView component.
+921 -[N]  The screen shows dish information including:
+922 -[N]  Dish Name [lblDishName]
+923 -[N]  Price [lblDishPrice]
+924 -[N]  Description [lblDishDescription]
+925 -[N]  Dish Photo [imgDishPhoto]
+926 -[N]  Availability Status [lblAvailabilityStatus]
+927 -  (18)
+928 -  BR162
+929 -  Processing Rules:
+930 -[N]  When the Admin chooses a menu management function, the system routes the request based on the selected action.
+931 -[N]  Available action buttons include:
+932 -[N]  Add Dish [btnAddDish]
+933 -[N]  Edit Dish [btnEditDish]
+934 -[N]  Search Dish [btnSearchDish]
+935 -[N]  Delete Dish [btnDeleteDish]
+936 -  (19.1)
+937 -  BR163
+938 -  Processing Rules:
+939 -[N]  If the Admin clicks the Add Dish button [btnAddDish], the system sends a request to MenuController using reque
+940 -  (19.2)
+941 -  BR164
+942 -  Processing Rules:
+943 -[N]  If the Admin clicks the Edit Dish button [btnEditDish], the system sends a request to MenuController using req
+944 -  (19.3)
+945 -  BR165
+946 -  Processing Rules:
+947 -[N]  If the Admin clicks the Search Dish button [btnSearchDish], the system sends a request to MenuController using
+948 -  (19.4)
+949 -  BR166
+950 -  Processing Rules:
+951 -[N]  If the Admin clicks the Delete Dish button [btnDeleteDish], the system sends a request to MenuController using
+952 Caption  Bảng 13: Luồng hoạt động của Adjust Menu Use Case
+953 Heading3  Manage Availability for Restaurant Owner Use Case (Quản lý trạng thái sẵn sàng cho Đối tác Cửa hàng)
+954 -  Đây là tính năng giúp cho Đối tác Cửa hàng có thể tùy chình trạng thái Online/Offline của cửa hàng, giúp linh 
+[TABLE]
+955 -  Name
+956 -  View Doctor Instruction
+957 -  Description
+958 -  This use case allows the Restaurant Owner to manage the operational status of their restaurant by setting dail
+959 -  Actor
+960 -  Restaurant Owner
+961 -  Trigger
+962 -[N]  The owner accesses the dashboard and chooses to update operating hours or change the current open/closed statu
+963 -  Pre-condition
+964 -[N]  The Restaurant Owner is logged into the Restaurant Owner Dashboard.
+965 -  Post-condition
+966 -[N]  The restaurant's status is updated (Open/Active or Temporarily Closed).
+967 -[N]  The updated opening hours are saved and displayed on the platform.
+968 Caption  Bảng 14: Use Case Description cho Manage Availability for Restaurant Owner Use Case
+969 -  Activity Diagram của Manage Availability for Restaurant Owner Use Case được mô tả trong sơ đồ sau:
+970 - [IMG] 
+971 Caption  Hình 14: Activity Diagram cho Manage Availability for Restaurant Owner Use Case
+972 -  Sequence Diagram của Manage Availability for Restaurant Owner Use Case được mô tả trong sơ đồ sau:
+973 - [IMG] 
+974 Caption  Hình 15: Sequence Diagram cho Manage Availability for Restaurant Owner Use Case
+975 -  Chi tiết luồng hoạt động của Use Case này được mô tả trong bảng sau:
+[TABLE]
+976 -  Activity
+977 -  BR Code
+978 -  Description
+979 -  (1-2)
+980 -  BR474
+981 -  Displaying Rules:
+982 -  When the Driver accesses the Driver application, the system loads [viewDriverDashboard].
+983 -  The system displays the Driver Dashboard including:
+984 -[N]  Availability toggle [tglAvailability]
+985 -[N]  Current availability label [lblAvailabilityStatus]
+986 -  (3)
+987 -  BR475
+988 -  Displaying Rules:
+989 -  The system displays the current driver availability status in [lblAvailabilityStatus], showing one of the foll
+990 -[N]  Online
+991 -[N]  Offline
+992 -  (4.1)
+993 -  BR476
+994 -  User Interaction Rules:
+995 -  When the Driver toggles [tglAvailability] to Online or clicks [btnGoOnline], the system initiates the “Set Onl
+996 -  (5.1-6.1)
+997 -  BR477
+998 -  Validation Rules:
+999 -  The system sends a request to LocationController.requestLocationPermission(driverId).
+1000 -  The Driver must grant location access to proceed.
+1001 -  (6.1.1)
+1002 -  BR478
+1003 -  Error Handling Rules:
+1004 -  If location permission is denied:
+1005 -[N]  The system blocks the “Set Online” action
+1006 -[N]  Displays [lblErrorMessage] in [viewDriverDashboard]
+1007 -[N]  Shows message MSG-DRV-AVL-01
+1008 -[N]  Keeps [tglAvailability] in Offline state
+1009 -  (6.1.2-8.1.2)
+1010 -  BR479
+1011 -  Processing Rules:
+1012 -  If location permission is granted, the system performs the following actions:
+1013 -[N]  Calls AvailabilityController.setDriverOnline(driverId)
+1014 -[N]  Updates driver status in DRIVER_DB:
+1015 -[N]  status = Active
+1016 -[N]  availability = Available
+1017 -[N]  Stores current driver location using LocationController.updateDriverLocation(driverId, latitude, longitude)
+1018 -[N]  Adds driver to the available driver pool
+1019 -  (9.1.2)
+1020 -  BR480
+1021 -  Processing Rules:
+1022 -  After successful database update, the system:
+1023 -[N]  Receives confirmation from AvailabilityController
+1024 -[N]  Updates UI state in [viewDriverDashboard]
+1025 -  (9.1.2-10.1.2)
+1026 -  BR481
+1027 -  Displaying Rules:
+1028 -  The system updates the Driver Dashboard as follows:
+1029 -[N]  Displays [lblSuccessMessage] with MSG-DRV-AVL-02
+1030 -[N]  Sets [tglAvailability] to Online
+1031 -[N]  Updates [lblAvailabilityStatus] to Online
+1032 -  (11.1.2)
+1033 -  BR482
+1034 -  System Rules:
+1035 -  The system invokes LocationController.startTracking(driverId) to begin continuous location tracking while the 
+1036 -  (12.1.2)
+1037 -  BR483
+1038 -  System Rules:
+1039 -  The system enables push notifications by calling NotificationController.enableOrderNotifications(driverId).
+1040 -  This allows the Driver to receive new delivery requests in real time.
+1041 -  (13.1.2)
+1042 -  BR484
+1043 -  Displaying Rules:
+1044 -  Displaying Rules (Step 13.1.2)
+1045 -  The system displays [lblDriverState] with value:
+1046 -  “Waiting for orders”
+1047 -  This indicates that the Driver is successfully online and ready to receive orders.
+1048 Caption  Bảng 15: Mô tả luồng hoạt động của Manage Availability for Restaurant Owner Use Case
+1049 Heading3  Recommended Items Use Case (Gợi ý món ăn/nhà hàng phù hợp)
+1050 -  Tính năng này giúp nâng cao trải nghiệm người dùng trong hệ thống dựa vào tính toán điểm chất lượng, khoảng cá
+[TABLE]
+1051 -  Name
+1052 -  Calculate Merchant Quality Score
+1053 -  Description
+1054 -  This use case describes the automated system process that evaluates and scores restaurants based on their perf
+1055 -  Actor
+1056 -  System
+1057 -  Trigger
+1058 -[N]  Triggered implicitly when a customer is viewing restaurant options or searching for food.
+1059 -  Pre-condition
+1060 -[N]  The restaurant has an active profile and recorded performance data in the system.
+1061 -[N]  The recommendation engine requires a quality metric to rank results.
+1062 -  Post-condition
+1063 -[N]  A final Merchant Quality Score is calculated and returned to the main recommendation engine.
+1064 Caption  Bảng 16: Use Case Description cho Recommended Items Use Case
+1065 -  Activity Diagram cho Recommended Items Use Case được mô tả trong sơ đồ sau:
+1066 - [IMG] 
+1067 Caption  Hình 16: Activity Diagram cho Recommended Items Use Case
+1068 -  Sequence Diagram cho Recommended Items Use Case được mô tả trong sơ đồ sau:
+1069 - [IMG] 
+1070 Caption  Hình 17: Sequence Diagram cho Recommended Items Use Case
+1071 Heading3  Generate Driver Performance Report Use Case (Tạo báo cáo Hiệu suất dành cho Đối tác Tài xế)
+1072 -  Use case Generate Financial Report là tác vụ ngầm tự động, khởi chạy định kỳ hàng tháng. Chức năng này tự động
+[TABLE]
+1073 -  Name
+1074 -  Generate Driver Performance Report 
+1075 -  Description
+1076 -  This use case describes the automated monthly process of aggregating delivery driver data to evaluate service 
+1077 -  Actor
+1078 -  System (Scheduled Agent)
+1079 -  Trigger
+1080 -[N]  The scheduled job is triggered automatically on the 1st day of every month at 1:00 AM.
+1081 -  Pre-condition
+1082 -[N]  The system database contains recorded delivery timestamps, customer ratings, earnings, and driver response his
+1083 -  Post-condition
+1084 -[N]  A comprehensive driver performance report is generated and stored.
+1085 -[N]  The Admin can access the report for auditing and incentive planning via the dashboard.
+1086 Caption  Bảng 17: Use Case Description cho Generate Driver Performance Report
+1087 -  Activity Diagram của Generate Driver Performance Report Use Case được mô tả trong sơ đồ sau:
+1088 - [IMG] 
+1089 Caption  Hình 18: Activity Diagram cho Generate Driver Performance Report
+1090 -  Sequence Diagram cho Generate Driver Performance Report Use Case được mô tả trong sơ đồ sau:
+1091 - [IMG] 
+1092 Caption  Hình 19: Sequence Diagram cho Generate Driver Performance Report Use Case
+1093 -  Chi tiết luồng hoạt động của Use Case này được mô tả trong bảng sau:
+[TABLE]
+1094 -  Activity
+1095 -  BR Code
+1096 -  Description
+1097 -  (1)
+1098 -  BR525
+1099 -  System Trigger Rules:
+1100 -[N]  The system triggers a scheduled monthly job via [svcScheduler] (SchedulerService).
+1101 -[N]  The scheduler invokes DriverReportController.generateMonthlyDriverPerformanceReport().
+1102 -  (2)
+1103 -  BR526
+1104 -  Processing Rules:
+1105 -  The system determines the reporting period using determineReportPeriod().
+1106 -[N]  startDate = first day of previous month
+1107 -[N]  endDate = last day of previous month
+1108 -  The period is stored in [objReportPeriod].
+1109 -  (3-4)
+1110 -  BR527
+1111 -  Data Retrieval Rules:
+1112 -  The system queries DRIVER_DB using DriverRepository.getAllActiveDrivers().
+1113 -  The retrieved dataset includes:
+1114 -[N]  driverId
+1115 -[N]  driverStatus
+1116 -[N]  registrationDate
+1117 -  The result is stored in [dsActiveDriverList].
+1118 -  (5)
+1119 -  BR528
+1120 -  Processing Rules:
+1121 -  The system iterates through [dsActiveDriverList].
+1122 -  For each driverId, the system initiates delivery performance data collection.
+1123 -  (6-10)
+1124 -  BR529
+1125 -  Data Retrieval Rules:
+1126 -  For each driver, the system queries DELIVERY_DB using DeliveryRepository.getDriverDeliveries(driverId, startDa
+1127 -  The retrieved dataset includes:
+1128 -[N]  Completed deliveries
+1129 -[N]  Pickup and delivery timestamps
+1130 -[N]  Customer ratings
+1131 -[N]  Earnings (gross, net)
+1132 -[N]  Order acceptance history
+1133 -[N]  Order rejection history
+1134 -  The result is stored in [dsDriverDeliveryRawData].
+1135 -  (11)
+1136 -  BR530
+1137 -  Calculation Rules:
+1138 -  The system invokes CalculationEngine.calculateDriverPerformanceMetrics() using [dsDriverDeliveryRawData].
+1139 -  The output is stored in [objDriverPerformanceMetrics], including:
+1140 -[N]  totalDeliveriesCompleted
+1141 -[N]  totalDistanceTraveled
+1142 -[N]  totalEarningsGross
+1143 -[N]  totalEarningsNet
+1144 -[N]  averageDeliveryTime
+1145 -[N]  averageCustomerRating
+1146 -[N]  orderAcceptanceRate
+1147 -[N]  orderCancellationRate
+1148 -[N]  onlineHours
+1149 -  (12)
+1150 -  BR531
+1151 -  Calculation Rules:
+1152 -  The system invokes CalculationEngine.calculateDriverRankings().
+1153 -  The output is stored in [objDriverRankingMetrics], including:
+1154 -[N]  topEarners
+1155 -[N]  mostDeliveries
+1156 -[N]  highestRatedDrivers
+1157 -[N]  fastestAverageDelivery
+1158 -  (13)
+1159 -  BR532
+1160 -  Processing Rules:
+1161 -  The system aggregates:
+1162 -[N]  [objDriverPerformanceMetrics]
+1163 -[N]  [objDriverRankingMetrics]
+1164 -[N]  [objReportPeriod]
+1165 -  into [objDriverPerformanceReport].
+1166 -  (14)
+1167 -  BR533
+1168 -  Persistence Rules:
+1169 -  The system stores [objDriverPerformanceReport] in REPORT_DB using ReportRepository.saveDriverPerformanceReport
+1170 -  Stored fields include:
+1171 -[N]  reportId
+1172 -[N]  reportPeriod
+1173 -[N]  Per-driver performance metrics
+1174 -[N]  Rankings
+1175 -[N]  generatedAt
+1176 -  (16)
+1177 -  BR534
+1178 -  Audit Rules:
+1179 -  After successful storage, the system logs the generation result using logReportGenerationStatus("Order Statist
+1180 Caption  Bảng 18:Chi tiết Luồng hoạt động của Generate Driver Performance Report Use Case
+1181 Heading3  RAG Generate Query Use Case (Hỏi đáp trợ lý AI)
+1182 -  Tính năng này giúp xử lý một vấn đề đó là dữ liệu về đánh giá món ăn của nền tảng rất nhiều nhưng chưa các chủ
+[TABLE]
+1183 -  Name
+1184 -  RAG Generate Query
+1185 -  Description
+1186 -  Use case này cho phép Khách hàng hoặc Chủ nhà hàng đặt câu hỏi tự nhiên về ẩm thực, thực đơn, thành phần dị ứn
+1187 -  Actor
+1188 -  Customer, Restaurant Owner
+1189 -  Trigger
+1190 -  Khi người dùng nhấn nút gửi câu hỏi trong khung giao diện Chat AI của nhà hàng
+1191 -  Pre-condition
+1192 -  Thiết bị của người dùng phải được kết nối mạng Internet. Hệ thống đã tự động chạy luồng ngầm (background cron 
+1193 -  Post-condition
+1194 -  Người dùng nhận được câu trả lời thông minh, chính xác, có dẫn chứng thực tế dựa trên tài liệu của quán. Hệ th
+1195 Caption  Bảng 19: Use Case Description cho RAG Generate Query
+1196 -  Activity Diagram cho RAG Generate Query được mô tả trong sơ đồ sau:
+1197 - [IMG] 
+1198 Caption  Hình 20: Activity Diagram cho RAG Generate Query
+1199 -  Sequence Diagram cho RAG Generate Query được mô tả trong sơ đồ sau:
+1200 - [IMG] 
+1201 Caption  Hình 21: Sequence Diagram cho RAG Generate Query Use Case
+1202 Heading1 [PB] THIẾT KẾ HỆ THỐNG
+1203 -  Giai đoạn thiết kế hướng đối tượng (OOD) chuyển dịch các yêu cầu phân tích từ chương 2 thành các giải pháp kỹ 
+1204 Heading2  Thiết kế kiến trúc tổng thể và cơ chế giao tiếp liên dịch vụ
+1205 -  Hệ thống áp dụng kiến trúc Microservices hướng sự kiện (Event-driven Microservices) nhằm phân rã hệ thống thàn
+1206 - [IMG] 
+1207 Caption  Hình 22: Sơ đồ kiến trúc tổng thể hệ thống
+1208 Heading3  API Gateway và mô hình quản trị bảo mật tập trung
+1209 -  Spring Cloud API Gateway đóng vai trò là "người gác cổng" duy nhất cho toàn bộ hệ thống Eatzy. API Gateway tíc
+1210 -[N]  Xác thực JWT (JSON Web Token): Giải mã mã khóa JWT được gửi kèm trong header của mỗi request từ client, kiểm t
+1211 -[N]  Định tuyến thông minh (Dynamic Routing): Dựa trên cấu hình đường dẫn API (ví dụ: /api/v1/orders/ sẽ được chuyể
+1212 Heading3  Cơ chế giao tiếp lai (Hybrid Communication Pattern)
+1213 -  Để tối ưu hóa sự cân bằng giữa hiệu năng tức thời và tính sẵn sàng cao, hệ thống sử dụng hai phương thức giao 
+1214 -[N]  Giao tiếp Đồng bộ (Synchronous HTTP/gRPC via OpenFeign): Được sử dụng cho các luồng nghiệp vụ đòi hỏi tính tức
+1215 -[N]  Giao tiếp Bất đồng bộ (Asynchronous Event-Driven via Apache Kafka): Sử dụng cho các tác vụ tốn thời gian xử lý
+1216 Heading2  Thiết kế cấu trúc tĩnh hệ thống theo Thiết kế hướng miền (DDD)
+1217 -  Để xây dựng một hệ thống hướng đối tượng có tính bảo trì và phát triển bền vững, dự án áp dụng phương pháp Thi
+1218 -  Sơ đồ cấu trúc lớp chi tiết các thực thể cốt lõi
+1219 -  Sơ đồ lớp dưới đây thể hiện sự phân rã của bốn phân hệ nghiệp vụ chính (Order, Restaurant/Menu, Payment, AI RA
+1220 - [IMG] 
+1221 Caption  Hình 23: Một số Miền nghiệp vụ chính và Quan hệ giữa chúng
+1222 Heading3  Phân tích thiết kế tĩnh các miền cốt lõi
+1223 -  Miền Quản lý Thực đơn (Restaurant &amp; Menu Domain):
+1224 -[N]  Thực thể Restaurant quản lý các thông tin cơ bản và tọa độ địa lý phục vụ việc định vị.1 Nó đóng vai trò là mộ
+1225 -[N]  Lớp Dish đóng gói hành vi nghiệp vụ tự quản lý tồn kho thông qua phương thức adjustStock(qty). Khi có sự kiện 
+1226 -  Miền Đơn hàng và Logistics (Order Domain):
+1227 -[N]  Thực thể Order là trung tâm của miền này, lưu giữ toàn bộ vòng đời của một giao dịch giao vận.1 Lớp này chứa c
+1228 -[N]  Trạng thái của đơn hàng được thiết kế hướng đối tượng thông qua giao diện OrderState. Hành vi chuyển trạng thá
+1229 -  Miền Thanh toán và Ví điện tử (Payment Domain):
+1230 -[N]  Lớp Wallet thiết lập cơ chế kiểm soát dòng tiền nghiêm ngặt.1 Nó đóng gói các phương thức biến động số dư bao 
+1231 -[N]  Các thay đổi số dư bắt buộc phải sản sinh ra một thực thể immutable (không thể sửa đổi) là WalletTransaction đ
+1232 -  Miền Trí tuệ nhân tạo RAG (AI RAG Domain):
+1233 -[N]  Miền này chịu trách nhiệm số hóa toàn bộ tri thức thô của nhà hàng.1 Lớp VectorDocument đại diện cho tài liệu 
+1234 -[N]  Tài liệu này được phân rã thành các DocumentChunk nhỏ hơn để tối ưu hóa cửa sổ ngữ cảnh.1 Mỗi DocumentChunk ch
+1235 - [IMG] 
+1236 Heading2  Mô hình hóa hành vi động của hệ thống (Dynamic Behavioral Modeling)
+1237 -  Để thấu hiểu cách thức các đối tượng hướng phân tán tương tác với nhau theo thời gian nhằm hoàn thành các nghi
+1238 Heading3  Luồng xử lý Giao dịch ký quỹ COD bất đồng bộ (Saga Choreography)
+1239 -  Quy trình dưới đây mô tả cách thức hệ thống phối hợp giữa Order Service, Payment Service, và Driver Service th
+1240 - [IMG] 
+1241 Caption  Hình 24: Luồng xử lý giao dịch COD ký quỹ Bất đồng bộ
+1242 Heading3  Luồng xử lý Trợ lý ảo AI &amp; RAG Engine truy vấn tri thức
+1243 -  Quy trình mô tả tương tác động giữa Next.js Client, FastAPI Service, ChromaDB và mô hình Google Gemini 2.5 Fla
+1244 - [IMG] 
+1245 Caption  Hình 25: Luồng xử lý Trợ lý ảo AI &amp; RAG Engine truy vấn tri thức
+1246 Heading2  Áp dụng các Mẫu thiết kế hướng đối tượng (GoF Design Patterns)
+1247 -  Để đảm bảo mã nguồn của hệ thống vi dịch vụ hoạt động linh hoạt, dễ dàng mở rộng và tái sử dụng mã nguồn một c
+1248 Heading3  Mẫu thiết kế Trạng thái (State Pattern) - Quản lý Vòng đời Đơn hàng
+1249 ListParagraph[N]  Vấn đề giải quyết: Một đơn hàng có vòng đời chuyển dịch phức tạp (PENDING -&gt; PREPARING -&gt; READY -&gt; PI
+1250 ListParagraph[N]  Giải pháp cấu trúc: Định nghĩa giao diện OrderState chứa các phương thức tương ứng với các hành động chuyển dị
+1251 - [IMG] 
+1252 Caption  Hình 26: Class Diagram cho Quản lý Trạng thái Đơn hàng
+1253 -[N]  Minh họa cách vận hành trong Code: Khi lớp Order nhận được cuộc gọi hàm acceptOrder(), nó không tự xử lý mà ủy
+1254 Heading3  Mẫu thiết kế Chiến lược (Strategy Pattern) - Định giá động và Thanh toán đa kênh
+1255 -[N]  Vấn đề giải quyết: Hệ thống hỗ trợ nhiều phương thức thanh toán khác nhau (Ví EATZYPAY, Cổng VNPay, Tiền mặt C
+1256 -[N]  Giải pháp cấu trúc:
+1257 -[N]  Đối với Thanh toán: Định nghĩa giao diện PaymentStrategy với phương thức processPayment(). Các chiến lược cụ t
+1258 -[N]  Đối với Phí giao hàng: Áp dụng tương tự thông qua DeliveryFeeCalculator giúp hệ thống linh hoạt chuyển đổi giữ
+1259 Heading3  Mẫu thiết kế Mặt tiền (Facade Pattern) - Điều phối tạo đơn hàng liên dịch vụ
+1260 ListParagraph[N]  Vấn đề giải quyết: Quy trình khởi tạo đơn hàng là một chuỗi phối hợp phức tạp đòi hỏi gọi đồng thời nhiều dịch
+1261 ListParagraph[N]  Giải pháp cấu trúc: Xây dựng lớp mặt tiền OrderCreationFacade tại Order Service. Lớp này đứng ra làm điểm tiếp
+1262 Heading1 [PB] THIẾT KẾ CƠ SỞ DỮ LIỆU
+1263 -  Chương này mô tả chi tiết thiết kế cơ sở dữ liệu (Database Design) cho hệ thống Eatzy, một nền tảng đặt và gia
+1264 Heading2  Tổng quan kiến trúc cơ sơ dữ liệu
+1265 -  Hệ thống áp dụng thiết kế mẫu Database-per-Service (Mỗi dịch vụ một cơ sở dữ liệu riêng biệt) nhằm đảm bảo tín
+1266 - [IMG] 
+1267 Caption  Hình 27: Tổng quan kiến trúc cơ sở dữ liệu
+1268 -  Các nguyên tắc thiết kế chính:
+1269 -[N]  Database-per-Service: Các microservices không được phép truy cập trực tiếp vào database của nhau. Mọi hoạt độn
+1270 -[N]  Không ràng buộc khóa ngoại vật lý xuyên database (Cross-database Foreign Keys): Tham chiếu giữa các thực thể t
+1271 -[N]  Eventual Consistency &amp; Kafka: Khi dữ liệu thay đổi tại một dịch vụ (ví dụ: cập nhật số dư ví, hoàn thành đ
+1272 -[N]  Redis cho các tác vụ đặc thù:
+1273 -[N]  Driver Geo-tracking: Dịch vụ Auth sử dụng Redis Geospatial (GEOADD, GEORADIUS) để theo dõi vị trí thực tế của 
+1274 -[N]  Caching &amp; Timeouts: Quản lý trạng thái và thời gian hết hạn của phiên giao dịch hoặc tiến trình phân phối 
+1275 Heading2  Chi tiết các cơ sở dữ liệu thành phần
+1276 -  Hệ thống bao gồm 8 cơ sở dữ liệu MariaDB độc lập chạy trên cổng phân phối hoặc tích hợp chung. Dưới đây là chi
+1277 Heading3  Cơ sở dữ liệu: eatzy_auth_db (Auth &amp; User Service)
+1278 -  Quản lý người dùng (Khách hàng, Tài xế, Đối tác nhà hàng, Admin), phân quyền, hồ sơ chi tiết và địa chỉ giao h
+1279 -  Bảng users (Thông tin tài khoản chung)
+1280 -  Lưu trữ thông tin xác thực và tài khoản của mọi đối tượng người dùng trong hệ thống.
+[TABLE]
+1281 -  Tên Trường
+1282 -  Kiểu Dữ Liệu
+1283 -  Ràng Buộc
+1284 -  Mô Tả
+1285 -  id
+1286 -  BIGINT
+1287 -  PK, Auto Increment
+1288 -  Mã định danh người dùng
+1289 -  name
+1290 -  VARCHAR(255)
+1291 -  Tên người dùng
+1292 -  email
+1293 -  VARCHAR(255)
+1294 -  Unique, Not Null
+1295 -  Địa chỉ email đăng nhập
+1296 -  password
+1297 -  VARCHAR(255)
+1298 -  Not Null
+1299 -  Mật khẩu (đã mã hóa bcrypt)
+1300 -  phone_number
+1301 -  VARCHAR(255)
+1302 -  Số điện thoại liên lạc
+1303 -  age
+1304 -  INT
+1305 -  Tuổi
+1306 -  gender
+1307 -  VARCHAR(50)
+1308 -  Giới tính (MALE, FEMALE, OTHER)
+1309 -  address
+1310 -  VARCHAR(255)
+1311 -  Địa chỉ mặc định
+1312 -  is_active
+1313 -  TINYINT(1)
+1314 -  Default: 1
+1315 -  Trạng thái hoạt động của tài khoản
+1316 -  refresh_token
+1317 -  MEDIUMTEXT
+1318 -  Token dùng để cấp lại Access Token
+1319 -  role_id
+1320 -  BIGINT
+1321 -  FK to roles(id)
+1322 -  Vai trò của tài khoản
+1323 -  created_at
+1324 -  DATETIME
+1325 -  Thời gian tạo tài khoản
+1326 -  updated_at
+1327 -  DATETIME
+1328 -  Thời gian cập nhật tài khoản
+1329 -  created_by
+1330 -  VARCHAR(255)
+1331 -  Người tạo
+1332 -  updated_by
+1333 -  VARCHAR(255)
+1334 -  Người cập nhật
+1335 Caption  Bảng 20: Bảng Users
+1336 -  Bảng roles (Vai trò người dùng)
+1337 -  Định nghĩa các nhóm vai trò trong hệ thống như ROLE_CUSTOMER, ROLE_DRIVER, ROLE_RESTAURANT, ROLE_ADMIN
+[TABLE]
+1338 -  Tên Trường
+1339 -  Kiểu Dữ Liệu
+1340 -  Ràng Buộc
+1341 -  Mô Tả
+1342 -  id
+1343 -  BIGINT
+1344 -  PK, Auto Increment
+1345 -  Mã vai trò
+1346 -  name
+1347 -  VARCHAR(255)
+1348 -  Unique, Not Null
+1349 -  Tên vai trò
+1350 -  description
+1351 -  VARCHAR(255)
+1352 -  Mô tả chi tiết vai trò
+1353 -  active
+1354 -  TINYINT(1)
+1355 -  Default: 1
+1356 -  Trạng thái hoạt động
+1357 -  created_at
+1358 -  DATETIME
+1359 -  Thời gian tạo
+1360 -  updated_at
+1361 -  DATETIME
+1362 -  Thời gian cập nhật
+1363 Caption  Bảng 21: Bảng Roles
+1364 -  Bảng permissions (Quyền truy cập API)
+1365 -  Chứa thông tin chi tiết các quyền truy cập vào các API cụ thể trong hệ thống.
+[TABLE]
+1366 -  Tên Trường
+1367 -  Kiểu Dữ Liệu
+1368 -  Ràng Buộc
+1369 -  Mô Tả
+1370 -  id
+1371 -  BIGINT
+1372 -  PK, Auto Increment
+1373 -  Mã quyền
+1374 -  name
+1375 -  VARCHAR(255)
+1376 -  Not Null
+1377 -  Tên quyền
+1378 -  api_path
+1379 -  VARCHAR(255)
+1380 -  Not Null
+1381 -  Đường dẫn API được bảo vệ
+1382 -  method
+1383 -  VARCHAR(50)
+1384 -  Not Null
+1385 -  Phương thức HTTP (GET, POST, PUT, DELETE)
+1386 -  module
+1387 -  VARCHAR(100)
+1388 -  Not Null
+1389 -  Tên module quản lý chức năng này
+1390 Caption  Bảng 22: Bảng permissions
+1391 -  Bảng trung gian permission_role (Quan hệ Nhiều - Nhiều giữa Roles và Permissions)
+[TABLE]
+1392 -  Tên Trường
+1393 -  Kiểu Dữ Liệu
+1394 -  Ràng Buộc
+1395 -  Mô Tả
+1396 -  role_id
+1397 -  BIGINT
+1398 -  PK, FK to roles(id)
+1399 -  Mã vai trò
+1400 -  permission_id
+1401 -  BIGINT
+1402 -  PK, FK to permissions(id)
+1403 -  Mã quyền
+1404 Caption  Bảng 23: Bảng trung gian permission_role
+1405 -  Bảng customer_profiles (Thông tin bổ sung Khách hàng)
+[TABLE]
+1406 -  Tên Trường
+1407 -  Kiểu Dữ Liệu
+1408 -  Ràng Buộc
+1409 -  Mô Tả
+1410 -  id
+1411 -  BIGINT
+1412 -  PK, Auto Increment
+1413 -  Mã hồ sơ khách hàng
+1414 -  user_id
+1415 -  BIGINT
+1416 -  Unique, FK to users(id)
+1417 -  Tham chiếu tài khoản
+1418 -  date_of_birth
+1419 -  DATE
+1420 -  Ngày sinh
+1421 -  hometown
+1422 -  VARCHAR(255)
+1423 -  Quê quán
+1424 Caption  Bảng 24: Bảng customer_profiles
+1425 -  Bảng driver_profiles (Thông tin chi tiết và hồ sơ pháp lý của Tài xế)
+1426 -  Quản lý toàn bộ thông tin đăng ký, xét duyệt xe và lý lịch tư pháp của tài xế công nghệ giao hàng.
+[TABLE]
+1427 -  Tên Trường
+1428 -  Kiểu Dữ Liệu
+1429 -  Ràng Buộc
+1430 -  Mô Tả
+1431 -  id
+1432 -  BIGINT
+1433 -  PK, Auto Increment
+1434 -  Mã hồ sơ tài xế
+1435 -  user_id
+1436 -  BIGINT
+1437 -  Unique, FK to users(id)
+1438 -  Tham chiếu tài khoản
+1439 -  vehicle_details
+1440 -  VARCHAR(255)
+1441 -  Chi tiết phương tiện xe
+1442 -  status
+1443 -  VARCHAR(50)
+1444 -  Trạng thái tài xế (ONLINE, OFFLINE, BUSY, PENDING_APPROVAL)
+1445 -  current_latitude
+1446 -  DECIMAL(10,8)
+1447 -  Vĩ độ hiện tại
+1448 -  current_longitude
+1449 -  DECIMAL(11,8)
+1450 -  Kinh độ hiện tại
+1451 -  average_rating
+1452 -  DECIMAL(3,2)
+1453 -  Default: 5.00
+1454 -  Điểm đánh giá trung bình từ khách hàng
+1455 -  cod_limit
+1456 -  DECIMAL(10,2)
+1457 -  Giới hạn tiền mặt (COD) tối đa nhận đơn
+1458 -  completed_trips
+1459 -  INT
+1460 -  Default: 0
+1461 -  Tổng số chuyến đi hoàn thành
+1462 -  national_id_number
+1463 -  VARCHAR(50)
+1464 -  Số CCCD/CMND
+1465 -  national_id_front
+1466 -  VARCHAR(255)
+1467 -  Link ảnh CCCD mặt trước
+1468 -  national_id_back
+1469 -  VARCHAR(255)
+1470 -  Link ảnh CCCD mặt sau
+1471 -  national_id_status
+1472 -  VARCHAR(50)
+1473 -  Trạng thái duyệt CCCD (PENDING, APPROVED, REJECTED)
+1474 -  national_id_rejection_reason
+1475 -  VARCHAR(255)
+1476 -  Lý do từ chối duyệt CCCD
+1477 -  profile_photo
+1478 -  VARCHAR(255)
+1479 -  Ảnh chân dung tài xế
+1480 -  profile_photo_status
+1481 -  VARCHAR(50)
+1482 -  Trạng thái duyệt ảnh chân dung
+1483 -  driver_license_number
+1484 -  VARCHAR(50)
+1485 -  Số giấy phép lái xe
+1486 -  driver_license_image
+1487 -  VARCHAR(255)
+1488 -  Ảnh GPLX
+1489 -  driver_license_status
+1490 -  VARCHAR(50)
+1491 -  Trạng thái duyệt GPLX
+1492 -  bank_name
+1493 -  VARCHAR(100)
+1494 -  Tên ngân hàng nhận lương
+1495 -  bank_account_number
+1496 -  VARCHAR(50)
+1497 -  Số tài khoản ngân hàng
+1498 -  bank_account_holder
+1499 -  VARCHAR(255)
+1500 -  Tên chủ tài khoản
+1501 -  tax_code
+1502 -  VARCHAR(50)
+1503 -  Mã số thuế cá nhân
+1504 -  vehicle_license_plate
+1505 -  VARCHAR(50)
+1506 -  Biển số xe
+1507 -  vehicle_brand
+1508 -  VARCHAR(100)
+1509 -  Hãng xe (Honda, Yamaha,...)
+1510 -  vehicle_model
+1511 -  VARCHAR(100)
+1512 -  Dòng xe (Wave, Sirius, Exciter,...)
+1513 -  vehicle_type
+1514 -  VARCHAR(50)
+1515 -  Loại xe (MOTORBIKE, CAR)
+1516 -  vehicle_registration_image
+1517 -  VARCHAR(255)
+1518 -  Ảnh đăng ký xe (Cà vẹt)
+1519 -  vehicle_registration_status
+1520 -  VARCHAR(50)
+1521 -  Trạng thái duyệt cà vẹt
+1522 -  criminal_record_image
+1523 -  VARCHAR(255)
+1524 -  Ảnh lý lịch tư pháp (Phiếu số 1 hoặc 2)
+1525 -  criminal_record_status
+1526 -  VARCHAR(50)
+1527 -  Trạng thái duyệt LLTP
+1528 Caption  Bảng 25: Bảng driver_profiles
+1529 -  Bảng addresses (Danh sách địa chỉ đã lưu của Khách hàng)
+[TABLE]
+1530 -  Tên Trường
+1531 -  Kiểu Dữ Liệu
+1532 -  Ràng Buộc
+1533 -  Mô Tả
+1534 -  id
+1535 -  BIGINT
+1536 -  PK, Auto Increment
+1537 -  Mã địa chỉ
+1538 -  customer_id
+1539 -  BIGINT
+1540 -  FK to users(id)
+1541 -  Thuộc khách hàng nào
+1542 -  address_line
+1543 -  TEXT
+1544 -  Địa chỉ chi tiết (Số nhà, ngõ, đường, phường...)
+1545 -  latitude
+1546 -  DECIMAL(10,8)
+1547 -  Vĩ độ
+1548 -  longitude
+1549 -  DECIMAL(11,8)
+1550 -  Kinh độ
+1551 -  label
+1552 -  VARCHAR(100)
+1553 -  Nhãn địa chỉ (ví dụ: Nhà riêng, Công ty, Trường học)
+1554 Caption  Bảng 26: Bảng addresses
+1555 -  Bảng email_verifications (Mã xác thực OTP gửi qua email)
+[TABLE]
+1556 -  Tên Trường
+1557 -  Kiểu Dữ Liệu
+1558 -  Ràng Buộc
+1559 -  Mô Tả
+1560 -  id
+1561 -  BIGINT
+1562 -  PK, Auto Increment
+1563 -  Mã xác thực
+1564 -  user_id
+1565 -  BIGINT
+1566 -  FK to users(id)
+1567 -  Tài khoản cần xác thực
+1568 -  email
+1569 -  VARCHAR(255)
+1570 -  Email nhận mã OTP
+1571 -  otp_code
+1572 -  VARCHAR(10)
+1573 -  Mã OTP dùng một lần
+1574 -  is_verified
+1575 -  TINYINT(1)
+1576 -  Default: 0
+1577 -  Đã xác minh thành công chưa
+1578 -  expires_at
+1579 -  DATETIME
+1580 -  Thời điểm mã OTP hết hạn
+1581 -  created_at
+1582 -  DATETIME
+1583 -  Thời điểm tạo mã
+1584 -  verified_at
+1585 -  DATETIME
+1586 -  Thời điểm xác minh thành công
+1587 Caption  Bảng 27: Bảng email_verification
+1588 Heading3  Cơ sở dữ liệu: eatzy_restaurant_db (Restaurant Service)
+1589 -  Quản lý thông tin nhà hàng, danh mục món ăn, thực đơn chi tiết cùng với các tùy chọn đi kèm của từng món (Topp
+1590 - [IMG] 
+1591 Caption  Bảng 28: Sơ đồ dữ liệu Restaurant
+1592 -  Bảng restaurants (Danh sách cửa hàng/nhà hàng đối tác)
+[TABLE]
+1593 -  Tên Trường
+1594 -  Kiểu Dữ Liệu
+1595 -  Ràng Buộc
+1596 -  Mô Tả
+1597 -  id
+1598 -  BIGINT
+1599 -  PK, Auto Increment
+1600 -  Mã nhà hàng
+1601 -  owner_id
+1602 -  BIGINT
+1603 -  Tham chiếu ID người dùng (chủ quán) thuộc Auth Service
+1604 -  name
+1605 -  VARCHAR(255)
+1606 -  Tên nhà hàng
+1607 -  slug
+1608 -  VARCHAR(255)
+1609 -  Unique
+1610 -  Slug phục vụ tối ưu tìm kiếm URL
+1611 -  address
+1612 -  TEXT
+1613 -  Địa chỉ nhà hàng
+1614 -  description
+1615 -  VARCHAR(255)
+1616 -  Mô tả ngắn về nhà hàng
+1617 -  latitude
+1618 -  DECIMAL(10,8)
+1619 -  Vĩ độ để định vị tìm kiếm
+1620 -  longitude
+1621 -  DECIMAL(11,8)
+1622 -  Kinh độ để định vị tìm kiếm
+1623 -  contact_phone
+1624 -  VARCHAR(50)
+1625 -  Số điện thoại liên hệ của cửa hàng
+1626 -  status
+1627 -  VARCHAR(50)
+1628 -  Trạng thái hoạt động (ACTIVE, INACTIVE, PENDING)
+1629 -  commission_rate
+1630 -  DECIMAL(5,2)
+1631 -  Default: 20%
+1632 -  Tỷ lệ chiết khấu cho nền tảng trên mỗi đơn hàng
+1633 -  average_rating
+1634 -  DECIMAL(3,2)
+1635 -  Default: 5.00
+1636 -  Điểm đánh giá trung bình của nhà hàng
+1637 -  one_star_count đến five_star_count
+1638 -  INT
+1639 -  Default: 0
+1640 -  Thống kê số lượng đánh giá theo từng mức sao
+1641 -  schedule
+1642 -  TEXT
+1643 -  Khung giờ mở/đóng cửa lưu dạng JSON
+1644 -  avatar_url
+1645 -  VARCHAR(255)
+1646 -  Link ảnh đại diện nhà hàng
+1647 -  cover_image_url
+1648 -  VARCHAR(255)
+1649 -  Link ảnh bìa nhà hàng
+1650 Caption  Bảng 29: Bảng restaurants
+1651 -  Bảng restaurant_types (Loại hình ẩm thực)
+1652 -  Định nghĩa các danh mục loại quán ăn, ví dụ: Cơm văn phòng, Trà sữa, Đồ ăn nhanh, Lẩu &amp; Nướng.
+[TABLE]
+1653 -  Tên Trường
+1654 -  Kiểu Dữ Liệu
+1655 -  Ràng Buộc
+1656 -  Mô Tả
+1657 -  id
+1658 -  BIGINT
+1659 -  PK, Auto Increment
+1660 -  Mã loại nhà hàng
+1661 -  name
+1662 -  VARCHAR(255)
+1663 -  Tên loại ẩm thực
+1664 -  slug
+1665 -  VARCHAR(255)
+1666 -  Unique
+1667 -  Slug URL
+1668 -  image
+1669 -  VARCHAR(255)
+1670 -  Link ảnh biểu tượng của danh mục loại
+1671 -  display_order
+1672 -  INT
+1673 -  Default: 0
+1674 -  Thứ tự hiển thị ngoài ứng dụng
+1675 Caption  Bảng 30: Bảng restaurant_types
+1676 -  Bảng trung gian restaurant_restaurant_type (Quan hệ Nhiều - Nhiều giữa Nhà hàng và Loại ẩm thực)
+[TABLE]
+1677 -  Tên Trường
+1678 -  Kiểu Dữ Liệu
+1679 -  Ràng Buộc
+1680 -  Mô Tả
+1681 -  restaurant_id
+1682 -  BIGINT
+1683 -  PK, FK to restaurants(id)
+1684 -  Mã nhà hàng
+1685 -  restaurant_type_id
+1686 -  BIGINT
+1687 -  PK, FK to restaurant_types(id)
+1688 -  Mã danh mục ẩm thực
+1689 Caption  Bảng 31: Bảng trung gian restaurant_restaurant_type
+1690 -  Bảng dish_categories (Danh mục món ăn của từng nhà hàng)
+1691 -  Phân chia nhóm món trong cửa hàng (Ví dụ: Menu của quán gồm các nhóm: Món khai vị, Món chính, Tráng miệng, Nướ
+[TABLE]
+1692 -  Tên Trường
+1693 -  Kiểu Dữ Liệu
+1694 -  Ràng Buộc
+1695 -  Mô Tả
+1696 -  id
+1697 -  BIGINT
+1698 -  PK, Auto Increment
+1699 -  Mã danh mục món ăn
+1700 -  restaurant_id
+1701 -  BIGINT
+1702 -  FK to restaurants(id)
+1703 -  Thuộc nhà hàng nào
+1704 -  name
+1705 -  VARCHAR(255)
+1706 -  Tên danh mục
+1707 -  slug
+1708 -  VARCHAR(255)
+1709 -  Unique
+1710 -  Slug danh mục
+1711 -  display_order
+1712 -  INT
+1713 -  Thứ tự sắp xếp trong menu nhà hàng
+1714 Caption  Bảng 32: Bảng dish_categories
+1715 -  Bảng dishes (Thực đơn món ăn chi tiết)
+[TABLE]
+1716 -  Tên Trường
+1717 -  Kiểu Dữ Liệu
+1718 -  Ràng Buộc
+1719 -  Mô Tả
+1720 -  id
+1721 -  BIGINT
+1722 -  PK, Auto Increment
+1723 -  Mã món ăn
+1724 -  restaurant_id
+1725 -  BIGINT
+1726 -  FK to restaurants(id)
+1727 -  Thuộc về nhà hàng nào
+1728 -  category_id
+1729 -  BIGINT
+1730 -  FK to dish_categories(id)
+1731 -  Thuộc nhóm danh mục món ăn nào
+1732 -  name
+1733 -  VARCHAR(255)
+1734 -  Tên món ăn
+1735 -  description
+1736 -  TEXT
+1737 -  Mô tả chi tiết nguyên liệu, chế biến
+1738 -  price
+1739 -  DECIMAL(10,2)
+1740 -  Đơn giá gốc của món ăn
+1741 -  image_url
+1742 -  VARCHAR(255)
+1743 -  Link ảnh món ăn
+1744 -  availability_quantity
+1745 -  INT
+1746 -  Default: 99
+1747 -  Số lượng món ăn còn khả dụng trong ngày
+1748 Caption  Bảng 33: Bảng dishes
+1749 -  Bảng menu_option_groups (Nhóm tùy chọn đi kèm món ăn)
+1750 -  Quản lý các nhóm lựa chọn như: Chọn kích cỡ (Size), Mức độ ngọt, Thêm topping (Trân châu, thạch).
+[TABLE]
+1751 -  Tên Trường
+1752 -  Kiểu Dữ Liệu
+1753 -  Ràng Buộc
+1754 -  Mô Tả
+1755 -  id
+1756 -  BIGINT
+1757 -  PK, Auto Increment
+1758 -  Mã nhóm tùy chọn
+1759 -  dish_id
+1760 -  BIGINT
+1761 -  FK to dishes(id)
+1762 -  Gắn vào món ăn nào
+1763 -  group_name
+1764 -  VARCHAR(255)
+1765 -  Tên nhóm (Ví dụ: Chọn Size, Chọn Topping)
+1766 -  min_choices
+1767 -  INT
+1768 -  Default: 0
+1769 -  Số lượng tùy chọn tối thiểu phải chọn (0 = không bắt buộc)
+1770 -  max_choices
+1771 -  INT
+1772 -  Default: 1
+1773 -  Số lượng tùy chọn tối đa được chọn
+1774 Caption  Bảng 34: Bảng menu_option_groups
+1775 -  Bảng menu_options (Các tùy chọn chi tiết trong mỗi nhóm)
+1776 -  Chi tiết từng tùy chọn ví dụ trong nhóm Size có: Size M (cộng 0đ), Size L (cộng 10.000đ).
+[TABLE]
+1777 -  Tên Trường
+1778 -  Kiểu Dữ Liệu
+1779 -  Ràng Buộc
+1780 -  Mô Tả
+1781 -  id
+1782 -  BIGINT
+1783 -  PK, Auto Increment
+1784 -  Mã tùy chọn
+1785 -  group_id
+1786 -  BIGINT
+1787 -  FK to menu_option_groups(id)
+1788 -  Thuộc nhóm tùy chọn nào
+1789 -  name
+1790 -  VARCHAR(255)
+1791 -  Tên tùy chọn
+1792 -  price_adjustment
+1793 -  DECIMAL(10,2)
+1794 -  Đơn giá chênh lệch khi chọn (cộng thêm hoặc giảm đi)
+1795 -  is_available
+1796 -  TINYINT(1)
+1797 -  Default: 1
+1798 -  Tùy chọn này còn hàng hay hết hàng
+1799 Caption  Bảng 35: Bảng menu_options
+1800 Heading3  Cơ sở dữ liệu: eatzy_order_db (Order Service)
+1801 -  Quản lý chu trình đặt hàng của khách, thông tin giao nhận, chi tiết món ăn đã mua, chiết khấu và chi tiết phân
+1802 - [IMG] 
+1803 Caption  Bảng 36: Tổng quan kiến trúc cơ sở dữ liệu Order Service
+1804 -  Bảng orders (Danh sách và trạng thái đơn hàng)
+[TABLE]
+1805 -  Tên Trường
+1806 -  Kiểu Dữ Liệu
+1807 -  Ràng Buộc
+1808 -  Mô Tả
+1809 -  id
+1810 -  BIGINT
+1811 -  PK, Auto Increment
+1812 -  Mã đơn hàng
+1813 -  customer_id
+1814 -  BIGINT
+1815 -  Mã ID khách hàng mua hàng (Auth Service)
+1816 -  restaurant_id
+1817 -  BIGINT
+1818 -  Mã ID nhà hàng bán hàng (Restaurant Service)
+1819 -  driver_id
+1820 -  BIGINT
+1821 -  Mã ID tài xế thực hiện giao hàng (Auth Service)
+1822 -  order_status
+1823 -  VARCHAR(50)
+1824 -  Trạng thái đơn hàng (PENDING, ACCEPTED, PREPARING, DELIVERING, DELIVERED, CANCELLED)
+1825 -  delivery_address
+1826 -  TEXT
+1827 -  Địa chỉ giao hàng chi tiết
+1828 -  delivery_latitude
+1829 -  DECIMAL(10,8)
+1830 -  Vĩ độ điểm giao
+1831 -  delivery_longitude
+1832 -  DECIMAL(11,8)
+1833 -  Kinh độ điểm giao
+1834 -  special_instructions
+1835 -  TEXT
+1836 -  Lời nhắn gửi riêng cho nhà hàng/tài xế
+1837 -  subtotal
+1838 -  DECIMAL(10,2)
+1839 -  Tổng tiền các món ăn (chưa trừ voucher, phí ship)
+1840 -  delivery_fee
+1841 -  DECIMAL(10,2)
+1842 -  Phí vận chuyển
+1843 -  discount_amount
+1844 -  DECIMAL(10,2)
+1845 -  Tổng số tiền được giảm giá
+1846 -  total_amount
+1847 -  DECIMAL(10,2)
+1848 -  Số tiền thực tế khách phải trả
+1849 -  payment_method
+1850 -  VARCHAR(50)
+1851 -  Phương thức thanh toán (CASH, WALLET, VNPAY)
+1852 -  payment_status
+1853 -  VARCHAR(50)
+1854 -  Trạng thái thanh toán (PENDING, PAID, REFUNDED, FAILED)
+1855 -  cancellation_reason
+1856 -  TEXT
+1857 -  Lý do hủy đơn hàng
+1858 -  created_at
+1859 -  DATETIME
+1860 -  Thời gian đặt đơn hàng
+1861 -  preparing_at
+1862 -  DATETIME
+1863 -  Thời gian nhà hàng bắt đầu chuẩn bị món
+1864 -  delivered_at
+1865 -  DATETIME
+1866 -  Thời gian tài xế giao xong đơn hàng
+1867 -  assigned_at
+1868 -  DATETIME
+1869 -  Thời gian phân phối tài xế nhận đơn
+1870 Caption  Bảng 37: Bảng orders
+1871 -  Bảng order_items (Món ăn chi tiết của đơn hàng)
+[TABLE]
+1872 -  Tên Trường
+1873 -  Kiểu Dữ Liệu
+1874 -  Ràng Buộc
+1875 -  Mô Tả
+1876 -  id
+1877 -  BIGINT
+1878 -  PK, Auto Increment
+1879 -  Mã chi tiết đơn
+1880 -  order_id
+1881 -  BIGINT
+1882 -  FK to orders(id)
+1883 -  Tham chiếu đến đơn hàng cha
+1884 -  dish_id
+1885 -  BIGINT
+1886 -  Mã ID món ăn (Restaurant Service)
+1887 -  quantity
+1888 -  INT
+1889 -  Số lượng đặt mua
+1890 -  price_at_purchase
+1891 -  DECIMAL(10,2)
+1892 -  Giá mua tại thời điểm đó (tránh ảnh hưởng khi nhà hàng thay đổi giá món ăn sau này)
+1893 Caption  Bảng 38: Bảng order_items
+1894 -  Bảng order_item_options (Các tùy chọn đính kèm món trong đơn hàng)
+[TABLE]
+1895 -  Tên Trường
+1896 -  Kiểu Dữ Liệu
+1897 -  Ràng Buộc
+1898 -  Mô Tả
+1899 -  id
+1900 -  BIGINT
+1901 -  PK, Auto Increment
+1902 -  Mã chi tiết tùy chọn
+1903 -  order_item_id
+1904 -  BIGINT
+1905 -  FK to order_items(id)
+1906 -  Tham chiếu đến món ăn trong đơn
+1907 -  option_name
+1908 -  VARCHAR(255)
+1909 -  Tên tùy chọn lúc mua (ví dụ: Trân châu trắng)
+1910 -  price_at_purchase
+1911 -  DECIMAL(10,2)
+1912 -  Giá tùy chọn lúc mua
+1913 -  menu_option_id
+1914 -  BIGINT
+1915 -  Tham chiếu ID MenuOption (Restaurant Service)
+1916 Caption  Bảng 39: Bảng order_item_options
+1917 -  Bảng voucher_order (Bảng trung gian lưu danh sách Voucher đã dùng cho đơn hàng - Quan hệ Nhiều - Nhiều xuyên S
+[TABLE]
+1918 -  Tên Trường
+1919 -  Kiểu Dữ Liệu
+1920 -  Ràng Buộc
+1921 -  Mô Tả
+1922 -  order_id
+1923 -  BIGINT
+1924 -  PK, FK to orders(id)
+1925 -  Mã đơn hàng
+1926 -  voucher_id
+1927 -  BIGINT
+1928 -  PK
+1929 -  Mã ID Voucher được áp dụng (Payment Service)
+1930 Caption  Bảng 40: Bảng voucher_order
+1931 -  Bảng order_earnings_summary (Phân bổ tài chính chi tiết của đơn hàng)
+1932 -  Bảng quan trọng lưu vết hạch toán tiền nong của hệ thống sau khi đơn hàng hoàn thành.
+[TABLE]
+1933 -  Tên Trường
+1934 -  Kiểu Dữ Liệu
+1935 -  Ràng Buộc
+1936 -  Mô Tả
+1937 -  id
+1938 -  BIGINT
+1939 -  PK, Auto Increment
+1940 -  Mã quyết toán
+1941 -  order_id
+1942 -  BIGINT
+1943 -  Unique, FK to orders(id)
+1944 -  Liên kết tới đơn hàng gốc
+1945 -  driver_id
+1946 -  BIGINT
+1947 -  ID tài xế (Auth Service)
+1948 -  restaurant_id
+1949 -  BIGINT
+1950 -  ID nhà hàng (Restaurant Service)
+1951 -  order_subtotal
+1952 -  DECIMAL(10,2)
+1953 -  Doanh số món ăn gốc của đơn hàng
+1954 -  delivery_fee
+1955 -  DECIMAL(10,2)
+1956 -  Phí ship thu từ khách hàng
+1957 -  restaurant_commission_rate
+1958 -  DECIMAL(5,2)
+1959 -  Tỷ lệ chiết khấu thu của nhà hàng (%)
+1960 -  restaurant_commission_amount
+1961 -  DECIMAL(10,2)
+1962 -  Số tiền chiết khấu thu từ nhà hàng
+1963 -  restaurant_net_earning
+1964 -  DECIMAL(10,2)
+1965 -  Doanh thu ròng nhà hàng nhận được (subtotal - commission)
+1966 -  driver_commission_rate
+1967 -  DECIMAL(5,2)
+1968 -  Tỷ lệ trích chi phí cho app từ phí ship giao hàng (%)
+1969 -  driver_commission_amount
+1970 -  DECIMAL(10,2)
+1971 -  Tiền trích phí từ tài xế nộp cho app
+1972 -  driver_net_earning
+1973 -  DECIMAL(10,2)
+1974 -  Doanh thu tài xế thực nhận (delivery_fee - driver_commission)
+1975 -  platform_voucher_cost
+1976 -  DECIMAL(10,2)
+1977 -  Chi phí giảm giá voucher hệ thống tự bù
+1978 -  platform_total_earning
+1979 -  DECIMAL(10,2)
+1980 -  Thu nhập thực tế của Admin (restaurant_commission + driver_commission - platform_voucher)
+1981 -  recorded_at
+1982 -  DATETIME
+1983 -  Ngày giờ ghi nhận đối soát thành công
+1984 Caption  Bảng 41: Bảng order_earnings_summary
+1985 Heading3  Cơ sở dữ liệu: eatzy_cart_db (Cart Service)
+1986 -  Quản lý giỏ hàng tạm thời của khách hàng. Việc lưu trữ giỏ hàng riêng biệt giúp giảm tải cho dịch vụ đặt hàng 
+1987 -  Bảng carts (Quản lý giỏ hàng của từng khách hàng tại từng nhà hàng)
+1988 -  Lưu ý: Hệ thống thiết kế mỗi khách hàng tại một thời điểm chỉ có thể tạo giỏ hàng từ 1 nhà hàng duy nhất để tr
+[TABLE]
+1989 -  Tên Trường
+1990 -  Kiểu Dữ Liệu
+1991 -  Ràng Buộc
+1992 -  Mô Tả
+1993 -  cart_id
+1994 -  BIGINT
+1995 -  PK, Auto Increment
+1996 -  Mã giỏ hàng
+1997 -  customer_id
+1998 -  BIGINT
+1999 -  Unique
+2000 -  Tham chiếu ID khách hàng (Auth Service)
+2001 -  restaurant_id
+2002 -  BIGINT
+2003 -  Tham chiếu ID nhà hàng cung cấp đồ ăn (Restaurant Service)
+2004 -  created_at
+2005 -  DATETIME
+2006 -  Ngày khởi tạo giỏ hàng
+2007 -  updated_at
+2008 -  DATETIME
+2009 -  Ngày cập nhật thay đổi
+2010 Caption  Bảng 42: Bảng carts
+2011 -  Bảng cart_items (Danh sách món có trong giỏ hàng)
+[TABLE]
+2012 -  Tên Trường
+2013 -  Kiểu Dữ Liệu
+2014 -  Ràng Buộc
+2015 -  Mô Tả
+2016 -  cart_item_id
+2017 -  BIGINT
+2018 -  PK, Auto Increment
+2019 -  Mã món trong giỏ
+2020 -  cart_id
+2021 -  BIGINT
+2022 -  FK to carts(cart_id)
+2023 -  Thuộc giỏ hàng nào
+2024 -  dish_id
+2025 -  BIGINT
+2026 -  ID món ăn được chọn (Restaurant Service)
+2027 -  quantity
+2028 -  INT
+2029 -  Số lượng đặt tạm thời
+2030 Caption  Bảng 43: Bảng cart_items
+2031 -  Bảng cart_item_options (Các tùy chọn topping đi kèm món ăn trong giỏ)
+[TABLE]
+2032 -  Tên Trường
+2033 -  Kiểu Dữ Liệu
+2034 -  Ràng Buộc
+2035 -  Mô Tả
+2036 -  cart_option_id
+2037 -  BIGINT
+2038 -  PK, Auto Increment
+2039 -  Mã tùy chọn của giỏ hàng
+2040 -  cart_item_id
+2041 -  BIGINT
+2042 -  FK to cart_items(cart_item_id)
+2043 -  Liên kết tới món ăn trong giỏ
+2044 -  option_id
+2045 -  BIGINT
+2046 -  Tham chiếu ID tùy chọn (Restaurant Service)
+2047 Caption  Bảng 44: Bảng cart_items_options
+2048 Heading3  Cơ sở dữ liệu: eatzy_payment_db (Payment Service)
+2049 -  Quản lý ví điện tử nội bộ hệ thống, lịch sử nạp/rút tiền, giao dịch đơn hàng và các mã giảm giá (Vouchers) kíc
+2050 - [IMG] 
+2051 Caption  Bảng 45: Tổng quan cơ sở dữ liệu Payment Service
+2052 -  Bảng wallets (Ví điện tử thành viên - dùng cho cả Khách hàng lẫn Tài xế)
+[TABLE]
+2053 -  Tên Trường
+2054 -  Kiểu Dữ Liệu
+2055 -  Ràng Buộc
+2056 -  Mô Tả
+2057 -  id
+2058 -  BIGINT
+2059 -  PK, Auto Increment
+2060 -  Mã ví
+2061 -  user_id
+2062 -  BIGINT
+2063 -  Unique, Not Null
+2064 -  Tham chiếu ID người dùng (Auth Service)
+2065 -  balance
+2066 -  DECIMAL(15,2)
+2067 -  Default: 0.00
+2068 -  Số dư khả dụng trong ví (VNĐ)
+2069 Caption  Bảng 46: Bảng wallets
+2070 -  Bảng wallet_transactions (Chi tiết giao dịch nạp, rút hoặc thanh toán)
+[TABLE]
+2071 -  Tên Trường
+2072 -  Kiểu Dữ Liệu
+2073 -  Ràng Buộc
+2074 -  Mô Tả
+2075 -  id
+2076 -  BIGINT
+2077 -  PK, Auto Increment
+2078 -  Mã giao dịch
+2079 -  wallet_id
+2080 -  BIGINT
+2081 -  FK to wallets(id)
+2082 -  Liên kết tới ví đích
+2083 -  order_id
+2084 -  BIGINT
+2085 -  Tham chiếu ID đơn đặt hàng thanh toán nếu có (Order Service)
+2086 -  amount
+2087 -  DECIMAL(15,2)
+2088 -  Số tiền biến động (ví dụ: +100000 hoặc -50000)
+2089 -  transaction_type
+2090 -  VARCHAR(50)
+2091 -  Loại giao dịch (DEPOSIT, WITHDRAW, PAYMENT, RECEIVE_COMMISSION)
+2092 -  description
+2093 -  TEXT
+2094 -  Nội dung diễn giải giao dịch
+2095 -  status
+2096 -  VARCHAR(50)
+2097 -  Trạng thái giao dịch (PENDING, SUCCESS, FAILED)
+2098 -  balance_after
+2099 -  DECIMAL(15,2)
+2100 -  Số dư ví sau khi kết thúc giao dịch
+2101 -  created_at
+2102 -  DATETIME
+2103 -  Thời gian tạo giao dịch
+2104 -  transaction_date
+2105 -  DATETIME
+2106 -  Ngày hoàn tất giao dịch
+2107 Caption  Bảng 47: wallet_transactions
+2108 -  Bảng vouchers (Mã giảm giá/Khuyến mãi)
+[TABLE]
+2109 -  Tên Trường
+2110 -  Kiểu Dữ Liệu
+2111 -  Ràng Buộc
+2112 -  Mô Tả
+2113 -  id
+2114 -  BIGINT
+2115 -  PK, Auto Increment
+2116 -  Mã voucher
+2117 -  code
+2118 -  VARCHAR(50)
+2119 -  Unique, Not Null
+2120 -  Code nhập giảm giá (Ví dụ: EATZYNEW, FREESHIP50)
+2121 -  description
+2122 -  TEXT
+2123 -  Mô tả điều kiện sử dụng mã
+2124 -  discount_type
+2125 -  VARCHAR(50)
+2126 -  Loại giảm giá (PERCENTAGE - theo %, FIXED_AMOUNT - giảm tiền thẳng)
+2127 -  discount_value
+2128 -  DECIMAL(10,2)
+2129 -  Giá trị giảm
+2130 -  min_order_value
+2131 -  DECIMAL(10,2)
+2132 -  Đơn hàng tối thiểu để được áp dụng mã
+2133 -  max_discount_amount
+2134 -  DECIMAL(10,2)
+2135 -  Số tiền giảm tối đa (nếu giảm theo %)
+2136 -  usage_limit_per_user
+2137 -  INT
+2138 -  Số lần dùng tối đa của một tài khoản
+2139 -  start_date
+2140 -  DATETIME
+2141 -  Ngày mã có hiệu lực
+2142 -  end_date
+2143 -  DATETIME
+2144 -  Ngày mã hết hạn
+2145 -  total_quantity
+2146 -  INT
+2147 -  Tổng số lượng mã phát hành
+2148 -  remaining_quantity
+2149 -  INT
+2150 -  Số lượng mã chưa dùng
+2151 -  active
+2152 -  TINYINT(1)
+2153 -  Default: 1
+2154 -  Trạng thái bật/tắt khuyến mãi
+2155 Caption  Bảng 48: Bảng vouchers
+2156 -  Bảng voucher_restaurant (Quan hệ giới hạn Voucher áp dụng cho danh sách nhà hàng cụ thể)
+2157 -  Lưu trữ danh sách các nhà hàng được áp dụng mã này (nếu trống tức là mã áp dụng toàn sàn hệ thống).
+[TABLE]
+2158 -  Tên Trường
+2159 -  Kiểu Dữ Liệu
+2160 -  Ràng Buộc
+2161 -  Mô Tả
+2162 -  voucher_id
+2163 -  BIGINT
+2164 -  PK, FK to vouchers(id)
+2165 -  Mã voucher
+2166 -  restaurant_id
+2167 -  BIGINT
+2168 -  PK
+2169 -  Mã ID nhà hàng được hưởng (Restaurant Service)
+2170 Caption  Bảng 49: Bảng voucher_restaurant
+2171 Heading3   Cơ sở dữ liệu: eatzy_interaction_db (Interaction &amp; Analytics Service)
+2172 -  Lưu trữ hoạt động tương tác, đánh giá (Reviews), danh sách yêu thích (Favorites) và điểm số sở thích cá nhân đ
+2173 -  Bảng reviews (Đánh giá &amp; Phản hồi)
+2174 -  Lưu thông tin phản hồi của khách hàng về đơn hàng, chất lượng món ăn của nhà hàng hoặc dịch vụ giao hàng của t
+[TABLE]
+2175 -  Tên Trường
+2176 -  Kiểu Dữ Liệu
+2177 -  Ràng Buộc
+2178 -  Mô Tả
+2179 -  id
+2180 -  BIGINT
+2181 -  PK, Auto Increment
+2182 -  Mã đánh giá
+2183 -  order_id
+2184 -  BIGINT
+2185 -  Not Null
+2186 -  Mã ID đơn hàng được đánh giá (Order Service)
+2187 -  customer_id
+2188 -  BIGINT
+2189 -  Not Null
+2190 -  Mã ID khách hàng đánh giá (Auth Service)
+2191 -  review_target
+2192 -  VARCHAR(50)
+2193 -  Đối tượng bị đánh giá (restaurant, driver)
+2194 -  target_name
+2195 -  VARCHAR(255)
+2196 -  Tên đối tượng bị đánh giá (tên nhà hàng hoặc tài xế)
+2197 -  rating
+2198 -  INT
+2199 -  Check (1-5)
+2200 -  Số sao đánh giá (từ 1 đến 5)
+2201 -  comment
+2202 -  TEXT
+2203 -  Bình luận của khách
+2204 -  reply
+2205 -  TEXT
+2206 -  Phản hồi của nhà hàng hoặc tài xế đối với bình luận của khách
+2207 -  created_at
+2208 -  DATETIME
+2209 -  Ngày tạo đánh giá
+2210 Caption  Bảng 50: Bảng reviews
+2211 -  Bảng favorites (Danh sách cửa hàng yêu thích)
+[TABLE]
+2212 -  Tên Trường
+2213 -  Kiểu Dữ Liệu
+2214 -  Ràng Buộc
+2215 -  Mô Tả
+2216 -  id
+2217 -  BIGINT
+2218 -  PK, Auto Increment
+2219 -  Mã danh sách yêu thích
+2220 -  customer_id
+2221 -  BIGINT
+2222 -  Not Null
+2223 -  ID khách hàng (Auth Service)
+2224 -  restaurant_id
+2225 -  BIGINT
+2226 -  Not Null
+2227 -  ID nhà hàng yêu thích (Restaurant Service)
+2228 Caption  Bảng 51: Bảng favorites
+2229 -  Bảng user_type_scores (Điểm sở thích của người dùng với các nhóm ẩm thực)
+2230 -  Phục vụ thuật toán gợi ý món ăn (Ví dụ: khách hàng hay đặt trà sữa thì điểm nhóm Trà sữa sẽ tự tăng lên).
+[TABLE]
+2231 -  Tên Trường
+2232 -  Kiểu Dữ Liệu
+2233 -  Ràng Buộc
+2234 -  Mô Tả
+2235 -  id
+2236 -  BIGINT
+2237 -  PK, Auto Increment
+2238 -  Mã điểm
+2239 -  user_id
+2240 -  BIGINT
+2241 -  Not Null, Unique key
+2242 -  ID khách hàng (Auth Service)
+2243 -  restaurant_type_id
+2244 -  BIGINT
+2245 -  Not Null, Unique key
+2246 -  ID loại nhà hàng (Restaurant Service)
+2247 -  score
+2248 -  INT
+2249 -  Default: 0
+2250 -  Điểm số đánh giá độ quan tâm tích lũy
+2251 -  last_updated
+2252 -  DATETIME
+2253 -  Thời gian cập nhật gần nhất
+2254 Caption  Bảng 52: Bảng user_type_scores
+2255 -  Bảng user_restaurant_scores (Điểm tương tác của người dùng với từng nhà hàng)
+2256 -  Phục vụ thống kê khách quen, gợi ý lại quán cũ có lượng quan tâm cao.
+[TABLE]
+2257 -  Tên Trường
+2258 -  Kiểu Dữ Liệu
+2259 -  Ràng Buộc
+2260 -  Mô Tả
+2261 -  id
+2262 -  BIGINT
+2263 -  PK, Auto Increment
+2264 -  Mã điểm tương tác
+2265 -  user_id
+2266 -  BIGINT
+2267 -  Not Null, Unique key
+2268 -  ID khách hàng (Auth Service)
+2269 -  restaurant_id
+2270 -  BIGINT
+2271 -  Not Null, Unique key
+2272 -  ID nhà hàng (Restaurant Service)
+2273 -  score
+2274 -  INT
+2275 -  Default: 0
+2276 -  Điểm tương tác tích lũy (Cộng điểm khi Click xem, Thêm giỏ hàng, Đặt đơn thành công)
+2277 -  last_updated
+2278 -  DATETIME
+2279 -  Thời gian cập nhật gần nhất
+2280 Caption  Bảng 53: Bảng user_restaurant_scores
+2281 Heading3  Cơ sở dữ liệu: eatzy_communication_db (Communication &amp; Notification Service)
+2282 -  Lưu trữ lịch sử hội thoại thời gian thực (Chat) giữa tài xế và khách hàng khi đơn hàng đang trong tiến trình g
+2283 -  Bảng chat_messages (Tin nhắn nội bộ giữa Khách hàng và Tài xế)
+[TABLE]
+2284 -  Tên Trường
+2285 -  Kiểu Dữ Liệu
+2286 -  Ràng Buộc
+2287 -  Mô Tả
+2288 -  id
+2289 -  BIGINT
+2290 -  PK, Auto Increment
+2291 -  Mã tin nhắn
+2292 -  order_id
+2293 -  BIGINT
+2294 -  Not Null
+2295 -  Liên kết đơn hàng đang thực hiện (Order Service)
+2296 -  sender_id
+2297 -  BIGINT
+2298 -  Not Null
+2299 -  ID người gửi tin (Auth Service)
+2300 -  recipient_id
+2301 -  BIGINT
+2302 -  ID người nhận tin (Auth Service)
+2303 -  message_content
+2304 -  TEXT
+2305 -  Nội dung tin nhắn (chữ, link hình ảnh, tọa độ vị trí)
+2306 -  sender_type
+2307 -  VARCHAR(50)
+2308 -  Phân loại người gửi (DRIVER hoặc CUSTOMER)
+2309 -  message_type
+2310 -  VARCHAR(50)
+2311 -  Phân loại định dạng tin nhắn (TEXT, IMAGE, LOCATION)
+2312 -  sent_at
+2313 -  DATETIME
+2314 -  Thời gian gửi tin
+2315 -  is_read
+2316 -  TINYINT(1)
+2317 -  Default: 0
+2318 -  Đã xem tin nhắn chưa
+2319 Caption  Bảng 54: Bảng chat_messages
+2320 Heading3  Cơ sở dữ liệu: eatzy_system_config_db (System Config Service)
+2321 -  Lưu cấu hình động của hệ thống, cho phép Admin điều chỉnh các tham số hệ thống mà không cần restart lại dịch v
+2322 -  Bảng system_configuration (Cấu hình chung hệ thống)
+[TABLE]
+2323 -  Tên Trường
+2324 -  Kiểu Dữ Liệu
+2325 -  Ràng Buộc
+2326 -  Mô Tả
+2327 -  id
+2328 -  BIGINT
+2329 -  PK, Auto Increment
+2330 -  Mã cấu hình
+2331 -  config_key
+2332 -  VARCHAR(255)
+2333 -  Unique, Not Null
+2334 -  Khóa cấu hình (ví dụ: delivery_base_fee, driver_commission_rate)
+2335 -  config_value
+2336 -  TEXT
+2337 -  Giá trị thiết lập
+2338 -  description
+2339 -  TEXT
+2340 -  Mô tả chức năng tham số
+2341 -  last_updated_by
+2342 -  BIGINT
+2343 -  ID Admin sửa đổi gần nhất
+2344 -  updated_at
+2345 -  DATETIME
+2346 -  Thời gian cập nhật thay đổi
+2347 Caption  Bảng 55: Bảng system_configuration
+2348 Heading2  Mối quan hệ dữ liệu liên dịch vụ (Cross-Domain Relationships)
+2349 -  Bởi vì các dịch vụ được phân tách cơ sở dữ liệu hoàn toàn, việc duy trì mối quan hệ logic giữa các thực thể rấ
+2350 -  EATZY MICROSERVICES DATA COUPLING MAP
+[TABLE]
+2351 -  Bảng Nguồn (Chứa ID)
+2352 -  Tên Trường Tham Chiếu
+2353 -  Thực Thể Đích (Database)
+2354 -  orders (Order DB)
+2355 -  customer_id
+2356 -  users (Auth DB)
+2357 -  orders (Order DB)
+2358 -  driver_id
+2359 -  users (Auth DB)
+2360 -  orders (Order DB)
+2361 -  restaurant_id
+2362 -  restaurants (Rest DB)
+2363 -  order_items (Order DB)
+2364 -  dish_id
+2365 -  dishes (Rest DB)
+2366 -  order_item_opt (Order DB)
+2367 -  menu_option_id
+2368 -  menu_options (Rest DB)
+2369 -  voucher_order (Order DB)
+2370 -  voucher_id
+2371 -  vouchers (Payment DB)
+2372 -  restaurants (Rest DB)
+2373 -  owner_id
+2374 -  users (Auth DB)
+2375 -  carts (Cart DB)
+2376 -  customer_id
+2377 -  users (Auth DB)
+2378 -  carts (Cart DB)
+2379 -  restaurant_id
+2380 -  restaurants (Rest DB)
+2381 -  cart_items (Cart DB)
+2382 -  dish_id
+2383 -  dishes (Rest DB)
+2384 -  cart_item_opt (Cart DB)
+2385 -  option_id
+2386 -  menu_options (Rest DB)
+2387 -  wallets (Payment DB)
+2388 -  user_id
+2389 -  users (Auth DB)
+2390 -  voucher_rest (Payment DB)
+2391 -  restaurant_id
+2392 -  restaurants (Rest DB)
+2393 -  reviews (Interaction DB)
+2394 -  order_id
+2395 -  orders (Order DB)
+2396 -  reviews (Interaction DB)
+2397 -  customer_id
+2398 -  users (Auth DB)
+2399 -  favorites (Interaction DB)
+2400 -  customer_id
+2401 -  users (Auth DB)
+2402 -  favorites (Interaction DB)
+2403 -  restaurant_id
+2404 -  restaurants (Rest DB)
+2405 -  user_type_score (Int DB)
+2406 -  user_id
+2407 -  users (Auth DB)
+2408 -  user_type_score (Int DB)
+2409 -  restaurant_type_id
+2410 -  restaurant_types (Rest DB)
+2411 -  chat_messages (Comm DB)
+2412 -  order_id
+2413 -  orders (Order DB)
+2414 -  chat_messages (Comm DB)
+2415 -  sender_id / recipient_id
+2416 -  users (Auth DB)
+2417 Caption  Bảng 56: Data Coupling Map
+2418 Heading2  Cơ chế đồng bộ dữ liệu &amp; nhất quán cuối (Event Driven Sync via Kafka)
+2419 -  Để giữ cho dữ liệu giữa các cơ sở dữ liệu luôn nhất quán, hệ thống sử dụng kiến trúc Hướng sự kiện (Event-Driv
+2420 - [IMG] 
+2421 Caption  Bảng 57: Luồng nghiệp vụ chính tương tác giữa các CSDL
+2422 -  Các sự kiện (Events) chính trên Kafka liên quan đến dữ liệu:
+2423 -[N]  OrderPlacedEvent:
+2424 -[N]  Nguồn phát: eatzy-order-service
+2425 -[N]  Đích nhận: eatzy-payment-service (để khóa tiền tạm thời hoặc trừ tiền ví), eatzy-interaction-service (để phân 
+2426 -[N]  OrderCancelledEvent:
+2427 -[N]  Nguồn phát: eatzy-order-service
+2428 -[N]  Đích nhận: eatzy-payment-service (để hoàn tiền về ví cho khách), eatzy-restaurant-service (để hoàn lại số lượn
+2429 -[N]  PaymentCompletedEvent:
+2430 -[N]  Nguồn phát: eatzy-payment-service
+2431 -[N]  Đích nhận: eatzy-order-service (để chuyển trạng thái đơn hàng sang đã thanh toán và gửi thông báo tới cửa hàng
+2432 -[N]  RestaurantApprovedEvent:
+2433 -[N]  Nguồn phát: eatzy-restaurant-service (khi admin duyệt nhà hàng)
+2434 -[N]  Đích nhận: eatzy-communication-service (để gửi email tự động chúc mừng đối tác và hướng dẫn đăng nhập).
+2435 Heading2  Tối ưu hệ thống với Redis
+2436 -  Bên cạnh lưu trữ quan hệ dài hạn trong MariaDB, hệ thống tích hợp Redis để xử lý hai bài toán có hiệu năng cao
+2437 Heading3  Phân phối và Tìm kiếm tài xế theo tọa độ (Driver Geo-Location)
+2438 ListParagraph[N]  Khi tài xế Online, ứng dụng Driver sẽ gửi tọa độ GPS định kỳ lên dịch vụ eatzy-auth-service.
+2439 ListParagraph[N]  Dịch vụ này không lưu trực tiếp tọa độ liên tục vào MariaDB (tránh quá tải I/O ghi), mà lưu vào Redis Geospati
+2440 ListParagraph[N]  Khi có đơn hàng cần giao, eatzy-order-service gọi API của eatzy-auth-service để quét tìm tài xế rảnh rỗi trong
+2441 Heading3  Caching dữ liệu tĩnh và Quản lý phiên thanh toán
+2442 ListParagraph[N]  Các danh mục ẩm thực (restaurant_types), thông tin cấu hình hệ thống (system_configuration) được cache tại tần
+2443 ListParagraph[N]  Phiếu đặt hàng tạm thời hoặc thông tin VNPay giao dịch được lưu hạn định trong Redis với cơ chế tự hủy (TTL - 
+2444 Heading1 [PB] THIẾT KẾ GIAO DIỆN
+2445 -  Chương này này mô tả chi tiết thiết kế giao diện người dùng (UI), trải nghiệm khách hàng (UX), hệ thống thiết 
+2446 Heading2  Tổng quan kiến trúc Frontend &amp; Hệ thống thiết kế
+2447 -  Hệ thống Frontend của Eatzy được xây dựng dưới dạng một Monorepo (Turborepo + pnpm) để quản lý đồng bộ 4 ứng d
+2448 - [IMG] 
+2449 Caption  Hình 28: Tổng quan kiến trúc Frontend
+2450 -  Công nghệ cốt lõi (Technology Stack)
+2451 -[N]  Framework chính: React 18 &amp; Next.js 14 (App Router) tối ưu hóa SEO và Server-Side Rendering (SSR).
+2452 -[N]  CSS &amp; Styling: Tailwind CSS kết hợp thư viện UI dùng chung để đảm bảo tính đồng bộ thị giác.
+2453 -[N]  Quản lý State &amp; Cache:
+2454 -[N]  Zustand quản lý trạng thái client-side (giỏ hàng, thông tin đăng nhập, theme).
+2455 -[N]  TanStack Query (React Query) v5 quản lý trạng thái server-side (caching kết quả API, tự động làm mới dữ liệu).
+2456 -[N]  Bản đồ &amp; Định vị: Mapbox GL JS (mapbox-gl, react-map-gl) hiển thị bản đồ trực quan, tìm kiếm địa chỉ và th
+2457 -[N]  Tối ưu hóa thiết bị di động (PWA): Tích hợp Serwist để cấu hình Service Worker, hỗ trợ lưu trữ ngoại tuyến (of
+2458 Heading2  Hệ thống thiết kế đồng bộ (Design System)
+2459 -  Để mang lại trải nghiệm thương hiệu cao cấp và nhất quán, Eatzy sử dụng các token thiết kế (Design Tokens) đượ
+2460 Heading3  Bảng màu hệ thống (Color Palette)
+2461 ListParagraph[N]  Màu chủ đạo (Primary): #FF4B2B - kích thích cảm giác thèm ăn, trẻ trung và năng động.
+2462 ListParagraph[N]  Màu phụ (Secondary): #1E2022 - dùng cho thanh điều hướng, tiêu đề chính, mang lại cảm giác sang trọng.
+2463 ListParagraph[N]  Màu nhấn (Accent): #10B981 - dùng cho hiển thị trạng thái tích cực (Đơn thành công, Trực tuyến, Tài xế đang đế
+2464 ListParagraph[N]  Bảng màu nền (Neutral Backgrounds):
+2465 ListParagraph[N]  Light Mode: #F8F9FA (nền xám nhạt nhẹ nhàng) và #FFFFFF (nền thẻ).
+2466 ListParagraph[N]  Dark Mode: #0D0E10 (nền ứng dụng) và #181A1F (nền thẻ).
+2467 Heading3  Kiểu chữ (Typography)
+2468 -  Font chữ chính: Inter kết hợp Outfit mang hơi hướng hiện đại, dễ đọc trên cả màn hình di động nhỏ lẫn màn hình
+2469 Heading2  Chi tiết các giao diện ứng dụng
+2470 Heading3  Ứng dụng khách hàng (Customer app)
+2471 -  Thiết kế tập trung vào trải nghiệm đặt món trực quan (Mobile-first), giảm số lượng click từ lúc mở ứng dụng đế
+2472 -  Trang Đăng nhập
+2473 - [IMG] 
+2474 Caption  Hình 29: Màn hình Đăng nhập
+2475 - [IMG] 
+2476 Caption  Hình 30: Màn hình Đăng nhập (Mobile)
+2477 -  Trang Chủ 
+2478 -[N]  Header cố định (Sticky Header): Hiển thị địa chỉ giao hàng được định vị tự động qua GPS kèm nút chọn nhanh địa
+2479 -[N]  Thanh tìm kiếm thông minh: Gợi ý các từ khóa hot, hỗ trợ tự động hoàn thành (autocomplete).
+2480 -[N]  Menu nhóm món ăn (Category Slider): Biểu tượng minh họa trực quan cho phép nhấn lọc nhanh các nhà hàng bán thể
+2481 - [IMG] 
+2482 Caption  Hình 31: Màn hình trang Home app Customer
+2483 - [IMG] 
+2484 Caption  Hình 32: Màn hình Trang Home app Customer (Mobile)
+2485 -  Trang Chi Tiết Nhà Hàng 
+2486 -[N]  Banner Cover: Ảnh bìa kích thước lớn của nhà hàng, hiển thị tên, lượt đánh giá sao, khoảng cách địa lý.
+2487 -[N]  Bộ lọc danh mục nội bộ (Internal Category Tab): Cho phép cuộn nhanh đến các phần của menu (ví dụ: Món nổi bật,
+2488 -[N]  Thẻ Món ăn (Dish Card): Hiển thị ảnh món ăn vuông nhỏ bên phải, tên món, mô tả nguyên liệu, giá bán và nút bấm
+2489 -[N]  Modal Tùy chọn (Topping Customization Dialog): Xuất hiện khi bấm vào món ăn có nhóm tùy chọn. Khách hàng bắt b
+2490 - [IMG] 
+2491 Caption  Hình 33: Màn hình chi tiết cửa hàng
+2492 - [IMG] 
+2493 Caption  Hình 34: Giao diện các thẻ món ăn
+2494 - [IMG] 
+2495 Caption  Hình 35: Màn hình tùy chỉnh món ăn
+2496 - [IMG]  
+2497 Caption  Hình 36: Màn hình chi tiết của hàng (mobile)
+2498 -  Trang Thanh Toán 
+2499 -[N]  Phần Bản đồ thu nhỏ: Chỉ đường trực quan từ nhà hàng đến vị trí giao hàng.
+2500 -[N]  Tóm tắt đơn hàng (Order Summary): Danh sách món kèm topping đã chọn, cho phép tăng giảm số lượng trực tiếp.
+2501 -[N]  Mã Khuyến mãi (Voucher Selector Drawer): Hiển thị các voucher khả dụng của hệ thống và nhà hàng, hiển thị số t
+2502 -[N]  Phương thức thanh toán: Chọn nhanh giữa COD (tiền mặt), ví nội bộ Eatzy Wallet, hoặc thanh toán qua cổng VNPay
+2503 - [IMG] 
+2504 Caption  Hình 37: Màn hình Checkout
+2505 - [IMG] 
+2506 Caption  Hình 38: Màn hình áp dụng Voucher
+2507 - [IMG]  
+2508 Caption  Hình 39: Màn hình Checkout (mobile)
+2509 - [IMG]  
+2510 Caption  Hình 40: Màn hình áp dụng Voucher và chọn phương thức thanh toán (mobile)
+2511 -  Bản Đồ Theo Dõi Thời Gian Thực 
+2512 ListParagraph[N]  Bản đồ Mapbox: Hiển thị tuyến đường di chuyển. Biểu tượng Xe máy (Tài xế) di chuyển mượt mà trên bản đồ nhờ cậ
+2513 ListParagraph[N]  Thẻ Trạng thái đơn: Hiển thị thanh tiến trình (Progress Bar) mô tả trạng thái hiện tại (Đang chuẩn bị -&gt; Tà
+2514 - [IMG] 
+2515 Caption  Hình 41: Bảng đồ theo dõi thời gian thực
+2516 - [IMG]  
+2517 Caption  Hình 42: Theo dõi trạng thái real-time (mobile)
+2518 -  Trang Cửa Hàng Yêu Thích 
+2519 -[N]  Danh sách dạng lưới: Hiển thị danh sách các cửa hàng đã được khách hàng thả tim yêu thích.
+2520 -[N]  Thông tin thẻ cửa hàng: Bao gồm ảnh đại diện (avatar), ảnh bìa nhỏ, tên cửa hàng, điểm đánh giá sao trung bình
+2521 -[N]  Hành động nhanh: Biểu tượng trái tim màu đỏ nổi bật ở góc thẻ cho phép khách hàng nhấn để bỏ yêu thích ngay lậ
+2522 - [IMG] 
+2523 Caption  Hình 43: Màn hình Yêu thích
+2524 - [IMG] 
+2525 Caption  Hình 44: Màn hình Yêu thích (mobile)
+2526 -  Trang Lịch Sử Đơn Hàng (/orders hoặc /order-history)
+2527 -[N]  Thẻ Đơn hàng (Order Card): Hiển thị thông tin tóm tắt bao gồm Logo nhà hàng, Tên nhà hàng, Thời gian đặt đơn, 
+2528 -[N]  Hành động nhanh:
+2529 -[N]  Nút "Đánh giá ngay" (Review): Kích hoạt modal đánh giá nếu đơn hàng đã giao thành công và chưa được viết feedb
+2530 - [IMG] 
+2531 Caption  Hình 45: Màn hình lịch sử đơn hàng
+2532 - [IMG] 
+2533 Caption  Hình 46: Chi tiết thẻ Lịch sử đơn hàng
+2534 - [IMG]  
+2535 Caption  Hình 47: Màn hình chi tiết đơn hàng (mobile)
+2536 -  Trang Tin Nhắn / Trò Chuyện 
+2537 -[N]  Thanh tiêu đề Chat (Chat Header): Hiển thị thông tin tài xế đang phụ trách giao đơn hàng (ảnh đại diện, họ tên
+2538 -[N]  Lịch sử dòng tin nhắn (Message Thread):
+2539 -[N]  Tin nhắn của Khách
+2540 -[N]  Tin nhắn của Tài xế
+2541 -[N]  Trạng thái tin nhắn: Dòng chữ nhỏ chỉ trạng thái gửi (Sent), nhận (Delivered) và đã đọc (Read) cập nhật tự độn
+2542 - [IMG] 
+2543 Caption  Hình 48: Màn hình nhắn tin
+2544 - [IMG]  
+2545 Caption  Hình 49: Màn hình tin nhắn (mobile)
+2546 Heading3  Ứng dụng Tài xế (Driver App)
+2547 -  Thiết kế tập trung tối đa vào giao diện di động (Mobile PWA), phông chữ to rõ ràng, nút nhấn lớn giúp tài xế d
+2548 -  Màn hình Trực Tuyến &amp; Nhận Đơn 
+2549 -[N]  Nút gạt trạng thái (Online/Offline Toggle): Nút bật to màu xanh lá cây nằm trên cùng. Bật trực tuyến sẽ kích h
+2550 -[N]  Modal đề xuất đơn hàng (Order Dispatcher Modal):
+2551 -[N]  Tự động nhảy đè lên màn hình khi hệ thống phân phối đơn hàng.
+2552 -[N]  Hiển thị thông tin cốt lõi: Số tiền ship thực nhận, khoảng cách lấy đồ, khoảng cách giao đồ.
+2553 -[N]  Vòng đếm ngược (Countdown Timer): Thời gian giới hạn 30 giây để tài xế đưa ra quyết định. Nếu hết giờ, đơn hàn
+2554 -[N]  Màn hình Dẫn đường (Navigation):
+2555 -[N]  Tích hợp bộ định tuyến Mapbox chỉ đường tối ưu.
+2556 -[N]  Nút kéo trạng thái (Swipe Button) dưới đáy màn hình để chuyển trạng thái giao hàng, ví dụ: "Kéo để xác nhận đã
+2557 - [IMG]  
+2558 Caption  Hình 50: Màn hình trực tuyến và nhận đơn
+2559 -  Ví Tài Xế 
+2560 -[N]  Hiển thị số dư hiện tại rõ ràng kèm lịch sử giao dịch (cộng tiền ship đơn hàng, trừ tiền chiết khấu của hệ thố
+2561 -[N]  Giao diện yêu cầu rút tiền nhanh về tài khoản ngân hàng đã đăng ký.
+2562 - [IMG]  
+2563 Caption  Hình 51: Màn hình ví Tài xế
+2564 -  Lịch Sử Chuyến Đi 
+2565 -[N]  Danh sách lịch sử đơn: Danh sách các đơn hàng tài xế đã giao nhận, hiển thị rõ ràng:
+2566 -[N]  Tên nhà hàng và địa chỉ giao hàng.
+2567 -[N]  Thời gian hoàn thành đơn.
+2568 -[N]  Trạng thái đơn hàng (DELIVERED - Giao thành công hoặc CANCELLED - Đã hủy).
+2569 -[N]  Số tiền thực nhận từ phí ship của đơn đó.
+2570 -[N]  Bộ lọc tìm kiếm: Hỗ trợ lọc danh sách theo khoảng ngày hoặc lọc theo trạng thái đơn hàng.
+2571 - [IMG]  
+2572 Caption  Hình 52: Màn hình lịch sử đơn hàng của Tài xế
+2573 -  Hồ Sơ Cá Nhân (/profile)
+2574 -[N]  Thông tin cá nhân &amp; Phương tiện: Hiển thị ảnh đại diện chân dung tài xế, họ và tên, mã số tài xế, số điện 
+2575 -[N]  Trạng thái giấy tờ pháp lý: Hiển thị bảng tổng hợp danh sách các giấy tờ pháp lý đã tải lên kèm trạng thái xác
+2576 -[N]  Thông tin thanh toán: Cho phép xem và thay đổi ngân hàng liên kết nhận lương, số tài khoản và tên chủ thẻ.
+2577 - [IMG]  
+2578 Caption  Hình 53: Màn hình Profile &amp; Thông tin cá nhân
+2579 - [IMG]  
+2580 Caption  Hình 54: Màn hình thông tin phương tiện &amp; Tài khoảng ngân hàng
+2581 Heading3  Kênh Quản lý của Đối tác Nhà hàng (Restaurant App)
+2582 -  Giao diện tối ưu hóa cho màn hình máy tính (Desktop Web Dashboard) để các chủ quán và nhân viên bếp dễ dàng th
+2583 -  Bảng điều khiển Đơn hàng thời gian thực 
+2584 -[N]  Giao diện chia làm nhiều cột tương đương với trạng thái đơn hàng (Kanban Board):
+2585 -[N]  Cột Đơn Mới (New Orders): Nhận chuông báo âm thanh liên tục mỗi khi có khách đặt. Hiển thị danh sách món ăn, g
+2586 -[N]  Cột Đang Chế Biến (Preparing): Danh sách đơn bếp đang làm, nút "Báo đã chế biến xong" để gọi tài xế.
+2587 -[N]  Cột Chờ Lấy Đồ (Ready for Pickup): Thông tin tài xế nhận đơn (tên, ảnh, số điện thoại, vị trí trên bản đồ nhỏ)
+2588 - [IMG] 
+2589 Caption  Hình 55: Màn hình Đơn hàng
+2590 - [IMG] 
+2591 Caption  Hình 56: Màn hình chi tiết đơn hàng
+2592 - [IMG]  
+2593 Caption  Hình 57: Màn hình đơn hàng và chi tiết đơn hàng (mobile)
+2594 -  Quản lý Thực đơn (/menu)
+2595 -[N]  Form thêm món: Tích hợp công cụ upload hình ảnh món ăn trực tiếp lên kho lưu trữ.
+2596 -[N]  Trình tạo nhóm tùy chọn (Option Group Builder): Giao diện trực quan thiết lập Toppings, thiết lập số lượng lựa
+2597 - [IMG] 
+2598 Caption  Hình 58: Màn hình Quản lý thực đơn
+2599 - [IMG] 
+2600 Caption  Hình 59: Màn hình tạo nhóm món ăn
+2601 - [IMG] 
+2602 Caption  Hình 60: Màn hình thêm món
+2603 - [IMG] 
+2604 Caption  Hình 61: Màn hình sửa món ăn
+2605 - [IMG]  
+2606 Caption  Hình 62: Màn hình Quản lý Thực đơn (mobile)
+2607 -  Quản lý Đánh giá của Khách hàng (/reviews)
+2608 -[N]  Thống kê điểm số (Ratings Dashboard): Hiển thị điểm số đánh giá trung bình (ví dụ: 4.5/5.0), tổng số lượt phản
+2609 -[N]  Bảng tin phản hồi (Reviews Feed): Hiển thị dòng đánh giá chi tiết của khách hàng bao gồm: tên khách hàng, số s
+2610 -[N]  Tính năng Phản hồi (Reply Input): Chủ cửa hàng có thể trực tiếp gõ câu trả lời giải trình hoặc cảm ơn khách hà
+2611 -[N]  Bộ lọc thông minh: Bộ lọc nhanh các đánh giá chưa phản hồi hoặc lọc theo số sao (ví dụ: lọc xem các đánh giá 1
+2612 - [IMG] 
+2613 Caption  Hình 63: Màn hình Quản lý đánh giá khách hàng
+2614 - [IMG]  
+2615 Caption  Hình 64: Màn hình Quản lý đánh giá (mobile)
+2616 -  Báo cáo thống kê &amp; Phân tích doanh thu (/reports hoặc /reports/revenue)
+2617 -[N]  Hệ thống thẻ số liệu cốt lõi (Metric Cards): Thống kê nhanh tình hình kinh doanh của nhà hàng:
+2618 -[N]  Tổng doanh số (Gross Revenue): Tổng tiền bán đồ ăn trước khi trừ chiết khấu sàn.
+2619 -[N]  Doanh thu thực nhận (Net Revenue): Số tiền thực nhận được chuyển vào Ví nhà hàng.
+2620 -[N]  Tổng số đơn hoàn thành: Đếm số lượng đơn giao thành công.
+2621 -[N]  Tỷ lệ đơn hủy: Phần trăm đơn bị hủy bởi khách hoặc cửa hàng.
+2622 -[N]  Biểu đồ Doanh thu (Revenue Chart): Biểu đồ đường (Line Chart) trực quan thể hiện biến động doanh thu theo các 
+2623 -[N]  Phân tích Món ăn bán chạy (Top Selling Dishes): Biểu đồ cột ngang hiển thị danh sách các món ăn phổ biến nhất 
+2624 -[N]  Bộ lọc mốc thời gian: Cho phép lựa chọn nhanh các khoảng thời gian thống kê (Hôm nay, Hôm qua, 7 ngày qua, 30 
+2625 - [IMG] 
+2626 Caption  Hình 65: Màn hình Doanh thu Overview
+2627 - [IMG] 
+2628 Caption  Hình 66: Màn hình Revenue Reports
+2629 - [IMG] 
+2630 Caption  Hình 67: Màn hình Menu Report
+2631 - [IMG] 
+2632 Caption  Hình 68: Màn hình Review Report
+2633 - [IMG]  
+2634 Caption  Hình 69: Màn hình Overview &amp; Revenue Report (mobile)
+2635 - [IMG]  
+2636 Caption  Hình 70: Màn hình Menu &amp; Review Report
+2637 Heading3  Giao diện Quản trị viên (Admin App)
+2638 -  Bảng điều khiển đồ sộ dành cho quản trị viên vận hành hệ thống Eatzy.
+2639 -  Trang Thống Kê Tổng Quan (Dashboard)
+2640 -[N]  Hiển thị hệ thống thẻ số liệu (Metrics Cards) trực quan: Tổng doanh số giao dịch (GMV), số lượng tài xế đang h
+2641 -[N]  Biểu đồ đường (Line Chart) thống kê doanh thu theo thời gian; biểu đồ tròn (Pie Chart) phân tích tỷ lệ phương 
+2642 - [IMG] 
+2643 Caption  Hình 71: Màn hình Dashboard Tổng quan
+2644 -  Quản lý Đối tác Nhà hàng 
+2645 -[N]  Danh sách nhà hàng đối tác: Bảng quản trị hiển thị tên nhà hàng, chủ sở hữu, thông tin liên lạc, khoảng cách v
+2646 -[N]  Khóa/Mở khóa nhà hàng: Công cụ chuyển trạng thái hoạt động của đối tác vi phạm điều khoản của sàn giao dịch.
+2647 - [IMG] 
+2648 Caption  Hình 72: Màn hình Quản lý Cửa hàng
+2649 -  Quản lý Tài xế 
+2650 -[N]  Danh sách tài xế: Bảng quản lý thông tin tài xế hiển thị tên, số điện thoại, biển số xe, tổng số chuyến đi đã 
+2651 - [IMG] 
+2652 Caption  Hình 73: Màn hình Quản lý Tài xế
+2653 -  Quản lý Khách hàng 
+2654 -[N]  Danh sách người dùng: Bảng lưu thông tin họ tên, email, số điện thoại, số dư ví hiện tại, thời gian đăng ký và
+2655 -[N]  Khóa tài khoản (Block): Cho phép thay đổi trạng thái hoạt động để khóa tài khoản khách hàng nếu phát hiện hành
+2656 - [IMG] 
+2657 Caption  Hình 74: Màn hình Quản lý Khách hàng
+2658 -  Quản lý Khuyến mãi &amp; Vouchers 
+2659 -[N]  Trình tạo mã Voucher (Voucher Creator): Form thiết lập mã giảm giá mới gồm: mã code dạng chữ, loại giảm giá (p
+2660 -[N]  Phân bổ nhà hàng: Danh sách chọn các nhà hàng đối tác được áp dụng mã voucher đó (nếu để trống là áp dụng toàn
+2661 -[N]  Theo dõi chiến dịch: Thống kê số lượng voucher đã được khách hàng sử dụng theo thời gian thực.
+2662 - [IMG] 
+2663 Caption  Hình 75: Màn hình Quản lý khuyến mãi
+2664 - [IMG] 
+2665 Caption  Hình 76: Màn hình tạo Voucher
+2666 - [IMG] 
+2667 Caption  Hình 77: Màn hình phân bổ nhà hàng được áp dụng voucher
+2668 -  Cấu hình Hệ thống Động
+2669 -[N]  Cho phép điều chỉnh các hằng số vận hành hệ thống trực tiếp tại runtime mà không cần build lại code backend:
+2670 -[N]  Mức phí vận chuyển: Phí cơ bản (áp dụng cho 3km đầu tiên), đơn giá cho mỗi km tiếp theo.
+2671 -[N]  Tỷ lệ chiết khấu (Commission): Phần trăm hoa hồng thu của nhà hàng đối tác (ví dụ: 20%), phần trăm hoa hồng tr
+2672 -[N]  Thời gian chờ tối đa (Timeout): Thời gian tối đa để nhà hàng nhận đơn, thời gian tối đa để tài xế bấm nhận đơn
+2673 -[N]  Giới hạn COD: Số tiền mặt tối đa cho mỗi đơn hàng để đảm bảo an toàn cho tài xế.
+2674 - [IMG] 
+2675 Caption  Hình 78: Màn hình Danh sách cấu hình hệ thống
+2676 - [IMG] 
+2677 Caption  Hình 79: Màn hình chỉnh sửa Cấu hình hệ thống
+2678 Heading2  Cơ chế kết nối Real-time cho Giao diện
+2679 -  Sự mượt mà và tương tác trực quan cao của hệ thống giao diện Eatzy có được là nhờ cơ chế cập nhật trạng thái t
+2680 - [IMG] 
+2681 Caption  Hình 80: Sơ đồ cơ chế kết nối Real-time cho giao diện
+2682 Heading2  Trải nghiệm người dùng và tối ưu hóa hiệu năng
+2683 -  Hệ thống giao diện Eatzy được thiết kế hướng tới tối ưu hóa cảm xúc người dùng (Wow UX) và tốc độ tải trang nh
+2684 -[N]  Trạng thái tải dữ liệu mượt mà (Skeleton Loaders): Khi dữ liệu đang được tải từ backend, thay vì hiển thị màn 
+2685 -[N]  Thiết kế thích ứng cao (Responsive Design):
+2686 -[N]  Ứng dụng customer và driver được thiết kế thích ứng tuyệt đối trên trình duyệt di động và giả lập ứng dụng di 
+2687 -[N]  Ứng dụng restaurant và admin hiển thị tối ưu trên môi trường máy tính bảng màn hình ngang và máy tính cá nhân.
+2688 -[N]  Tối ưu hóa hình ảnh: Tải ảnh chậm (lazy loading) để giảm băng thông tiêu thụ trên điện thoại của khách hàng.
+2689 -[N]  Bản đồ mượt mà: Tọa độ di chuyển của tài xế được tính toán làm mịn (interpolation animation) để đảm bảo icon x
+2690 - [PB] 
+2691 Heading1  CÀI ĐẶT VÀ KIỂM THỬ HỆ THỐNG
+2692 -  Chương này mô tả chi tiết quy trình cài đặt môi trường, cấu hình và khởi chạy các dịch vụ thành phần của hệ th
+2693 Heading2  Cài đặt môi trường và khởi chạy hệ thống
+2694 Heading3  Yêu cầu môi trường hệ thống
+2695 -  Để triển khai và chạy thử nghiệm toàn bộ hệ thống Eatzy (bao gồm 8 microservices Spring Boot, 1 dịch vụ AI Fas
+2696 -[N]  Yêu cầu phần cứng:
+2697 -[N]  CPU: Intel Core i7 / AMD Ryzen 7 (tối thiểu 6 nhân, 12 luồng).
+2698 -[N]  RAM: Tối thiểu 16 GB (Khuyến nghị 32 GB để chạy đồng thời Docker container, các microservices JVM và dev serve
+2699 -[N]  Ổ cứng: SSD NVMe trống tối thiểu 20 GB.
+2700 -[N]  Yêu cầu phần mềm:
+2701 -[N]  Hệ điều hành: Windows 10/11, macOS, hoặc Ubuntu Linux (hỗ trợ WSL2 trên Windows).
+2702 -[N]  JDK: Java Development Kit 17 (đã cấu hình biến môi trường JAVA_HOME).
+2703 -[N]  Node.js: Phiên bản &gt;= 18.x kèm công cụ quản lý gói pnpm (phiên bản 9.x).
+2704 -[N]  Python: Phiên bản 3.10+ (phục vụ chạy dịch vụ AI).
+2705 -[N]  Docker &amp; Docker Compose: Phiên bản mới nhất để chạy các container trung gian (Kafka, Redis, MariaDB).
+2706 Heading3  Quy trình cài đặt và khởi chạy các dịch vụ  trung gian
+2707 -  Hệ thống sử dụng Docker Compose để khởi chạy tập trung các dịch vụ hạ tầng nền tảng.
+2708 -  Bước 1: Khởi động các container trung gian qua Docker Compose: Di chuyển vào thư mục dự án backend [eatzy_micr
+2709 -  docker-compose up -d
+2710 -  Bước 2: Xác thực các cổng dịch vụ hạ tầng:
+2711 ListParagraph[N]  Apache Kafka: Hoạt động trên cổng 9092 (phát và nhận các sự kiện Event-driven).
+2712 ListParagraph[N]  MariaDB: Hoạt động trên cổng 3307 (chứa 8 cơ sở dữ liệu riêng biệt cho các dịch vụ).
+2713 ListParagraph[N]  Redis: Hoạt động trên cổng 6379 (dùng làm cơ sở dữ liệu địa lý cho tài xế và bộ nhớ đệm WebSocket).
+2714 Heading3  Khởi chạy các Microservices Backend (Spring Boot)
+2715 -  Các microservices cần được chạy theo thứ tự để đảm bảo tính sẵn sàng của Discovery Server và Config Server.
+2716 -[N]  Chạy Discovery Server (eatzy-discovery-server):
+2717 -[N]  Cổng mặc định: 8761
+2718 -[N]  Lệnh chạy: ./gradlew :eatzy-discovery-server:bootRun
+2719 -[N]  Chạy Config Server (eatzy-config-server):
+2720 -[N]  Cổng mặc định: 8888
+2721 -[N]  Lệnh chạy: ./gradlew :eatzy-config-server:bootRun
+2722 -[N]  Nhiệm vụ: Đọc và cấp phát cấu hình động từ thư mục cấu hình nội bộ đến các service khác khi khởi chạy.
+2723 -[N]  Chạy API Gateway (eatzy-api-gateway):
+2724 -[N]  Cổng mặc định: 8060 (hoặc 8080 tùy cấu hình)
+2725 -[N]  Lệnh chạy: ./gradlew :eatzy-api-gateway:bootRun
+2726 -[N]  Nhiệm vụ: Làm đầu mối định tuyến request và thực thi bộ lọc bảo mật giải mã JWT token.
+2727 -[N]  Chạy các dịch vụ nghiệp vụ (Business Services): Mở các terminal riêng biệt và chạy lệnh khởi chạy các dịch vụ:
+2728 -[N]  eatzy-auth-service (Cổng 8081)
+2729 -[N]  eatzy-restaurant-service (Cổng 8082)
+2730 -[N]  eatzy-order-service (Cổng 8083)
+2731 -[N]  eatzy-communication-service (Cổng 8084)
+2732 -[N]  eatzy-cart-service (Cổng 8085)
+2733 -[N]  eatzy-payment-service (Cổng 8086)
+2734 -[N]  eatzy-interaction-service (Cổng 8087)
+2735 -[N]  eatzy-system-config-service (Cổng 8088)
+2736 Heading3  Khởi chạy AI Service (FastAPI)
+2737 -  Dịch vụ phân tích đánh giá bằng AI được phát triển bằng Python FastAPI và kết nối trực tiếp với Google Gemini 
+2738 -[N]  Cấu hình biến môi trường: Tạo file .env trong thư mục [eatzy-ai-service](file:///c:/Users/OWNER/source/Eatzy/e
+2739 -[N]  GEMINI_API_KEY=your_gemini_api_key_here
+2740 -[N]  EUREKA_SERVER_URL=http://localhost:8761/eureka
+2741 -[N]  SERVICE_PORT=8089
+2742 -[N]  INSTANCE_HOST=localhost
+2743 -[N]  API_GATEWAY_URL=http://localhost:8080
+2744 -[N]  Cài đặt thư viện và khởi chạy:
+2745 -[N]  cd eatzy-ai-service
+2746 -  # Tạo môi trường ảo
+2747 -[N]  python -m venv venv
+2748 -[N]  source venv/bin/activate  # Trên Windows dùng: .\venv\Scripts\activate
+2749 -  # Cài đặt thư viện
+2750 -[N]  pip install -r requirements.txt
+2751 -  # Chạy dịch vụ
+2752 -[N]  python main.py
+2753 -  Dịch vụ hoạt động tại cổng 8089. Nó sẽ tự động đăng ký vào Eureka Server để API Gateway có thể chuyển tiếp yêu
+2754 Heading3  Khởi chạy các ứng dụng Frontend (Next.js Monorepo)
+2755 -  Dự án frontend nằm trong thư mục [eatzy_frontend](file:///c:/Users/OWNER/source/Eatzy/eatzy_frontend).
+2756 -[N]  Cài đặt dependencies bằng pnpm: Mở terminal tại thư mục gốc của frontend và chạy:
+2757 -[N]  pnpm install
+2758 -[N]  Khởi chạy chế độ phát triển (Development Mode): Để chạy đồng thời toàn bộ các portal phục vụ kiểm thử tích hợp
+2759 -[N]  pnpm dev
+2760 -  Hệ thống Turborepo sẽ tự động cấp phát các cổng mặc định cho từng ứng dụng:
+2761 -[N]  Customer App (/customer): Chạy tại http://localhost:3000
+2762 -[N]  Driver App (/driver): Chạy tại http://localhost:3001
+2763 -[N]  Restaurant Portal (/restaurant): Chạy tại http://localhost:3002
+2764 -[N]  Admin Dashboard (/super-admin &amp; /admin): Chạy tại http://localhost:3003
+2765 Heading2  Kịch bản kiểm thử hệ thống (System E2E Testing)
+2766 -  Để đảm bảo hệ thống microservices phân tán và bất đồng bộ hoạt động chính xác, chúng tôi thực hiện kiểm thử tí
+2767 Heading3  Kịch bản 1: Đăng ký, tải hồ sơ pháp lý tài xế và phê duyệt tài xế
+2768 -  Kịch bản này kiểm tra tính đúng đắn của quy trình đăng ký tài xế trên cổng Driver, lưu trữ hồ sơ pháp lý trên 
+2769 -[N]  Các bước thực hiện:
+2770 -[N]  Tài xế truy cập http://localhost:3001/register tiến hành đăng ký tài khoản mới và đăng nhập.
+2771 -[N]  Hệ thống chuyển tài xế đến trang /pending-review. Tại đây, tài xế điền thông tin và tải lên ảnh CCCD (mặt trướ
+2772 -[N]  Admin truy cập http://localhost:3003/drivers (Trang quản lý tài xế).
+2773 -[N]  Admin nhấp chọn tài xế vừa đăng ký, kiểm tra các ảnh tài liệu phóng to.
+2774 -[N]  Admin bấm Approve (Chấp nhận duyệt tài xế).
+2775 -[N]  Kết quả mong đợi:
+2776 -[N]  Hồ sơ tài xế trong bảng driver_profiles chuyển trạng thái sang APPROVED.
+2777 -[N]  Tài xế đăng nhập lại sẽ không bị chuyển đến trang /pending-review mà vào thẳng màn hình trang chủ /home hiển t
+2778 -[N]  Tài xế nhận được một email thông báo phê duyệt tài khoản thành công gửi từ hệ thống.
+2779 Heading3  Kịch bản 2: Luồng đặt đồ ăn - Tìm kiếm tài xế qua vị trí GPS - Giao hàng &amp; Hạch toán dòng tiền
+2780 -  Kịch bản phức tạp nhất kiểm tra sự phối hợp của 5 dịch vụ (order, auth, payment, restaurant, communication), c
+2781 - [IMG] 
+2782 Caption  Hình 81: Kịch bản Kiểm thử Luồng đặt đồ ăn - Tìm kiếm vị trí tài xế - Giao hàng
+2783 -[N]  Các bước thực hiện:
+2784 -[N]  Khách hàng truy cập http://localhost:3000/home, chọn cửa hàng bất kỳ và thêm món vào giỏ hàng.
+2785 -[N]  Khách hàng tiến hành checkout, chọn phương thức thanh toán Eatzy Wallet và bấm Đặt đơn.
+2786 -[N]  Nhà hàng Gong Cha mở cổng http://localhost:3002/orders. Khi có âm thanh báo chuông đơn mới, bấm "Chấp nhận chu
+2787 -[N]  Tài xế truy cập http://localhost:3001/home gạt nút Trực tuyến sang ON.
+2788 -[N]  Hệ thống quét tìm tài xế bằng thuật toán Redis Geo và gửi WebSocket popup lời mời nhận đơn. Tài xế bấm Chấp nh
+2789 -[N]  Tài xế di chuyển và thực hiện tuần tự thao tác kéo thanh trượt trạng thái: Đã đến cửa hàng -&gt; Đã lấy đồ ăn 
+2790 -[N]  Kết quả mong đợi:
+2791 -[N]  Trạng thái đơn hàng trên màn hình khách hàng cập nhật tức thì qua từng bước theo tài xế mà không cần F5 tải lạ
+2792 -[N]  Tọa độ icon xe máy tài xế di chuyển tịnh tiến mượt mà trên bản đồ Mapbox của khách hàng.
+2793 -[N]  Sau khi giao hàng thành công, số dư ví của khách hàng bị trừ đúng số tiền đơn hàng; số dư ví của nhà hàng tăng
+2794 Heading3  Kịch bản 3: Phân tích nhận xét khách hàng bằng trí tuệ nhân tạo (AI Insights)
+2795 -  Kịch bản kiểm tra khả năng tích hợp của dịch vụ Python FastAPI, thư viện Google GenAI SDK (Gemini 2.5 Flash mo
+2796 -[N]  Các bước thực hiện:
+2797 -[N]  Khách hàng đặt hàng thành công tại nhà hàng Pizza Hut. Sau đó truy cập trang /orders chọn đơn hàng cũ và viết 
+2798 -[N]  Một khách hàng khác viết đánh giá 5 sao: "Vị bánh rất ngon, đóng gói hộp đẹp mắt."
+2799 -[N]  Chủ cửa hàng Pizza Hut truy cập http://localhost:3002/reports/insights (Báo cáo thông minh AI).
+2800 -[N]  Bấm nút Yêu cầu phân tích phản hồi bằng AI.
+2801 -[N]  Kết quả mong đợi:
+2802 -[N]  Hệ thống gửi danh sách bình luận thô qua API Gateway đến FastAPI AI Service.
+2803 -[N]  Dịch vụ AI kết nối với Gemini thành công và phân tích kết xuất ra báo cáo bằng tiếng Việt hiển thị trên giao d
+2804 -[N]  Tóm tắt chung: Khách hàng thích hương vị bánh nhưng không hài lòng về nhiệt độ món ăn khi giao và tốc độ vận c
+2805 -[N]  Điểm mạnh: Vị bánh ngon, đóng gói đẹp mắt.
+2806 -[N]  Điểm cần cải thiện: Quy trình giao hàng, giữ nhiệt cho bánh pizza.
+2807 -[N]  Hành động đề xuất: Cần trang bị túi giữ nhiệt chuyên dụng cho shipper hoặc tối ưu thời gian làm bánh để giao s
+2808 Heading2  Đánh giá chung kết quả kiểm thử
+2809 -  Sau khi tiến hành kiểm thử toàn diện thông qua 3 kịch bản tích hợp và chạy các test case đơn vị độc lập, hệ th
+[TABLE]
+2810 -  STT
+2811 -  Nghiệp Vụ Kiểm Thử
+2812 -  Số Lượng Test Case
+2813 -  Đạt (Passed)
+2814 -  Lỗi (Failed)
+2815 -  Tỉ Lệ Thành Công
+2816 -  1
+2817 -  Xác thực &amp; Phân quyền (Auth)
+2818 -  15
+2819 -  15
+2820 -  0
+2821 -  100%
+2822 -  2
+2823 -  Quản lý Thực đơn &amp; Cửa hàng
+2824 -  12
+2825 -  12
+2826 -  0
+2827 -  100%
+2828 -  3
+2829 -  Tạo đơn &amp; Tính phí giao hàng động
+2830 -  20
+2831 -  20
+2832 -  0
+2833 -  100%
+2834 -  4
+2835 -  Tìm kiếm &amp; Phân phối Tài xế (Redis Geo)
+2836 -  10
+2837 -  10
+2838 -  0
+2839 -  100%
+2840 -  5
+2841 -  Giao dịch ví &amp; Cổng VNPay
+2842 -  12
+2843 -  12
+2844 -  0
+2845 -  100%
+2846 -  6
+2847 -  Chat &amp; Thông báo (WebSockets)
+2848 -  8
+2849 -  8
+2850 -  0
+2851 -  100%
+2852 -  7
+2853 -  Tổng hợp phân tích AI Insights
+2854 -  5
+2855 -  5
+2856 -  0
+2857 -  100%
+2858 Caption  Bảng 58: Kết quả đánh giá chung kiểm thử
+2859 -  Đánh giá hiệu năng và độ ổn định hệ thống:
+2860 -[N]  Độ trễ thời gian thực (Real-time Latency): Nhờ có WebSocket kết nối trực tiếp, độ trễ tin nhắn chat và cập nhậ
+2861 -[N]  Độ chính xác định vị địa lý: Thuật toán tính toán khoảng cách và tìm kiếm tài xế dựa trên Redis Geospatial cho
+2862 -[N]  Nhất quán dữ liệu (Data Consistency): Nhờ cơ chế Event Broker của Apache Kafka, các dữ liệu biến động dòng tiề
+2863 Heading2  Kiểm thử phi chức năng và Đánh giá hiệu năng chịu tải
+2864 Heading2[N]  Để chứng minh kiến trúc Microservices hướng sự kiện kết hợp mô hình lưu trữ phân tán thực sự giải quyết được b
+2865 Heading3  Kịch bản giả lập tải cao (Load Testing Configuration)
+2866 -  Kịch bản thử nghiệm thiết lập tải tăng dần (Ramping-up) để đo lường độ chịu tải của hệ thống, giả lập 500 khác
+2867 -[N]  Giai đoạn 1 (Ramp-up): Từ 0 tăng lên 100 VUs trong vòng 2 phút đầu.
+2868 -[N]  Giai đoạn 2 (Peak Load): Duy trì liên tục ở mức 500 VUs trong 10 phút cao điểm ẩm thực.1
+2869 -[N]  Giai đoạn 3 (Ramp-down): Giảm dần từ 500 VUs về 0 trong 3 phút cuối.
+2870 Heading3   Kết quả đo lường thực nghiệm hiệu năng hệ thống
+2871 -  Sau khi chạy kịch bản kiểm thử tải, hệ thống ghi nhận các thông số vận hành thông qua Spring Boot Actuator và 
+[TABLE]
+2872 -  Chỉ số hiệu năng (Metrics)
+2873 -  Kết quả ghi nhận tại API Gateway (Port 8060)
+2874 -  Tiêu chuẩn chất lượng (SLA)
+2875 -  Đánh giá chất lượng hạ tầng
+2876 -  Độ trễ trung bình (p90)
+2877 - [IMG] 
+2878 - [IMG] 
+2879 -  Hoạt động cực kỳ mượt mà nhờ cơ chế phân tải qua Eureka.10
+2880 -  Độ trễ cực đại (p99)
+2881 - [IMG] 
+2882 - [IMG] 
+2883 -  Đạt tiêu chuẩn tối ưu trải nghiệm người dùng cuối.11
+2884 -  Tỷ lệ lỗi giao dịch (Error Rate)
+2885 - [IMG] 
+2886 - [IMG] 
+2887 -  Đảm bảo tính nhất quán dữ liệu giao dịch gần như tuyệt đối.6
+2888 -  Lưu lượng xử lý (Throughput)
+2889 - [IMG] 
+2890 -  Không giới hạn
+2891 -  Trục Kafka và Redis hỗ trợ xử lý luồng bất đồng bộ xuất sắc.9
+2892 Caption  Bảng 59: Kết quả đo lương thực nghiệm hiệu năng hệ thống
+2893 Heading3   Đánh giá cơ chế tự phục hồi lỗi (Circuit Breaker Resilience)
+2894 -  Trong quá trình kiểm thử hiệu năng chịu tải, đề tài đã cố ý giả lập tình huống dịch vụ AI eatzy-ai-service bị 
+2895 -[N]  Kết quả ghi nhận: Lớp ngắt mạch Resilience4j được tích hợp tại API Gateway lập tức kích hoạt trạng thái mở mạc
+2896 -[N]  Tác động thực tế: Thay vì làm treo luồng hoặc sập hệ thống dây chuyền, API Gateway lập tức chuyển hướng các yê
+2897 Heading1 [PB] KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+2898 -  Chương này tiến hành tổng kết, đánh giá một cách toàn diện và sâu sắc các kết quả nghiên cứu lý thuyết cũng nh
+2899 Heading2  Kết luận
+2900 Heading3  Những kết quả đạt được
+2901 -  Qua quá trình phân tích, thiết kế và triển khai thực nghiệm, đề tài xây dựng hệ thống Eatzy đã hoàn thành các 
+2902 -  a) Về mặt kiến trúc hệ thống và công nghệ
+2903 -[N]  Kiến trúc Microservices độc lập và phân tán:
+2904 -[N]  Hệ thống đã triển khai thành công 8 dịch vụ nghiệp vụ (Business Services) độc lập sử dụng framework Spring Boo
+2905 -[N]  Spring Cloud Gateway đóng vai trò là API Gateway hợp nhất, quản lý định tuyến lưu lượng thông minh, thực hiện 
+2906 -[N]  Mô hình Cơ sở dữ liệu tự trị (Database-per-Service):
+2907 -[N]  Hệ thống thực hiện phân tách hoàn toàn dữ liệu giao dịch thành 8 cơ sở dữ liệu MariaDB độc lập tương ứng với t
+2908 -[N]  Các liên kết giữa các thực thể liên dịch vụ (ví dụ: liên kết giữa Đơn hàng, Khách hàng, Tài xế và Nhà hàng) đư
+2909 -[N]  Giao tiếp bất đồng bộ hướng sự kiện (Event-Driven Architecture) với Apache Kafka:
+2910 -[N]  Hệ thống đã áp dụng thành công mô hình nhất quán dữ liệu cuối cùng (Eventual Consistency) bằng cách sử dụng Ap
+2911 -[N]  Khi có biến động trạng thái quan trọng (ví dụ: Đơn hàng hoàn thành DELIVERED), các sự kiện nghiệp vụ (như Orde
+2912 -[N]  Định vị tài xế thời gian thực bằng Redis Geospatial:
+2913 -[N]  Giải quyết bài toán tìm kiếm và điều phối tài xế giao hàng tốc độ cao nhờ ứng dụng Redis Geospatial Index. Tọa
+2914 -[N]  Khi khách hàng đặt đơn, hệ thống thực hiện quét tài xế khả dụng lân cận thông qua lệnh GEORADIUS trong bán kín
+2915 -[N]  Tích hợp Trí tuệ nhân tạo (Generative AI) nâng cao giá trị doanh nghiệp:
+2916 -[N]  Xây dựng dịch vụ AI độc lập bằng FastAPI (Python) tích hợp thư viện Google GenAI SDK để kết nối trực tiếp với 
+2917 -[N]  Dịch vụ tự động tổng hợp hàng trăm bình luận/đánh giá dạng chữ của khách hàng về một nhà hàng, phân tích cảm x
+2918 -  b) Về mặt nghiệp vụ và trải nghiệm người dùng
+2919 -[N]  Hệ thống đã chuẩn hóa quy trình vận hành khép kín, tự động hóa cao: Khách hàng tìm kiếm, chọn món, cấu hình to
+2920 -[N]  Tối ưu hóa trải nghiệm người dùng (UX) thông qua việc sử dụng Skeleton Loader khi tải dữ liệu, giao diện respo
+2921 Heading3  Những mặt hạn chế còn tồn tại
+2922 -  Dù đạt được nhiều thành công về mặt công nghệ, hệ thống vẫn tồn tại các giới hạn cần được phân tích kỹ lưỡng đ
+2923 -[N]  Tính năng Bảo mật và Quản trị danh tính (Identity &amp; Access Management - IAM):
+2924 -[N]  Hệ thống xác thực JWT hiện tại được triển khai phân tán và thủ công tại auth-service. Việc phân quyền API chưa
+2925 -[N]  Giao tiếp nội bộ giữa các microservices qua HTTP và WebSocket mới chỉ hoạt động ở giao thức không mã hóa (HTTP
+2926 -[N]  Thuật toán Phân phối đơn hàng và Ghép đơn (Order Dispatching &amp; Batching):
+2927 -[N]  Thuật toán khớp tài xế hiện nay chỉ dựa trên khoảng cách vật lý thẳng (Straight-line Distance) từ vị trí tài x
+2928 -[N]  Chưa hỗ trợ gom đơn (Order Batching) - một tính năng sống còn đối với các ứng dụng giao đồ ăn thương mại. Khi 
+2929 -[N]  Khả Giám sát hệ thống (Scalability &amp; Observability):
+2930 -[N]  Thiếu vắng hệ thống giám sát phân tán và truy vết giao dịch chuyên sâu (Distributed Tracing như Zipkin/Jaeger)
+2931 -[N]  Kiểm soát giao dịch phân tán và bù trừ lỗi (Distributed Transactions &amp; Saga):
+2932 -[N]  Trong luồng đặt hàng, hệ thống gọi đồng bộ qua Feign Client để trừ tiền trong ví điện tử của khách hàng trước 
+2933 Heading2  Hướng phát triển trong tương lai
+2934 -[N]  Để giải quyết triệt để các hạn chế nêu trên và nâng cấp hệ thống Eatzy đạt tiêu chuẩn vận hành thương mại thực
+2935 Heading3  Nâng cấp Hạ tầng kỹ thuật, Bảo mật và Vận hành (DevOps &amp; Security)
+2936 -[N]  Đóng gói và Triển khai trên Kubernetes (Orchestration with K8s):
+2937 -[N]  Đóng gói toàn bộ các microservices Spring Boot, FastAPI và các tài nguyên hạ tầng (MariaDB, Redis, Kafka) thàn
+2938 -[N]  Xây dựng hệ thống cấu hình Kubernetes (Deployment, Service, Ingress Controller, ConfigMap, Secrets) triển khai
+2939 -[N]  Thiết lập Horizontal Pod Autoscaling (HPA) dựa trên các chỉ số giám sát thực tế (CPU, RAM, số lượng request/gi
+2940 -[N]  Tích hợp hệ thống Quản lý Định danh tập trung (Keycloak SSO):
+2941 -[N]  Loại bỏ cơ chế sinh JWT thủ công hiện tại và thay thế bằng việc tích hợp Keycloak (hoặc Okta) làm Identity Pro
+2942 -[N]  Quản lý tập trung phân quyền theo vai trò (Role-Based Access Control - RBAC) và bảo mật nâng cao (Xác thực 2 y
+2943 -[N]  Xây dựng bộ ba giám sát tối ưu (Metrics, Logs, Tracing):
+2944 -[N]  Distributed Tracing: Tích hợp thư viện OpenTelemetry hoặc Spring Cloud Sleuth kết hợp Jaeger để đính kèm trace
+2945 -[N]  Centralized Logging: Cấu hình hệ thống thu thập log tập trung sử dụng mô hình Grafana Loki hoặc ELK Stack (Ela
+2946 -[N]  System Metrics: Sử dụng Prometheus để cào chỉ số hiệu năng (CPU, Memory, JVM Garbage Collection, Connection Po
+2947 Heading3  Tối ưu hóa Thuật toán và Nghiệp vụ nâng cao
+2948 ListParagraph[N]  Thuật toán Ghép đơn thông minh (Intelligent Route Optimization &amp; Order Batching):
+2949 ListParagraph[N]  Ứng dụng thư viện Google OR-Tools hoặc các thuật toán tối ưu hóa (Genetic Algorithm, Clark-Wright Savings) để 
+2950 ListParagraph[N]  Cơ chế ghép đơn: Khi có nhiều đơn hàng đặt từ các khách hàng ở gần nhau trong cùng một thời điểm, thuật toán s
+2951 ListParagraph[N]  Triển khai Saga Pattern cho giao dịch phân tán:
+2952 ListParagraph[N]  Thay thế các cuộc gọi Feign Client đồng bộ bằng mô hình thiết kế Saga Pattern sử dụng cơ chế điều phối trung t
+2953 ListParagraph[N]  Khi luồng thanh toán và tạo đơn diễn ra, mỗi dịch vụ thực hiện giao dịch cục bộ của mình. Nếu một dịch vụ tron
+2954 Heading3  Mở rộng ứng dụng Trí tuệ nhân tạo (AI &amp; Machine Learning)
+2955 ListParagraph[N]  Hệ thống Gợi ý Cá nhân hóa (Personalized Recommendation Engine):
+2956 ListParagraph[N]  Phát triển dịch vụ gợi ý món ăn và nhà hàng nâng cao sử dụng mô hình học máy Collaborative Filtering kết hợp v
+2957 ListParagraph[N]  Hệ thống sẽ phân tích lịch sử đặt đơn, thời gian đặt món trong ngày (gợi ý phở vào buổi sáng, cơm văn phòng và
+2958 ListParagraph[N]  Dự báo nhu cầu đặt đơn và Điều phối tài xế trước (Demand Forecasting):
+2959 ListParagraph[N]  Sử dụng mô hình học máy chuỗi thời gian (như LSTM hoặc Prophet) để phân tích lịch sử đơn hàng của hệ thống qua
+2960 ListParagraph[N]  Mô hình sẽ dự báo trước số lượng đơn hàng sẽ phát sinh tại từng khu vực địa lý trong thành phố theo từng khung
+2961 - [PB] 
+2962 -  TÀI LIỆU THAM KHẢO
+2963 ListParagraph[N]  Saigon Technology Careers. (2024). Tổng quan về Microservices (Phần 1). Saigon Technology Blog. Retrieved July
+2964 ListParagraph[N]  Viblo. (2020). Kiến trúc Microservices. Viblo.asia. Retrieved July 3, 2026, from https://viblo.asia/p/kien-tru
+2965 ListParagraph[N]  Sai Karthik. (2024). The Ultimate Saga: Food Delivery system using Microservices. Medium. Retrieved July 3, 20
+2966 ListParagraph[N]  Kenh14. (2020). Giao nhận đồ ăn trực tuyến tại Việt Nam có thực sự làm nên chuyện?. Kênh 14. Retrieved July 3,
+2967 ListParagraph[N]  VnEconomy. (2024). Nắng nóng và đô thị hóa thúc đẩy xu hướng “đi chợ online”. Tạp chí Điện tử Kinh tế Việt Nam
+2968 ListParagraph[N]  VNPT Cloud. (2024). Microservices là gì? Kiến trúc, lợi ích và cách hoạt động. VNPT Cloud Blog. Retrieved July
+2969 ListParagraph[N]  Viettel IDC. (2023). Microservice là gì? Tìm hiểu về kiến trúc microservice từ A - Z. Viettel IDC News. Retrie
+2970 ListParagraph[N]  Viện Quản lý Dự án và Quản trị Kinh doanh FMIT. (2022). Message-driven Microservices là gì - Microservices hướ
+2971 ListParagraph[N]  Folio3 Foodtech. (2023). Food Delivery App Architecture Explained For Foodtech Leaders. Folio3 Blog. Retrieved
+2972 ListParagraph[N]  Richardson, Chris. (2023). Self-contained service pattern. Microservices.io. Retrieved July 3, 2026, from http
+[SECT]

@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"wrappingWidth": 700, "padding": 5}}}%%
+flowchart TD
+  S([Chủ quán gửi câu hỏi]) --> V{"Câu hỏi rỗng?"}
+  V -- Có --> X1(["Trả lỗi 400: thiếu câu hỏi"])
+  V -- Không --> N["Chuẩn hóa: chữ thường, bỏ dấu<br/>so từ khóa theo thứ tự ưu tiên: tồn kho, đánh giá, dự báo, giá, thực đơn, giờ, doanh thu"]
+  N --> I{"Khớp nhóm nào?"}
+  I -- "Khớp" --> K1["Gọi bộ phân tích của nhóm đó<br/>(doanh thu, số đơn dùng truy vấn mẫu cố định)"]
+  I -- "Không khớp" --> K8["Dựng bản tin, lấy 3 việc đầu"]
+  K1 --> T["Dựng câu trả lời bằng mẫu câu từ số liệu tính được"]
+  K8 --> T
+  T --> R(["Trả lời kèm ý định và danh sách nguồn"])

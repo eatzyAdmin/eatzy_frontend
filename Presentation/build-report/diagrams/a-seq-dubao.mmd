@@ -1,0 +1,31 @@
+%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant BR as briefing.build
+  participant FC as forecast.py
+  participant DT as data.py
+  participant WX as weather.py
+  participant OM as Open-Meteo
+  participant DB as MySQL
+  BR->>FC: predict(rid, horizon=3)
+  alt chưa có _cache[(rid, hôm nay)]
+    FC->>DT: demand_table(rid)
+    DT->>DB: orders, order_items,<br/>dish_stock_snapshot, dishes
+    DT-->>FC: nhu cầu theo (ngày, món)<br/>đã bù phần bị che
+    FC->>WX: history(ngày đầu, hôm qua)
+    WX->>OM: GET /v1/archive
+    OM-->>WX: thời tiết theo giờ
+    FC->>DB: vouchers của quán
+    FC->>FC: _fit: LightGBM Poisson<br/>và độ phân tán alpha
+  end
+  FC->>WX: forecast(horizon + 3)
+  WX->>OM: GET /v1/forecast
+  alt Open-Meteo lỗi
+    WX-->>FC: bảng rỗng<br/>(dùng mưa 0, 32 độ C)
+  else thành công
+    OM-->>WX: dự báo theo giờ
+    WX-->>FC: tổng hợp theo ngày
+  end
+  loop mỗi món, mỗi ngày
+    FC->>FC: _pred: phân vị 10, 50, 90<br/>newsvendor, expected_profit
+  end
+  FC-->>BR: DataFrame dự báo

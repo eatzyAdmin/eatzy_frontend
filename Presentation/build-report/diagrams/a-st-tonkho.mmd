@@ -1,0 +1,14 @@
+%%{init: {"state": {"useMaxWidth": false}, "flowchart": {"wrappingWidth": 420}}}%%
+stateDiagram-v2
+  [*] --> DuHang: có tồn và tiêu hao chưa vượt
+  state "Đủ hàng (suggest = 0)" as DuHang
+  state "Cần đặt (suggest > 0)" as CanDat
+  state "Khẩn (days_left < lead + 0,5)" as Khan
+  state "Nguy cơ tồn dư (hạn ngắn)" as TonDu
+  DuHang --> CanDat: đơn giao trừ kho, tồn dưới mục tiêu
+  CanDat --> Khan: tồn còn ít hơn thời gian giao
+  CanDat --> DuHang: nhập kho đủ mục tiêu
+  Khan --> DuHang: nhập kho đủ mục tiêu
+  Khan --> CanDat: nhập một phần
+  DuHang --> TonDu: tồn > nhu cầu x hạn dùng x 1,2
+  TonDu --> DuHang: tiêu hao hoặc hủy bớt

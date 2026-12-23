@@ -1,0 +1,12 @@
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 28, "wrappingWidth": 600, "padding": 5}}}%%
+flowchart TD
+  A1([Chủ quán gửi phiếu nhập, kiểm kê hoặc hủy]) --> A2{"Nguyên liệu hợp lệ?"}
+  A2 -- Không --> A3(["Báo lỗi, không ghi gì"])
+  A2 -- Có --> A4["Điền thời điểm và đơn giá mặc định nếu để trống,<br/>lưu giao dịch kho"]
+  A4 --> A6{"Loại phiếu"}
+  A6 -- "Nhập hoặc điều chỉnh" --> A7["Tồn = tồn + số lượng"]
+  A6 -- "Hủy" --> A8["Tồn = tồn - số lượng"]
+  A6 -- "Kiểm kê" --> A9["Tồn = số đếm được<br/>ghi thời điểm kiểm kê cuối"]
+  A7 --> A10([Cập nhật bảng tồn kho])
+  A8 --> A10
+  A9 --> A10

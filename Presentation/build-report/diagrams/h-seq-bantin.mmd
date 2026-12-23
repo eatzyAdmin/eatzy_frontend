@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor U as Chủ quán
+  participant W as Next.js (advisor/page.tsx)
+  participant G as API Gateway
+  participant R as routes.get_briefing
+  participant A as auth.current_restaurant
+  participant B as briefing.build
+  participant DB as MariaDB
+  U->>W: mở trang Cố vấn AI
+  W->>G: GET /api/v1/ai/advisor/briefing
+  G->>R: chuyển tiếp kèm token
+  R->>A: kiểm tra JWT bằng JWKS
+  A->>DB: tìm quán theo owner_id trong token
+  A-->>R: restaurant_id
+  alt bản tin hôm nay đã có trong bộ nhớ
+    R-->>W: JSON đã lưu tạm
+  else chưa có
+    R->>B: build(restaurant_id)
+    B->>DB: dự báo, nhập hàng, đánh giá, giá, thực đơn, giờ mở cửa
+    B-->>R: bản tin + danh sách việc nên làm
+    R->>DB: lưu advisor_report và action_audit
+    R-->>W: JSON
+  end
+  W-->>U: hiển thị thẻ việc nên làm

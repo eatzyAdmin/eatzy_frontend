@@ -1,0 +1,9 @@
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 28, "wrappingWidth": 600, "padding": 5}}}%%
+flowchart TD
+  S([Bắt đầu: có phân vị q10, q50, q90 của món]) --> L{"Độ dễ hỏng của món là LOW?"}
+  L -- Có --> X["Không đề xuất số phần,<br/>chỉ hiển thị khoảng dự báo"]
+  L -- Không --> U["Chi phí thiếu cu = max(giá bán - giá vốn, 1)<br/>Chi phí thừa co = max(giá vốn x (1 - tỷ lệ thu hồi), 1)<br/>Tỷ lệ tới hạn cr = cu / (cu + co)"]
+  U --> Q["Nội suy hàm phân vị từ q10, q50, q90, đuôi ngoại suy tuyến tính<br/>Số phần tối ưu = phân vị tại cr, làm tròn lên"]
+  Q --> V["So với cách làm hiện tại (trung bình 7 ngày x 1,1):<br/>lợi nhuận kỳ vọng của hai phương án, lấy mẫu 400 điểm"]
+  V --> R([Trả số nên chuẩn bị, mốc so sánh, lợi nhuận tăng thêm])
+  X --> R

@@ -1,0 +1,29 @@
+flowchart TB
+  R["routes.py, routes_llm.py<br/>(FastAPI router)"]
+  A["auth.py<br/>JWT, chủ quán"]
+  B["briefing.py<br/>bản tin, sổ hành động"]
+  C["chat.py<br/>hỏi đáp"]
+  subgraph AN["Bộ phân tích"]
+    direction LR
+    F["forecast.py"]
+    I["inventory.py"]
+    V["reviews.py"]
+    P["pricing.py"]
+    M["menu.py"]
+    H["hours.py"]
+  end
+  D["data.py<br/>bảng nhu cầu"]
+  W["weather.py, calendar.py,<br/>events.py"]
+  PB["playbook.py<br/>sổ tay"]
+  DB["db.py, config.py<br/>SQLAlchemy"]
+  R --> A
+  R --> B
+  R --> C
+  R --> AN
+  C --> B
+  B --> AN
+  AN --> D
+  F --> W
+  V --> PB
+  D --> DB
+  A --> DB

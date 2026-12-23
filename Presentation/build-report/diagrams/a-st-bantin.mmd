@@ -1,0 +1,9 @@
+%%{init: {"state": {"useMaxWidth": false}, "flowchart": {"wrappingWidth": 420}}}%%
+stateDiagram-v2
+  [*] --> ChuaTao
+  state "Chưa tạo trong ngày" as ChuaTao
+  state "Đã cache (quán, ngày)" as DaCache
+  ChuaTao --> DaCache: GET /briefing, build, persist
+  DaCache --> DaCache: GET /briefing (trả từ _cache)
+  DaCache --> DaCache: refresh=true, dựng lại,<br/>ghi thêm advisor_report
+  DaCache --> ChuaTao: sang ngày mới hoặc khởi động lại tiến trình

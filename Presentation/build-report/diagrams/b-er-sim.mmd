@@ -1,0 +1,26 @@
+erDiagram
+  restaurants ||--o{ browse_hourly : "lượt xem theo giờ"
+  dishes ||--o{ dish_stock_snapshot : "ảnh chụp tồn"
+  dishes ||--o{ dish_stock_event : "đổi tồn"
+  browse_hourly {
+    bigint restaurant_id PK
+    date day PK
+    tinyint hour PK
+    int views
+    int orders
+    tinyint is_open
+  }
+  dish_stock_snapshot {
+    date day PK
+    bigint dish_id PK
+    int open_qty
+    int sold_qty
+    tinyint soldout_hour
+  }
+  dish_stock_event {
+    bigint dish_id
+    datetime ts
+    int available_qty
+    int delta
+    varchar reason
+  }

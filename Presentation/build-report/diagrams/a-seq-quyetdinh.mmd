@@ -1,0 +1,23 @@
+%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor CQ as Chủ quán
+  participant FE as Next.js<br/>advisor/page.tsx
+  participant GW as API<br/>Gateway
+  participant AI as advisor.routes<br/>decide
+  participant DB as MySQL<br/>eatzy_ai_db
+  CQ->>FE: Bấm Đã làm hoặc Bỏ qua
+  FE->>GW: POST .../advisor/actions/<br/>{id}/decision {status}
+  GW->>AI: chuyển tiếp, Bearer JWT
+  AI->>AI: current_restaurant
+  alt status không phải<br/>ACCEPTED, REJECTED, APPLIED
+    AI-->>FE: 400
+  else hợp lệ
+    AI->>DB: action_audit có id<br/>và restaurant_id của token?
+    alt không có
+      AI-->>FE: 404
+    else có
+      AI->>DB: update status, decided_at,<br/>decided_by, note
+      AI-->>FE: {id, status}
+      FE-->>CQ: Việc rời danh sách chờ
+    end
+  end

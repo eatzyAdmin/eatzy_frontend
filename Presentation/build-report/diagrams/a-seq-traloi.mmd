@@ -1,0 +1,22 @@
+%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant FE as Next.js<br/>advisor, reviews
+  participant GW as API<br/>Gateway
+  participant AI as eatzy-ai-service<br/>reviews
+  participant IS as interaction-<br/>service
+  participant DB as MySQL
+  FE->>GW: GET .../advisor/briefing
+  GW->>AI: chuyển tiếp
+  AI->>DB: đánh giá, phản hồi cũ
+  AI->>AI: tone_of: đoán giọng văn<br/>lọc chưa trả lời, từ 3 sao<br/>ghép nháp, kiểm tra cam kết
+  AI-->>FE: reviews.drafts<br/>[review_id, draft, checks]
+  Note over FE: chủ quán đọc nháp,<br/>bấm Sao chép
+  FE->>GW: PUT /api/v1/reviews<br/>{id, reply}
+  GW->>IS: chuyển tiếp
+  IS->>IS: ownsRestaurant,<br/>validateText(reply)
+  alt không phải chủ quán
+    IS-->>FE: từ chối
+  else hợp lệ
+    IS->>DB: update reviews: reply,<br/>replied_at, reply_source = MANUAL
+    IS-->>FE: ResReviewDTO
+  end

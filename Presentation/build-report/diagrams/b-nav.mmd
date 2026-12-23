@@ -1,0 +1,23 @@
+flowchart LR
+  LOGIN["Đăng nhập<br/>/login"] --> HOME["Trang chủ quán<br/>(thanh điều hướng)"]
+  HOME --> ADV["Cố vấn AI<br/>/advisor"]
+  HOME --> INV["Kho và vận hành<br/>/inventory"]
+  HOME --> REV["Đánh giá<br/>/reviews"]
+  HOME --> MENU["Thực đơn<br/>/menu"]
+  HOME --> PROMO["Khuyến mãi<br/>/promotions"]
+  HOME --> RPT["Báo cáo<br/>/reports"]
+  ADV --> A1["Việc nên làm<br/>Áp dụng / Bỏ qua"]
+  ADV --> A2["Chuẩn bị hôm nay"]
+  ADV --> A3["Nguyên liệu cần đặt"]
+  ADV --> A4["Đánh giá và nháp phản hồi"]
+  ADV --> A5["Thực đơn, Giờ mở cửa"]
+  ADV --> A6["Hỏi cố vấn"]
+  INV --> T1["Tồn kho nguyên liệu"]
+  INV --> T2["Nguyên liệu theo món"]
+  INV --> T3["Giá vốn món"]
+  INV --> T4["Giờ mở cửa"]
+  INV --> T5["Ca làm"]
+  INV --> T6["Ngày nghỉ"]
+  T2 -.->|"định mức cập nhật"| A3
+  T1 -.->|"tồn kho"| A3
+  A4 -.->|"sao chép nháp"| REV

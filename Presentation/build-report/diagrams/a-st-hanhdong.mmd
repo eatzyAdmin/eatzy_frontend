@@ -1,0 +1,11 @@
+%%{init: {"state": {"useMaxWidth": false}, "flowchart": {"wrappingWidth": 420}}}%%
+stateDiagram-v2
+  [*] --> PROPOSED: briefing.persist tạo hành động mới
+  PROPOSED --> PROPOSED: phân tích lại trong ngày<br/>cập nhật title, payload
+  PROPOSED --> ACCEPTED: decide(ACCEPTED)
+  PROPOSED --> REJECTED: decide(REJECTED)
+  PROPOSED --> APPLIED: decide(APPLIED)
+  ACCEPTED --> APPLIED: decide(APPLIED)
+  ACCEPTED --> REJECTED: decide(REJECTED)
+  REJECTED --> ACCEPTED: decide(ACCEPTED)
+  APPLIED --> [*]

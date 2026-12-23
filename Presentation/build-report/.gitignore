@@ -1,0 +1,9 @@
+backup/
+work/
+x1_/
+xs_/
+r-*/
+node_modules/
+x1/
+xs/
+*.log

@@ -1,0 +1,22 @@
+%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant FE as Next.js
+  participant GW as API<br/>Gateway
+  participant OC as OpsController<br/>OpsService
+  participant AI as eatzy-ai-service<br/>inventory
+  participant DB as MySQL
+  FE->>GW: POST .../my/inventory/<br/>stocktakes {số đếm}
+  GW->>OC: chuyển tiếp
+  OC->>DB: insert STOCKTAKE,<br/>on_hand = số đếm
+  OC-->>FE: 200
+  FE->>GW: GET .../advisor/briefing<br/>?refresh=true
+  GW->>AI: chuyển tiếp
+  AI->>DB: stock_transactions<br/>join ingredients
+  DB-->>AI: giao dịch kho
+  AI->>AI: periods: tách kỳ<br/>giữa hai lần kiểm kê
+  AI->>AI: cusum(tỷ lệ hao hụt từng kỳ)
+  alt active = true
+    AI->>AI: thêm việc INVENTORY<br/>Hao hụt bất thường
+    AI->>DB: insert action_audit<br/>(PROPOSED)
+  end
+  AI-->>FE: bản tin có cảnh báo

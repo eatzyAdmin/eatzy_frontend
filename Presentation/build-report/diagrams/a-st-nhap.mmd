@@ -1,0 +1,12 @@
+%%{init: {"state": {"useMaxWidth": false}, "flowchart": {"wrappingWidth": 420}}}%%
+stateDiagram-v2
+  [*] --> ChuaTraLoi: khách gửi đánh giá
+  state "Chưa trả lời (reply = null)" as ChuaTraLoi
+  state "Có nháp (tính tại thời điểm xem)" as CoNhap
+  state "Đã trả lời, MANUAL" as DaTL
+  ChuaTraLoi --> CoNhap: có chữ, từ 3 sao trở xuống, trong 30 ngày
+  CoNhap --> ChuaTraLoi: nháp không lưu, tính lại lần sau
+  CoNhap --> DaTL: chủ quán sao chép, sửa, gửi PUT /reviews
+  ChuaTraLoi --> DaTL: chủ quán trả lời trực tiếp
+  DaTL --> DaTL: chủ quán sửa phản hồi
+  DaTL --> [*]
