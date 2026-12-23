@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion } from '@repo/ui/motion';
 import {
   User, Search, Filter, Trash2, MapPin, Phone, RotateCcw, X, Eye, Play, Pause, Lock, Unlock, ShieldCheck, Edit
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { DataTable, useSwipeConfirmation, SearchPopup, TableHeader } from '@repo/ui';
 import { ResCustomerProfileDTO } from '@repo/types';
 import FilterCustomerModal from './FilterCustomerModal';

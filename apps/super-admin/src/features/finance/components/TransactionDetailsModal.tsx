@@ -2,14 +2,13 @@
 
 import { motion, AnimatePresence } from '@repo/ui/motion';
 import {
-  X, Wallet, Receipt, Calendar, User, ArrowUpRight, ArrowDownLeft,
-  CheckCircle2, Clock, XCircle, Info, ChevronRight, Hash, Database,
-  CreditCard, ExternalLink, Printer, Share2, Copy, Package, Store, MapPin,
+  X, Receipt, Calendar, User, ArrowUpRight, ArrowDownLeft,
+  CheckCircle2, Clock, XCircle,
+  Package, Store, MapPin,
   ShieldCheck, Banknote, AlertCircle
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { WalletTransactionResponse, OrderResponse, isWalletCreditType, WalletTransactionStatus, WalletDisplayStatus } from '@repo/types';
 import { orderApi } from '@repo/api';
-import { ImageWithFallback } from '@repo/ui';
 import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
 import { format } from 'date-fns';
@@ -124,7 +123,7 @@ export default function TransactionDetailsModal({
                   </div>
                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mb-1">{tx.transactionType.replace('_', ' ')}</p>
                   <h2 className={`text-5xl font-anton tracking-tighter ${isCredit ? 'text-lime-600' : 'text-orange-600'}`}>
-                    {isCredit ? '+' : '-'}{new Intl.NumberFormat('vi-VN').format(tx.amount)}đ
+                    {isCredit ? '+' : '-'}{new Intl.NumberFormat('vi-VN').format(Math.abs(tx.amount))}đ
                   </h2>
                   <div className="mt-4 flex items-center justify-center gap-4">
                     <div className="flex flex-col items-center">
@@ -142,7 +141,7 @@ export default function TransactionDetailsModal({
                     </div>
                     <div>
                       <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1 block">Account Owner</span>
-                      <span className="font-anton text-[#1A1A1A] uppercase tracking-tight text-base">{tx.wallet.user.name}</span>
+                      <span className="font-anton text-[#1A1A1A] uppercase tracking-tight text-base">{(tx.wallet.user.name ?? `User #${tx.wallet.user.id}`)}</span>
                     </div>
                   </div>
                   <div className="bg-white rounded-[28px] p-5 border border-gray-100 shadow-sm flex items-center gap-4">
@@ -163,7 +162,7 @@ export default function TransactionDetailsModal({
                     <h4 className="font-anton text-sm tracking-tight text-[#1A1A1A] uppercase">Log Description</h4>
                   </div>
                   <p className="text-sm font-medium text-gray-600 italic bg-gray-50 p-4 rounded-2xl leading-relaxed border border-gray-100/50">
-                    "{tx.description || 'System generated automated entry.'}"
+                    &quot;{tx.description || 'System generated automated entry.'}&quot;
                   </p>
                 </div>
 
@@ -343,7 +342,7 @@ export default function TransactionDetailsModal({
                                   <span className="text-gray-500 font-medium">Discount</span>
                                   {orderDetail.vouchers?.[0] && (
                                     <span className="text-[10px] font-bold bg-lime-100 text-primary px-1.5 py-0.5 rounded uppercase tracking-wide border border-lime-200">
-                                      {orderDetail.vouchers[0].code}
+                                      {orderDetail.vouchers[0].code ?? `Voucher #${orderDetail.vouchers[0].id}`}
                                     </span>
                                   )}
                                 </div>

@@ -57,24 +57,16 @@ export function useWalletTransactions(
                 filter = filter ? `${filter} and ${typeFilter}` : typeFilter;
             }
 
-            // Add search filters
-            const searchConditions: string[] = [];
-            if (searchFields?.id?.trim()) {
-                searchConditions.push(`id ~ '${searchFields.id.trim()}'`);
-            }
-            if (searchFields?.description?.trim()) {
-                searchConditions.push(`description ~ '*${searchFields.description.trim()}*'`);
-            }
-
-            if (searchConditions.length > 0) {
-                const searchQuery = searchConditions.length === 1
-                    ? searchConditions[0]
-                    : `(${searchConditions.join(' or ')})`;
-                filter = filter ? `${filter} and ${searchQuery}` : searchQuery;
+            const idText = searchFields?.id?.trim();
+            const transactionId = idText ? Number(idText) : undefined;
+            if (idText && (!/^\d+$/.test(idText) || !Number.isSafeInteger(transactionId) || transactionId! <= 0)) {
+                return { items: [], nextPage: undefined, total: 0, pages: 0 };
             }
 
             const response = await walletApi.getMyWalletTransactions({
                 filter: filter || undefined,
+                search: searchFields?.description?.trim() || undefined,
+                transactionId,
                 page: pageParam,
                 size: 15,
                 sort: 'createdAt,desc'

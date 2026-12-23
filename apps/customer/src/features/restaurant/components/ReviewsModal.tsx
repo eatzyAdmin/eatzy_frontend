@@ -43,7 +43,7 @@ export const ReviewsModal = ({ restaurant, isOpen, onClose }: ReviewsModalProps)
   }, [isSortOpen]);
 
   // Fetch reviews from API with filters
-  const { reviews, isFetching, isError, error, refresh } = useRestaurantReviews(restaurant.name || null, {
+  const { reviews, isFetching, isError, error, refresh } = useRestaurantReviews(Number(restaurant.id), {
     search: activeSearch,
     rating: selectedRating,
     sort: sortBy

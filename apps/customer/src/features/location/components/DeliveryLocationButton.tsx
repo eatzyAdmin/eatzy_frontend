@@ -219,9 +219,11 @@ export default function DeliveryLocationButton({
     );
   };
 
+  // The normal layout owns one listener. Header/body buttons only open its shared state.
+  if (variant !== "listener") return renderButton();
+
   return (
     <>
-      {renderButton()}
 
       <LocationPickerModal
         isOpen={isModalOpen}

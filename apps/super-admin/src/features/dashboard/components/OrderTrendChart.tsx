@@ -19,11 +19,7 @@ export function OrderTrendChart({ data }: OrderTrendChartProps) {
             7 ngày vừa qua
           </p>
         </div>
-        <select className="bg-gray-50 border-none text-sm font-medium text-gray-600 rounded-lg py-2 px-3 focus:ring-2 focus:ring-secondary/20 cursor-pointer outline-none">
-          <option>Tuần này</option>
-          <option>Tuần trước</option>
-          <option>Tháng này</option>
-        </select>
+        <span className="text-xs text-gray-500">Ngày tạo · Giờ Việt Nam</span>
       </div>
 
       <div className="h-[250px]">

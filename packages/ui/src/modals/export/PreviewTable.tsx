@@ -4,8 +4,8 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface PreviewTableProps<T> {
-  tableContainerRef: React.RefObject<HTMLDivElement>;
-  tableRef: React.RefObject<HTMLDivElement>;
+  tableContainerRef: React.RefObject<HTMLDivElement | null>;
+  tableRef: React.RefObject<HTMLDivElement | null>;
   ghostColumns: Record<string, { value: boolean; position: { left: number; width: number } }>;
   columnLabels: Record<string, string>;
   activeColumnsList: { key: string; label: string; icon: React.ReactNode }[];

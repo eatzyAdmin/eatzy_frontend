@@ -3,9 +3,10 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from '@repo/ui/motion';
 import { createPortal } from 'react-dom';
-import { X, Tag, FileText, Percent, Info, Calendar, Building2, CheckCircle, Globe, Ticket, DollarSign, Truck } from 'lucide-react';
+import { X, Tag, FileText, Percent, Info, Calendar, Building2, CheckCircle, Globe, Ticket, DollarSign, Truck } from '@repo/ui/icons';
 import { useNotification, useSwipeConfirmation, DotsLoader } from '@repo/ui';
 import { DiscountType, Voucher } from '@repo/types';
+import { toVoucherWriteRequest } from '@repo/api';
 import { format } from 'date-fns';
 import DateTimePicker from './DateTimePicker';
 import RestaurantSelector from './RestaurantSelector';
@@ -20,6 +21,7 @@ interface CreatePromotionModalProps {
 
 export default function CreatePromotionModal({ isOpen, onClose, onSuccess, onSave, initialData }: CreatePromotionModalProps) {
   const { confirm } = useSwipeConfirmation();
+  const { showNotification } = useNotification();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -115,17 +117,12 @@ export default function CreatePromotionModal({ isOpen, onClose, onSuccess, onSav
       onConfirm: async () => {
         setIsSubmitting(true);
         try {
-          const submitData = {
-            ...formData,
-            restaurants: formData.applyToAll ? [] : formData.restaurantIds.map((id: number) => ({ id }))
-          };
-          delete submitData.restaurantIds;
-          delete submitData.applyToAll;
+          const submitData = toVoucherWriteRequest(formData, isEdit);
           await onSave(submitData);
           onSuccess();
           onClose();
         } catch (error) {
-          console.error(error);
+          if (error instanceof RangeError) showNotification({ message: error.message, type: 'error', format: error.message });
         } finally {
           setIsSubmitting(false);
         }

@@ -82,7 +82,8 @@ export function useRestaurantDetailById(
       return response.data;
     },
     enabled: enabled && isValidId,
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    staleTime: 2000,
+    refetchInterval: 2000,
   });
 
   const restaurant = useMemo(() =>
@@ -121,7 +122,8 @@ export function useRestaurantDetailBySlug(
       return response.data;
     },
     enabled: enabled && isValidSlug,
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    staleTime: 2000,
+    refetchInterval: 2000,
   });
 
   const restaurant = useMemo(() =>

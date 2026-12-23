@@ -1,4 +1,12 @@
-# Turborepo starter
+# Eatzy frontend
+
+Hướng dẫn thay đổi API, field và tích hợp mobile: **[docs/API_HANDOFF.md](docs/API_HANDOFF.md)**.
+
+Node.js 22+; package manager của repo là pnpm 9.0.0. Chạy `corepack enable`, `corepack prepare pnpm@9.0.0 --activate`, `pnpm install --frozen-lockfile`, rồi `pnpm dev`. Các app customer/driver/restaurant/super-admin/admin lần lượt dùng cổng 3000–3004. Backend local mặc định qua Gateway `http://127.0.0.1:8080`. Web đã nâng Next 15.5.28/React 19 để vá bảo mật; Docker build giới hạn 2 worker và heap 2 GB. Không chạy đồng thời hai stack backend đầy đủ và build frontend trên Docker Desktop RAM khoảng 7,4 GB.
+
+Các nội dung Turborepo bên dưới là tài liệu khởi tạo ban đầu; hợp đồng sản phẩm và giới hạn hiện tại nằm ở tài liệu bàn giao phía trên.
+
+## Turborepo starter
 
 This Turborepo starter is maintained by the Turborepo core team.
 

@@ -1,13 +1,13 @@
 ﻿import { motion } from '@repo/ui/motion';
 import type { Restaurant, Dish, MenuCategory } from '@repo/types';
-import { ImageWithFallback } from '@repo/ui';
+import MagazineImage from './MagazineImage';
 import { Star } from '@repo/ui/icons';
 import { useHoverHighlight, HoverHighlightOverlay, useTapRipple, TapRippleOverlay, useLoading } from '@repo/ui';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 
 export default function MagazineLayout7({ restaurant, dishes }: { restaurant: Restaurant; dishes: Dish[]; menuCategories: MenuCategory[]; }) {
-  const cols = dishes.slice(0, 3);
+  const cols = dishes.slice(0, 4);
   const { containerRef, rect, style, moveHighlight, clearHover } = useHoverHighlight<HTMLDivElement>();
   const { containerRef: tapRef, ripple, triggerTap } = useTapRipple<HTMLDivElement>();
   const { show } = useLoading();
@@ -46,7 +46,7 @@ export default function MagazineLayout7({ restaurant, dishes }: { restaurant: Re
           ref={setRefs}
           onMouseLeave={clearHover}
           onClick={(e) => { triggerTap(e); setTimeout(() => { show('Opening restaurant details'); router.push(`/restaurants/${restaurant.slug}`); }, 300); }}
-          className="relative grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-12 cursor-pointer"
+          className="relative grid grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4 md:gap-12 cursor-pointer"
         >
           <HoverHighlightOverlay rect={rect} style={style} preset="tail" />
           <TapRippleOverlay ripple={ripple} />
@@ -62,11 +62,10 @@ export default function MagazineLayout7({ restaurant, dishes }: { restaurant: Re
             >
               <div className="w-full mb-4 md:mb-8 relative">
                 <div className="relative overflow-hidden rounded-[24px] md:rounded-[40px] shadow-2xl aspect-[3/4] bg-gray-100">
-                  <ImageWithFallback
+                  <MagazineImage
                     src={dish.imageUrl}
                     alt={dish.name}
-                    fill
-                    placeholderMode="horizontal"
+
                     className="object-cover transition-transform duration-[2s] group-hover:scale-110"
                   />
                   {/* Floating Price Badge - Glassmorphism */}

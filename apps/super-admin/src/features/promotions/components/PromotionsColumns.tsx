@@ -1,5 +1,5 @@
 import React from 'react';
-import { Truck, Tag, FileText, Calendar, Globe, Building2 } from 'lucide-react';
+import { Truck, Tag, FileText, Calendar, Globe, Building2 } from '@repo/ui/icons';
 import { motion, AnimatePresence } from '@repo/ui/motion';
 import { Voucher, DiscountType } from '@repo/types';
 import { format } from 'date-fns';

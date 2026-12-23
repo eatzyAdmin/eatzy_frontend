@@ -7,6 +7,14 @@ import { renderCustomDescription, ExtendedToastOptions } from "./toasts/ToastRen
 const WrappedSileo = {
   ...originalSileo,
   success: (opts: ExtendedToastOptions) => {
+    if (opts.actionType === "chat_message") {
+      const id = originalSileo.success({
+        ...opts,
+        description: renderCustomDescription({ ...opts, onDismiss: () => originalSileo.dismiss(id) }),
+      });
+      return id;
+    }
+
     return originalSileo.success({
       ...opts,
       description: renderCustomDescription(opts) || opts.description,
@@ -64,7 +72,7 @@ export function Toaster() {
       const target = e.target as HTMLElement;
       const toast = target.closest('[data-sileo-toast]') as HTMLElement;
       if (toast && !toast.classList.contains('is-dismissing')) {
-        if (target.closest('[data-sileo-button]')) return;
+        if (target.closest('[data-sileo-button]') || toast.querySelector('[data-chat-toast-actions]')) return;
         if (e.type === "contextmenu") e.preventDefault();
         toast.classList.add('is-dismissing');
         setTimeout(() => originalSileo.clear(), 300);

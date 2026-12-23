@@ -5,7 +5,7 @@ import {
   X, User, Phone, Mail, Calendar, MapPin,
   CheckCircle2, XCircle, Clock, ShieldCheck,
   Package, ShoppingBag, Star, CreditCard
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { ResCustomerProfileDTO } from '@repo/types';
 import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';

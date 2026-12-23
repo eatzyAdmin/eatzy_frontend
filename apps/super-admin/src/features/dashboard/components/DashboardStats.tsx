@@ -1,17 +1,17 @@
 'use client';
 
-import { Users, ShoppingBag, BadgeDollarSign } from "lucide-react";
+import { Users, ShoppingBag, BadgeDollarSign } from "@repo/ui/icons";
 import { MetricCard } from "./MetricCard";
 
 interface DashboardStatsProps {
   stats: {
     totalCustomers: number;
-    userGrowth: number;
+    userGrowth: number | null;
     totalOrders: number;
     todayOrders: number;
-    orderGrowth: number;
+    orderGrowth: number | null;
     totalRevenue: number;
-    revenueGrowth: number;
+    revenueGrowth: number | null;
   };
 }
 
@@ -23,7 +23,7 @@ export function DashboardStats({ stats }: DashboardStatsProps) {
         <MetricCard
           label="Khách hàng"
           value={stats.totalCustomers.toString()}
-          subValue="Tổng số người dùng"
+          subValue="Khách đã tạo đơn, toàn thời gian"
           trend={stats.userGrowth}
           color="purple"
           icon={Users}
@@ -34,7 +34,7 @@ export function DashboardStats({ stats }: DashboardStatsProps) {
         <MetricCard
           label="Tổng đơn hàng"
           value={stats.totalOrders.toString()}
-          subValue={`${stats.todayOrders} đơn hôm nay`}
+          subValue={`${stats.todayOrders} đơn hôm nay · % so với hôm qua`}
           trend={stats.orderGrowth}
           color="orange"
           icon={ShoppingBag}
@@ -43,9 +43,9 @@ export function DashboardStats({ stats }: DashboardStatsProps) {
       {/* Card 1: Doanh thu */}
       <div className="relative z-20 transition-transform hover:translate-y-[-5px]">
         <MetricCard
-          label="Tổng doanh thu"
+          label="GMV đơn đã quyết toán"
           value={new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', notation: "compact" }).format(stats.totalRevenue)}
-          subValue="Toàn bộ thời gian"
+          subValue="Toàn thời gian · % GMV hôm nay so với hôm qua"
           trend={stats.revenueGrowth}
           color="blue"
           icon={BadgeDollarSign}

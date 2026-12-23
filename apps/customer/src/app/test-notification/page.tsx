@@ -2,7 +2,7 @@
 
 import { sileo } from "@/components/DynamicIslandToast";
 import { motion } from "@repo/ui/motion";
-import { Heart, Store, Bike, AlertCircle, Trash2, ArrowLeft, Zap, ShoppingBag, User, ShieldAlert } from "lucide-react";
+import { Heart, Store, Bike, AlertCircle, Trash2, ArrowLeft, Zap, ShoppingBag, User, ShieldAlert } from "@repo/ui/icons";
 import { useRouter } from "next/navigation";
 
 export default function TestNotificationPage() {

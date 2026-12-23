@@ -9,7 +9,7 @@ import { sileo } from '@/components/DynamicIslandToast';
 
 interface CategoryManagerModalProps {
   categories: MenuCategory[];
-  onUpdate: (newCategories: MenuCategory[]) => void;
+  onUpdate: (newCategories: MenuCategory[]) => Promise<void>;
   onClose: () => void;
   isSaving?: boolean;
 }
@@ -86,20 +86,25 @@ export default function CategoryManagerModal({ categories, onUpdate, onClose, is
     confirm({
       title: hasDeletes ? 'Xóa danh mục?' : 'Lưu thay đổi?',
       description: hasDeletes
-        ? 'Các món ăn trong các danh mục bị xóa cũng sẽ bị mất. Bạn có chắc chắn muốn tiếp tục?'
+        ? 'Chỉ xóa được danh mục không còn món ăn. Bạn có chắc chắn muốn tiếp tục?'
         : 'Bạn có chắc chắn muốn lưu các thay đổi danh mục không?',
       confirmText: hasDeletes ? 'Xác nhận xóa' : 'Lưu thay đổi',
       type: hasDeletes ? 'danger' : 'info',
       processingDuration: 1000,
-      onConfirm: () => {
+      onConfirm: async () => {
         const activeCategories = localCategories.filter(c => !deletedIds.has(c.id));
         const ordered = activeCategories.map((c, index) => ({
           ...c,
           displayOrder: index + 1
         }));
 
-        onUpdate(ordered);
-        onClose();
+        try {
+          await onUpdate(ordered);
+        } catch {
+          // The hook reloads committed state and reports the failure; discard the stale draft.
+        } finally {
+          onClose();
+        }
       }
     });
   };

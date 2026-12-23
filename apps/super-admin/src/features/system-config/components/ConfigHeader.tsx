@@ -1,6 +1,6 @@
 'use client';
 
-import { Settings } from 'lucide-react';
+import { Settings } from '@repo/ui/icons';
 
 interface ConfigHeaderProps {
   onRefresh: () => void;

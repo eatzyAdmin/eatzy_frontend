@@ -1,10 +1,11 @@
-import type { Driver } from '@repo/types';
+// Legacy UI fixtures have their own shape; backend DTOs remain in @repo/types.
+export type MockDriver = (typeof mockDrivers)[number];
 
 /**
  * Mock driver data for Eatzy Super Admin
  * Each driver is manually defined with realistic data
  */
-export const mockDrivers: Driver[] = [
+export const mockDrivers = [
   {
     id: 1,
     fullName: 'Nguyễn Văn An',
@@ -345,32 +346,32 @@ export const mockDrivers: Driver[] = [
     totalEarnings: 74500000,
     profilePhoto: 'https://i.pravatar.cc/150?img=21'
   }
-];
+] satisfies Array<{ status: "active" | "disabled" } & Record<string, unknown>>;
 
 /**
  * Get driver by ID
  */
-export function getDriverById(id: number): Driver | undefined {
+export function getDriverById(id: number): MockDriver | undefined {
   return mockDrivers.find((driver) => driver.id === id);
 }
 
 /**
  * Get drivers by status
  */
-export function getDriversByStatus(status: Driver['status']): Driver[] {
+export function getDriversByStatus(status: MockDriver['status']): MockDriver[] {
   return mockDrivers.filter((driver) => driver.status === status);
 }
 
 /**
  * Get active drivers
  */
-export function getActiveDrivers(): Driver[] {
+export function getActiveDrivers(): MockDriver[] {
   return getDriversByStatus('active');
 }
 
 /**
  * Get disabled drivers
  */
-export function getDisabledDrivers(): Driver[] {
+export function getDisabledDrivers(): MockDriver[] {
   return getDriversByStatus('disabled');
 }

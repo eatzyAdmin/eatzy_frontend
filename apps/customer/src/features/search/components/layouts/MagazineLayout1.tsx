@@ -2,7 +2,7 @@
 import type { Restaurant, Dish, MenuCategory } from '@repo/types';
 import { Star } from '@repo/ui/icons';
 import { useHoverHighlight, HoverHighlightOverlay, useTapRipple, TapRippleOverlay, useLoading } from '@repo/ui';
-import { ImageWithFallback } from '@repo/ui';
+import MagazineImage from './MagazineImage';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 
@@ -83,11 +83,10 @@ export default function MagazineLayout1({ restaurant, dishes, distance }: Props)
             className="col-span-1 md:col-span-8 relative z-10"
           >
             <div className="relative aspect-[16/10] overflow-hidden mb-4 md:mb-6 rounded-[32px] md:rounded-[40px] shadow-2xl bg-gray-100 group">
-              <ImageWithFallback
+              <MagazineImage
                 src={featured.imageUrl}
                 alt={featured.name}
-                fill
-                placeholderMode="horizontal"
+
                 className="object-cover transition-transform duration-[2s] group-hover:scale-110"
               />
               {/* Glossy Overlay */}
@@ -136,11 +135,10 @@ export default function MagazineLayout1({ restaurant, dishes, distance }: Props)
                 >
                   <div className="flex flex-col md:flex-row gap-3 md:gap-5 items-start md:items-center">
                     <div className="relative w-full md:w-28 aspect-square md:h-28 flex-shrink-0 overflow-hidden rounded-[20px] md:rounded-[24px] shadow-md bg-gray-50">
-                      <ImageWithFallback
+                      <MagazineImage
                         src={dish.imageUrl}
                         alt={dish.name}
-                        fill
-                        placeholderMode="horizontal"
+
                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                     </div>

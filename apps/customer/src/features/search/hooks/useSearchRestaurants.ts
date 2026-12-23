@@ -89,7 +89,7 @@ export function useSearchRestaurants(
   const query = useInfiniteQuery({
     queryKey: baseParams ? searchRestaurantsKeys.search(baseParams) : ["restaurants", "nearby", "disabled"],
 
-    queryFn: async ({ pageParam = 0 }) => {
+    queryFn: async ({ pageParam }) => {
       if (!baseParams) {
         throw new Error("Invalid search parameters");
       }
@@ -108,17 +108,11 @@ export function useSearchRestaurants(
       return response.data;
     },
 
-    initialPageParam: 0,
+    initialPageParam: 1,
 
-    getNextPageParam: (lastPage, allPages) => {
-      const total = lastPage?.meta?.total || 0;
-      const loaded = allPages.reduce((acc, p) => acc + (p?.result?.length || 0), 0);
-
-      // If we haven't loaded all items yet, return next page index
-      if (loaded < total && lastPage?.result?.length === DEFAULT_PAGE_SIZE) {
-        return allPages.length;
-      }
-      return undefined;
+    getNextPageParam: (lastPage) => {
+      const meta = lastPage?.meta;
+      return meta && meta.page < meta.pages ? meta.page + 1 : undefined;
     },
 
     enabled: enabled && hasValidLocation && !!baseParams,
@@ -142,10 +136,16 @@ export function useSearchRestaurants(
     }
   }, [query.isError, query.error, showErrorNotification]);
 
-  // Flatten all pages into a single array
+  // Keep the first occurrence if nearby rankings shift between requests.
   const restaurants = useMemo(() => {
     if (!query.data?.pages) return [];
-    return query.data.pages.flatMap(page => page?.result || []);
+    const restaurantsById = new Map<number, RestaurantMagazine>();
+    for (const page of query.data.pages) {
+      for (const restaurant of page?.result ?? []) {
+        if (!restaurantsById.has(restaurant.id)) restaurantsById.set(restaurant.id, restaurant);
+      }
+    }
+    return [...restaurantsById.values()];
   }, [query.data?.pages]);
 
   // Get total count from first page's meta

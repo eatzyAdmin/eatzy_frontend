@@ -34,6 +34,7 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
 
   const [stickyOrder, setStickyOrder] = useState<any>(null);
   const [inputText, setInputText] = useState("");
+  const [sendError, setSendError] = useState(false);
 
   const initialUnreadCount = useRef(chat.unreadCount || 0);
   const hasScrolledToUnread = useRef(false);
@@ -68,7 +69,11 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
 
   const handleSend = () => {
     if (!inputText.trim()) return;
-    sendMessage(inputText);
+    if (!sendMessage(inputText)) {
+      setSendError(true);
+      return;
+    }
+    setSendError(false);
     setInputText("");
     handleImmediateScroll();
   };
@@ -127,20 +132,10 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
 
       if (initialUnreadCount.current > 0) {
         let below = 0;
-        const msgList = localMessages;
-        const totalUnread = initialUnreadCount.current;
-        const unreadStartIndex = msgList.length - totalUnread;
-
-        for (let i = unreadStartIndex; i < msgList.length; i++) {
-          const msg = msgList[i];
+        const unreadMessages = localMessages.slice(-initialUnreadCount.current);
+        for (const msg of unreadMessages) {
           const el = document.getElementById(`msg-container-${msg.id}`);
-          if (el) {
-            if (el.offsetTop > scrollTop + clientHeight - 40) {
-              below++;
-            }
-          } else {
-            below = totalUnread;
-          }
+          if (el && el.offsetTop > scrollTop + clientHeight - 40) below++;
         }
         setUnreadBelowCount(below);
       } else {
@@ -149,9 +144,12 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
     };
 
     container.addEventListener('scroll', onScroll);
-    setTimeout(onScroll, 200);
+    const timer = setTimeout(onScroll, 200);
 
-    return () => container.removeEventListener('scroll', onScroll);
+    return () => {
+      clearTimeout(timer);
+      container.removeEventListener('scroll', onScroll);
+    };
   }, [localMessages, isLoading]);
 
   useEffect(() => {
@@ -200,7 +198,7 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
                 </h3>
                 <div className="text-xs font-medium text-gray-500 mt-0.5 flex items-center gap-2">
                   <span className={`w-1.5 h-1.5 rounded-full ${chat.type === 'system' ? 'bg-blue-400' : 'bg-lime-500'}`} />
-                  <p className="truncate shrink-0">{chat.type === 'system' ? 'Eatzy Official' : 'Assigned Driver'}</p>
+                  <p className="truncate shrink-0">{chat.type === 'system' ? 'Eatzy Official' : 'Customer'}</p>
                 </div>
               </div>
             </div>
@@ -314,7 +312,7 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
                   );
 
                   const isSameGroupNext = isSamePersonNext && isWithinOneMinuteNext && !isNextNewDay;
-                  const isFirstUnread = initialUnreadCount.current > 0 && idx === localMessages.length - initialUnreadCount.current;
+                  const isFirstUnread = initialUnreadCount.current > 0 && idx === Math.max(0, localMessages.length - initialUnreadCount.current);
 
                   const getDateLabel = (date: Date) => {
                     const today = new Date();
@@ -483,7 +481,9 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
             <p className="text-[13px] font-bold uppercase tracking-tight leading-none pt-0.5">Official Eatzy Communication Channel</p>
           </div>
         ) : (
-          <div className="max-w-4xl mx-auto relative flex items-end px-0">
+          <div className="max-w-4xl mx-auto w-full">
+            {sendError && <p role="alert" className="mb-2 px-4 text-sm text-red-600">Chưa gửi được tin nhắn. Nội dung được giữ lại, hãy thử lại khi kết nối phục hồi.</p>}
+          <div className="relative flex items-end px-0">
             <textarea
               ref={textareaRef}
               value={inputText}
@@ -507,6 +507,7 @@ export default function MessageDetail({ chat, onBack, isMobile }: MessageDetailP
             >
               <Send className="w-5 h-5" />
             </button>
+          </div>
           </div>
         )}
       </motion.div>

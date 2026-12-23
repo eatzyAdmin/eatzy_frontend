@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Users } from 'lucide-react';
+import { Users } from '@repo/ui/icons';
 import { useCustomers } from '@/features/customers/hooks/useCustomers';
 import CustomersTable from '@/features/customers/components/CustomersTable';
 

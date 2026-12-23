@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Search, Building2, CheckCircle } from 'lucide-react';
+import { Search, Building2, CheckCircle } from '@repo/ui/icons';
 import { LoadingSpinner } from '@repo/ui';
 import { useRestaurants } from '../hooks/useRestaurants';
 

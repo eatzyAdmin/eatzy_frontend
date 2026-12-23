@@ -2,11 +2,16 @@
 export type ReportOrderStatus =
     | 'PENDING'
     | 'CONFIRMED'
+    | 'PLACED'
     | 'PREPARING'
     | 'READY'
     | 'DELIVERING'
+    | 'DRIVER_ASSIGNED'
+    | 'PICKED_UP'
+    | 'ARRIVED'
     | 'DELIVERED'
-    | 'CANCELLED';
+    | 'CANCELLED'
+    | 'REJECTED';
 
 export type ReportPaymentStatus = 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
 export type ReportPaymentMethod = 'CASH' | 'MOMO' | 'ZALOPAY' | 'VNPAY' | 'CARD';
@@ -68,10 +73,10 @@ export interface MenuAnalyticsItemDTO {
     price: number;
     totalOrdered: number;
     totalRevenue: number;
-    averageRating: number;
-    reviewCount: number;
-    trend: string; // 'up' | 'down' | 'stable'
-    trendPercent: number;
+    averageRating: number | null;
+    reviewCount: number | null;
+    trend: string | null; // 'up' | 'down' | 'stable'
+    trendPercent: number | null;
 }
 
 export interface CategoryAnalyticsItemDTO {
@@ -116,5 +121,5 @@ export interface ReviewSummaryDTO {
     };
     recentReviews: ReviewReportItemDTO[];
     responseRate: number;
-    averageResponseTime: number;
+    averageResponseTime: number | null;
 }

@@ -3,7 +3,7 @@ import { FileText, Phone, Mail, Edit2, ShieldCheck, Star } from "@repo/ui/icons"
 import { ImageWithFallback } from "@repo/ui";
 
 interface StoreGeneralInfoProps {
-  store: { name: string; imageUrl?: string; commissionRate: number; description: string; phone: string; email: string;[key: string]: unknown };
+  store: { name: string; imageUrl?: string; commissionRate: number; description: string; phone: string; email: string; rating: number; reviewCount: number;[key: string]: unknown };
   onEdit: () => void;
   layoutId?: string;
   isMobile?: boolean;
@@ -141,14 +141,14 @@ export default function StoreGeneralInfo({ store, onEdit, layoutId, isMobile }: 
             <div className="grid grid-cols-2 gap-4 w-full text-left px-1">
               {/* Reviews */}
               <div>
-                <div className="text-xl font-bold text-[#1A1A1A]">882</div>
+                <div className="text-xl font-bold text-[#1A1A1A]">{store.reviewCount}</div>
                 <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-0.5">Reviews</div>
               </div>
 
               {/* Rating */}
               <div className="border-l border-gray-100 pl-4">
                 <div className="text-xl font-bold text-[#1A1A1A] flex items-center gap-1">
-                  4.93 <Star className="w-3 h-3 fill-[#1A1A1A]" />
+                  {store.rating.toFixed(2)} <Star className="w-3 h-3 fill-[#1A1A1A]" />
                 </div>
                 <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-0.5">Rating</div>
               </div>

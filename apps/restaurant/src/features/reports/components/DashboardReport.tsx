@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { motion } from '@repo/ui/motion';
 import { FullReportDTO } from '@repo/types';
+import { dashboardOrderMetrics } from '../orderReportMetrics';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import {
   DollarSign,
@@ -122,6 +123,7 @@ const KPICard = ({
 };
 
 export default function DashboardReport({ data }: DashboardReportProps) {
+  const { completedRate, cancelledRate, activeCount, activeRate } = dashboardOrderMetrics(data);
   if (!data) return null;
 
   const formattedChartData = useMemo(() =>
@@ -148,7 +150,6 @@ export default function DashboardReport({ data }: DashboardReportProps) {
           icon={DollarSign}
           bgClass="bg-white hover:shadow-lg transition-shadow"
           colorClass="text-lime-600"
-          trend="+12%"
         />
         <KPICard
           title="Doanh Thu Thực"
@@ -157,7 +158,6 @@ export default function DashboardReport({ data }: DashboardReportProps) {
           icon={TrendingUp}
           bgClass="bg-white hover:shadow-lg transition-shadow"
           colorClass="text-blue-600"
-          trend="+8%"
         />
         <KPICard
           title="Tổng Đơn Hàng"
@@ -314,7 +314,7 @@ export default function DashboardReport({ data }: DashboardReportProps) {
                 text-lg font-anton text-green-600
                 max-md:text-lg max-md:font-black max-md:text-green-650 max-md:tracking-tighter
               ">
-                {(100 - data.cancelRate).toFixed(1)}%
+                {completedRate.toFixed(1)}%
               </span>
             </div>
             <div className="flex items-center justify-between">
@@ -344,7 +344,7 @@ export default function DashboardReport({ data }: DashboardReportProps) {
                 text-lg font-anton text-red-600
                 max-md:text-lg max-md:font-black max-md:text-red-650 max-md:tracking-tighter
               ">
-                {data.cancelRate.toFixed(1)}%
+                {cancelledRate.toFixed(1)}%
               </span>
             </div>
           </div>
@@ -354,13 +354,14 @@ export default function DashboardReport({ data }: DashboardReportProps) {
             <div className="h-3 rounded-full bg-gray-100 overflow-hidden flex">
               <div
                 className="h-full bg-lime-500 rounded-full transition-all duration-500"
-                style={{ width: `${100 - data.cancelRate}%` }}
+                style={{ width: `${completedRate}%` }}
               />
               <div
                 className="h-full bg-red-400"
-                style={{ width: `${data.cancelRate}%` }}
+                style={{ width: `${cancelledRate}%` }}
               />
             </div>
+            {activeCount > 0 && <p className="mt-2 text-sm text-gray-500">Đang xử lý: {activeCount} đơn ({activeRate.toFixed(1)}%)</p>}
           </div>
 
           {/* Quick Stats */}

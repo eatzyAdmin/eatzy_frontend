@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { authApi } from "@repo/api";
 import { useForm } from "@repo/lib/form";
 import { zodResolver } from "@repo/lib/form";
 import { motion, AnimatePresence } from "@repo/ui/motion";
@@ -31,6 +32,16 @@ export default function RegisterForm({ onBack, onSuccess }: RegisterFormProps) {
   const [otp, setOtp] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [otpError, setOtpError] = useState("");
+  const [formError, setFormError] = useState("");
+  const [resendNote, setResendNote] = useState("");
+
+  const message = (error: unknown) => {
+    const value = (error as { response?: { data?: { message?: unknown } } })?.response?.data?.message
+      ?? (error as { message?: unknown })?.message;
+    return typeof value === "string" && value.trim()
+      ? value.trim().slice(0, 500)
+      : "Không thể xử lý yêu cầu. Vui lòng thử lại.";
+  };
 
   // Email form
   const emailForm = useForm<EmailVerificationData>({
@@ -45,14 +56,9 @@ export default function RegisterForm({ onBack, onSuccess }: RegisterFormProps) {
   });
 
   const handleEmailSubmit = async (data: EmailVerificationData) => {
-    setIsLoading(true);
+    setFormError("");
     setEmail(data.email);
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    setIsLoading(false);
-    setCurrentStep("otp");
+    setCurrentStep("info");
   };
 
   const handleOTPVerify = async () => {
@@ -64,40 +70,48 @@ export default function RegisterForm({ onBack, onSuccess }: RegisterFormProps) {
     setIsLoading(true);
     setOtpError("");
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    // Mock validation - Accept "123456" as correct OTP
-    if (otp === "123456") {
-      setIsLoading(false);
-      setCurrentStep("info");
-    } else {
-      setIsLoading(false);
-      setOtpError("Mã OTP không chính xác");
-    }
+    try {
+      await authApi.verifyEmailOtp(email, otp);
+      setCurrentStep("success");
+    } catch (error) { setOtpError(message(error)); }
+    finally { setIsLoading(false); }
   };
 
   const handleInfoSubmit = async (data: UserInfoData) => {
     setIsLoading(true);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    setFormError("");
+    try {
+      const [day, month, year] = data.dateOfBirth.split("/").map(Number);
+      const now = new Date();
+      const age = now.getFullYear() - year - (now.getMonth() + 1 < month || (now.getMonth() + 1 === month && now.getDate() < day) ? 1 : 0);
+      await authApi.register({ name: data.fullName, email, password: data.password, phoneNumber: data.phoneNumber, age });
+      infoForm.reset();
+      setOtp("");
+      setCurrentStep("otp");
+    } catch (error) { setFormError(message(error)); }
+    finally { setIsLoading(false); }
+  };
 
-    console.log("Registration data:", { email, ...data });
-
-    setIsLoading(false);
-    setCurrentStep("success");
+  const handleResend = async () => {
+    setIsLoading(true); setOtpError(""); setResendNote("");
+    try {
+      await authApi.resendVerification(email);
+      setOtp("");
+      setResendNote("Yêu cầu gửi mã đã được tiếp nhận. Vui lòng kiểm tra hộp thư.");
+    } catch (error) { setOtpError(message(error)); }
+    finally { setIsLoading(false); }
   };
 
   const getStepNumber = () => {
     switch (currentStep) {
       case "email":
-      case "otp":
         return 1;
       case "info":
         return 2;
+      case "otp":
       case "success":
-        return 2;
+        return 3;
       default:
         return 1;
     }
@@ -121,13 +135,14 @@ export default function RegisterForm({ onBack, onSuccess }: RegisterFormProps) {
       {/* Progress Bar */}
       {currentStep !== "success" && (
         <div className="py-2">
-          <ProgressBar currentStep={getStepNumber()} totalSteps={2} steps={["Xác thực Email", "Thông tin cá nhân"]} />
+          <ProgressBar currentStep={getStepNumber()} totalSteps={3} steps={["Email", "Thông tin", "Xác thực"]} />
         </div>
       )}
 
       {/* Main Content - Expanded to fill vertical space */}
       <div className="flex-1 flex flex-col justify-start py-8">
         <div className="w-full">
+          {formError && <p role="alert" className="mb-4 text-sm text-red-600">{formError}</p>}
           <AnimatePresence mode="wait">
             {/* Step 1: Email Input */}
             {currentStep === "email" && (
@@ -190,6 +205,7 @@ export default function RegisterForm({ onBack, onSuccess }: RegisterFormProps) {
                     Sent to <span className="text-black not-italic font-bold">{email}</span>
                   </p>
                   <button
+                    disabled={isLoading}
                     onClick={() => setCurrentStep("email")}
                     className="mt-4 text-xs font-bold text-gray-300 hover:text-black uppercase tracking-widest border-b border-transparent hover:border-black transition-all"
                   >
@@ -202,7 +218,7 @@ export default function RegisterForm({ onBack, onSuccess }: RegisterFormProps) {
 
                   <div className="text-center text-xs font-bold text-gray-300 uppercase tracking-widest">
                     No code?{" "}
-                    <button className="text-black hover:text-lime-600 transition-colors ml-2 font-bold border-b border-black/10 hover:border-lime-600">Resend</button>
+                    <button onClick={handleResend} disabled={isLoading} className="text-black hover:text-lime-600 transition-colors ml-2 font-bold border-b border-black/10 hover:border-lime-600 disabled:opacity-50">Resend</button>
                   </div>
 
                   <button
@@ -225,7 +241,7 @@ export default function RegisterForm({ onBack, onSuccess }: RegisterFormProps) {
                       </>
                     )}
                   </button>
-                  <p className="text-center text-[8px] font-bold text-gray-200 uppercase tracking-[0.3em]">Demo code is 123456</p>
+                  {resendNote && <p role="status" className="text-center text-xs text-gray-600">{resendNote}</p>}
                 </div>
               </motion.div>
             )}
@@ -245,6 +261,7 @@ export default function RegisterForm({ onBack, onSuccess }: RegisterFormProps) {
                 </div>
 
                 <form onSubmit={infoForm.handleSubmit(handleInfoSubmit)} className="space-y-6">
+                  <button type="button" disabled={isLoading} onClick={() => setCurrentStep("email")} className="text-xs font-bold text-gray-500 underline disabled:opacity-50">Change email: {email}</button>
                   <AuthInput
                     label="Full Name"
                     type="text"

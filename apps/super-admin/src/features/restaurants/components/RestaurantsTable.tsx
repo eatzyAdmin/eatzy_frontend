@@ -6,7 +6,7 @@ import {
   Building2, Search, Filter, Plus, Phone, MapPin,
   Trash2, Edit, Play, Pause, Star, RotateCcw,
   Globe, X, Percent, ExternalLink, Lock, Unlock, ShieldCheck, AlertTriangle, Activity
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { DataTable, useSwipeConfirmation, SearchPopup, TableHeader } from '@repo/ui';
 import { Restaurant } from '@repo/types';
 import FilterRestaurantModal from './FilterRestaurantModal';

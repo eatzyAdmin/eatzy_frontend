@@ -93,11 +93,13 @@ export const voucherApi = {
 
   /**
    * Toggle voucher active status
-   * Endpoint: PUT /api/v1/vouchers/{id}/toggle
+   * Reads current state then sends an explicit active update to the canonical PUT endpoint.
    */
-  toggleVoucherActive: (id: number) => {
+  toggleVoucherActive: async (id: number): Promise<IBackendRes<Voucher>> => {
+    const current = await http.get<IBackendRes<Voucher>>(`/api/v1/vouchers/${id}`) as unknown as IBackendRes<Voucher>;
+    if (!current.data) throw new Error("Voucher not found");
     return http.put<IBackendRes<Voucher>>(
-      `/api/v1/vouchers/${id}/toggle`
+      `/api/v1/vouchers`, { id, active: !current.data.active }
     ) as unknown as Promise<IBackendRes<Voucher>>;
   },
 };

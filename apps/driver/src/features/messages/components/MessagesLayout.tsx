@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from '@repo/ui/motion';
 import {
   LayoutGrid, Truck, BellRing, Search, X, MessageSquare, RotateCcw
 } from '@repo/ui/icons';
-import { mockSystemChats, mockDriverChats, ChatSession } from '../data/mockMessages';
+import type { ChatSession } from '../data/mockMessages';
 import MessageList from '@/features/messages/components/MessageList';
 import MessageDetail from '@/features/messages/components/MessageDetail';
 import { useIsMobile } from '@/hooks/useIsMobile';
@@ -98,7 +98,7 @@ export default function MessagesLayout() {
   }, [realOrders, lastMessages]);
 
   const allChats = useMemo(() => {
-    const chats = [...activeOrderChats, ...mockDriverChats, ...mockSystemChats];
+    const chats = [...activeOrderChats];
 
     // If orderIdParam is present, but it's not yet in the activeOrderChats list (due to loading delay)
     if (orderIdParam) {

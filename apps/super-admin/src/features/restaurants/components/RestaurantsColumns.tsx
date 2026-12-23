@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, MapPin, Phone, Star, ShieldCheck, Lock } from 'lucide-react';
+import { ExternalLink, MapPin, Phone, Star, ShieldCheck, Lock } from '@repo/ui/icons';
 import { ImageWithFallback } from '@repo/ui';
 import { Restaurant } from '@repo/types';
 

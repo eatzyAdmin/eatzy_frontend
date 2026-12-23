@@ -1,6 +1,6 @@
 ﻿import { motion } from '@repo/ui/motion';
 import type { Restaurant, Dish, MenuCategory } from '@repo/types';
-import { ImageWithFallback } from '@repo/ui';
+import MagazineImage from './MagazineImage';
 import { useHoverHighlight, HoverHighlightOverlay, useTapRipple, TapRippleOverlay, useLoading } from '@repo/ui';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
@@ -63,11 +63,10 @@ export default function MagazineLayout11({ restaurant, dishes }: { restaurant: R
             >
               {/* Image Container with Extreme Asymmetric Radii */}
               <div className="relative aspect-[4/3] overflow-hidden rounded-tr-[50px] md:rounded-tr-[100px] rounded-bl-[50px] md:rounded-bl-[100px] mb-4 md:mb-8 bg-white shadow-2xl border border-[#D4A574]/20">
-                <ImageWithFallback
+                <MagazineImage
                   src={dish.imageUrl}
                   alt={dish.name}
-                  fill
-                  placeholderMode="horizontal"
+
                   className="object-cover group-hover:scale-110 transition-transform duration-[2s]"
                 />
                 {/* Overlay Badge */}

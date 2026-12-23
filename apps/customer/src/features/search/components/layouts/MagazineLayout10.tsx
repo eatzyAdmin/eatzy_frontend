@@ -1,6 +1,6 @@
 ﻿import { motion } from '@repo/ui/motion';
 import type { Restaurant, Dish, MenuCategory } from '@repo/types';
-import { ImageWithFallback } from '@repo/ui';
+import MagazineImage from './MagazineImage';
 import { useHoverHighlight, HoverHighlightOverlay, useTapRipple, TapRippleOverlay, useLoading } from '@repo/ui';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
@@ -9,6 +9,8 @@ import { Star } from '@repo/ui/icons';
 
 export default function MagazineLayout10({ restaurant, dishes }: { restaurant: Restaurant; dishes: Dish[]; menuCategories: MenuCategory[]; }) {
   const top = dishes.slice(0, 4);
+  const heroDish = dishes.find(dish => dish.imageUrl);
+  const heroImage = restaurant.imageUrl || heroDish?.imageUrl;
   const { containerRef, rect, style, moveHighlight, clearHover } = useHoverHighlight<HTMLDivElement>();
   const { containerRef: tapRef, ripple, triggerTap } = useTapRipple<HTMLDivElement>();
   const { show } = useLoading();
@@ -25,11 +27,10 @@ export default function MagazineLayout10({ restaurant, dishes }: { restaurant: R
     >
       <div className="relative flex flex-col md:block h-auto md:h-[500px] overflow-hidden rounded-[40px] shadow-2xl border-[3px] border-black group/hero">
         <div className="relative w-full h-[300px] md:absolute md:inset-0 md:h-full overflow-hidden">
-          <ImageWithFallback
-            src={restaurant.imageUrl ?? 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800'}
-            alt={restaurant.name}
-            fill
-            placeholderMode="horizontal"
+          <MagazineImage
+            src={heroImage}
+            alt={restaurant.imageUrl ? restaurant.name : heroDish?.name ?? restaurant.name}
+
             className="object-cover transition-transform duration-[3s] group-hover/hero:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent hidden md:block" />
@@ -60,22 +61,21 @@ export default function MagazineLayout10({ restaurant, dishes }: { restaurant: R
         ref={setRefs}
         onMouseLeave={clearHover}
         onClick={(e) => { triggerTap(e); setTimeout(() => { show('Opening restaurant details'); router.push(`/restaurants/${restaurant.slug}`); }, 300); }}
-        className="relative grid grid-cols-2 md:grid-cols-4 gap-3 gap-y-8 md:gap-12 md:gap-y-12 mt-12 cursor-pointer"
+        className="relative grid grid-cols-2 gap-3 gap-y-8 md:grid-cols-[repeat(auto-fit,minmax(180px,1fr))] md:gap-8 mt-8 md:mt-12 cursor-pointer"
       >
         <HoverHighlightOverlay rect={rect} style={style} preset="tail" />
         <TapRippleOverlay ripple={ripple} />
-        {top.map((d, idx) => (
+        {top.map((d) => (
           <div
             key={d.id}
             onMouseEnter={(e) => moveHighlight(e, { borderRadius: 32, backgroundColor: 'rgba(0,0,0,0.06)', opacity: 1, scaleEnabled: true, scale: 1.05 })}
             className="group relative z-10 flex flex-col"
           >
             <div className="relative aspect-square overflow-hidden rounded-[32px] shadow-lg border border-gray-100 bg-white">
-              <ImageWithFallback
+              <MagazineImage
                 src={d.imageUrl}
                 alt={d.name}
-                fill
-                placeholderMode="horizontal"
+
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-xl">
@@ -83,7 +83,6 @@ export default function MagazineLayout10({ restaurant, dishes }: { restaurant: R
               </div>
             </div>
             <div className="mt-4 md:mt-6 px-2">
-              <div className="hidden md:block text-[10px] font-anton font-bold text-gray-300 uppercase tracking-widest mb-1">Series 10-0{idx + 1}</div>
               <h3 className="text-xl font-anton font-bold text-black uppercase tracking-tight leading-none group-hover:text-amber-600 transition-colors mb-2">{d.name}</h3>
               <p className="text-xs md:text-sm text-gray-400 font-medium leading-relaxed line-clamp-2 md:max-w-[200px]">{d.description}</p>
             </div>

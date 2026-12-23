@@ -7,6 +7,14 @@ import { renderCustomDescription, ExtendedToastOptions } from "./toasts/ToastRen
 const WrappedSileo = {
   ...originalSileo,
   success: (opts: ExtendedToastOptions) => {
+    if (opts.actionType === "chat_message") {
+      const id = originalSileo.success({
+        ...opts,
+        description: renderCustomDescription({ ...opts, onDismiss: () => originalSileo.dismiss(id) }),
+      });
+      return id;
+    }
+
     let fixedTitle = opts.title;
     if (opts.actionType === "order_cancel") fixedTitle = "Đơn Hàng Đã Được Hủy";
     if (opts.actionType === "order_place") fixedTitle = "Đặt hàng thành công";
@@ -18,6 +26,11 @@ const WrappedSileo = {
       description: renderCustomDescription(opts) || opts.description,
     });
   },
+  info: (opts: ExtendedToastOptions) => originalSileo.info({
+    ...opts,
+    title: opts.actionType === "order_place" ? "Đã tiếp nhận đơn" : opts.title,
+    description: renderCustomDescription(opts) || opts.description,
+  }),
   warning: (opts: ExtendedToastOptions) => {
     return originalSileo.warning({
       ...opts,
@@ -76,7 +89,7 @@ export function Toaster() {
       const target = e.target as HTMLElement;
       const toast = target.closest('[data-sileo-toast]') as HTMLElement;
       if (toast && !toast.classList.contains('is-dismissing')) {
-        if (target.closest('[data-sileo-button]')) return;
+        if (target.closest('[data-sileo-button]') || toast.querySelector('[data-chat-toast-actions]')) return;
         if (e.type === "contextmenu") e.preventDefault();
         toast.classList.add('is-dismissing');
         setTimeout(() => originalSileo.clear(), 300);

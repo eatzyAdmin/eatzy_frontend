@@ -7,13 +7,14 @@ import { useCallback } from "react";
 
 export const useCustomerAddresses = () => {
   const queryClient = useQueryClient();
-  const { isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ["customer", "addresses", "me"],
+    queryKey: ["customer", "addresses", "me", user?.id],
     queryFn: async () => {
       const res = await addressApi.getMyAddresses();
-      return res.data || [];
+      if (!Array.isArray(res.data)) throw new Error("Invalid address response");
+      return res.data;
     },
     enabled: isAuthenticated,
   });

@@ -31,7 +31,7 @@ export function useScrollAnimation() {
     });
   };
 
-  const scrollToSection = (ref: React.RefObject<HTMLElement>) => {
+  const scrollToSection = (ref: React.RefObject<HTMLElement | null>) => {
     const navHeight = 60;
     const top = (ref.current?.getBoundingClientRect().top || 0) + window.scrollY - navHeight;
     window.scrollTo({ top, behavior: "smooth" });

@@ -215,6 +215,8 @@ export default function RestaurantSlider({
               <div className="flex items-start justify-center gap-2 md:gap-4 w-full">
                 {visibleRestaurants.map(({ restaurant, position, actualIndex }) => {
                   const isCenter = position === 'center';
+                  // With two restaurants, the other restaurant appears on both sides.
+                  const cardKey = `${restaurant.id}-${actualIndex}${restaurants.length === 2 && position === 'right' ? '-right' : ''}`;
 
                   // Mobile widths
                   const mobileCenterWidth = typeof window !== 'undefined' ? window.innerWidth * 0.65 : 260;
@@ -229,8 +231,8 @@ export default function RestaurantSlider({
 
                   return (
                     <motion.div
-                      key={`${restaurant.id}-${actualIndex}`}
-                      layoutId={`restaurant-card-${restaurant.id}`}
+                      key={cardKey}
+                      layoutId={`restaurant-card-${cardKey}`}
                       layout
                       initial={{ scale: 0.9, opacity: 0 }}
                       animate={{

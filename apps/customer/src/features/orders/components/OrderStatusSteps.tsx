@@ -142,7 +142,7 @@ export default function OrderStatusSteps({ status }: { status: string; createdAt
 
                   {/* Status Label below step - Centered using translate */}
                   <div className="absolute top-10 md:top-14 left-1/2 -translate-x-1/2 text-[9px] md:text-xs font-bold text-gray-500 whitespace-nowrap transition-all duration-300">
-                    {step.label}
+                    {step.key === "PICKED_UP" && status === "ARRIVED" ? "Arrived" : step.label}
                   </div>
                 </div>
               );

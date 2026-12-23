@@ -5,7 +5,7 @@ import {
   X, Bike, MapPin, Phone, Star,
   Info, Clock, ShieldCheck, Mail, Building2,
   ChevronRight, Calendar, User, FileText, Wallet, Play, Pause, AlertCircle, Navigation
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { ImageWithFallback } from '@repo/ui';
 import { DriverProfile, VerificationStatus } from '@repo/types';
 import { createPortal } from 'react-dom';

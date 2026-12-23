@@ -12,7 +12,7 @@ export function useSectionVisibility() {
     cta: false,
   });
 
-  const checkVisibility = useCallback((ref: React.RefObject<HTMLElement>, key: keyof SectionVisibility) => {
+  const checkVisibility = useCallback((ref: React.RefObject<HTMLElement | null>, key: keyof SectionVisibility) => {
     if (!ref.current) return;
     
     const rect = ref.current.getBoundingClientRect();

@@ -63,6 +63,7 @@ export default function Page() {
         >
           <ConnectToggle online={online} isLoading={isStatusLoading} onToggle={toggleStatus} />
           <motion.button
+            aria-label="Tìm vị trí của tôi"
             whileTap={{ scale: 0.95 }}
             onClick={() => setLocateVersion((v) => v + 1)}
             className="backdrop-blur-xl bg-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-white/40 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300"

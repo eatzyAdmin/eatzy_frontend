@@ -1,4 +1,7 @@
 export * from "./providers/ThemeProvider";
+export { NotificationInboxButton } from "./notifications/NotificationInboxButton";
+export { ChatToastActions } from "./feedback/ChatToastActions";
+
 export * from "./providers/SwipeConfirmationProvider";
 export * from "./primitives/Button";
 export * from "./tokens";

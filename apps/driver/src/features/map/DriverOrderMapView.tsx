@@ -80,7 +80,7 @@ export default function DriverOrderMapView({
       // - If heading to customer: Driver -> Dropoff (Active)
       // - If heading to pickup: Restaurant -> Customer (Inactive/Grey)
       const b = (activeLeg === 'TO_DROPOFF')
-        ? await fetchRoute(effectiveDriverPos, order.dropoff)
+        ? (hasDriver ? await fetchRoute(effectiveDriverPos, order.dropoff) : null)
         : await fetchRoute(order.pickup, order.dropoff);
 
       setDriverRoute(a);
@@ -189,9 +189,9 @@ export default function DriverOrderMapView({
   const driverFeature = useMemo(() => {
     if (!hasDriver || !hasPickup) return null;
     return {
-      type: "Feature",
+      type: "Feature" as const,
       geometry: {
-        type: "LineString",
+        type: "LineString" as const,
         coordinates:
           driverRoute?.geometry?.coordinates && driverRoute?.geometry?.coordinates.length > 1
             ? (() => {
@@ -213,11 +213,11 @@ export default function DriverOrderMapView({
   }, [driverRoute, progressA, effectiveDriverPos.lng, effectiveDriverPos.lat, order.pickup.lng, order.pickup.lat, hasDriver, hasPickup]);
 
   const deliveryFeature = useMemo(() => {
-    if (!hasPickup || !hasDropoff) return null;
+    if (!hasPickup || !hasDropoff || (activeLeg === 'TO_DROPOFF' && !hasDriver)) return null;
     return {
-      type: "Feature",
+      type: "Feature" as const,
       geometry: {
-        type: "LineString",
+        type: "LineString" as const,
         coordinates:
           deliveryRoute?.geometry?.coordinates && deliveryRoute?.geometry?.coordinates.length > 1
             ? (() => {
@@ -236,9 +236,12 @@ export default function DriverOrderMapView({
       },
       properties: { legId: "pickup-to-dropoff" },
     };
-  }, [deliveryRoute, progressB, order.pickup.lng, order.pickup.lat, order.dropoff.lng, order.dropoff.lat, hasPickup, hasDropoff, activeLeg, effectiveDriverPos.lng, effectiveDriverPos.lat]);
+  }, [deliveryRoute, progressB, order.pickup.lng, order.pickup.lat, order.dropoff.lng, order.dropoff.lat, hasPickup, hasDropoff, hasDriver, activeLeg, effectiveDriverPos.lng, effectiveDriverPos.lat]);
 
-  const lines = useMemo(() => ({ type: "FeatureCollection", features: [driverFeature, deliveryFeature] }), [driverFeature, deliveryFeature]);
+  const lines = useMemo(() => ({
+    type: "FeatureCollection" as const,
+    features: [driverFeature, deliveryFeature].filter((feature) => feature !== null),
+  }), [driverFeature, deliveryFeature]);
 
   const etaText = useMemo(() => {
     const d1 = Number(driverRoute?.distance ?? 0);
@@ -265,7 +268,7 @@ export default function DriverOrderMapView({
       initialViewState={initialView}
       style={{ width: "100%", height: "100%" }}
     >
-      <Source id="order-lines" type="geojson" data={lines as unknown as never}>
+      <Source id="order-lines" type="geojson" data={lines}>
         {/* 1. Inactive Leg Casing (Subtle Darker Sky for border) */}
         <Layer
           id="inactive-leg-casing"
@@ -286,7 +289,7 @@ export default function DriverOrderMapView({
           filter={["!=", "legId", activeLeg === 'TO_PICKUP' ? "driver-to-pickup" : "pickup-to-dropoff"]}
           layout={{ "line-cap": "round", "line-join": "round" }}
           paint={{
-            "line-color": "#2b84b4ff",
+            "line-color": "#2b84b4",
             "line-width": 6,
             "line-opacity": 0.9
           }}

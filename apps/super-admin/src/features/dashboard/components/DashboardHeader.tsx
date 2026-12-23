@@ -1,4 +1,4 @@
-import { ShoppingBag, Store, Truck, Users } from "lucide-react";
+import { ShoppingBag, Store, Truck, Users } from "@repo/ui/icons";
 
 interface DashboardHeaderProps {
   title: string;
@@ -28,7 +28,7 @@ export function DashboardHeader({ title, subtitle, stats }: DashboardHeaderProps
               <ShoppingBag size={16} />
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Đơn mới</span>
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Đang xử lý</span>
               <span className="text-sm font-bold text-gray-900 leading-none">{stats.activeOrders}</span>
             </div>
           </div>
@@ -40,7 +40,7 @@ export function DashboardHeader({ title, subtitle, stats }: DashboardHeaderProps
               <Store size={16} />
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Cửa hàng</span>
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Quán có đơn</span>
               <span className="text-sm font-bold text-gray-900 leading-none">{stats.totalRestaurants}</span>
             </div>
           </div>
@@ -52,7 +52,7 @@ export function DashboardHeader({ title, subtitle, stats }: DashboardHeaderProps
               <Truck size={16} />
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Tài xế</span>
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Tài xế từng được giao</span>
               <span className="text-sm font-bold text-gray-900 leading-none">{stats.activeDrivers}</span>
             </div>
           </div>
@@ -64,7 +64,7 @@ export function DashboardHeader({ title, subtitle, stats }: DashboardHeaderProps
               <Users size={16} />
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Khách hàng</span>
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Khách có đơn</span>
               <span className="text-sm font-bold text-gray-900 leading-none">{stats.totalCustomers}</span>
             </div>
           </div>

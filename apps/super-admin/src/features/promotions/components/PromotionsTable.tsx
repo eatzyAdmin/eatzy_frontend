@@ -6,7 +6,7 @@ import {
   Building2, Search, Filter, Plus, FileText, Tag,
   Trash2, Edit, Play, Pause, AlertCircle, Calendar, Globe, X,
   ChevronRight, ArrowRight, RotateCcw, Truck, DollarSign
-} from 'lucide-react';
+} from '@repo/ui/icons';
 import { DataTable, LoadingSpinner, useNotification, useSwipeConfirmation, SearchPopup, TableHeader } from '@repo/ui';
 import { Voucher, DiscountType } from '@repo/types';
 import FilterPromotionModal from './FilterPromotionModal';
@@ -60,14 +60,14 @@ export default function PromotionsTable({
     const isActive = (promo as any).active ?? false;
 
     confirm({
-      title: isDelete ? 'Delete Campaign?' : (isActive ? 'Pause Campaign?' : 'Activate Campaign?'),
+      title: isDelete ? 'Deactivate Campaign?' : (isActive ? 'Pause Campaign?' : 'Activate Campaign?'),
       type: isDelete ? 'danger' : 'info',
       description: isDelete
-        ? "This action cannot be undone. The campaign will be permanently deleted from the system."
+        ? "This disables the campaign for new checkouts. The campaign and its usage history remain available for audit."
         : (isActive
           ? "Pausing will prevent users from applying this discount code."
           : "Activating will allow users to apply the discount code immediately."),
-      confirmText: isDelete ? "Slide to Delete" : "Slide to Confirm",
+      confirmText: isDelete ? "Slide to Deactivate" : "Slide to Confirm",
       onConfirm: async () => {
         if (type === 'delete') {
           await onDelete(promo.id);
@@ -151,7 +151,7 @@ export default function PromotionsTable({
                 <button
                   onClick={() => handleActionRequest(promo, 'delete')}
                   className="p-2 rounded-xl bg-red-100 text-red-500 hover:bg-red-200 transition-all duration-300 shadow-sm"
-                  title="Delete"
+                  title="Deactivate"
                 >
                   <Trash2 size={18} />
                 </button>

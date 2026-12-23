@@ -30,7 +30,8 @@ export function useMyStore() {
       const detail = response.data;
       return mapRestaurantDetailToStoreInfo(detail);
     },
-    staleTime: 5 * 60 * 1000,
+    staleTime: 2000,
+    refetchInterval: 2000,
     gcTime: 10 * 60 * 1000,
   });
 

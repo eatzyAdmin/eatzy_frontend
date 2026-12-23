@@ -2,13 +2,15 @@ const backendUrl = (process.env.BACKEND_URL || (process.env.NODE_ENV === 'develo
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { NEXT_PUBLIC_EATZY_APP: 'super-admin' },
   output: 'standalone',
+  experimental: { cpus: 2 },
   transpilePackages: ["@repo/ui", "@repo/models", "@repo/api"],
   eslint: {
     ignoreDuringBuilds: true,
   },
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   async rewrites() {
     return [

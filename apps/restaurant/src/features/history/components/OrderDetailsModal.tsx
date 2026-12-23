@@ -293,11 +293,11 @@ export default function OrderDetailsModal({ order, onClose, isLoading = false, i
 
                         <div className="p-6 space-y-3">
                           <div className="flex justify-between items-center text-sm">
-                            <span className="text-gray-500 font-medium">Order Subtotal</span>
+                            <span className="text-gray-500 font-medium">Food Subtotal</span>
                             <span className="font-bold text-gray-900">{formatCurrency(order.netIncome + order.platformFee)}</span>
                           </div>
                           <div className="flex justify-between items-center text-sm">
-                            <span className="text-gray-500 font-medium">Platform Commission (15%)</span>
+                            <span className="text-gray-500 font-medium">Settled Commission</span>
                             <span className="font-bold text-[var(--danger)]">-{formatCurrency(order.platformFee)}</span>
                           </div>
 

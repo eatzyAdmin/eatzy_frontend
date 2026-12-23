@@ -71,17 +71,6 @@ export function useWalletTransactions(params?: UseWalletTransactionsParams): Use
         typeFilter = buildTypeFilter(WALLET_DEBIT_TYPES);
     }
 
-    // Add search query if provided (searching in description - text field)
-    // Springfilter: '~' with wildcards for string contains
-    let finalFilter = typeFilter;
-    if (params?.search) {
-        const s = params.search.trim();
-        if (s) {
-            const searchQuery = `description~'*${s}*'`;
-            finalFilter = finalFilter ? `${finalFilter} and ${searchQuery}` : searchQuery;
-        }
-    }
-
     const {
         data,
         isLoading,
@@ -94,7 +83,8 @@ export function useWalletTransactions(params?: UseWalletTransactionsParams): Use
         queryKey: driverWalletKeys.transactionsWithFilters(params?.type, params?.search),
         queryFn: async ({ pageParam = 1 }) => {
             const response = await walletApi.getMyWalletTransactions({
-                filter: finalFilter || undefined,
+                filter: typeFilter || undefined,
+                search: params?.search?.trim() || undefined,
                 page: pageParam,
                 size: 15,
                 sort: "createdAt,desc",

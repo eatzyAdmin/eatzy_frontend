@@ -82,6 +82,7 @@ export default function OTPInput({ length = 6, value, onChange, error }: OTPInpu
                 }}
                 type="text"
                 inputMode="numeric"
+                aria-label={`OTP digit ${index + 1}`}
                 maxLength={1}
                 value={value[index] || ""}
                 onChange={(e) => handleChange(index, e.target.value)}

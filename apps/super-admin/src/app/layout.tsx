@@ -7,8 +7,8 @@ import Providers from "./providers";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Eatzy Restaurant",
-  description: "Restaurant management portal",
+  title: "Eatzy Admin",
+  description: "Eatzy administration portal",
 };
 
 export default function RootLayout({

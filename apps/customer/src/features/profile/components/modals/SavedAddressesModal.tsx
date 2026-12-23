@@ -29,6 +29,8 @@ export default function SavedAddressesModal({
   const {
     addresses,
     isLoading,
+    isError,
+    refetch,
     createAddress,
     updateAddress,
     deleteAddress,
@@ -43,6 +45,10 @@ export default function SavedAddressesModal({
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (isOpen) void refetch();
+  }, [isOpen, refetch]);
 
   useMobileBackHandler(isOpen, onClose);
 
@@ -154,6 +160,8 @@ export default function SavedAddressesModal({
                     <div className="grid grid-cols-1 gap-4">
                       <SavedAddressesShimmer cardCount={4} />
                     </div>
+                  ) : isError ? (
+                    <div role="alert" className="py-8 text-center"><p>Không tải được địa chỉ.</p><button onClick={() => void refetch()} className="mt-2 underline">Thử lại</button></div>
                   ) : addresses.length === 0 ? (
                     <EmptyState
                       icon={MapPin}

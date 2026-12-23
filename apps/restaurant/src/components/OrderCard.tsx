@@ -102,7 +102,7 @@ export default function OrderCard({ order, onClick }: OrderCardProps) {
           <div className="absolute top-10 right-[-9px] z-20 pointer-events-none">
             <div className="flex items-center gap-1 bg-blue-500 text-white pl-3 pr-4 py-1.5 rounded-l-2xl shadow-lg border-y border-r border-white/20">
               <Package size={12} strokeWidth={3} />
-              <span className="text-[10px] font-black font-anton uppercase tracking-widest pt-0.5">ASSIGNED</span>
+              <span className="text-[10px] font-black font-anton uppercase tracking-widest pt-0.5">{order.driverAcceptance === "PENDING" ? "Awaiting acceptance" : "Driver accepted"}</span>
             </div>
             <div className="absolute right-[0px] -bottom-2 w-0 h-0 border-t-[8px] border-t-blue-700 opacity-60 border-r-[8px] border-r-transparent" />
           </div>
@@ -132,7 +132,7 @@ export default function OrderCard({ order, onClick }: OrderCardProps) {
             {order.driverLocation.name && (
               <span className="text-[10px] font-anton font-bold bg-blue-500 text-white px-2 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1">
                 <Package className="w-3 h-3" />
-                Driver Assigned
+                {order.driverAcceptance === "PENDING" ? "Awaiting acceptance" : "Driver accepted"}
               </span>
             )}
             <span className="text-xs font-bold bg-lime-500 text-white px-2.5 py-1 rounded-lg">

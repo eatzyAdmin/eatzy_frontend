@@ -9,7 +9,7 @@ export type BackendMenuOptionDTO = {
   id: number;
   name: string;
   priceAdjustment: number;
-  isAvailable: boolean;
+  available: boolean;
 };
 
 // Menu Option Group DTO
@@ -65,6 +65,7 @@ export type BackendRestaurantDetailDTO = {
   fourStarCount?: number;
   fiveStarCount?: number;
   averageRating?: number;
+  reviewCount?: number;
   schedule?: string;
   distance?: number;
   avatarUrl?: string;

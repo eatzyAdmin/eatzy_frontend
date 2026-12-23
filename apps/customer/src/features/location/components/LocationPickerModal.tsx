@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "@repo/ui/motion";
 import { X, MapPin, Search, LocateFixed, Navigation, Check, Loader2, Hand, Store, ChevronRight } from "@repo/ui/icons";
 import dynamic from "next/dynamic";
 import { ImageWithFallback } from "@repo/ui";
+import { sileo } from "@/components/DynamicIslandToast";
 
 // Dynamic import MapView to avoid SSR issues
 const MapViewForPicker = dynamic(
@@ -245,6 +246,13 @@ export default function LocationPickerModal({
 
   // Handle locate user button
   const handleLocateUser = () => {
+    if (!window.isSecureContext) {
+      sileo.warning({
+        title: "Cần HTTPS để lấy vị trí",
+        description: "Bạn vẫn có thể nhập địa chỉ giao hàng hoặc chọn điểm trên bản đồ.",
+      });
+      return;
+    }
     setIsLocating(true);
 
     if (!navigator.geolocation) {

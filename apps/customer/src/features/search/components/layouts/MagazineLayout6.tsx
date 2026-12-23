@@ -1,12 +1,13 @@
 ﻿import { motion } from '@repo/ui/motion';
 import type { Restaurant, Dish, MenuCategory } from '@repo/types';
-import { ImageWithFallback } from '@repo/ui';
+import MagazineImage from './MagazineImage';
 import { useHoverHighlight, HoverHighlightOverlay, useTapRipple, TapRippleOverlay, useLoading } from '@repo/ui';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 
 export default function MagazineLayout6({ restaurant, dishes }: { restaurant: Restaurant; dishes: Dish[]; menuCategories: MenuCategory[]; }) {
-  const items = dishes.slice(0, 10);
+  const items = dishes.slice(0, 7);
+  const gridDishes = items.slice(1, 5);
   const { containerRef, rect, style, moveHighlight, clearHover } = useHoverHighlight<HTMLDivElement>();
   const { containerRef: tapRef, ripple, triggerTap } = useTapRipple<HTMLDivElement>();
   const { show } = useLoading();
@@ -66,14 +67,14 @@ export default function MagazineLayout6({ restaurant, dishes }: { restaurant: Re
                 <div className="flex items-start gap-4 md:gap-6">
                   <span className="text-5xl md:text-9xl font-anton font-bold text-amber-500 leading-none">01</span>
                   <div className="pt-2 md:pt-4">
-                    <div className="text-[8px] md:text-[10px] font-anton font-bold text-gray-400 uppercase tracking-[0.4em] mb-2 md:mb-3">Master Plate Selection</div>
+                    <div className="text-[8px] md:text-[10px] font-anton font-bold text-gray-400 uppercase tracking-[0.4em] mb-2 md:mb-3">Món nổi bật</div>
                     <h3 className="text-2xl md:text-6xl font-anton font-bold text-black uppercase tracking-tighter mb-3 md:mb-4 leading-tight">{items[0]?.name}</h3>
                     <p className="text-base md:text-xl text-gray-500 font-medium leading-relaxed max-w-md line-clamp-2 md:line-clamp-3 italic">
                       &quot;{items[0]?.description}&quot;
                     </p>
                     <div className="mt-6 md:mt-8">
                       <span className="px-6 py-2 md:px-8 md:py-3 bg-black text-white font-anton text-lg md:text-2xl rounded-xl md:rounded-2xl uppercase tracking-widest transition-transform hover:scale-105 active:scale-95 block w-fit">
-                        Explore Now
+                        Xem thực đơn
                       </span>
                     </div>
                   </div>
@@ -81,11 +82,10 @@ export default function MagazineLayout6({ restaurant, dishes }: { restaurant: Re
               </div>
 
               <div className="relative flex-shrink-0 w-full md:w-[60%] aspect-[16/10] md:aspect-[4/3] order-1 md:order-2 overflow-hidden rounded-[32px] md:rounded-[40px] shadow-2xl group/img">
-                <ImageWithFallback
+                <MagazineImage
                   src={items[0]?.imageUrl || ''}
                   alt={items[0]?.name || ''}
-                  fill
-                  placeholderMode="horizontal"
+
                   className="object-cover transition-transform duration-[2s] group-hover/img:scale-110"
                 />
                 <div className="absolute top-4 right-4 md:top-8 md:right-8 bg-white/90 backdrop-blur-xl px-4 py-2 md:px-6 md:py-4 rounded-xl md:rounded-[24px] shadow-xl border border-white/40">
@@ -96,20 +96,19 @@ export default function MagazineLayout6({ restaurant, dishes }: { restaurant: Re
           </div>
 
           {/* Row 2 - Multi Item Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 border-b-[3px] border-black flex-shrink-0">
-            {items.slice(1, 5).map((dish, idx) => (
+          <div className="grid grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(165px,1fr))] border-b-[3px] border-black flex-shrink-0">
+            {gridDishes.map((dish, idx) => (
               <div
                 key={dish.id}
                 onMouseEnter={(e) => moveHighlight(e, { borderRadius: 24, backgroundColor: 'rgba(0,0,0,0.06)', opacity: 1, scaleEnabled: true, scale: 1.05 })}
-                className={`relative z-10 cursor-pointer p-4 md:p-8 ${idx < 3 ? 'md:border-r-[3px] border-black' : ''} ${idx % 2 === 0 ? 'border-r-[3px] md:border-r-[0px] border-black' : ''} flex flex-col group/dish`}
+                className={`relative z-10 cursor-pointer p-4 md:p-8 ${idx < gridDishes.length - 1 ? 'md:border-r-[3px] border-black' : ''} ${idx % 2 === 0 ? 'border-r-[3px] md:border-r-[0px] border-black' : ''} flex flex-col group/dish`}
               >
                 <div className="text-3xl md:text-5xl font-anton font-bold text-gray-200 leading-none mb-4 md:mb-6 transition-colors group-hover/dish:text-amber-500">{String(idx + 2).padStart(2, '0')}</div>
                 <div className="relative mb-4 md:mb-6 aspect-square overflow-hidden rounded-2xl md:rounded-[24px] shadow-md border border-gray-100 bg-white">
-                  <ImageWithFallback
+                  <MagazineImage
                     src={dish.imageUrl}
                     alt={dish.name}
-                    fill
-                    placeholderMode="horizontal"
+
                     className="object-cover transition-transform duration-700 group-hover/dish:scale-110"
                   />
                 </div>
@@ -132,11 +131,10 @@ export default function MagazineLayout6({ restaurant, dishes }: { restaurant: Re
                 >
                   <div className={`flex ${items.slice(5, 7).length === 1 ? 'flex-row' : 'flex-col md:flex-row'} gap-4 md:gap-8 h-full items-start md:items-center`}>
                     <div className={`relative flex-shrink-0 overflow-hidden rounded-2xl md:rounded-[32px] shadow-xl border border-gray-100 bg-white aspect-square ${items.slice(5, 7).length === 1 ? 'w-32 h-32 md:w-[240px] md:h-[240px]' : 'w-full md:w-[240px] md:h-[240px]'}`}>
-                      <ImageWithFallback
+                      <MagazineImage
                         src={dish.imageUrl}
                         alt={dish.name}
-                        fill
-                        placeholderMode="horizontal"
+
                         className="object-cover transition-transform duration-700 group-hover/pair:scale-110"
                       />
                     </div>

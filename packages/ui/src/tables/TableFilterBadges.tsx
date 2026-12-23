@@ -160,7 +160,7 @@ export default function TableFilterBadges({
                       `}
                       style={{ zIndex: 10 - idx }}
                     >
-                      {React.isValidElement(icon) ? React.cloneElement(icon as React.ReactElement, { size: 14, strokeWidth: 2.5 }) : icon}
+                      {React.isValidElement<{ size?: number; strokeWidth?: number }>(icon) ? React.cloneElement(icon, { size: 14, strokeWidth: 2.5 }) : icon}
                     </div>
                   ))}
                 </div>

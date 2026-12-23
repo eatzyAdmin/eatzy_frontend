@@ -4,6 +4,9 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from '@repo/ui/motion';
 import { useBottomNav } from '@/app/(protected)/(normal)/context/BottomNavContext';
 import { sileo } from '@/components/DynamicIslandToast';
+import { reportApi } from '@repo/api';
+import { orderReportCsv } from '@/features/reports/orderReportExport';
+import { format } from 'date-fns';
 
 import ReportHeader, { ReportTab } from '@/features/reports/components/ReportHeader';
 import DashboardReport from '@/features/reports/components/DashboardReport';
@@ -23,6 +26,7 @@ import {
 
 export default function ReportsPage() {
   const [activeTab, setActiveTab] = useState<ReportTab>('dashboard');
+  const exporting = useRef(false);
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const { setIsVisible } = useBottomNav();
@@ -88,26 +92,52 @@ export default function ReportsPage() {
     enabled: activeTab === 'reviews'
   });
 
-  // Get current loading state based on active tab
-  const isLoading = (() => {
-    switch (activeTab) {
-      case 'dashboard': return dashboardQuery.isLoading;
-      case 'revenue': return revenueQuery.isLoading;
-      case 'orders': return ordersQuery.isLoading;
-      case 'menu': return menuQuery.isLoading;
-      case 'reviews': return reviewsQuery.isLoading;
-      default: return false;
-    }
-  })();
+  const activeQuery = {
+    dashboard: dashboardQuery,
+    revenue: revenueQuery,
+    orders: ordersQuery,
+    menu: menuQuery,
+    reviews: reviewsQuery,
+  }[activeTab];
+  const isLoading = activeQuery.isLoading;
 
-  const handleExport = (type: 'excel' | 'pdf') => {
-    sileo.success({
-      title: `Đang xuất báo cáo ${activeTab === 'dashboard' ? 'tổng quan' : activeTab} sang ${type.toUpperCase()}...`,
-    });
-    // TODO: Integrate with actual export API
+  const handleExport = async () => {
+    if (exporting.current) return;
+    exporting.current = true;
+    try {
+      if (!startDate || !endDate || endDate < startDate || endDate.getTime() - startDate.getTime() > 31 * 86400000) {
+        throw new Error('Vui lòng chọn khoảng ngày không quá 31 ngày');
+      }
+      const response = await reportApi.getOrdersReport(startDate.toISOString(), endDate.toISOString());
+      const orders = response.data;
+      if (!Array.isArray(orders)) throw new Error('Dữ liệu báo cáo không hợp lệ');
+      const csv = orderReportCsv(orders);
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `eatzy-orders-${format(startDate, 'yyyy-MM-dd')}-${format(endDate, 'yyyy-MM-dd')}.csv`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      sileo.success({ title: `Đã xuất CSV chi tiết ${orders.length} đơn` });
+    } catch (error) {
+      sileo.error({ title: error instanceof Error ? error.message : 'Không thể xuất CSV chi tiết đơn' });
+    } finally { exporting.current = false; }
   };
 
   const renderContent = () => {
+    if (activeQuery.error) {
+      const message = (activeQuery.error as { message?: string }).message || 'Vui lòng thử lại.';
+      return (
+        <div role="alert" className="flex min-h-[300px] flex-col items-center justify-center gap-4 p-8 text-center">
+          <h2 className="text-xl font-semibold">Không tải được báo cáo</h2>
+          <p className="text-gray-500">{message}</p>
+          <button type="button" onClick={() => void activeQuery.refetch()} disabled={activeQuery.isFetching}
+            className="rounded-full bg-lime-500 px-6 py-3 font-semibold disabled:opacity-50">
+            {activeQuery.isFetching ? 'Đang tải lại...' : 'Thử lại'}
+          </button>
+        </div>
+      );
+    }
     if (isLoading) {
       return (
         <motion.div

@@ -43,7 +43,11 @@ export const menuCategoryApi = {
 
   // Create new category
   createCategory: async (category: Omit<MenuCategory, 'id' | 'restaurantId'>, restaurantId: number): Promise<IBackendRes<MenuCategory>> => {
-    const dto = mapMenuCategoryToDTO({ ...category, id: '0', restaurantId: String(restaurantId) } as MenuCategory, restaurantId);
+    const dto: Omit<MenuCategoryDTO, 'id'> = {
+      name: category.name,
+      restaurant: { id: restaurantId },
+      displayOrder: category.displayOrder,
+    };
     const response = await http.post<IBackendRes<MenuCategoryDTO>>(
       `/api/v1/dish-categories`,
       dto

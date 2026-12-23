@@ -9,13 +9,15 @@ const withSerwist = withSerwistInit({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { NEXT_PUBLIC_EATZY_APP: 'driver' },
   output: 'standalone',
+  experimental: { cpus: 2 },
   transpilePackages: ["@repo/ui", "@repo/models", "@repo/api"],
   eslint: {
     ignoreDuringBuilds: true,
   },
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   images: {
     remotePatterns: [

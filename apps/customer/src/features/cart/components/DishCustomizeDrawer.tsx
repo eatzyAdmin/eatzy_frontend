@@ -7,6 +7,7 @@ import { formatVnd } from "@repo/lib";
 import { useHoverHighlight, HoverHighlightOverlay } from "@repo/ui";
 import { ChefHat, X, Loader2, Check, Plus, Sparkles, Utensils, AlertCircle } from "@repo/ui/icons";
 import { useMobileBackHandler } from "@/hooks/useMobileBackHandler";
+import { validMenuSelection } from "../utils/cart-request";
 
 export default function DishCustomizeDrawer({
   open,
@@ -73,8 +74,8 @@ export default function DishCustomizeDrawer({
 
   const variant: DishVariant | undefined = useMemo(() => {
     if (variantGroup && Array.isArray(variantGroup.options) && variantGroup.options.length > 0) {
-      const id = selectedVariantId ?? variantGroup.options[0].id;
-      const found = (variantGroup.options as OptionChoice[]).find((v) => v.id === id);
+      const id = selectedVariantId ?? variantGroup.options.find(option => option.isAvailable !== false)?.id;
+      const found = (variantGroup.options as OptionChoice[]).find((v) => v.id === id && v.isAvailable !== false);
       return found ? ({ id: found.id, name: found.name, price: found.price }) : undefined;
     }
     return undefined;
@@ -100,17 +101,11 @@ export default function DishCustomizeDrawer({
   const totalPrice = (basePrice + variantPrice + addonsSum) * qty;
 
   const canConfirm = useMemo(() => {
-    if (!dish) return false;
-    if (!nonVariantGroups || nonVariantGroups.length === 0) return true;
-    for (const g of nonVariantGroups) {
-      const set = selectedAddonIds[g.id] ?? new Set<string>();
-      const count = set.size;
-      if (g.required && (g.minSelect ?? 1) > count) return false;
-      if (typeof g.minSelect === "number" && count < g.minSelect) return false;
-      if (typeof g.maxSelect === "number" && count > g.maxSelect) return false;
-    }
-    return true;
-  }, [dish, selectedAddonIds, nonVariantGroups]);
+    if (!dish || dish.isAvailable === false || dish.availableQuantity <= 0) return false;
+    const selected = { ...selectedAddonIds };
+    if (variantGroup) selected[variantGroup.id] = new Set(variant ? [variant.id] : []);
+    return validMenuSelection(optionGroups, selected);
+  }, [dish, selectedAddonIds, optionGroups, variantGroup, variant]);
 
   const toggleAddon = (groupId: string, optionId: string) => {
     setSelectedAddonIds((prev) => {
@@ -118,6 +113,7 @@ export default function DishCustomizeDrawer({
       const set = new Set(next[groupId] ?? new Set<string>());
 
       const group = nonVariantGroups.find(g => g.id === groupId);
+      if (!set.has(optionId) && !group?.options.some(option => option.id === optionId && option.isAvailable !== false)) return prev;
       const isSingleSelect = group?.maxSelect === 1;
 
       if (set.has(optionId)) {
@@ -298,6 +294,8 @@ export default function DishCustomizeDrawer({
                           whileTap={{ scale: 0.98 }}
                           key={v.id}
                           onClick={() => setSelectedVariantId(v.id)}
+                          disabled={v.isAvailable === false}
+                          title={v.isAvailable === false ? 'Unavailable' : undefined}
                           className={`
                             px-4 py-2.5 md:px-6 md:py-4 rounded-[18px] md:rounded-[22px] border-2 transition-all duration-300 flex-1 md:flex-none min-w-[100px] md:min-w-[120px] text-center
                             ${currentVariantId === v.id
@@ -482,7 +480,7 @@ export default function DishCustomizeDrawer({
                               const active = set.has(opt.id);
                               // Only disable if it's a multi-select group (max > 1) and limit is reached.
                               // For single-select (max === 1), we allow clicking to swap options.
-                              const disable = !active && typeof g.maxSelect === "number" && g.maxSelect > 1 && set.size >= g.maxSelect;
+                              const disable = !active && (opt.isAvailable === false || (typeof g.maxSelect === "number" && g.maxSelect > 1 && set.size >= g.maxSelect));
 
                               return (
                                 <button
@@ -514,7 +512,7 @@ export default function DishCustomizeDrawer({
                                       {String(opt.name || "")}
                                     </div>
                                     <div className={`text-[11px] md:text-sm font-semibold transition-all ${active ? "text-lime-600/80" : "text-gray-400"}`}>
-                                      {Number(opt.price || 0) === 0 ? (
+                                      {opt.isAvailable === false ? 'Unavailable' : Number(opt.price || 0) === 0 ? (
                                         <span className="text-[9px] md:text-[12px] font-semibold">Free</span>
                                       ) : (
                                         `+ ${formatVnd(Number(opt.price || 0))}`

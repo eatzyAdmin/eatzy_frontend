@@ -1,4 +1,8 @@
-import type { Restaurant, Dish, MenuCategory, Voucher } from '@repo/types';
+import type { Dish, MenuCategory, RestaurantStatus } from '@repo/types';
+
+// Legacy UI demos use string IDs and a different voucher shape from the live API.
+export type MockSearchRestaurant = (typeof mockSearchRestaurants)[number];
+export type MockSearchVoucher = (typeof mockVouchers)[number];
 import {
   phoHaNoiReviews,
   sushiSakuraReviews,
@@ -13,7 +17,7 @@ import {
 } from './mockReviews';
 
 // Mock restaurants for search
-export const mockSearchRestaurants: Restaurant[] = [
+export const mockSearchRestaurants = [
   {
     id: 'rest-1',
     name: 'Phở Hà Nội',
@@ -144,9 +148,9 @@ export const mockSearchRestaurants: Restaurant[] = [
     reviews: medReviews,
     reviewCount: medReviews.length,
   },
-];
+] satisfies Array<{ status: RestaurantStatus } & Record<string, unknown>>;
 
-export const mockVouchers: Voucher[] = [
+export const mockVouchers = [
   // rest-1
   { id: 1, restaurantId: 'rest-1', code: 'PHO20', description: 'Discount 20% for orders from 200K', discountType: 'PERCENTAGE', discountValue: 20, minOrderValue: 200000, startDate: '2025-01-01', endDate: '2025-12-31', isAvailable: true },
   { id: 2, restaurantId: 'rest-1', code: 'PHO50', description: 'Discount 50K for orders from 150K', discountType: 'FIXED', discountValue: 50000, minOrderValue: 150000, startDate: '2025-01-01', endDate: '2025-12-31', isAvailable: true },
@@ -177,7 +181,7 @@ export const mockVouchers: Voucher[] = [
   // rest-10
   { id: 19, restaurantId: 'rest-10', code: 'MED12', description: 'Discount 12% on main courses', discountType: 'PERCENTAGE', discountValue: 12, startDate: '2025-01-01', endDate: '2025-12-31', isAvailable: true },
   { id: 20, restaurantId: 'rest-10', code: 'MAIN50', description: 'Discount 50K on main courses', discountType: 'FIXED', discountValue: 50000, startDate: '2025-01-01', endDate: '2025-12-31', isAvailable: true },
-];
+] satisfies Array<{ discountType: "PERCENTAGE" | "FIXED" } & Record<string, unknown>>;
 
 // Menu categories for each restaurant
 export const mockMenuCategories: MenuCategory[] = [
@@ -412,7 +416,7 @@ export function getDishesByMenuCategory(menuCategoryId: string): Dish[] {
 }
 
 // Search function - filters restaurants based on query
-export function searchRestaurants(query: string): Restaurant[] {
+export function searchRestaurants(query: string): MockSearchRestaurant[] {
   if (!query || query.trim() === '') {
     return mockSearchRestaurants;
   }
@@ -448,15 +452,15 @@ export function searchRestaurants(query: string): Restaurant[] {
   });
 }
 
-export function getRestaurantById(id: string): Restaurant | undefined {
+export function getRestaurantById(id: string): MockSearchRestaurant | undefined {
   return mockSearchRestaurants.find(r => r.id === id);
 }
 
-export function getRestaurantBySlug(slug: string): Restaurant | undefined {
+export function getRestaurantBySlug(slug: string): MockSearchRestaurant | undefined {
   return mockSearchRestaurants.find(r => r.slug === slug);
 }
 
-export function getVouchersForRestaurant(restaurantId: string): Voucher[] {
+export function getVouchersForRestaurant(restaurantId: string): MockSearchVoucher[] {
   return mockVouchers.filter(v => v.restaurantId === restaurantId && v.isAvailable !== false);
 }
 

@@ -158,7 +158,7 @@ export function SwipeConfirmationModal({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 bg-black/50 backdrop-blur-md z-[100] flex items-end sm:items-center justify-center"
+          className="fixed inset-0 bg-black/50 backdrop-blur-md z-[11000] flex items-end sm:items-center justify-center"
           initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
           animate={{ opacity: 1, backdropFilter: 'blur(8px)' }}
           exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}

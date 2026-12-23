@@ -1,8 +1,9 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, useMemo } from "react";
+import { useCallback, useEffect, useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { DriverOrderOffer, DriverActiveOrder, DriverEarningsSummary, DriverOrderPhase, OrderResponse, PaymentMethod } from "@repo/types";
+import type { DriverOrderOffer, DriverActiveOrder, DriverEarningsSummary, PaymentMethod } from "@repo/types";
 import { orderApi } from "@repo/api";
+import { useOrderNotifications } from "@repo/socket";
 
 export const orderOffersKeys = {
   all: ["order-offers"] as const,
@@ -12,8 +13,10 @@ export const orderOffersKeys = {
 export default function useOrderOffers(online: boolean) {
   const queryClient = useQueryClient();
   const [countdown, setCountdown] = useState(0);
-  const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const autoAcceptRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const refreshOffers = useCallback(() => {
+    void queryClient.invalidateQueries({ queryKey: orderOffersKeys.myOffers() });
+  }, [queryClient]);
+  const { connected } = useOrderNotifications(refreshOffers, refreshOffers);
 
   const { data: ordersData, isLoading } = useQuery({
     queryKey: orderOffersKeys.myOffers(),
@@ -23,30 +26,23 @@ export default function useOrderOffers(online: boolean) {
       const statusFilter = ACTIVE_STATUSES.map(s => `orderStatus~'${s}'`).join(' or ');
 
       const response = await orderApi.getMyDriverOrders({
-        filter: statusFilter,
+        filter: `(${statusFilter}) and requestKey is not null`,
       });
       return response.data;
     },
     enabled: online,
-    refetchInterval: 5000, // 5s polling
+    refetchInterval: connected ? 30_000 : 5_000,
+    refetchOnWindowFocus: "always",
+    refetchOnReconnect: "always",
   });
 
-  const orders = ordersData?.result || [];
-
-  useEffect(() => {
-    if (online) {
-      console.log("DEBUG: Driver is online, orders fetched:", orders);
-    }
-  }, [orders, online]);
-
   const { currentOffer, activeOrder } = useMemo(() => {
-    console.log("DEBUG: Processing orders for panels, total orders:", orders.length);
+    const orders = ordersData?.result ?? [];
     // Current Panel statuses: AFTER PREPARING
     const CURRENT_PANEL_STATUSES = ['DRIVER_ASSIGNED', 'READY', 'PICKED_UP', 'ARRIVED'];
 
     // An order is an active order (Current Panel) if its status is in CURRENT_PANEL_STATUSES
-    const active = orders.find(o => CURRENT_PANEL_STATUSES.includes(o.orderStatus));
-    console.log("DEBUG: Found active order (Current Panel):", active?.id, "Status:", active?.orderStatus);
+    const active = orders.find(o => !o.assignedAt && CURRENT_PANEL_STATUSES.includes(o.orderStatus));
 
     // If there's an active order, we show the Current Panel
     if (active) {
@@ -54,6 +50,7 @@ export default function useOrderOffers(online: boolean) {
         id: active.id.toString(),
         phase: (active.orderStatus === 'PICKED_UP' || active.orderStatus === 'ARRIVED') ? 'DELIVERY' : 'PICKUP',
         orderStatus: active.orderStatus,
+        workflowStatus: active.workflowStatus,
         pickup: {
           name: active.restaurant.name,
           address: active.restaurant.address || '',
@@ -78,6 +75,7 @@ export default function useOrderOffers(online: boolean) {
         earnings: {
           orderId: active.id.toString(),
           orderSubtotal: active.subtotal,
+          orderItemsCount: active.orderItems.reduce((total, item) => total + item.quantity, 0),
           deliveryFee: active.deliveryFee,
           driverCommissionAmount: active.driverCommissionAmount ?? null,
           driverNetEarning: active.driverNetEarning ?? null,
@@ -88,8 +86,7 @@ export default function useOrderOffers(online: boolean) {
     }
 
     // Otherwise, it's an offer (Recommend Panel)
-    const offer = orders.find(o => !CURRENT_PANEL_STATUSES.includes(o.orderStatus));
-    console.log("DEBUG: Found offer (Recommend Panel):", offer?.id, "Status:", offer?.orderStatus);
+    const offer = orders.find(o => o.assignedAt || (o.assignedAt === undefined && o.orderStatus === "PREPARING"));
 
     if (offer) {
       const currentOffer: DriverOrderOffer = {
@@ -110,19 +107,13 @@ export default function useOrderOffers(online: boolean) {
           lat: offer.deliveryLatitude,
         },
         expireSeconds: 30,
+        expiresAt: offer.driverOfferExpiresAt,
       };
       return { currentOffer, activeOrder: null };
     }
 
     return { currentOffer: null, activeOrder: null };
-  }, [orders]);
-
-  const clearCountdown = useCallback(() => {
-    if (countdownRef.current) {
-      clearInterval(countdownRef.current);
-      countdownRef.current = null;
-    }
-  }, []);
+  }, [ordersData]);
 
   const acceptMutation = useMutation({
     mutationFn: async (orderId: string) => {
@@ -143,45 +134,27 @@ export default function useOrderOffers(online: boolean) {
   });
 
   const offerId = currentOffer?.id;
+  const expireSeconds = currentOffer?.expireSeconds;
+  const expiresAt = currentOffer?.expiresAt;
 
-  // Handle countdown and auto-accept
+  // The backend accepts unresponded offers. This timer only updates the display.
   useEffect(() => {
-    if (offerId && currentOffer) {
-      setCountdown(30);
-      clearCountdown();
-
-      countdownRef.current = setInterval(() => {
-        setCountdown((c) => {
-          if (c <= 1) {
-            clearCountdown();
-            return 0;
-          }
-          return c - 1;
-        });
-      }, 1000);
-
-      // Auto-accept after 30 seconds
-      if (autoAcceptRef.current) clearTimeout(autoAcceptRef.current);
-      autoAcceptRef.current = setTimeout(() => {
-        acceptMutation.mutate(currentOffer.id);
-      }, 30000);
-    } else {
+    if (!offerId || !expireSeconds) {
       setCountdown(0);
-      clearCountdown();
-      if (autoAcceptRef.current) {
-        clearTimeout(autoAcceptRef.current);
-        autoAcceptRef.current = null;
-      }
+      return;
     }
 
-    return () => {
-      clearCountdown();
-      if (autoAcceptRef.current) {
-        clearTimeout(autoAcceptRef.current);
-        autoAcceptRef.current = null;
-      }
+    const serverDeadline = expiresAt ? Date.parse(expiresAt) : NaN;
+    const deadline = Number.isFinite(serverDeadline) ? serverDeadline : Date.now() + expireSeconds * 1000;
+    const updateCountdown = () => {
+      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      setCountdown(remaining);
+      if (remaining === 0) clearInterval(timer);
     };
-  }, [offerId, clearCountdown, acceptMutation]);
+    const timer = setInterval(updateCountdown, 250);
+    updateCountdown();
+    return () => clearInterval(timer);
+  }, [offerId, expireSeconds, expiresAt]);
 
   const acceptOffer = useCallback(() => {
     if (currentOffer) {

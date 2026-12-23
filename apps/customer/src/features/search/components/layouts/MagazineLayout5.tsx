@@ -2,7 +2,7 @@
 import type { Restaurant, Dish, MenuCategory } from '@repo/types';
 import { Star } from '@repo/ui/icons';
 import { useHoverHighlight, HoverHighlightOverlay, useTapRipple, TapRippleOverlay, useLoading } from '@repo/ui';
-import { ImageWithFallback } from '@repo/ui';
+import MagazineImage from './MagazineImage';
 import { useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -75,11 +75,10 @@ export default function MagazineLayout5({ restaurant, dishes }: Props) {
               className="hidden md:block relative group/main"
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-[40px] shadow-2xl bg-gray-100">
-                <ImageWithFallback
+                <MagazineImage
                   src={mainDish.imageUrl}
                   alt={mainDish.name}
-                  fill
-                  placeholderMode="horizontal"
+
                   className="object-cover transition-transform duration-[2s] group-hover/main:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-transparent opacity-0 group-hover/main:opacity-100 transition-opacity duration-700" />
@@ -114,7 +113,7 @@ export default function MagazineLayout5({ restaurant, dishes }: Props) {
                   className="flex flex-col rounded-[36px] p-2 relative group/spotlight"
                 >
                   <div className="relative aspect-square rounded-[28px] overflow-hidden mb-6 shadow-xl">
-                    <ImageWithFallback src={dish.imageUrl} alt={dish.name} fill placeholderMode="horizontal" className="object-cover transition-transform duration-[1.5s] group-hover/spotlight:scale-110" />
+                    <MagazineImage src={dish.imageUrl} alt={dish.name} className="object-cover transition-transform duration-[1.5s] group-hover/spotlight:scale-110" />
                     <div className="absolute top-4 right-4 bg-black text-white px-3 py-1 rounded-full text-sm font-anton leading-none border border-white/20">
                       {(dish.price / 1000).toFixed(0)}K
                     </div>
@@ -153,11 +152,10 @@ export default function MagazineLayout5({ restaurant, dishes }: Props) {
                 className="relative z-10 group"
               >
                 <div className="relative aspect-square overflow-hidden mb-4 rounded-[32px] shadow-lg border border-gray-100 bg-white">
-                  <ImageWithFallback
+                  <MagazineImage
                     src={dish.imageUrl}
                     alt={dish.name}
-                    fill
-                    placeholderMode="horizontal"
+
                     className="object-cover transition-transform duration-[1.5s] group-hover:scale-110"
                   />
                   <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
@@ -195,11 +193,10 @@ export default function MagazineLayout5({ restaurant, dishes }: Props) {
                 className="group cursor-pointer relative z-10"
               >
                 <div className="relative aspect-[3/4] overflow-hidden mb-3 md:mb-6 rounded-[24px] shadow-lg border border-gray-100 bg-white">
-                  <ImageWithFallback
+                  <MagazineImage
                     src={dish.imageUrl}
                     alt={dish.name}
-                    fill
-                    placeholderMode="horizontal"
+
                     className="object-cover transition-transform duration-[1.5s] group-hover:scale-110"
                   />
                 </div>

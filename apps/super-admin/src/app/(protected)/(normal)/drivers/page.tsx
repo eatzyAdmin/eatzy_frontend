@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useDrivers } from '@/features/drivers/hooks/useDrivers';
 import DriversTable from '@/features/drivers/components/DriversTable';
 import CreateDriverModal from '@/features/drivers/components/CreateDriverModal';
-import { Bike, Plus, RefreshCw } from 'lucide-react';
+import { Bike, Plus, RefreshCw } from '@repo/ui/icons';
 
 export default function DriversPage() {
   const [searchTerm, setSearchTerm] = useState('');

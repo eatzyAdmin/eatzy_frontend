@@ -1,10 +1,12 @@
-import type { Restaurant } from '@repo/types';
+import type { RestaurantStatus } from '@repo/types';
+// Legacy UI fixtures have their own shape; backend DTOs remain in @repo/types.
+export type MockRestaurant = (typeof mockRestaurants)[number];
 
 /**
  * Mock restaurant data for Eatzy Super Admin
  * Each restaurant is manually defined with complete owner and business information
  */
-export const mockRestaurants: Restaurant[] = [
+export const mockRestaurants = [
   {
     id: 'rest-1',
     name: 'Phở Hà Nội',
@@ -260,39 +262,39 @@ export const mockRestaurants: Restaurant[] = [
     totalRevenue: 340000000,
     totalOrders: 3456
   }
-];
+] satisfies Array<{ status: RestaurantStatus } & Record<string, unknown>>;
 
 /**
  * Get restaurant by ID
  */
-export function getRestaurantById(id: string): Restaurant | undefined {
+export function getRestaurantById(id: string): MockRestaurant | undefined {
   return mockRestaurants.find((restaurant) => restaurant.id === id);
 }
 
 /**
  * Get restaurants by status
  */
-export function getRestaurantsByStatus(status: Restaurant['status']): Restaurant[] {
+export function getRestaurantsByStatus(status: MockRestaurant['status']): MockRestaurant[] {
   return mockRestaurants.filter((restaurant) => restaurant.status === status);
 }
 
 /**
  * Get active restaurants
  */
-export function getOpenRestaurants(): Restaurant[] {
+export function getOpenRestaurants(): MockRestaurant[] {
   return getRestaurantsByStatus('OPEN');
 }
 
 /**
  * Get inactive restaurants
  */
-export function getLockedRestaurants(): Restaurant[] {
+export function getLockedRestaurants(): MockRestaurant[] {
   return getRestaurantsByStatus('LOCKED');
 }
 
 /**
  * Get closed restaurants
  */
-export function getClosedRestaurants(): Restaurant[] {
+export function getClosedRestaurants(): MockRestaurant[] {
   return getRestaurantsByStatus('CLOSED');
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from '@repo/ui/motion';
 import { OrderReportItemDTO, ReportOrderStatus } from '@repo/types';
+import { orderReportMetrics } from '../orderReportMetrics';
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import {
   ShoppingBag,
@@ -12,7 +13,6 @@ import {
   Truck,
   ChefHat,
   Package,
-  ArrowUpRight,
   Search,
   CreditCard,
   Banknote,
@@ -33,15 +33,22 @@ const COLORS = ['#84cc16', '#1A1A1A'];
 const statusConfig: Record<ReportOrderStatus, { label: string; color: string; bg: string; icon: any }> = {
   PENDING: { label: 'Chờ xác nhận', color: 'text-yellow-600', bg: 'bg-yellow-50', icon: Clock },
   CONFIRMED: { label: 'Đã xác nhận', color: 'text-blue-600', bg: 'bg-blue-50', icon: CheckCircle },
+  PLACED: { label: 'Đã đặt', color: 'text-blue-600', bg: 'bg-blue-50', icon: CheckCircle },
   PREPARING: { label: 'Đang nấu', color: 'text-purple-600', bg: 'bg-purple-50', icon: ChefHat },
   READY: { label: 'Sẵn sàng', color: 'text-cyan-600', bg: 'bg-cyan-50', icon: Package },
   DELIVERING: { label: 'Đang giao', color: 'text-orange-600', bg: 'bg-orange-50', icon: Truck },
+  DRIVER_ASSIGNED: { label: 'Đã gán tài xế', color: 'text-blue-600', bg: 'bg-blue-50', icon: Truck },
+  PICKED_UP: { label: 'Đã lấy món', color: 'text-orange-600', bg: 'bg-orange-50', icon: Truck },
+  ARRIVED: { label: 'Đã đến điểm giao', color: 'text-orange-600', bg: 'bg-orange-50', icon: Truck },
   DELIVERED: { label: 'Hoàn thành', color: 'text-green-600', bg: 'bg-green-50', icon: CheckCircle },
   CANCELLED: { label: 'Đã hủy', color: 'text-red-600', bg: 'bg-red-50', icon: XCircle },
+  REJECTED: { label: 'Đã từ chối', color: 'text-red-600', bg: 'bg-red-50', icon: XCircle },
 };
 
 const OrderCard = ({ order }: { order: OrderReportItemDTO }) => {
-  const config = statusConfig[order.status as ReportOrderStatus] || statusConfig['PENDING'];
+  const config = statusConfig[order.status as ReportOrderStatus] || {
+    label: `Trạng thái: ${order.status || 'chưa rõ'}`, color: 'text-gray-600', bg: 'bg-gray-50', icon: Clock,
+  };
   const Icon = config.icon;
 
   return (
@@ -111,30 +118,9 @@ export default function OrdersReport({ data = [] }: OrdersReportProps) {
   const [statusFilter, setStatusFilter] = useState<ReportOrderStatus | 'ALL'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Calculate stats
-  const stats = useMemo(() => {
-    const total = safeData.length;
-    const delivered = safeData.filter(o => o.status === 'DELIVERED').length;
-    const cancelled = safeData.filter(o => o.status === 'CANCELLED').length;
-    const totalRevenue = safeData.reduce((sum, o) => sum + o.totalAmount, 0);
-
-    return { total, delivered, cancelled, totalRevenue };
-  }, [safeData]);
-
-  // Source data for pie
-  const sourceData = [
-    { name: 'App', value: Math.floor(stats.total * 0.7) },
-    { name: 'Walk-in', value: Math.floor(stats.total * 0.3) }
-  ];
-
-  // Hourly distribution
-  const hourlyDistribution = useMemo(() => {
-    const hours = Array.from({ length: 14 }, (_, i) => i + 8);
-    return hours.map(hour => {
-      const count = safeData.filter(o => new Date(o.orderTime).getHours() === hour).length;
-      return { hour: `${hour}:00`, count };
-    });
-  }, [safeData]);
+  const stats = useMemo(() => orderReportMetrics(safeData), [safeData]);
+  const sourceData = stats.paymentDistribution;
+  const hourlyDistribution = stats.hourlyDistribution;
 
   // Filtered orders
   const filteredOrders = useMemo(() => {
@@ -181,7 +167,7 @@ export default function OrdersReport({ data = [] }: OrdersReportProps) {
               text-xs text-gray-400 mt-1 flex items-center gap-1
               max-md:mt-0 max-md:text-xs max-md:text-gray-400 max-md:font-medium max-md:tracking-tight
             ">
-              <ArrowUpRight className="w-3 h-3 text-lime-500" /> +5 tuần này
+              Trong kỳ đã chọn
             </p>
           </div>
         </div>
@@ -223,7 +209,7 @@ export default function OrdersReport({ data = [] }: OrdersReportProps) {
             text-xs font-bold text-gray-400 uppercase tracking-wider block
             max-md:text-[10px] max-md:font-bold max-md:text-gray-500 max-md:uppercase max-md:tracking-widest max-md:mb-0.5
           ">
-            Đã Hủy
+            Đã hủy / từ chối
           </span>
           <div className="flex flex-col justify-end max-md:space-y-1">
             <span className="
@@ -251,7 +237,7 @@ export default function OrdersReport({ data = [] }: OrdersReportProps) {
             text-xs font-bold text-lime-800 uppercase tracking-wider block
             max-md:text-[10px] max-md:font-bold max-md:text-lime-700 max-md:uppercase max-md:tracking-widest max-md:mb-0.5
           ">
-            Doanh Thu
+            GMV đã quyết toán
           </span>
           <div className="flex flex-col justify-end max-md:space-y-1">
             <div className="flex items-baseline gap-0.5">
@@ -260,7 +246,7 @@ export default function OrdersReport({ data = [] }: OrdersReportProps) {
                 md:text-2xl
                 max-md:text-2xl max-md:font-black max-md:text-lime-600 max-md:tracking-tighter
               ">
-                {formatCurrency(stats.totalRevenue).replace(/[₫đVND]/g, '').trim()}
+                {formatCurrency(stats.settledGmv).replace(/[₫đVND]/g, '').trim()}
               </span>
               <span className="
                 text-xs font-bold text-lime-700
@@ -273,7 +259,7 @@ export default function OrdersReport({ data = [] }: OrdersReportProps) {
               text-xs text-lime-655 mt-1 font-medium
               max-md:mt-0 max-md:text-xs max-md:text-lime-700/60 max-md:font-semibold max-md:tracking-tight
             ">
-              Tổng thu
+              Đơn trong kỳ tạo, đã giao và thanh toán
             </p>
           </div>
         </div>
@@ -291,7 +277,7 @@ export default function OrdersReport({ data = [] }: OrdersReportProps) {
             text-lg font-bold text-gray-900 mb-2
             max-md:text-[16px] max-md:font-bold max-md:text-gray-500 max-md:tracking-tight
           ">
-            Nguồn Đơn Hàng
+            Phương thức thanh toán
           </h4>
           <div className="flex-1 min-h-0">
             <ResponsiveContainer width="100%" height="100%">
@@ -316,14 +302,10 @@ export default function OrdersReport({ data = [] }: OrdersReportProps) {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-center gap-6 mt-2">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-[#84cc16]" />
-              <span className="text-sm font-bold text-gray-655">App ({((sourceData[0].value / stats.total) * 100).toFixed(0)}%)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-[#1A1A1A]" />
-              <span className="text-sm font-bold text-gray-655">Walk-in ({((sourceData[1].value / stats.total) * 100).toFixed(0)}%)</span>
-            </div>
+            {sourceData.map((entry, index) => <div key={entry.name} className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
+              <span className="text-sm font-bold text-gray-655">{entry.name} ({entry.value} đơn · {((entry.value / stats.total) * 100).toFixed(1)}%)</span>
+            </div>)}
           </div>
         </div>
 
@@ -353,7 +335,7 @@ export default function OrdersReport({ data = [] }: OrdersReportProps) {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-xs text-center text-gray-400 mt-2">Giờ cao điểm: 11:00 - 13:00</p>
+          <p className="text-xs text-center text-gray-400 mt-2">Giờ Việt Nam · {stats.peak ? `Giờ nhiều đơn nhất: ${stats.peak.hour} (${stats.peak.count} đơn)` : 'Chưa có đơn'}</p>
         </div>
       </div>
 

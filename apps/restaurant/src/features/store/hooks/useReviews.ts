@@ -3,6 +3,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { reviewApi, ReviewDTO } from '@repo/api';
 import { sileo } from '@/components/DynamicIslandToast';
+import { useReviewsReport } from '@/features/reports/hooks/useReviewsReport';
 
 // ======== Query Keys ========
 
@@ -39,6 +40,7 @@ export interface UseMyRestaurantReviewsResult {
  * Hook to fetch reviews for current owner's restaurant
  */
 export function useMyRestaurantReviews(): UseMyRestaurantReviewsResult {
+  const summary = useReviewsReport();
   const query = useQuery({
     queryKey: reviewKeys.myRestaurant(),
     queryFn: async () => {
@@ -48,34 +50,33 @@ export function useMyRestaurantReviews(): UseMyRestaurantReviewsResult {
       }
       throw new Error(response.message || 'Failed to fetch reviews');
     },
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    staleTime: 2000,
+    refetchInterval: 2000,
     gcTime: 10 * 60 * 1000,
   });
 
   const reviews = query.data || [];
 
-  // Calculate stats
-  const totalReviews = reviews.length;
-  const averageRating = totalReviews > 0
-    ? reviews.reduce((sum, r) => sum + r.rating, 0) / totalReviews
-    : 0;
+  // The list is one bounded page. Overall scores must come from the full-dataset aggregate.
+  const totalReviews = summary.data?.totalReviews ?? 0;
+  const averageRating = summary.data?.averageRating ?? 0;
 
   const ratingDistribution = {
-    oneStar: reviews.filter(r => r.rating === 1).length,
-    twoStar: reviews.filter(r => r.rating === 2).length,
-    threeStar: reviews.filter(r => r.rating === 3).length,
-    fourStar: reviews.filter(r => r.rating === 4).length,
-    fiveStar: reviews.filter(r => r.rating === 5).length,
+    oneStar: summary.data?.ratingDistribution.oneStar ?? 0,
+    twoStar: summary.data?.ratingDistribution.twoStar ?? 0,
+    threeStar: summary.data?.ratingDistribution.threeStar ?? 0,
+    fourStar: summary.data?.ratingDistribution.fourStar ?? 0,
+    fiveStar: summary.data?.ratingDistribution.fiveStar ?? 0,
   };
 
   const unrepliedCount = reviews.filter(r => !r.reply).length;
 
   return {
     reviews,
-    isLoading: query.isLoading,
-    isFetching: query.isFetching,
-    error: query.error,
-    refetch: query.refetch,
+    isLoading: query.isLoading || summary.isLoading,
+    isFetching: query.isFetching || summary.isFetching,
+    error: query.error || summary.error,
+    refetch: () => { void query.refetch(); void summary.refetch(); },
     totalReviews,
     averageRating,
     ratingDistribution,

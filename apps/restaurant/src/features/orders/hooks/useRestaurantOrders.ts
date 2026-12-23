@@ -1,7 +1,9 @@
 "use client";
 
+import { useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { orderApi } from "@repo/api";
+import { useOrderNotifications } from "@repo/socket";
 import type { OrderResponse } from "@repo/types";
 import type { Order, OrderItem } from "@repo/types";
 
@@ -22,7 +24,7 @@ const ACTIVE_ORDER_STATUSES = [
 /**
  * Map OrderResponse from API to Order type used by UI components
  */
-function mapOrderResponseToOrder(response: OrderResponse): Order {
+export function mapOrderResponseToOrder(response: OrderResponse): Order {
   return {
     id: String(response.id),
     code: `#${response.id}`,
@@ -43,6 +45,9 @@ function mapOrderResponseToOrder(response: OrderResponse): Order {
       lng: 0,
       name: response.driver?.name,
     },
+    driverAcceptance: response.driver
+      ? response.assignedAt || response.orderStatus === "PREPARING" ? "PENDING" : "ACCEPTED"
+      : undefined,
     items: (response.orderItems ?? []).map((item): OrderItem => ({
       id: String(item.id),
       name: item.dish?.name ?? "",
@@ -51,6 +56,8 @@ function mapOrderResponseToOrder(response: OrderResponse): Order {
       restaurantId: String(response.restaurant?.id ?? 0),
     })),
     subtotal: response.subtotal ?? 0,
+    restaurantCommissionAmount: response.restaurantCommissionAmount ?? null,
+    restaurantNetEarning: response.restaurantNetEarning ?? null,
     fee: response.deliveryFee ?? 0,
     discount: response.discountAmount ?? 0,
     total: response.totalAmount ?? 0,
@@ -107,6 +114,10 @@ export interface UseRestaurantOrdersResult {
  */
 export function useRestaurantOrders(): UseRestaurantOrdersResult {
   const queryClient = useQueryClient();
+  const refreshOrders = useCallback(() => {
+    void queryClient.invalidateQueries({ queryKey: restaurantOrdersKeys.active() });
+  }, [queryClient]);
+  const { connected } = useOrderNotifications(refreshOrders, refreshOrders);
   // Build filter for active statuses
   const statusFilter = ACTIVE_ORDER_STATUSES.map(s => `orderStatus~'${s}'`).join(' or ');
 
@@ -123,10 +134,10 @@ export function useRestaurantOrders(): UseRestaurantOrdersResult {
       }
       return [];
     },
-    // Real-time simulation: always fetch fresh data
     staleTime: 0,
-    // Poll every 5 seconds to simulate WebSocket real-time updates
-    refetchInterval: 5 * 1000,
+    refetchInterval: connected ? 30_000 : 5_000,
+    refetchOnWindowFocus: "always",
+    refetchOnReconnect: "always",
   });
 
   const acceptMutation = useMutation({

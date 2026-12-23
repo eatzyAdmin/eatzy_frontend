@@ -1,5 +1,5 @@
 # Base image with dependencies
-FROM node:18-alpine AS base
+FROM node:22-alpine AS base
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -13,6 +13,7 @@ COPY apps/customer/package.json ./apps/customer/package.json
 COPY apps/driver/package.json ./apps/driver/package.json
 COPY apps/restaurant/package.json ./apps/restaurant/package.json
 COPY apps/super-admin/package.json ./apps/super-admin/package.json
+COPY apps/admin/package.json ./apps/admin/package.json
 COPY packages/api/package.json ./packages/api/package.json
 COPY packages/config/package.json ./packages/config/package.json
 COPY packages/eslint-config/package.json ./packages/eslint-config/package.json
@@ -23,6 +24,7 @@ COPY packages/mappers/package.json ./packages/mappers/package.json
 COPY packages/middleware/package.json ./packages/middleware/package.json
 COPY packages/models/package.json ./packages/models/package.json
 COPY packages/store/package.json ./packages/store/package.json
+COPY packages/socket/package.json ./packages/socket/package.json
 COPY packages/types/package.json ./packages/types/package.json
 COPY packages/typescript-config/package.json ./packages/typescript-config/package.json
 COPY packages/ui/package.json ./packages/ui/package.json
@@ -34,6 +36,12 @@ RUN pnpm install --frozen-lockfile
 # Build the app
 FROM base AS builder
 ARG APP_NAME
+ARG BACKEND_URL
+ARG NEXT_PUBLIC_WS_URL
+ENV BACKEND_URL=${BACKEND_URL}
+ENV NEXT_PUBLIC_WS_URL=${NEXT_PUBLIC_WS_URL}
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_OPTIONS=--max-old-space-size=2048
 WORKDIR /app
 
 # Copy all source files first
@@ -42,9 +50,6 @@ COPY . .
 # Copy node_modules from deps stage
 COPY --from=deps /app/node_modules ./node_modules
 
-# Copy environment file if exists (with wildcard to avoid errors if not present)
-RUN if [ -f .env ]; then cp .env .env.temp; fi
-
 # Install dependencies again to ensure workspace links are correct
 RUN pnpm install --frozen-lockfile
 
@@ -52,7 +57,7 @@ RUN pnpm install --frozen-lockfile
 RUN SKIP_ENV_VALIDATION=1 pnpm turbo run build --filter=${APP_NAME}
 
 # Production runner
-FROM node:18-alpine AS runner
+FROM node:22-alpine AS runner
 ARG APP_NAME
 WORKDIR /app
 
@@ -85,4 +90,4 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-CMD node apps/${APP_NAME}/server.js
+CMD ["sh", "-c", "exec node \"apps/$APP_NAME/server.js\""]

@@ -1,13 +1,16 @@
 'use client';
 
 import { motion } from '@repo/ui/motion';
-import { Menu, BookHeart, Search, ShoppingCart, Home, Truck, BellRing, MessageSquare } from '@repo/ui/icons';
+import { Menu, Search, ShoppingCart, Truck } from '@repo/ui/icons';
 import { useState, useEffect } from 'react';
 import { useCart } from '@/features/cart/hooks/useCart';
 import { useCurrentOrders } from '@/features/orders/hooks/useCurrentOrders';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useUnreadMessageCount } from '@/features/messages/hooks/useUnreadMessageCount';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { notificationApi } from '@repo/api';
+import { NotificationInboxButton } from '@repo/ui';
 
 // Dynamically import DeliveryLocationButton to avoid SSR issues with zustand persist
 const DeliveryLocationButton = dynamic(
@@ -42,15 +45,39 @@ export default function HomeHeader({
   disableScrollHide = false,
   isMobile = false,
 }: HomeHeaderProps) {
-  const { totalItems, carts } = useCart();
-  const { activeOrdersCount } = useCurrentOrders();
-  const { unreadCount } = useUnreadMessageCount();
+  const { carts } = useCart();
+  const { activeOrdersCount: currentOrdersCount } = useCurrentOrders();
+  const { unreadCount: unreadMessageCount } = useUnreadMessageCount();
+  const { user } = useAuth();
+  const [hasMounted, setHasMounted] = useState(false);
+
+  // The browser can have cached counts before this header hydrates.
+  const activeOrdersCount = hasMounted ? currentOrdersCount : 0;
+  const unreadCount = hasMounted ? unreadMessageCount : 0;
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   const cartCount = carts.length;
   const pathname = usePathname();
   
   const isHome = pathname === '/home' || pathname === '/';
   const isMessages = pathname?.startsWith('/messages');
+  const largeBell = !isMobile && isHome;
+  const headerButtonColors = hideSearchIcon
+    ? 'bg-gray-100 border-gray-200 text-gray-900 hover:bg-gray-200'
+    : 'bg-white/10 border-white/20 text-white hover:bg-white/20';
+  const notificationButton = user?.id ? (
+    <NotificationInboxButton
+      key={user.id}
+      source={notificationApi}
+      messages={onMessagesClick ? { onOpen: onMessagesClick, unreadCount } : undefined}
+      className={`relative backdrop-blur-md ${headerButtonColors} ${largeBell
+        ? 'h-14 w-14 rounded-[24px] shadow-2xl md:h-16 md:w-16 [&>svg]:h-7 [&>svg]:w-7'
+        : 'h-10 w-10 rounded-2xl md:rounded-xl'}`}
+    />
+  ) : null;
 
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -87,51 +114,20 @@ export default function HomeHeader({
       <div className="flex items-center justify-between">
         {/* Left Section */}
         <div className="flex items-center gap-2 md:gap-4">
-          <motion.button
-            layoutId="menu-overlay"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{
-              layout: {
-                type: "spring",
-                damping: 16,
-                stiffness: 100,
-              },
-            }}
-            onClick={showHomeIcon ? onMessagesClick : onMenuClick}
-            className={`relative w-10 h-10 rounded-2xl md:rounded-xl backdrop-blur-md border flex items-center justify-center transition-colors ${hideSearchIcon
-              ? 'bg-gray-100 border-gray-200 hover:bg-gray-200'
-              : 'bg-white/10 border-white/20 hover:bg-white/20'
-              }`}
-          >
-            {showHomeIcon ? (
-              <motion.div
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                key="home-icon"
-                className="relative"
-              >
-                <BellRing strokeWidth={2.3} className={`w-5 h-5 ${hideSearchIcon ? 'text-gray-900' : 'text-white'}`} />
-                {unreadCount > 0 && (
-                  <motion.span
-                    initial={{ scale: 0.6, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    className="absolute -top-3 -left-3 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--primary)] text-black text-[10px] font-black flex items-center justify-center border border-white shadow-sm"
-                  >
-                    {unreadCount}
-                  </motion.span>
-                )}
-              </motion.div>
-            ) : (
-              <motion.div
-                initial={{ rotate: 90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                key="menu-icon"
-              >
-                <Menu strokeWidth={2.3} className={`w-5 h-5 ${hideSearchIcon ? 'text-gray-900' : 'text-white'}`} />
-              </motion.div>
-            )}
-          </motion.button>
+          {showHomeIcon ? notificationButton : (
+            <motion.button
+              type="button"
+              aria-label="Mở menu"
+              layoutId="menu-overlay"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ layout: { type: "spring", damping: 16, stiffness: 100 } }}
+              onClick={onMenuClick}
+              className={`relative w-10 h-10 rounded-2xl md:rounded-xl backdrop-blur-md border flex items-center justify-center transition-colors ${headerButtonColors}`}
+            >
+              <Menu strokeWidth={2.3} className="w-5 h-5" />
+            </motion.button>
+          )}
 
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -200,30 +196,7 @@ export default function HomeHeader({
             )}
           </motion.button>
 
-          {/* Header Notification Icon - Desktop version: Visible on Favorites, History, Profile, Store detail (NOT Home, NOT Messages) */}
-          {!isMobile && !isHome && !isMessages && (
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={onMessagesClick}
-              className={`relative w-10 h-10 rounded-2xl md:rounded-xl backdrop-blur-md border flex items-center justify-center transition-colors ${hideSearchIcon
-                ? 'bg-gray-100 border-gray-200 hover:bg-gray-200'
-                : 'bg-white/10 border-white/20 hover:bg-white/20'
-                }`}
-            >
-              <BellRing strokeWidth={2.3} className={`w-5 h-5 ${hideSearchIcon ? 'text-gray-900' : 'text-white'}`} />
-              {unreadCount > 0 && (
-                <motion.span
-                  initial={{ scale: 0.6, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                  className="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-[var(--primary)] text-[12px] leading-[20px] text-black font-black border border-white/60 flex items-center justify-center shadow-sm tabular-nums"
-                >
-                  {unreadCount}
-                </motion.span>
-              )}
-            </motion.button>
-          )}
+          {!showHomeIcon && !isMobile && !isHome && !isMessages && notificationButton}
 
           {/* Search - hide when in search mode */}
           {!hideSearchIcon && (
@@ -273,34 +246,13 @@ export default function HomeHeader({
         </motion.div>
       </div>
 
-      {/* Floating Desktop Notification Icon - ONLY visible on Home page */}
-      {!isMobile && isHome && (
+      {!showHomeIcon && largeBell && (
         <motion.div
           initial={{ opacity: 0, scale: 0.5, x: -20 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           className="fixed bottom-8 left-8 z-[60]"
         >
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={onMessagesClick}
-            className={`relative w-14 h-14 md:w-16 md:h-16 rounded-[24px] backdrop-blur-md shadow-2xl flex items-center justify-center transition-all border ${hideSearchIcon
-              ? 'bg-gray-100 border-gray-200 hover:bg-gray-200 text-gray-900 shadow-black/5'
-              : 'bg-white/10 border-white/20 hover:bg-white/20 text-white shadow-black/20'
-              }`}
-          >
-            <BellRing strokeWidth={2} className="w-7 h-7 md:w-8 md:h-8" />
-            {unreadCount > 0 && (
-              <motion.span
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                className="absolute -top-1 -right-1 min-w-[24px] h-[24px] px-1.5 rounded-full bg-[var(--primary)] text-black text-[12px] font-black flex items-center justify-center border-2 border-white shadow-lg"
-              >
-                {unreadCount}
-              </motion.span>
-            )}
-          </motion.button>
+          {notificationButton}
         </motion.div>
       )}
     </motion.header>

@@ -121,12 +121,12 @@ export type MagazineDish = {
   name: string;
   description?: string;
   price: number;
-  imageUrl?: string;
+  imageUrl?: string | null;
 };
 
 // Category within Magazine restaurant
 export type MagazineCategory = {
-  id: number;
+  id: number | null;
   name: string;
   dishes?: MagazineDish[];
 };

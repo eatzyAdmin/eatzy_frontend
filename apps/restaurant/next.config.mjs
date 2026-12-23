@@ -9,13 +9,15 @@ const withSerwist = withSerwistInit({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { NEXT_PUBLIC_EATZY_APP: 'restaurant' },
   output: 'standalone',
-  transpilePackages: ["@repo/ui", "@repo/models", "@repo/api"],
+  experimental: { cpus: 2 },
+  transpilePackages: ["@repo/ui", "@repo/models", "@repo/api", "@repo/socket"],
   eslint: {
     ignoreDuringBuilds: true,
   },
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   async rewrites() {
     return [
