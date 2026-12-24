@@ -18,7 +18,7 @@ const ABOUT_REFS = n => n; // chỗ nối tham chiếu
 
 function afterDa1(da, D, log) {
   const o = [];
-  const refs1 = da.refList.filter(x => !D.isEmptyP(x));
+  const refs1 = da.refList.filter(x => !D.isEmptyP(x) && D.unesc(D.txt(x)).trim()); // bản gốc có đoạn chỉ chứa khoảng trắng
   const N = refs1.length;
   // ---- Phần mở rộng Advisor
   o.push(viaOld(a.ch1, 'Hệ cố vấn Eatzy Advisor: tổng quan', 'Chương này mở đầu phần mở rộng của đề tài (Đồ án 2). Từ nền tảng Eatzy đã xây dựng ở các chương 1 đến 6, nhóm bổ sung một lớp “cố vấn” giúp chủ cửa hàng ra quyết định hằng ngày bằng dữ liệu: bối cảnh, bài toán, mục tiêu, câu hỏi nghiên cứu, phạm vi và đóng góp.', N));
@@ -46,9 +46,9 @@ function afterDa1(da, D, log) {
   o.push(P('Mục [1] đến [' + N + '] là các nguồn dùng ở phần hệ thống nền (chương 1 đến 6); mục [' + (N + 1) + '] đến [' + (N + refs.length) + '] là các tài liệu học thuật và kỹ thuật dùng ở phần Advisor (chương 7 đến 15).', { italic: true }));
   refs1.forEach((p, i) => {
     const t = D.unesc(D.txt(p)).trim();
-    o.push(ox.para('Thanbai', ox.runs(`[${i + 1}] ${t}`), { ind: 'w:left="600" w:hanging="600" w:firstLine="0"' }).replace('<w:ind w:left="600" w:hanging="600" w:firstLine="0"/>', '<w:ind w:left="600" w:hanging="600"/>'));
+    o.push(ox.para('Thanbai', ox.runs(`[${i + 1}] ${t}`), { ind: 'w:left="600" w:hanging="600" w:firstLine="0"', align: 'left' }).replace('<w:ind w:left="600" w:hanging="600" w:firstLine="0"/>', '<w:ind w:left="600" w:hanging="600"/>'));
   });
-  refs.forEach((t, i) => o.push(ox.para('Thanbai', ox.runs(`[${N + i + 1}] ${t}`), { ind: 'w:left="600" w:hanging="600"' })));
+  refs.forEach((t, i) => o.push(ox.para('Thanbai', ox.runs(`[${N + i + 1}] ${t}`), { ind: 'w:left="600" w:hanging="600"', align: 'left' })));
   o.push(appendix());
   return o;
 }
@@ -99,8 +99,9 @@ function conclusion(da, D, log, N) {
 function appendix() {
   const o = [];
   o.push(ox.H1('PHỤ LỤC', { numbered: false }));
-  o.push(H2('Phụ lục A. Mười ba mã vấn đề đánh giá'));
-  o.push(P('Bảng sau liệt kê các mã vấn đề mà bộ phân tích đánh giá của Advisor sử dụng (mục 11.5), cùng khía cạnh và mức nghiêm trọng mặc định.', { keepNext: true }));
+  const chap = ox.st.chap; ox.st.chap = 'A'; ox.st.tbl = 0; // bảng trong phụ lục: A.1, không trùng số với chương cuối
+  o.push(H2('Phụ lục A. Mười ba mã vấn đề đánh giá', { numbered: false }));
+  o.push(P(tref('codes') + ' liệt kê các mã vấn đề mà bộ phân tích đánh giá của Advisor sử dụng (mục 11.5), cùng khía cạnh và mức nghiêm trọng mặc định.', { keepNext: true }));
   o.push(...table('codes', 'Mã vấn đề, khía cạnh và mức nghiêm trọng', ['Mã', 'Nhãn tiếng Việt', 'Khía cạnh', 'Mức'], [
     ['SAUCE_SPILL', 'Sốt đổ, bao bì không kín', 'Đóng gói', 'Cao'], ['BOX_DAMAGED', 'Hộp móp, rách', 'Đóng gói', 'Trung bình'],
     ['BLAND', 'Vị nhạt', 'Hương vị', 'Cao'], ['TOO_SALTY', 'Vị mặn', 'Hương vị', 'Cao'], ['TOO_SPICY', 'Quá cay', 'Hương vị', 'Thấp'],
@@ -108,7 +109,8 @@ function appendix() {
     ['EXPENSIVE', 'Giá cao', 'Giá', 'Thấp'], ['RUDE', 'Thái độ phục vụ', 'Phục vụ', 'Trung bình'], ['NOT_FRESH', 'Nguyên liệu không tươi', 'Độ tươi', 'Cao'],
     ['MISSING_ITEM', 'Thiếu hoặc nhầm món', 'Sai món', 'Trung bình'], ['DIRTY', 'Vệ sinh', 'Vệ sinh', 'Cao'],
   ], [3, 4.6, 2.6, 2], { size: 22 }));
-  o.push(H2('Phụ lục B. Cách chạy lại các phép đo và dựng lại báo cáo'));
+  ox.st.chap = chap;
+  o.push(H2('Phụ lục B. Cách chạy lại các phép đo và dựng lại báo cáo', { numbered: false }));
   o.push(P('Các phép đo của chương 14 và toàn bộ báo cáo này có thể dựng lại bằng các lệnh sau. Số liệu trong chương 14, tóm tắt và các biểu đồ được lấy từ các tệp JSON kết quả.', { keepNext: true }));
   o.push(...code([
     '# 1. Đo lại (dịch vụ AI, dữ liệu mô phỏng đã nạp)',

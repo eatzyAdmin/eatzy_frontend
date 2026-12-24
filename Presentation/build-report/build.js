@@ -26,6 +26,8 @@ function patchStyles() {
     `<w:style w:type="paragraph" w:customStyle="1" w:styleId="Ghichu"><w:name w:val="Ghi chu"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="7F7F7F"/></w:pBdr><w:spacing w:before="100" w:after="140" w:line="320" w:lineRule="auto"/><w:ind w:left="200"/><w:jc w:val="both"/></w:pPr><w:rPr><w:i/><w:iCs/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>`,
   ];
   for (const a of add) { const id = a.match(/w:styleId="([^"]+)"/)[1]; const o = getStyle(s, id); s = o ? s.replace(o, () => a) : s.replace('</w:styles>', () => a + '</w:styles>'); }
+  // mục lục: dòng dài xuống hàng phải thẳng cột chữ, nếu không số trang rơi vào mốc tab bên trái
+  for (const [id, left, hang] of [['TOC2', 1040, 760], ['TOC3', 1560, 1000]]) { const o = getStyle(s, id); const n = o.replace(/<w:ind [^>]*\/>/, `<w:ind w:left="${left}" w:right="500" w:hanging="${hang}"/>`); if (n === o) throw new Error('không thấy thụt lề ' + id); s = s.replace(o, () => n); }
   // bỏ liên kết tới style ký tự tiêu đề cũ (tránh kéo cỡ chữ cũ)
   return s;
 }
@@ -59,14 +61,49 @@ async function pack(outFile, parts, o = {}) {
   fs.writeFileSync(outFile, buf); return buf.length;
 }
 
+// Hai ảnh điện thoại đặt cạnh nhau (chương 5): lề mới hẹp hơn nên cặp ảnh bị rớt dòng. Thu nhỏ, canh giữa, bỏ thụt dòng.
+function pairPhones(xml, log) {
+  return xml.replace(/<w:p[ >](?:(?!<\/w:p>)[\s\S])*<\/w:p>/g, p => {
+    const d = [...p.matchAll(/<wp:extent cx="(\d+)" cy="(\d+)"/g)];
+    if (d.length !== 2 || !d.every(m => +m[2] > 3600000)) return p;
+    log.pairs = (log.pairs || 0) + 1;
+    const k = 6.5 * 360000 / Math.max(+d[0][1], +d[1][1]);
+    let q = p.replace(/(<(?:wp:extent|a:ext) cx=")(\d+)(" cy=")(\d+)"/g, (m, a, x, b, y) => a + Math.round(x * k) + b + Math.round(y * k) + '"');
+    const ppr = (q.match(/<w:pPr>[\s\S]*?<\/w:pPr>/) || [''])[0];
+    const style = (ppr.match(/<w:pStyle [^>]*>/) || [''])[0];
+    const neu = `<w:pPr>${style}<w:keepNext/><w:spacing w:before="60" w:after="60"/><w:ind w:firstLine="0"/><w:jc w:val="center"/></w:pPr>`;
+    return ppr ? q.replace(ppr, () => neu) : q.replace(/^<w:p[^>]*>/, m => m + neu);
+  });
+}
+
+// Chương 6 của Đồ án 1: bỏ liên kết kiểu Markdown trỏ vào ổ đĩa cá nhân, đưa dòng lệnh ra khỏi danh sách đánh số.
+function cleanDa1Text(xml, log) {
+  const CMD = /^(#\s|[A-Z_]{6,}=|cd |python |source |pip |pnpm |docker-compose )/;
+  return xml.replace(/<w:p[ >](?:(?!<\/w:p>)[\s\S])*<\/w:p>/g, p => {
+    const ts = [...p.matchAll(/(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/g)]; if (!ts.length) return p;
+    const all = ts.map(m => m[2]).join('');
+    if (all.includes('](file:///')) {
+      const del = new Set();
+      for (const m of all.matchAll(/\[([^\]]+)\]\(file:\/\/\/[^)]*\)/g)) { del.add(m.index); for (let i = m.index + 1 + m[1].length; i < m.index + m[0].length; i++) del.add(i); }
+      let pos = 0; log.links = (log.links || 0) + 1;
+      return p.replace(/(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/g, (m, o, t, c) => { const r = [...t].length === t.length ? t.split('').filter((_, i) => !del.has(pos + i)).join('') : t; pos += t.length; return '<w:t xml:space="preserve">' + r + c; });
+    }
+    if (all.length < 90 && CMD.test(all.trim()) && !/w:val="Code"/.test(p)) {
+      log.cmds = (log.cmds || 0) + 1;
+      return ox.para('Code', '<w:r><w:t xml:space="preserve">' + all.trim() + '</w:t></w:r>', { ind: 'w:left="567"' });
+    }
+    return p;
+  });
+}
+
 function makeBody(da, opt) {
   const log = {}; const out = [];
   const content = require('./content');
   out.push(...front.cover(da), ...front.frontMatter(), ...front.summary());
   // ĐA1 chương 1-6 (đã chuyển định dạng)
-  out.push(...D.convert(da.chapters, log, content.hooks()));
+  out.push(cleanDa1Text(ox.flat([...D.convert(da.chapters, log, content.hooks())]), log));
   out.push(...content.afterDa1(da, D, log));
-  return { body: ox.flat(out), log };
+  return { body: pairPhones(ox.flat(out), log), log };
 }
 
 async function main() {

@@ -31,7 +31,7 @@ function bars(id, title, groups, series, o = {}) {
   const pc = Object.entries(((R.extraction || {}).per_code) || {});
   if (pc.length) jobs.push(bars('c-f1', 'F1 theo từng mã vấn đề (bộ trích xuất bằng từ điển)', pc.map(([k, v]) => ({ label: k.replace('_', '\n'), values: [v.f1] })), ['F1'], { dec: 2, max: 1, y: 'F1' }));
   if (L.ch3) { const c = L.ch3, x = [['Từ điển', c.dictionary], ['Gemini, không ví dụ', c.llm_zero_shot], ['Gemini, ba ví dụ', c.llm_few_shot]];
-    jobs.push(bars('c-ch3', 'Trích xuất trên 400 đánh giá (nhãn do mô hình gán)', x.map(([l, v]) => ({ label: l, values: [v.issues.micro.f1, v.aspect_sentiment_pairs.f1, v.sentiment_accuracy] })), ['F1 vấn đề', 'F1 cặp khía cạnh', 'Đúng cảm xúc'], { dec: 3, max: 1, y: 'Điểm' })); }
+    jobs.push(bars('c-ch3', 'Trích xuất trên 400 đánh giá (nhãn do mô hình gán)', x.map(([l, v]) => ({ label: l, values: [v.issues.micro.f1, v.aspect_sentiment_pairs.micro.f1, v.sentiment_accuracy] })), ['F1 vấn đề', 'F1 cặp khía cạnh', 'Đúng cảm xúc'], { dec: 3, max: 1, y: 'Điểm' })); }
   if (L.ch4 && L.ch4.configs && L.ch4.configs.D_multi_critic) { const c = L.ch4.configs, B = c.B_single_critic, D = c.D_multi_critic, A = c.A_single, C = c.C_multi;
     jobs.push(bars('c-ch4', 'Hỏi đáp: một tác tử và đa tác tử (có phản biện)', [{ label: 'Phủ số liệu chính', values: [B.fact_recall, D.fact_recall] }, { label: 'Gọi đủ công cụ cần có', values: [B.tool_recall, D.tool_recall] }, { label: 'Số liệu trong phạm vi câu hỏi', values: [B.reference_match_rate, D.reference_match_rate] }], ['Một tác tử', 'Đa tác tử'], { dec: 2, max: 1, y: 'Tỷ lệ' })); }
   const ip = Object.entries((R.shrinkage || {}).injection_power || {});

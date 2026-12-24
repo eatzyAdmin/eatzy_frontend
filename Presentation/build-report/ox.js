@@ -77,7 +77,7 @@ const intro = text => P(text, { italic: true }); // đoạn dẫn đầu chươn
 function stripNum(t) { return t.replace(/^\s*(CHƯƠNG|Chương)\s+\d+\s*[:.]\s*/, '').replace(/^\s*\d+(\.\d+)*\.?\s+/, ''); }
 const H1 = (t, o = {}) => { if (o.numbered !== false) { st.chap++; st.tbl = 0; st.fig = 0; st.eq = 0; }
   return para('Heading1', run(o.numbered === false ? t.toUpperCase() : stripNum(t).toUpperCase()), { pageBreakBefore: o.pageBreak !== false, numId: o.numbered === false ? undefined : NUM.heading, ilvl: 0 }); };
-const H2 = t => para('Heading2', run(stripNum(t)), { numId: NUM.heading, ilvl: 1 });
+const H2 = (t, o = {}) => para('Heading2', run(stripNum(t)), o.numbered === false ? {} : { numId: NUM.heading, ilvl: 1 });
 const H3 = t => para('Heading3', run(stripNum(t)), { numId: NUM.heading, ilvl: 2 });
 const H4 = t => para('Thanbai', run(t, { bold: true }), { keepNext: true, ind: 'w:firstLine="0"' }); // nhãn đậm, không đánh số
 const H4n = t => para('Heading4', run(stripNum(t)), { numId: NUM.heading, ilvl: 3 });
