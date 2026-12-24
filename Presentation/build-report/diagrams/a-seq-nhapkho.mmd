@@ -4,7 +4,7 @@ sequenceDiagram
   participant GW as API<br/>Gateway
   participant OC as OpsController
   participant OS as OpsService
-  participant DB as MySQL<br/>restaurant_db
+  participant DB as MariaDB<br/>restaurant_db
   FE->>GW: POST .../restaurants/my/<br/>inventory/receipts
   GW->>OC: chuyển tiếp
   OC->>OC: setType(RECEIPT)

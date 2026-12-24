@@ -35,6 +35,8 @@ function patchNumbering() {
   let n = rd(X1, 'word/numbering.xml'); const srs = rd(XS, 'word/numbering.xml');
   let head = srs.match(/<w:abstractNum w:abstractNumId="2"[\s\S]*?<\/w:abstractNum>/)[0].replace('w:abstractNumId="2"', `w:abstractNumId="${ox.NUM.heading}"`).replace(/<w:nsid w:val="[0-9A-F]+"\/>/, '<w:nsid w:val="5A7C1D01"/>').replace(/<w:tmpl [^>]*\/>/, '');
   // (suff tab bỏ: làm Word treo)
+  // số ba cấp như "10.12.6." rộng hơn thụt lề gốc nên chữ dính vào số: nới thụt lề
+  head = head.replace('w:left="720" w:hanging="720"', 'w:left="800" w:hanging="800"').replace('w:left="862" w:hanging="862"', 'w:left="1060" w:hanging="1060"').replace('w:left="1080" w:hanging="1080"', 'w:left="1300" w:hanging="1300"');
   const bul = srs.match(/<w:abstractNum w:abstractNumId="3"[\s\S]*?<\/w:abstractNum>/)[0].replace('w:abstractNumId="3"', `w:abstractNumId="${ox.NUM.bullet}"`).replace(/<w:nsid w:val="[0-9A-F]+"\/>/, '<w:nsid w:val="5A7C1D02"/>').replace(/<w:tmpl [^>]*\/>/, '');
   let lv = ''; for (let i = 0; i < 9; i++) lv += `<w:lvl w:ilvl="${i}"><w:start w:val="1"/><w:numFmt w:val="${i % 2 ? 'lowerLetter' : 'decimal'}"/><w:lvlText w:val="%${i + 1}."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="${720 + 360 * i}" w:hanging="360"/></w:pPr></w:lvl>`;
   const dec = `<w:abstractNum w:abstractNumId="${ox.NUM.decimalAbstract}"><w:nsid w:val="5A7C1D03"/><w:multiLevelType w:val="hybridMultilevel"/>${lv}</w:abstractNum>`;

@@ -11,7 +11,7 @@ function kienTruc() {
   const o = [];
   o.push(H2('Kiến trúc tổng thể của Eatzy Advisor'));
   o.push(P('Mục này mô tả Advisor đặt ở đâu trong hệ thống Eatzy, các thành phần nào tham gia, dữ liệu đi qua những đường nào và vì sao nhóm chọn cách tổ chức như vậy. Mọi chi tiết dưới đây được đối chiếu với mã nguồn hiện tại trong `eatzy_microservices` và `eatzy_frontend`; chỗ nào kế hoạch ban đầu (tài liệu `docs/ai-advisor/04`) khác với mã đã có thì được nêu rõ ở các mục sau.'));
-  o.push(P('**Quy ước mã yêu cầu dùng trong chương này.** Để ma trận truy vết ở mục cuối khớp với danh sách yêu cầu ở phần đặc tả, nhóm đánh mã theo nhóm chức năng: FR-01 dự báo nhu cầu theo món; FR-02 số phần nên chuẩn bị; FR-03 nguyên liệu, định mức, gợi ý nhập hàng và hao hụt; FR-04 phân tích đánh giá; FR-05 độ co giãn giá và khuyến mãi; FR-06 ma trận thực đơn và combo; FR-07 giờ mở cửa và ca làm; FR-08 bản tin, hành động đề xuất và hỏi đáp theo quy tắc; FR-09 mô-đun LLM và đa tác tử. Use case đánh số UC-01 đến UC-09 theo cùng thứ tự (UC-0n phục vụ nhóm FR-0n). Việc khai báo dữ liệu vận hành (nguyên liệu, định mức, ca làm, giờ mở cửa, ngày nghỉ) được tính vào UC-03 và UC-07.'));
+  o.push(P('**Quy ước mã nhóm dùng trong phần thiết kế.** Bảng yêu cầu ở mục 10.1 có 42 dòng, quá chi tiết để truy vết từng điểm cuối. Từ đây nhóm gộp chúng thành chín nhóm chức năng: N1 dự báo nhu cầu theo món; N2 số phần nên chuẩn bị; N3 nguyên liệu, định mức, gợi ý nhập hàng và hao hụt; N4 phân tích đánh giá; N5 độ co giãn giá và khuyến mãi; N6 ma trận thực đơn và combo; N7 giờ mở cửa và ca làm; N8 bản tin, hành động đề xuất và hỏi đáp theo quy tắc; N9 mô-đun LLM và đa tác tử. ' + tref('b-t-fruc') + ' ở cuối chương nối mỗi nhóm với các mã FR và UC tương ứng.'));
 
   o.push(H3('Sơ đồ thành phần và ngữ cảnh'));
   o.push(P(fref('b-h-context') + ' cho thấy vị trí của Advisor. Chủ quán dùng ứng dụng Next.js `apps/restaurant`, trong đó hai trang liên quan là `/advisor` (Cố vấn AI) và `/inventory` (Kho và vận hành). Mọi lời gọi đi qua API Gateway: đường dẫn `/api/v1/ai/**` được chuyển tới `eatzy-ai-service`, còn `/api/v1/restaurants/my/**` đi tới `eatzy-restaurant-service`. Dịch vụ AI không có cơ sở dữ liệu riêng tách biệt về máy chủ: nó dùng cùng một máy chủ MariaDB với các dịch vụ khác, đọc các lược đồ `eatzy_order_db`, `eatzy_restaurant_db`, `eatzy_interaction_db`, `eatzy_payment_db` và ghi kết quả vào lược đồ riêng `eatzy_ai_db`.'));
@@ -34,7 +34,7 @@ function kienTruc() {
     ['Bản tin và hỏi đáp', '`advisor/briefing.py`, `advisor/chat.py`', 'Ghép các bộ phân tích thành danh sách hành động có bằng chứng và ghi vết vào `action_audit`; hỏi đáp theo ý định bằng mẫu truy vấn cố định (không sinh SQL tự do).'],
     ['Mô-đun LLM', '`advisor/llm/*.py`', 'Client Gemini có thử lại và hạn mức; công cụ chỉ đọc; đa tác tử điều phối, một tác tử, phản biện bằng mã; trích xuất đánh giá có ràng buộc bằng chứng.'],
     ['Dịch vụ vận hành quán', '`eatzy-restaurant-service/.../ops/*`', 'Nhập liệu nguyên liệu, định mức, phiếu nhập, kiểm kê, hủy, giờ mở cửa, ngày nghỉ, ca làm, giá vốn món; trừ kho khi đơn DELIVERED (Kafka).'],
-    ['Dịch vụ đơn hàng', '`eatzy-order-service/.../OrderService.java`', 'Ghi mốc thời gian (nhận, sẵn sàng, lấy hàng, từ chối) và phát `order_status_events_topic` mỗi lần đổi trạng thái.'],
+    ['Dịch vụ đơn hàng', '`eatzy-order-service/.../OrderStatusEvents.java`', 'Ghi mốc thời gian (nhận, sẵn sàng, lấy hàng, từ chối) và phát `order_status_events_topic` mỗi lần đổi trạng thái.'],
     ['Giao diện', '`apps/restaurant/src/app/(protected)/(normal)/advisor`, `.../inventory`', 'Hiển thị bản tin, duyệt hành động, hỏi đáp; khai báo dữ liệu vận hành. Gọi qua `advisorApi` và `opsApi` trong `packages/api`.'],
   ], [2.2, 3.2, 6.6], { size: 20 }));
   o.push(P(tref('b-t-thanh-phan') + ' cho thấy Advisor được cắt theo chiều chức năng: mỗi bộ phân tích là một mô-đun độc lập, nhận mã quán và trả cấu trúc JSON. Cách cắt này giúp kiểm thử từng bộ riêng (các hàm thuần như `inventory.cusum`, `forecast.newsvendor`, `critic.verify` không cần cơ sở dữ liệu) và cho phép lớp LLM bọc lại đúng các hàm đó làm công cụ mà không phải viết lại logic.'));
@@ -60,7 +60,7 @@ function kienTruc() {
   o.push(P(fref('b-h-dataflow') + ' theo dõi một đơn hàng từ lúc phát sinh tới lúc nó ảnh hưởng đến thứ chủ quán nhìn thấy. Có hai nhánh nhập dữ liệu vào Advisor (mục 1 và 2 dưới đây), kèm hai việc phụ (mục 3 và 4); việc phân biệt các nhánh là quan trọng để không mô tả sai hệ thống.'));
   o.push(...figure('b-h-dataflow', 'Luồng dữ liệu từ đơn hàng và sự kiện Kafka đến kho dữ liệu, mô hình, API và giao diện', FIG + 'b-dataflow.png', { width: 12 }));
   o.push(...numbered([
-    '**Nhánh giao dịch (có thật, chạy bằng Kafka).** Khi đơn đổi trạng thái, `OrderService.publishStatusEvent` ghi mốc thời gian vào bảng `orders`, rồi phát `order_status_events_topic` (khóa là mã đơn). `OrderStatusStockListener` của restaurant-service (nhóm `restaurant-stock-group`) chỉ xử lý trạng thái `DELIVERED`, gọi `OpsService.consumeForOrder` để trừ nguyên liệu theo định mức, tạo giao dịch `CONSUMPTION` và cập nhật `ingredient_stock`. Việc trừ kho idempotent theo `source_order_id`, nên sự kiện đến trùng không trừ hai lần.',
+    '**Nhánh giao dịch (có thật, chạy bằng Kafka).** Khi đơn đổi trạng thái, `OrderStatusEvents.record` ghi mốc thời gian vào bảng `orders` và dựng sự kiện `order_status_events_topic` (khóa là mã đơn), ghi vào outbox trong cùng giao dịch. `OrderStatusStockListener` của restaurant-service (nhóm `restaurant-stock-group`) chỉ xử lý trạng thái `DELIVERED`, gọi `OpsService.consumeForOrder` để trừ nguyên liệu theo định mức, tạo giao dịch `CONSUMPTION` và cập nhật `ingredient_stock`. Việc trừ kho idempotent theo `source_order_id`, nên sự kiện đến trùng không trừ hai lần.',
     '**Nhánh phân tích (đọc trực tiếp cơ sở dữ liệu).** Dịch vụ AI không nghe Kafka. Khi chủ quán mở trang, `data.demand_table` đọc `orders` và `order_items` (đơn DELIVERED, đổi giờ sang UTC+7), ghép với `dish_stock_snapshot` để biết món nào hết hàng lúc mấy giờ, rồi cộng bù phần nhu cầu bị che. Thời tiết lấy từ Open-Meteo (lịch sử và dự báo, lưu tệp JSON trong `CACHE_DIR`). Kết quả đi qua các bộ phân tích, được `briefing.build` ghép thành bản tin và hành động.',
     '**Ghi vết.** `briefing.persist` lưu toàn bộ bản tin vào `advisor_report` và mỗi hành động đề xuất vào `action_audit` với trạng thái `PROPOSED`; chủ quán chọn Áp dụng hoặc Bỏ qua thì `POST /actions/{id}/decision` cập nhật `status`, `decided_at`, `decided_by`.',
     '**Dữ liệu mô phỏng.** Các bảng `browse_hourly`, `dish_stock_snapshot`, `dish_stock_event`, `event` trong `eatzy_ai_db` hiện do bộ mô phỏng `tools/eatzy-sim` nạp trực tiếp, không đi qua Kafka. Kế hoạch ban đầu là một tiến trình `ai-worker` nghe các sự kiện `dish_stock_events_topic`, `search_events_topic`... rồi ghi vào các bảng này; tiến trình đó chưa được viết, nên các sự kiện ấy tuy đã được phát (`RestaurantEventProducer`) nhưng chưa có bên tiêu thụ phía AI.',
@@ -112,20 +112,20 @@ function kienTruc() {
     ['Hạn mức Redis (điểm cuối phân tích đánh giá cũ)', 'Script Lua nguyên tử: tối đa 5 lượt/phút/người dùng và 20 lượt/phút/quán; khóa `ai:quota:{ai-quota}:user:{id}` và `...:restaurant:{id}`, hết hạn 60 giây; vượt thì 429 kèm `Retry-After: 60`.', 'Dùng chung giữa các bản sao nhờ Redis', 'Chỉ áp dụng cho `POST /restaurants/{id}/insights` và `GET /models` ở `main.py`.'],
     ['Đệm kết quả phân tích đánh giá cũ', 'Khóa `ai:insights:{quán}:{sha256(model+payload)}`, sống 300 giây.', 'Redis', 'Chỉ cho điểm cuối cũ.'],
     ['Giới hạn đồng thời', '`Semaphore(4)` và `asyncio.timeout(25)`; đầy thì 503 kèm `Retry-After: 2`.', 'Điểm cuối cũ', 'Các điểm cuối Advisor (đồng bộ, chạy trong luồng của FastAPI) chưa có giới hạn đồng thời riêng.'],
-    ['Thử lại gọi Gemini', 'Tối đa 3 lần với lùi theo cấp số nhân (1,5 s nhân 2^k, tối đa 20 s) cộng nhiễu; chỉ thử lại mã 408, 429, 500, 502, 503, 504; thời gian chờ 45 giây (`LLM_TIMEOUT_S`).', 'Mỗi lời gọi LLM', 'Không thử lại 400, 401, 403 vì vô ích.'],
+    ['Thử lại gọi Gemini', 'Tối đa 5 lần với lùi theo cấp số nhân (2 s nhân 2^k, tối đa 40 s) cộng nhiễu; chỉ thử lại mã 408, 429, 500, 502, 503, 504; thời gian chờ 45 giây (`LLM_TIMEOUT_S`).', 'Mỗi lời gọi LLM', 'Không thử lại 400, 401, 403 vì vô ích.'],
   ], [2.2, 4.6, 2.0, 3.2], { size: 18 }));
   o.push(P('Hai họ cơ chế trong ' + tref('b-t-job') + ' có nguồn gốc khác nhau: phần Redis, semaphore và thời gian chờ thuộc điểm cuối "phân tích đánh giá" có từ trước đề tài (do nhóm khác viết, được giữ nguyên và có bộ kiểm thử `InsightsTests`, `SharedQuotaTests`), còn phần Advisor mới dùng đệm trong tiến trình. Nhóm không hợp nhất hai cách vì sẽ làm thay đổi hành vi của điểm cuối cũ đang có kiểm thử; nhưng việc đưa hạn mức theo người dùng của Redis vào các điểm cuối Advisor, nhất là `/chat/llm` vốn tốn tiền, là bước cải thiện rõ ràng đã được ghi lại.'));
 
   o.push(H3('Chế độ chạy khi không có khóa LLM'));
   o.push(P('Hệ thống được thiết kế để dùng được đầy đủ phần phân tích mà không cần khóa API. ' + tref('b-t-nokey') + ' cho biết từng chức năng hành xử ra sao khi `GOOGLE_API_KEY` (hoặc `GEMINI_API_KEY`) không được cấu hình, và khi có khóa nhưng nhà cung cấp lỗi. Điểm cuối `GET /status` trả `llm: true/false` để giao diện biết trạng thái.'));
   o.push(...table('b-t-nokey', 'Hành vi của từng chức năng khi không có hoặc mất LLM', ['Chức năng', 'Không có khóa', 'Có khóa nhưng LLM lỗi hoặc hết hạn mức'], [
-    ['Bản tin (`/briefing`)', 'Dòng tóm tắt là tiêu đề đếm số việc; toàn bộ danh sách hành động vẫn có đầy đủ.', 'Dòng tóm tắt quay về tiêu đề kèm ghi chú "không gọi được LLM".'],
+    ['Bản tin (`/briefing`)', 'Dòng tóm tắt là tiêu đề đếm số việc; toàn bộ danh sách hành động vẫn có đầy đủ.', 'Dòng tóm tắt quay về tiêu đề dựng sẵn; lỗi ghi vào nhật ký. Lời LLM có số không khớp dữ kiện cũng bị bỏ theo cách này.'],
     ['Hỏi đáp (`/chat`)', 'Luôn chạy bằng định tuyến ý định và mẫu truy vấn cố định, không dùng LLM.', 'Không áp dụng.'],
     ['Hỏi đáp LLM (`/chat/llm`)', '503 với thông điệp nêu rõ chưa cấu hình khóa.', '502 "Nhà cung cấp LLM tạm thời lỗi" nếu lỗi ở bước đầu; nếu lỗi giữa chừng thì trả lời bằng bộ quy tắc, đặt `fallback=true`.'],
     ['Trích xuất đánh giá (`/reviews/extract-llm`)', '503 như trên.', 'Từng lô: lỗi mạng, JSON hỏng, thiếu id, mã lạ hoặc hết hạn mức thì các đánh giá đó rơi về từ điển (`source = dictionary_fallback`).'],
     ['Phân tích đánh giá (`reviews.alerts`, `draft_replies`)', 'Chạy bằng từ điển và mẫu câu; không dùng LLM.', 'Không áp dụng.'],
   ], [3.0, 4.0, 5.0], { size: 20 }));
-  o.push(P('Cách thiết kế ở ' + tref('b-t-nokey') + ' có hệ quả đo lường: toàn bộ số liệu thực nghiệm về dự báo, kho, đánh giá và giá trong báo cáo được đo với đường mã không LLM. Phần LLM và đa tác tử được kiểm thử bằng `FakeClient` (không gọi mạng) và chưa được đo với mô hình thật vì chưa có khóa, điều đã được nêu trung thực trong tài liệu `docs/ai-advisor`.'));
+  o.push(P('Cách thiết kế ở ' + tref('b-t-nokey') + ' có hệ quả đo lường: toàn bộ số liệu thực nghiệm về dự báo, kho, đánh giá và giá trong báo cáo được đo với đường mã không LLM. Phần LLM và đa tác tử được kiểm thử tự động bằng `FakeClient` (không gọi mạng), rồi đo riêng với mô hình thật; kết quả nằm ở mục 14.9 và 14.10.'));
   return o;
 }
 
@@ -324,7 +324,7 @@ function duLieu() {
     ['order_status', 'VARCHAR(255)', 'NULL', 'Trạng thái; nhu cầu chỉ tính đơn `DELIVERED`; `REJECTED` được đếm riêng ở hỏi đáp.'],
     ['created_at', 'DATETIME(6)', 'NULL', 'Thời điểm tạo (UTC); mã cộng 7 giờ để ra ngày và giờ địa phương.'],
     ['subtotal, discount_amount, delivery_fee', 'DECIMAL(10,2)', 'NULL', 'Tạm tính, giảm giá, phí giao; doanh thu = tạm tính trừ giảm giá.'],
-    ['accepted_at, ready_at, assigned_at, delivered_at', 'DATETIME(6)', 'NULL', 'Mốc thời gian để tính thời gian chế biến và chờ tài xế (mốc do `OrderService.publishStatusEvent` ghi).'],
+    ['accepted_at, ready_at, assigned_at, delivered_at', 'DATETIME(6)', 'NULL', 'Mốc thời gian để tính thời gian chế biến và chờ tài xế (mốc do `OrderStatusEvents.record` ghi).'],
     ['rejection_code, cancelled_by', 'VARCHAR(255)', 'NULL', 'Lý do từ chối và bên hủy.'],
   ]));
   o.push(...dd('b-t-dd-items', 'Bảng eatzy_order_db.order_items (cột được Advisor dùng)', [
@@ -361,7 +361,7 @@ function duLieu() {
     ['`ai_notification_topic`', 'dự kiến: ai-worker', 'dự kiến: communication-service', '`ai_notification.json`', 'Mới ở mức hợp đồng; chưa có thông báo đẩy.'],
   ], [2.2, 2.7, 2.7, 2.0, 2.4], { size: 18 }));
   o.push(P('Điều ' + tref('b-t-topic') + ' thể hiện là mặt trái của quyết định ADR-02: vì dịch vụ AI chọn đọc thẳng cơ sở dữ liệu, chỉ một trong sáu hợp đồng (`order_status_events_topic`) chạy đủ hai phía; năm hợp đồng còn lại thiếu phía AI hoặc thiếu cả hai phía. Nhóm giữ các hợp đồng ấy để định hướng bước tiếp theo (tiến trình nghe Kafka thay cho việc đọc chéo lược đồ), nhưng không tính chúng là chức năng đã hoàn thành.'));
-  o.push(P(tref('b-t-event-order') + ' đặc tả sự kiện duy nhất đã chạy đầu cuối. Cột "Có trong mã phát" so hợp đồng mẫu với đoạn mã `publishStatusEvent`, vì hai nơi không hoàn toàn trùng.'));
+  o.push(P(tref('b-t-event-order') + ' đặc tả sự kiện duy nhất đã chạy đầu cuối. Cột "Có trong mã phát" so hợp đồng mẫu với hàm `OrderStatusEvents.record`, vì hai nơi không hoàn toàn trùng.'));
   o.push(...table('b-t-event-order', 'Cấu trúc sự kiện order_status_events_topic', ['Trường', 'Kiểu', 'Ý nghĩa', 'Có trong mã phát'], [
     ['orderId', 'số nguyên', 'Mã đơn; cũng là khóa phân vùng Kafka, nên các sự kiện của một đơn được xử lý theo thứ tự.', 'Có'],
     ['restaurantId', 'số nguyên', 'Quán.', 'Có'],
@@ -394,24 +394,24 @@ function api() {
 
   o.push(H3('Các điểm cuối phân tích của dịch vụ AI'));
   o.push(P(tref('b-t-api-ai') + ' liệt kê đủ các điểm cuối dưới `/api/v1/ai/advisor`. Cột "Quyền" ghi cách xác thực: "chủ quán" nghĩa là phải có JWT hợp lệ và tài khoản sở hữu một quán (`auth.current_restaurant`).'));
-  o.push(...table('b-t-api-ai', 'Các điểm cuối của Advisor (tiền tố /api/v1/ai/advisor)', ['Phương thức', 'Đường dẫn', 'Quyền', 'Tham số', 'Phản hồi 200', 'FR'], [
-    ['GET', '/briefing', 'chủ quán', '`refresh` (bool, mặc định false)', 'Bản tin: `headline`, `weather`, `narration`, `prep[]`, `actions[]`, `purchasing[]`, `reviews`, `pricing[]`, `menu`, `combos[]`, `hours`, `variance[]`, `data_notes[]`', 'FR-08'],
-    ['GET', '/forecast', 'chủ quán', '`horizon` (1 đến 7, mặc định 3; ngoài khoảng được kẹp lại)', 'Mảng theo (ngày, món): `q10`, `q50`, `q90`, `recommended_qty`, `baseline_qty`, `critical_ratio`, `exp_profit_gain`, `rain_mm`, `tmax`', 'FR-01, FR-02'],
-    ['GET', '/forecast/evaluation', 'chủ quán', 'không', '`n`, `wape_model`, `wape_roll7`, `wape_roll_dow`, `pinball50_model`, `pinball50_roll7`, `coverage_80`; `{}` nếu chưa đủ dữ liệu; ghi `model_metric`', 'FR-01'],
-    ['GET', '/inventory/plan', 'chủ quán', 'không', '`items[]`: `on_hand`, `daily_need`, `days_left`, `lead_time_days`, `suggest_order_qty`, `est_cost`, `overstock_risk`, `urgent`', 'FR-03'],
-    ['GET', '/inventory/variance', 'chủ quán', 'không', 'Mảng theo nguyên liệu: `flagged`, `avg_rate_last2`, `baseline_rate`, `cusum`, `series[]`', 'FR-03'],
-    ['GET', '/reviews/summary', 'chủ quán', 'không', '`summary` (n, avg_rating, with_text, reply_rate, top_issues) và `alerts[]`', 'FR-04'],
-    ['GET', '/reviews/drafts', 'chủ quán', '`limit` (mặc định 8)', 'Nháp phản hồi: `review_id`, `rating`, `comment`, `issues`, `tone`, `draft`, `checks`', 'FR-04'],
-    ['GET', '/pricing/elasticity', 'chủ quán', 'không', 'Theo món: `epsilon`, `ci_low`, `ci_high`, `method`, `reliable`, `note`', 'FR-05'],
-    ['GET', '/pricing/ideas', 'chủ quán', 'không', 'Tối đa 5 đề xuất: `discount_pct`, `delta_profit`, `delta_profit_worst`, `extra_qty`, `epsilon`, `ci`', 'FR-05'],
-    ['GET', '/menu', 'chủ quán', 'không', '`matrix` (`thresholds`, `items[]` có `cls`, `tip`) và `combos[]` (`items`, `support`, `confidence`, `lift`)', 'FR-06'],
-    ['GET', '/hours', 'chủ quán', 'không', '`missed[]`, `low_hours[]`, `assumptions`', 'FR-07'],
-    ['GET', '/actions', 'chủ quán', '`status` (tùy chọn)', 'Tối đa 100 hành động mới nhất của quán, giảm dần theo `id`', 'FR-08'],
-    ['POST', '/actions/{action_id}/decision', 'chủ quán', 'Thân: `status` (ACCEPTED, REJECTED, APPLIED), `note`', '`{id, status}`', 'FR-08'],
-    ['POST', '/chat', 'chủ quán', 'Thân: `message`', '`answer`, `intent`, `data`, `sources`', 'FR-08'],
-    ['GET', '/status', 'không cần', 'không', '`ok`, `today`, `llm` (có khóa hay không), `as_of`', 'FR-08, FR-09'],
-    ['POST', '/chat/llm', 'chủ quán', 'Thân: `message` (≤ 1000 ký tự), `mode` (`multi` hoặc `single`), `critic` (bool)', '`answer`, `mode`, `critic`, `agents`, `tools`, `violations`, `trace`, `usage`, `fallback`', 'FR-09'],
-    ['POST', '/reviews/extract-llm', 'chủ quán', 'Thân: `limit` (1 đến 50), `review_ids[]` (≤ 50), `few_shot`', '`results[]`, `stats`, `usage`', 'FR-09, FR-04'],
+  o.push(...table('b-t-api-ai', 'Các điểm cuối của Advisor (tiền tố /api/v1/ai/advisor)', ['Phương thức', 'Đường dẫn', 'Quyền', 'Tham số', 'Phản hồi 200', 'Nhóm'], [
+    ['GET', '/briefing', 'chủ quán', '`refresh` (bool, mặc định false)', 'Bản tin: `headline`, `weather`, `narration`, `prep[]`, `actions[]`, `purchasing[]`, `reviews`, `pricing[]`, `menu`, `combos[]`, `hours`, `variance[]`, `data_notes[]`', 'N8'],
+    ['GET', '/forecast', 'chủ quán', '`horizon` (1 đến 7, mặc định 3; ngoài khoảng được kẹp lại)', 'Mảng theo (ngày, món): `q10`, `q50`, `q90`, `recommended_qty`, `baseline_qty`, `critical_ratio`, `exp_profit_gain`, `rain_mm`, `tmax`', 'N1, N2'],
+    ['GET', '/forecast/evaluation', 'chủ quán', 'không', '`n`, `wape_model`, `wape_roll7`, `wape_roll_dow`, `pinball50_model`, `pinball50_roll7`, `coverage_80`; `{}` nếu chưa đủ dữ liệu; ghi `model_metric`', 'N1'],
+    ['GET', '/inventory/plan', 'chủ quán', 'không', '`items[]`: `on_hand`, `daily_need`, `days_left`, `lead_time_days`, `suggest_order_qty`, `est_cost`, `overstock_risk`, `urgent`', 'N3'],
+    ['GET', '/inventory/variance', 'chủ quán', 'không', 'Mảng theo nguyên liệu: `flagged`, `avg_rate_last2`, `baseline_rate`, `cusum`, `series[]`', 'N3'],
+    ['GET', '/reviews/summary', 'chủ quán', 'không', '`summary` (n, avg_rating, with_text, reply_rate, top_issues) và `alerts[]`', 'N4'],
+    ['GET', '/reviews/drafts', 'chủ quán', '`limit` (mặc định 8)', 'Nháp phản hồi: `review_id`, `rating`, `comment`, `issues`, `tone`, `draft`, `checks`', 'N4'],
+    ['GET', '/pricing/elasticity', 'chủ quán', 'không', 'Theo món: `epsilon`, `ci_low`, `ci_high`, `method`, `reliable`, `note`', 'N5'],
+    ['GET', '/pricing/ideas', 'chủ quán', 'không', 'Tối đa 5 đề xuất: `discount_pct`, `delta_profit`, `delta_profit_worst`, `extra_qty`, `epsilon`, `ci`', 'N5'],
+    ['GET', '/menu', 'chủ quán', 'không', '`matrix` (`thresholds`, `items[]` có `cls`, `tip`) và `combos[]` (`items`, `support`, `confidence`, `lift`)', 'N6'],
+    ['GET', '/hours', 'chủ quán', 'không', '`missed[]`, `low_hours[]`, `assumptions`', 'N7'],
+    ['GET', '/actions', 'chủ quán', '`status` (tùy chọn)', 'Tối đa 100 hành động mới nhất của quán, giảm dần theo `id`', 'N8'],
+    ['POST', '/actions/{action_id}/decision', 'chủ quán', 'Thân: `status` (ACCEPTED, REJECTED, APPLIED), `note`', '`{id, status}`', 'N8'],
+    ['POST', '/chat', 'chủ quán', 'Thân: `message`', '`answer`, `intent`, `data`, `sources`', 'N8'],
+    ['GET', '/status', 'không cần', 'không', '`ok`, `today`, `llm` (có khóa hay không), `as_of`', 'N8, N9'],
+    ['POST', '/chat/llm', 'chủ quán', 'Thân: `message` (≤ 1000 ký tự), `mode` (`multi` hoặc `single`), `critic` (bool)', '`answer`, `mode`, `critic`, `agents`, `tools`, `violations`, `trace`, `usage`, `fallback`', 'N9'],
+    ['POST', '/reviews/extract-llm', 'chủ quán', 'Thân: `limit` (1 đến 50), `review_ids[]` (≤ 50), `few_shot`', '`results[]`, `stats`, `usage`', 'N9, N4'],
   ], [1.2, 2.6, 1.2, 2.9, 4.6, 1.2], { size: 18 }));
   o.push(P('Quan sát từ ' + tref('b-t-api-ai') + ': các điểm cuối `GET` đều "không tác dụng phụ" về nghiệp vụ (riêng `/briefing` ghi `advisor_report` và `action_audit`, `/forecast/evaluation` ghi `model_metric`, nên chúng là GET có ghi vết; nhóm chấp nhận vì ghi chỉ là nhật ký). Chỉ có hai điểm cuối thay đổi trạng thái do người dùng quyết định là `/actions/{id}/decision` và các điểm cuối của dịch vụ nhà hàng. Điều này khớp nguyên tắc ADR-09: máy đề xuất, người quyết định.'));
 
@@ -451,7 +451,7 @@ function api() {
   o.push(P('Các thao tác "thay toàn bộ" (PUT trên `/opening-hours`, `/shifts`, `/inventory/bom/{dishId}`) được chọn thay cho thêm và sửa từng dòng vì giao diện soạn cả bảng rồi lưu một lần (xem mục giao diện), nên cách này đơn giản hóa cả hai phía. Cái giá là một yêu cầu lỗi giữa chừng có thể để lại bảng ở trạng thái cũ chứ không phải nửa mới nửa cũ, nhờ `@Transactional`; ngoài ra, định mức phải xóa rồi `flush` trước khi chèn lại để không vi phạm ràng buộc duy nhất `(dish_id, ingredient_id)`, một lỗi nhóm đã gặp và sửa.'));
 
   o.push(H3('Ví dụ yêu cầu và phản hồi'));
-  o.push(P('Các ví dụ dưới đây rút gọn từ cấu trúc thật trong mã. Một số giá trị ở ví dụ 1 và 3 lấy từ bản tin của quán trình diễn trên dữ liệu mô phỏng ngày 09/12/2026 (ảnh chụp ở mục giao diện), phần còn lại (mã, giá, giá vốn, một số hệ số) là minh họa định dạng; ví dụ về LLM chỉ minh họa cấu trúc, không phải kết quả của một lần chạy với nhà cung cấp thật (chưa có khóa).'));
+  o.push(P('Các ví dụ dưới đây rút gọn từ cấu trúc thật trong mã. Một số giá trị ở ví dụ 1 và 3 lấy từ bản tin của quán trình diễn trên dữ liệu mô phỏng ngày 09/12/2026 (ảnh chụp ở mục giao diện), phần còn lại (mã, giá, giá vốn, một số hệ số) là minh họa định dạng; ví dụ về LLM chỉ minh họa cấu trúc, không phải số đo; kết quả đo với mô hình thật nằm ở chương 14.'));
   o.push(H4('Ví dụ 1. Dự báo và số phần nên chuẩn bị'));
   o.push(...code([
     'GET /api/v1/ai/advisor/forecast?horizon=1',
@@ -560,41 +560,41 @@ function giaoDien() {
   o.push(H2('Thiết kế giao diện chủ quán'));
   o.push(P('Giao diện của Advisor nằm trong ứng dụng dành cho chủ quán (`apps/restaurant`, Next.js với React Query và Tailwind), dùng chung thanh điều hướng bên trái với các chức năng đã có (đơn hàng, thực đơn, lịch sử, đánh giá, khuyến mãi, báo cáo, ví). Advisor thêm hai mục vào thanh này: **Cố vấn AI** (`/advisor`) và **Kho và vận hành** (`/inventory`). Cách đặt này chủ ý: chủ quán không phải vào một "ứng dụng AI" riêng mà gặp cố vấn ngay trong công cụ họ dùng hằng ngày.'));
   o.push(H3('Sơ đồ điều hướng'));
-  o.push(P(fref('b-h-nav') + ' vẽ điều hướng từ đăng nhập đến các màn hình và vùng chức năng của Advisor. Nét đứt là các liên kết ngữ cảnh: khai nguyên liệu và định mức ở trang Kho làm thay đổi gợi ý nhập ở trang Cố vấn, và nháp phản hồi ở Cố vấn được sao chép để dán sang trang Đánh giá.'));
+  o.push(P(fref('b-h-nav') + ' vẽ điều hướng từ đăng nhập đến các màn hình và vùng chức năng của Advisor. Nét đứt là các liên kết ngữ cảnh: khai nguyên liệu và định mức ở trang Kho làm thay đổi gợi ý nhập ở trang Cố vấn, và phản hồi gửi từ nháp ở Cố vấn xuất hiện ở trang Đánh giá.'));
   o.push(...figure('b-h-nav', 'Sơ đồ điều hướng màn hình liên quan đến Advisor', FIG + 'b-nav.png', { width: 13 }));
   o.push(P('Ở ' + fref('b-h-nav') + ', trang Cố vấn AI là một trang cuộn dọc gồm nhiều thẻ (card), không chia tab, vì mục tiêu của nó là cho chủ quán "đọc một lượt" buổi sáng: việc nên làm ở trên cùng, rồi chuẩn bị, nguyên liệu, đánh giá, thực đơn, giờ mở cửa, và cuối cùng là ô hỏi cố vấn. Trang Kho và vận hành thì ngược lại: đây là trang nhập liệu nên chia sáu tab (tồn kho, nguyên liệu theo món, giá vốn, giờ mở cửa, ca làm, ngày nghỉ).'));
 
   o.push(H3('Danh sách màn hình và vùng chức năng'));
   o.push(P(tref('b-t-manhinh') + ' liệt kê từng vùng chức năng, điểm cuối API nó gọi (qua `advisorApi` và `opsApi` trong `packages/api`) và nhóm yêu cầu phục vụ.'));
-  o.push(...table('b-t-manhinh', 'Màn hình, vùng chức năng và điểm cuối API tương ứng', ['Màn hình', 'Vùng / tab', 'Nội dung', 'API', 'FR'], [
-    ['Cố vấn AI (`/advisor`)', 'Đầu trang', 'Tên quán, ngày, câu tóm tắt, ghi chú thời tiết, nút "Phân tích lại" (gọi lại với `refresh=true`).', 'GET /briefing', 'FR-08'],
-    ['', 'Việc nên làm', 'Thẻ hành động có nhãn nhóm (Đánh giá, Kho, Nhập hàng, Giá, Giờ mở cửa, Thực đơn), chi tiết có số liệu, danh sách gợi ý, mục "cần kiểm tra"; hai nút "Đã áp dụng" và "Bỏ qua".', 'GET /briefing, GET /actions?status=PROPOSED, POST /actions/{id}/decision', 'FR-08, FR-03, FR-04, FR-05, FR-06, FR-07'],
-    ['', 'Chuẩn bị hôm nay (khoảng 80%)', 'Bảng món: dự báo q50 kèm khoảng q10 đến q90, số nên chuẩn bị, mức hiện tại; chú thích cách tính "hiện tại" (trung bình 7 ngày nhân 1,1).', 'GET /briefing (trường `prep`)', 'FR-01, FR-02'],
-    ['', 'Nguyên liệu cần đặt', 'Nguyên liệu cần đặt hoặc khẩn cấp: tồn, số ngày còn đủ, số lượng đặt, tiền ước tính.', 'GET /briefing (trường `purchasing`)', 'FR-03'],
-    ['', 'Đánh giá của khách', 'Tóm tắt 28 ngày (số đánh giá, điểm trung bình), cảnh báo vấn đề đang tăng, nháp phản hồi chờ duyệt kèm nút "Sao chép" và cảnh báo nếu nháp có lời hứa bồi thường.', 'GET /briefing (trường `reviews`)', 'FR-04'],
-    ['', 'Thực đơn', 'Phân loại Star, Plowhorse, Puzzle, Dog kèm lãi gộp một phần; combo gợi ý và độ nâng.', 'GET /briefing (trường `menu`, `combos`)', 'FR-06'],
-    ['', 'Giờ mở cửa', 'Khung đóng cửa có nhu cầu bị bỏ lỡ, khung giờ lãi gộp không đủ trả ca, ghi chú giả định.', 'GET /briefing (trường `hours`)', 'FR-07'],
-    ['', 'Hỏi cố vấn', 'Ô nhập câu hỏi, luồng hỏi đáp, dòng nguồn dữ liệu dưới mỗi câu trả lời.', 'POST /chat', 'FR-08'],
-    ['', 'Chân trang', 'Các ghi chú về dữ liệu mô phỏng và giới hạn của bộ trích xuất đánh giá.', 'GET /briefing (trường `data_notes`)', 'FR-08'],
-    ['Kho và vận hành (`/inventory`)', 'Tồn kho nguyên liệu', 'Bảng nguyên liệu: tồn hệ thống, đơn giá, hạn dùng; ô số lượng và nút Nhập, Kiểm kê, Hủy.', 'GET /inventory/ingredients, GET /inventory/stock, POST /inventory/receipts, /stocktakes, /waste', 'FR-03'],
-    ['', 'Nguyên liệu theo món', 'Danh sách món (nhãn "chưa khai" nếu chưa có định mức) và bộ soạn định mức: chọn nguyên liệu, lượng, hao hụt %, thêm nguyên liệu mới; hiện giá nguyên liệu một phần và số phần còn đủ tồn.', 'GET /dish-ops, GET /inventory/bom, PUT /inventory/bom/{dishId}, POST /inventory/ingredients', 'FR-03'],
-    ['', 'Giá vốn món', 'Bảng giá bán, giá vốn (sửa trực tiếp khi rời ô), lãi gộp %, độ dễ hỏng.', 'GET /dish-ops, PUT /dish-ops/{dishId}', 'FR-02, FR-05'],
-    ['', 'Giờ mở cửa', 'Mỗi thứ một dòng giờ mở và giờ đóng (giờ đóng nhỏ hơn giờ mở là qua nửa đêm), nút lưu.', 'GET, PUT /opening-hours', 'FR-07'],
-    ['', 'Ca làm', 'Danh sách ca: thứ, giờ, vị trí (Bếp, Đóng gói, Thu ngân), số người, lương giờ; thêm, xóa, lưu.', 'GET, PUT /shifts', 'FR-07'],
-    ['', 'Ngày nghỉ', 'Thêm và xóa ngày nghỉ kèm lý do.', 'GET, POST /closures, DELETE /closures/{id}', 'FR-07'],
+  o.push(...table('b-t-manhinh', 'Màn hình, vùng chức năng và điểm cuối API tương ứng', ['Màn hình', 'Vùng / tab', 'Nội dung', 'API', 'Nhóm'], [
+    ['Cố vấn AI (`/advisor`)', 'Đầu trang', 'Tên quán, ngày, câu tóm tắt, ghi chú thời tiết, nút "Phân tích lại" (gọi lại với `refresh=true`).', 'GET /briefing', 'N8'],
+    ['', 'Việc nên làm', 'Thẻ hành động có nhãn nhóm (Đánh giá, Kho, Nhập hàng, Giá, Giờ mở cửa, Thực đơn), chi tiết có số liệu, danh sách gợi ý, mục "cần kiểm tra"; hai nút "Đã áp dụng" và "Bỏ qua".', 'GET /briefing, GET /actions?status=PROPOSED, POST /actions/{id}/decision', 'N8, N3, N4, N5, N6, N7'],
+    ['', 'Chuẩn bị hôm nay (khoảng 80%)', 'Bảng món: dự báo q50 kèm khoảng q10 đến q90, số nên chuẩn bị, mức hiện tại; chú thích cách tính "hiện tại" (trung bình 7 ngày nhân 1,1).', 'GET /briefing (trường `prep`)', 'N1, N2'],
+    ['', 'Nguyên liệu cần đặt', 'Nguyên liệu cần đặt hoặc khẩn cấp: tồn, số ngày còn đủ, số lượng đặt, tiền ước tính.', 'GET /briefing (trường `purchasing`)', 'N3'],
+    ['', 'Đánh giá của khách', 'Tóm tắt 28 ngày (số đánh giá, điểm trung bình), cảnh báo vấn đề đang tăng, nháp phản hồi chờ duyệt kèm nút "Gửi phản hồi", "Sửa" và cảnh báo nếu nháp có lời hứa bồi thường.', 'GET /briefing (trường `reviews`)', 'N4'],
+    ['', 'Thực đơn', 'Phân loại Star, Plowhorse, Puzzle, Dog kèm lãi gộp một phần; combo gợi ý và độ nâng.', 'GET /briefing (trường `menu`, `combos`)', 'N6'],
+    ['', 'Giờ mở cửa', 'Khung đóng cửa có nhu cầu bị bỏ lỡ, khung giờ lãi gộp không đủ trả ca, ghi chú giả định.', 'GET /briefing (trường `hours`)', 'N7'],
+    ['', 'Hỏi cố vấn', 'Ô nhập câu hỏi, luồng hỏi đáp, dòng nguồn dữ liệu dưới mỗi câu trả lời.', 'POST /chat', 'N8'],
+    ['', 'Chân trang', 'Các ghi chú về dữ liệu mô phỏng và giới hạn của bộ trích xuất đánh giá.', 'GET /briefing (trường `data_notes`)', 'N8'],
+    ['Kho và vận hành (`/inventory`)', 'Tồn kho nguyên liệu', 'Bảng nguyên liệu: tồn hệ thống, đơn giá, hạn dùng; ô số lượng và nút Nhập, Kiểm kê, Hủy.', 'GET /inventory/ingredients, GET /inventory/stock, POST /inventory/receipts, /stocktakes, /waste', 'N3'],
+    ['', 'Nguyên liệu theo món', 'Danh sách món (nhãn "chưa khai" nếu chưa có định mức) và bộ soạn định mức: chọn nguyên liệu, lượng, hao hụt %, thêm nguyên liệu mới; hiện giá nguyên liệu một phần và số phần còn đủ tồn.', 'GET /dish-ops, GET /inventory/bom, PUT /inventory/bom/{dishId}, POST /inventory/ingredients', 'N3'],
+    ['', 'Giá vốn món', 'Bảng giá bán, giá vốn (sửa trực tiếp khi rời ô), lãi gộp %, độ dễ hỏng.', 'GET /dish-ops, PUT /dish-ops/{dishId}', 'N2, N5'],
+    ['', 'Giờ mở cửa', 'Mỗi thứ một dòng giờ mở và giờ đóng (giờ đóng nhỏ hơn giờ mở là qua nửa đêm), nút lưu.', 'GET, PUT /opening-hours', 'N7'],
+    ['', 'Ca làm', 'Danh sách ca: thứ, giờ, vị trí (Bếp, Đóng gói, Thu ngân), số người, lương giờ; thêm, xóa, lưu.', 'GET, PUT /shifts', 'N7'],
+    ['', 'Ngày nghỉ', 'Thêm và xóa ngày nghỉ kèm lý do.', 'GET, POST /closures, DELETE /closures/{id}', 'N7'],
   ], [2.2, 2.4, 5.0, 3.6, 1.6], { size: 18 }));
-  o.push(P('Từ ' + tref('b-t-manhinh') + ' có thể thấy giao diện chưa phủ hết chức năng của API: phân tích độ co giãn giá (FR-05) chỉ xuất hiện dưới dạng các hành động "Giảm giá..." trong thẻ Việc nên làm chứ chưa có màn hình riêng cho bảng độ co giãn; và nhóm LLM (FR-09) chưa có màn hình, vì `advisorApi` hiện chỉ gọi `POST /chat` theo quy tắc. Đây là phần việc còn lại và được ghi vào ma trận truy vết như một khoảng trống, không giấu đi.'));
+  o.push(P('Từ ' + tref('b-t-manhinh') + ' có thể thấy giao diện chưa phủ hết chức năng của API: phân tích độ co giãn giá (N5) chỉ xuất hiện dưới dạng các hành động "Giảm giá..." trong thẻ Việc nên làm chứ chưa có màn hình riêng cho bảng độ co giãn; trích xuất đánh giá bằng LLM (một phần của N9) mới dùng được qua API. Đây là phần việc còn lại và được ghi vào ma trận truy vết như một khoảng trống, không giấu đi.'));
 
   o.push(H3('Hình ảnh các màn hình'));
   o.push(P('Các ảnh dưới đây chụp từ ứng dụng đang chạy với dữ liệu mô phỏng của quán "Gà Rán Giòn Tan" vào ngày trình diễn 09/12/2026. ' + fref('b-h-scr-adv1') + ' là nửa trên của trang Cố vấn AI.'));
   o.push(...figure('b-h-scr-adv1', 'Trang Cố vấn AI: phần đầu và danh sách việc nên làm', FIG + 'b-man-hinh-advisor-1.png', { width: 13.5 }));
-  o.push(P('Trong ' + fref('b-h-scr-adv1') + ', hành động ưu tiên cao nhất là "Hao hụt bất thường: Đùi gà", với bằng chứng ghi ngay trong câu: kiểm kê hai tuần gần nhất thấp hơn tồn lý thuyết khoảng 12% lượng tiêu hao, trước đó thường chỉ 4%; ba gợi ý kiểm tra đi kèm. Các hành động đặt hàng nêu rõ tồn, số ngày còn đủ, thời gian giao, giờ chốt đơn và số lượng gợi ý. Thiết kế "có bằng chứng ngay trên thẻ" là chủ đích: chủ quán cần đủ lý do để tin hoặc bác bỏ gợi ý trước khi bấm. ' + fref('b-h-scr-adv2') + ' là nửa dưới.'));
+  o.push(P('Trong ' + fref('b-h-scr-adv1') + ', hành động ưu tiên cao nhất là "Hao hụt bất thường: Đùi gà", với bằng chứng ghi ngay trong câu: kiểm kê hai tuần gần nhất thấp hơn tồn lý thuyết khoảng 11% lượng tiêu hao, trước đó thường chỉ 3%; ba gợi ý kiểm tra đi kèm. Các hành động đặt hàng nêu rõ tồn, số ngày còn đủ, thời gian giao, giờ chốt đơn và số lượng gợi ý. Thiết kế "có bằng chứng ngay trên thẻ" là chủ đích: chủ quán cần đủ lý do để tin hoặc bác bỏ gợi ý trước khi bấm. ' + fref('b-h-scr-adv2') + ' là nửa dưới.'));
   o.push(...figure('b-h-scr-adv2', 'Trang Cố vấn AI: chuẩn bị, nguyên liệu, đánh giá, thực đơn, giờ mở cửa và hỏi cố vấn', FIG + 'b-man-hinh-advisor-2.png', { width: 11.2 }));
   o.push(P('Ở ' + fref('b-h-scr-adv2') + ', bảng "Chuẩn bị hôm nay" đặt số nên chuẩn bị cạnh mức hiện tại để chủ quán so; dấu "—" ở nước ngọt lon là món đóng sẵn không cần chuẩn bị trước. Các nháp phản hồi hiện giọng "thân thiện" suy ra từ phản hồi cũ của quán. Ảnh này cũng cho thấy một hạn chế của dữ liệu mô phỏng: nội dung đánh giá do mẫu câu sinh ra nên có câu lặp kiểu "nói chung là ...". ' + fref('b-h-scr-ton') + ' là trang Kho và vận hành ở tab tồn kho.'));
-  o.push(...figure('b-h-scr-ton', 'Trang Kho và vận hành: tab tồn kho nguyên liệu (ảnh chụp lúc mới có ba tab, nay đã có sáu)', FIG + 'b-man-hinh-ton-kho.png', { width: 14 }));
+  o.push(...figure('b-h-scr-ton', 'Trang Kho và vận hành: tab tồn kho nguyên liệu', FIG + 'b-man-hinh-ton-kho.png', { width: 14 }));
   o.push(P('Tab tồn kho trong ' + fref('b-h-scr-ton') + ' cho chủ quán ba thao tác bằng một ô số lượng và ba nút: Nhập (cộng tồn), Kiểm kê (đặt lại tồn bằng số đếm) và Hủy (trừ tồn). Dòng chú thích nhắc rằng hệ thống tự trừ nguyên liệu theo định mức khi đơn giao xong, tức là chủ quán không phải ghi tiêu hao bằng tay. ' + fref('b-h-scr-bom') + ' là màn khai định mức.'));
   o.push(...figure('b-h-scr-bom', 'Tab Nguyên liệu theo món: soạn định mức cho món Gà sốt cay', FIG + 'b-man-hinh-dinh-muc.png', { width: 14 }));
-  o.push(P('Màn ở ' + fref('b-h-scr-bom') + ' giải quyết nút thắt dữ liệu lớn nhất của phần nguyên liệu: định mức do chủ quán khai. Thiết kế cố ý chỉ đòi "nguyên liệu chính, đắt hoặc dễ hỏng" để giảm công khai báo, hiện ngay giá nguyên liệu một phần (18.375 đồng) kèm liên kết "dùng làm giá vốn", và báo tồn hiện tại đủ làm bao nhiêu phần. Nhãn "chưa khai" màu cam ở danh sách bên trái nhắc những món chưa có định mức, vì với các món đó Advisor không thể gợi ý nhập. ' + fref('b-h-scr-ca') + ' là tab Ca làm.'));
+  o.push(P('Màn ở ' + fref('b-h-scr-bom') + ' giải quyết nút thắt dữ liệu lớn nhất của phần nguyên liệu: định mức do chủ quán khai. Thiết kế cố ý chỉ đòi "nguyên liệu chính, đắt hoặc dễ hỏng" để giảm công khai báo, hiện ngay giá nguyên liệu một phần (18.087 đồng) kèm liên kết "dùng làm giá vốn", và báo tồn hiện tại đủ làm bao nhiêu phần. Nhãn "chưa khai" màu cam ở danh sách bên trái nhắc những món chưa có định mức, vì với các món đó Advisor không thể gợi ý nhập. ' + fref('b-h-scr-ca') + ' là tab Ca làm.'));
   o.push(...figure('b-h-scr-ca', 'Tab Ca làm: khai ca và lương giờ để Advisor tính chi phí nhân công theo giờ', FIG + 'b-man-hinh-ca-lam.png', { width: 13.5 }));
   o.push(P('Tab Ca làm ở ' + fref('b-h-scr-ca') + ' chỉ có ý nghĩa với bài toán giờ mở cửa: chi phí nhân công theo giờ (số người nhân lương giờ, lấy trung bình mỗi ngày) được so với lãi gộp của từng khung giờ để tìm giờ "mở mà lỗ". Dòng chú thích dưới nút Lưu giải thích mục đích này cho người dùng, tránh cảm giác phải khai thêm một việc vô nghĩa.'));
 
@@ -613,59 +613,59 @@ function giaoDien() {
 function truyVet() {
   const o = [];
   o.push(H2('Ma trận truy vết'));
-  o.push(P('Ma trận truy vết nối từng nhóm yêu cầu với use case, điểm cuối API, bảng dữ liệu, màn hình và kiểm thử, để kiểm tra được hai chiều: yêu cầu nào đã có hiện thực và kiểm chứng, và mỗi phần mã thuộc yêu cầu nào. Mã yêu cầu theo quy ước ở đầu chương: FR-01 đến FR-09 theo nhóm chức năng, UC-01 đến UC-09 cùng thứ tự. Phần danh sách chi tiết của từng FR và UC nằm ở phần đặc tả yêu cầu; ma trận này làm việc ở mức nhóm để vừa trang và vẫn truy được xuống từng điểm cuối.'));
-  o.push(P(tref('b-t-fruc') + ' nhắc lại tên của mỗi nhóm và use case chính để người đọc không phải lật lại.'));
-  o.push(...table('b-t-fruc', 'Nhóm yêu cầu và use case tương ứng', ['Yêu cầu', 'Nội dung', 'Use case', 'Tác nhân'], [
-    ['FR-01', 'Dự báo số phần bán theo món, kèm khoảng dao động 10/50/90', 'UC-01 Xem dự báo nhu cầu', 'Chủ quán'],
-    ['FR-02', 'Đề xuất số phần nên chuẩn bị (newsvendor)', 'UC-02 Xem số phần nên chuẩn bị', 'Chủ quán'],
-    ['FR-03', 'Quản lý nguyên liệu, định mức, nhập, kiểm kê, hủy; gợi ý nhập hàng; cảnh báo hao hụt', 'UC-03 Quản lý nguyên liệu và nhận gợi ý nhập', 'Chủ quán'],
-    ['FR-04', 'Phân tích đánh giá: 13 mã vấn đề, cảnh báo xu hướng, nháp phản hồi', 'UC-04 Xem phân tích đánh giá và duyệt nháp phản hồi', 'Chủ quán'],
-    ['FR-05', 'Độ co giãn giá và đề xuất khuyến mãi', 'UC-05 Xem đề xuất khuyến mãi', 'Chủ quán'],
-    ['FR-06', 'Ma trận thực đơn và combo', 'UC-06 Xem ma trận thực đơn và combo', 'Chủ quán'],
-    ['FR-07', 'Phân tích giờ mở cửa; khai giờ, ca, ngày nghỉ', 'UC-07 Xem phân tích giờ mở cửa', 'Chủ quán'],
-    ['FR-08', 'Bản tin, hành động đề xuất có vết quyết định, hỏi đáp theo quy tắc', 'UC-08 Xem bản tin, xử lý đề xuất và hỏi đáp', 'Chủ quán'],
-    ['FR-09', 'Hỏi đáp bằng LLM đa tác tử có phản biện; trích xuất đánh giá bằng LLM', 'UC-09 Hỏi đáp bằng LLM và trích xuất đánh giá', 'Chủ quán'],
-  ], [1.2, 5.4, 4.2, 1.6], { size: 20 }));
+  o.push(P('Ma trận truy vết nối từng nhóm yêu cầu với use case, điểm cuối API, bảng dữ liệu, màn hình và kiểm thử, để kiểm tra được hai chiều: yêu cầu nào đã có hiện thực và kiểm chứng, và mỗi phần mã thuộc yêu cầu nào. Ma trận dùng mã nhóm N1 đến N9 đã quy ước ở phần kiến trúc.'));
+  o.push(P(tref('b-t-fruc') + ' nối mỗi nhóm với mã yêu cầu ở mục 10.1 và mã use case ở mục 10.4. Bốn yêu cầu FR-39 đến FR-42 (sự kiện đơn, sự kiện tồn món, dữ liệu mô phỏng, lịch sự kiện) và các use case UC-22, UC-23, UC-24, UC-26 là phần nền dùng chung nên không xếp vào nhóm nào.'));
+  o.push(...table('b-t-fruc', 'Nhóm chức năng, yêu cầu và use case tương ứng', ['Nhóm', 'Nội dung', 'Yêu cầu', 'Use case'], [
+    ['N1', 'Dự báo số phần bán theo món, kèm khoảng dao động 10/50/90', 'FR-09 đến FR-11, FR-13, FR-14', 'UC-03, UC-04'],
+    ['N2', 'Đề xuất số phần nên chuẩn bị (newsvendor)', 'FR-12, FR-21', 'UC-03, UC-20'],
+    ['N3', 'Quản lý nguyên liệu, định mức, nhập, kiểm kê, hủy; gợi ý nhập hàng; cảnh báo hao hụt', 'FR-15 đến FR-20, FR-22', 'UC-05 đến UC-10, UC-21'],
+    ['N4', 'Phân tích đánh giá: 13 mã vấn đề, cảnh báo xu hướng, nháp phản hồi', 'FR-23 đến FR-27', 'UC-11, UC-12, UC-25'],
+    ['N5', 'Độ co giãn giá và đề xuất khuyến mãi', 'FR-30, FR-31, FR-36', 'UC-14'],
+    ['N6', 'Ma trận thực đơn và combo', 'FR-29, FR-32, FR-33', 'UC-15'],
+    ['N7', 'Phân tích giờ mở cửa; khai giờ, ca, ngày nghỉ', 'FR-34, FR-35', 'UC-16, UC-17'],
+    ['N8', 'Bản tin, hành động đề xuất có vết quyết định, hỏi đáp theo quy tắc', 'FR-01 đến FR-08, FR-37', 'UC-01, UC-02, UC-18'],
+    ['N9', 'Hỏi đáp bằng LLM đa tác tử có phản biện; trích xuất đánh giá bằng LLM', 'FR-28, FR-38', 'UC-13, UC-19'],
+  ], [1.0, 5.6, 3.2, 2.6], { size: 20 }));
   o.push(P(tref('b-t-tv1') + ' là phần chính của ma trận: với mỗi nhóm yêu cầu, điểm cuối API và màn hình hiện thực nó.'));
-  o.push(...table('b-t-tv1', 'Ma trận truy vết: yêu cầu, use case, điểm cuối API và màn hình', ['FR', 'UC', 'Điểm cuối API', 'Màn hình / vùng'], [
-    ['FR-01', 'UC-01', 'GET /advisor/forecast; GET /advisor/forecast/evaluation', 'Cố vấn AI > Chuẩn bị hôm nay (cột Dự báo)'],
-    ['FR-02', 'UC-02', 'GET /advisor/forecast (`recommended_qty`); GET /advisor/briefing (`prep`); PUT /restaurants/my/dish-ops/{dishId} (giá vốn)', 'Cố vấn AI > Chuẩn bị hôm nay; Kho và vận hành > Giá vốn món'],
-    ['FR-03', 'UC-03', 'GET /advisor/inventory/plan; GET /advisor/inventory/variance; các điểm cuối `/restaurants/my/inventory/*` (suppliers, ingredients, bom, stock, receipts, stocktakes, waste, variance)', 'Cố vấn AI > Nguyên liệu cần đặt, Việc nên làm; Kho và vận hành > Tồn kho, Nguyên liệu theo món'],
-    ['FR-04', 'UC-04', 'GET /advisor/reviews/summary; GET /advisor/reviews/drafts; (POST /advisor/reviews/extract-llm cho phần LLM)', 'Cố vấn AI > Đánh giá của khách; Việc nên làm (nhóm Đánh giá)'],
-    ['FR-05', 'UC-05', 'GET /advisor/pricing/elasticity; GET /advisor/pricing/ideas', 'Cố vấn AI > Việc nên làm (nhóm Giá); chưa có màn bảng độ co giãn'],
-    ['FR-06', 'UC-06', 'GET /advisor/menu', 'Cố vấn AI > Thực đơn'],
-    ['FR-07', 'UC-07', 'GET /advisor/hours; GET, PUT /restaurants/my/opening-hours; GET, PUT /restaurants/my/shifts; GET, POST, DELETE /restaurants/my/closures', 'Cố vấn AI > Giờ mở cửa; Kho và vận hành > Giờ mở cửa, Ca làm, Ngày nghỉ'],
-    ['FR-08', 'UC-08', 'GET /advisor/briefing; GET /advisor/actions; POST /advisor/actions/{id}/decision; POST /advisor/chat; GET /advisor/status', 'Cố vấn AI (toàn trang), Hỏi cố vấn'],
-    ['FR-09', 'UC-09', 'POST /advisor/chat/llm; POST /advisor/reviews/extract-llm', 'Chưa có màn hình (chỉ API)'],
-  ], [1.0, 1.0, 6.4, 4.0], { size: 20 }));
-  o.push(P('Hàng FR-09 trong ' + tref('b-t-tv1') + ' là khoảng trống rõ nhất giữa API và giao diện; hàng FR-05 là khoảng trống nhỏ hơn. Nhóm không ghi "đã xong" cho hai chức năng này ở mức người dùng cuối, dù API đã chạy và có kiểm thử. ' + tref('b-t-tv2') + ' tiếp tục với bảng dữ liệu mỗi nhóm yêu cầu đọc hoặc ghi.'));
-  o.push(...table('b-t-tv2', 'Ma trận truy vết: yêu cầu và bảng dữ liệu', ['FR', 'Bảng đọc', 'Bảng ghi'], [
-    ['FR-01', '`orders`, `order_items`, `dishes`, `dish_stock_snapshot`, `vouchers`, `voucher_restaurant`, `event` (nếu có)', '`model_metric` (khi đo)'],
-    ['FR-02', 'như FR-01, thêm `dishes.cost_price`, `salvage_rate`, `perishability`', 'không (giá vốn do chủ quán sửa qua PUT /restaurants/my/dish-ops)'],
-    ['FR-03', '`ingredients`, `suppliers`, `ingredient_stock`, `dish_ingredients`, `stock_transactions`', '`ingredients`, `suppliers`, `dish_ingredients`, `ingredient_stock`, `stock_transactions` (qua API Java và Kafka)'],
-    ['FR-04', '`reviews`, `dishes` (để loại tên món khỏi câu)', 'không'],
-    ['FR-05', '`orders`, `order_items`, `dishes`, `vouchers`, `voucher_restaurant`', 'không'],
-    ['FR-06', '`order_items`, `orders`, `dishes`', 'không'],
-    ['FR-07', '`browse_hourly`, `orders`, `dishes`, `staff_shifts`, `opening_hours`, `restaurant_closures`', '`opening_hours`, `staff_shifts`, `restaurant_closures` (qua API Java)'],
-    ['FR-08', 'tất cả bảng của FR-01 đến FR-07; `action_audit`', '`advisor_report`, `action_audit`'],
-    ['FR-09', 'công cụ chỉ đọc gọi lại FR-01 đến FR-07; `reviews` (trích xuất)', 'không (không lưu kết quả LLM)'],
+  o.push(...table('b-t-tv1', 'Ma trận truy vết: yêu cầu, use case, điểm cuối API và màn hình', ['Nhóm', 'UC', 'Điểm cuối API', 'Màn hình / vùng'], [
+    ['N1', 'UC-03, UC-04', 'GET /advisor/forecast; GET /advisor/forecast/evaluation', 'Cố vấn AI > Chuẩn bị hôm nay (cột Dự báo)'],
+    ['N2', 'UC-03, UC-20', 'GET /advisor/forecast (`recommended_qty`); GET /advisor/briefing (`prep`); PUT /restaurants/my/dish-ops/{dishId} (giá vốn)', 'Cố vấn AI > Chuẩn bị hôm nay; Kho và vận hành > Giá vốn món'],
+    ['N3', 'UC-05 đến UC-10, UC-21', 'GET /advisor/inventory/plan; GET /advisor/inventory/variance; các điểm cuối `/restaurants/my/inventory/*` (suppliers, ingredients, bom, stock, receipts, stocktakes, waste, variance)', 'Cố vấn AI > Nguyên liệu cần đặt, Việc nên làm; Kho và vận hành > Tồn kho, Nguyên liệu theo món'],
+    ['N4', 'UC-11, UC-12, UC-25', 'GET /advisor/reviews/summary; GET /advisor/reviews/drafts; (POST /advisor/reviews/extract-llm cho phần LLM)', 'Cố vấn AI > Đánh giá của khách; Việc nên làm (nhóm Đánh giá)'],
+    ['N5', 'UC-14', 'GET /advisor/pricing/elasticity; GET /advisor/pricing/ideas', 'Cố vấn AI > Việc nên làm (nhóm Giá); chưa có màn bảng độ co giãn'],
+    ['N6', 'UC-15', 'GET /advisor/menu', 'Cố vấn AI > Thực đơn'],
+    ['N7', 'UC-16, UC-17', 'GET /advisor/hours; GET, PUT /restaurants/my/opening-hours; GET, PUT /restaurants/my/shifts; GET, POST, DELETE /restaurants/my/closures', 'Cố vấn AI > Giờ mở cửa; Kho và vận hành > Giờ mở cửa, Ca làm, Ngày nghỉ'],
+    ['N8', 'UC-01, UC-02, UC-18', 'GET /advisor/briefing; GET /advisor/actions; POST /advisor/actions/{id}/decision; POST /advisor/chat; GET /advisor/status', 'Cố vấn AI (toàn trang), Hỏi cố vấn'],
+    ['N9', 'UC-13, UC-19', 'POST /advisor/chat/llm; GET /advisor/status (biết có khóa hay không); POST /advisor/reviews/extract-llm', 'Hỏi cố vấn, chế độ “Hỏi AI” và “Phân tích sâu”; trích xuất đánh giá chỉ có API'],
+  ], [1.0, 1.9, 5.9, 3.6], { size: 20 }));
+  o.push(P('Hàng N5 trong ' + tref('b-t-tv1') + ' là khoảng trống rõ nhất giữa API và giao diện, sau đó là phần trích xuất của N9. Nhóm không ghi "đã xong" cho hai chức năng này ở mức người dùng cuối, dù API đã chạy. ' + tref('b-t-tv2') + ' tiếp tục với bảng dữ liệu mỗi nhóm yêu cầu đọc hoặc ghi.'));
+  o.push(...table('b-t-tv2', 'Ma trận truy vết: yêu cầu và bảng dữ liệu', ['Nhóm', 'Bảng đọc', 'Bảng ghi'], [
+    ['N1', '`orders`, `order_items`, `dishes`, `dish_stock_snapshot`, `vouchers`, `voucher_restaurant`, `event` (nếu có)', '`model_metric` (khi đo)'],
+    ['N2', 'như N1, thêm `dishes.cost_price`, `salvage_rate`, `perishability`', 'không (giá vốn do chủ quán sửa qua PUT /restaurants/my/dish-ops)'],
+    ['N3', '`ingredients`, `suppliers`, `ingredient_stock`, `dish_ingredients`, `stock_transactions`', '`ingredients`, `suppliers`, `dish_ingredients`, `ingredient_stock`, `stock_transactions` (qua API Java và Kafka)'],
+    ['N4', '`reviews`, `dishes` (để loại tên món khỏi câu)', 'không'],
+    ['N5', '`orders`, `order_items`, `dishes`, `vouchers`, `voucher_restaurant`', 'không'],
+    ['N6', '`order_items`, `orders`, `dishes`', 'không'],
+    ['N7', '`browse_hourly`, `orders`, `dishes`, `staff_shifts`, `opening_hours`, `restaurant_closures`', '`opening_hours`, `staff_shifts`, `restaurant_closures` (qua API Java)'],
+    ['N8', 'tất cả bảng của N1 đến N7; `action_audit`', '`advisor_report`, `action_audit`'],
+    ['N9', 'công cụ chỉ đọc gọi lại N1 đến N7; `reviews` (trích xuất)', 'không (không lưu kết quả LLM)'],
   ], [1.0, 6.0, 5.4], { size: 20 }));
-  o.push(P('Từ ' + tref('b-t-tv2') + ' có hai nhận xét thiết kế. Một là chỉ FR-03 và FR-07 có bảng do người dùng nhập; mọi nhóm phân tích khác thuần đọc, nên rủi ro làm hỏng dữ liệu nghiệp vụ từ phía Advisor rất thấp. Hai là FR-09 không ghi gì, nghĩa là kết quả LLM hiện không được lưu để kiểm toán; ngoài nhật ký `llm_call` ở mức INFO (thẻ bước, số token, độ trễ, chi phí) chưa có bảng lưu câu hỏi và vết đa tác tử, một điểm có thể bổ sung nếu đưa vào dùng thật.'));
+  o.push(P('Từ ' + tref('b-t-tv2') + ' có hai nhận xét thiết kế. Một là chỉ N3 và N7 có bảng do người dùng nhập; mọi nhóm phân tích khác thuần đọc, nên rủi ro làm hỏng dữ liệu nghiệp vụ từ phía Advisor rất thấp. Hai là N9 không ghi gì, nghĩa là kết quả LLM hiện không được lưu để kiểm toán; ngoài nhật ký `llm_call` ở mức INFO (thẻ bước, số token, độ trễ, chi phí) chưa có bảng lưu câu hỏi và vết đa tác tử, một điểm có thể bổ sung nếu đưa vào dùng thật.'));
   o.push(P(tref('b-t-tv3') + ' đối chiếu yêu cầu với kiểm thử. Cột "Kiểm thử tự động" chỉ liệt kê tên bài kiểm thử có thật trong `eatzy-ai-service/tests`; cột "Cách kiểm chứng khác" ghi bằng chứng không phải kiểm thử đơn vị. Chỗ nào chưa có thì ghi "chưa có".'));
-  o.push(...table('b-t-tv3', 'Ma trận truy vết: yêu cầu và kiểm thử', ['FR', 'Kiểm thử tự động (tên thật)', 'Cách kiểm chứng khác'], [
-    ['FR-01', 'Chưa có kiểm thử đơn vị riêng.', 'Đo ngoài mẫu: `eval/run_eval.py` (WAPE, pinball, độ phủ 80%), `eval/run_weather_ablation.py`; kết quả trong `eval/results.json`, `eval/weather_ablation.json`.'],
-    ['FR-02', 'Chưa có.', 'Đo trong `eval/run_eval.py` (so sánh lãi kỳ vọng với chính sách baseline).'],
-    ['FR-03', 'Chưa có kiểm thử đơn vị cho `inventory.cusum`, `purchasing`; `OpsService` (Java) chưa có kiểm thử tự động.', 'Kiểm thử chạy tay đầu cuối ngày 10/12/2026: một đơn thử đi qua các trạng thái đến DELIVERED và kho trừ đúng định mức ở cả 6 nguyên liệu (ghi ở `docs/ai-advisor/19`); đo phát hiện hao hụt (S9) trong `eval/run_eval.py`.'],
-    ['FR-04', '`AnalyzeText.test_dat_mon_khong_phai_gia_dat`, `test_gia_dat`, `test_phu_dinh`, `test_ten_mon_khong_phai_loi_che`, `test_sot_do`; với LLM: `ExtractTests.test_dung_13_ma`, `test_dau_ra_hop_le`, `test_bo_van_de_khong_co_bang_chung`, `test_ma_la_roi_ve_tu_dien`, `test_json_hong_va_loi_mang_roi_ve_tu_dien`, `test_thieu_id`, `test_het_han_muc_dung_goi`, `test_chong_chen_lenh_trong_review`, `test_few_shot_them_vi_du`', 'Đo độ chính xác trích vấn đề trên bộ nhãn trong `eval/labeling` (kết quả ở `eval/results.json`).'],
-    ['FR-05', 'Chưa có.', 'Đo độ co giãn so với đáp án ẩn trong `eval/run_eval.py`.'],
-    ['FR-06', '`Combos.test_chi_goi_y_cap_that_su_di_cung_nhau`, `Combos.test_bo_cap_lift_thap`', '—'],
-    ['FR-07', 'Chưa có.', 'Quan sát giao diện; đo bỏ lỡ nhu cầu chưa có đáp án ẩn nên chưa được đánh giá là chính xác.'],
-    ['FR-08', 'Cách ly: `TenantIsolation.test_thieu_token`, `test_quan_lay_theo_chu_so_huu_trong_token`, `test_khong_so_huu_quan`. Chưa có kiểm thử riêng cho `briefing`, `chat`, `decide`.', 'Kiểm thử trên trình duyệt ngày 10/12/2026 (khai nguyên liệu, ca làm, ngày nghỉ, hỏi đáp, bỏ qua đề xuất).'],
-    ['FR-09', '`GeminiClientTests` (thành công, thử lại, không thử lại khi lỗi khóa, hết lần thử lại, phản hồi hỏng, hạn mức, thiếu khóa); `CriticTests` (số khớp định dạng Việt, số sai, phần trăm, số trong câu hỏi và ngày, không công cụ thì mọi số sai, trích dẫn sai, đánh số đầu dòng, redact); `AgentTests` (đa tác tử dùng công cụ và đúng số, phản biện sửa số sai, phản biện lược bỏ, không phản biện giữ số sai, chuyên gia không dùng công cụ người khác, lựa chọn hỏng rơi về từ khóa, LLM hỏng rơi về quy tắc, công cụ tuân thủ tham số); `RouteTests` (503 khi không khóa, cần JWT, chat llm, kiểm đầu vào, extract chỉ đọc review của quán mình, lỗi nhà cung cấp thành 502)', 'Mọi kiểm thử dùng `FakeClient`, chưa gọi LLM thật. Số đo chất lượng LLM thật: chưa có.'],
+  o.push(...table('b-t-tv3', 'Ma trận truy vết: yêu cầu và kiểm thử', ['Nhóm', 'Kiểm thử tự động (tên thật)', 'Cách kiểm chứng khác'], [
+    ['N1', 'Chưa có kiểm thử đơn vị riêng.', 'Đo ngoài mẫu: `eval/run_eval.py` (WAPE, pinball, độ phủ 80%), `eval/run_weather_ablation.py`; kết quả trong `eval/results.json`, `eval/weather_ablation.json`.'],
+    ['N2', '`Newsvendor.test_ti_le_toi_han`, `test_lai_cao_thi_chuan_bi_nhieu_hon_trung_vi`, `test_ban_lo_khong_chia_cho_khong`', 'Đo trong `eval/run_eval.py` (so sánh lãi với chính sách chuẩn, mục 14.4).'],
+    ['N3', 'Bốn kiểm thử của `test_shrinkage_cusum.py` (chuỗi ổn định thì không báo, hao hụt tăng thì báo ngay kỳ đầu, dịch chuyển nhỏ dưới ngưỡng thực tế thì không báo, chưa đủ kỳ khởi động thì không báo); `Purchasing.test_dat_theo_goi_va_du_muc_tieu`, `test_dat_khong_duoi_muc_toi_thieu`, `test_du_hang_thi_khong_dat_va_bao_ton_du`. Trừ kho ở Java: `OrderStatusStockListenerTest` (7 bài).', 'Kiểm thử toàn tuyến ngày 24/12/2026: một đơn đặt qua API đi đến DELIVERED và kho trừ đúng định mức ở cả 6 nguyên liệu (mục 12.7); đo phát hiện hao hụt (S9) trong `eval/run_eval.py`.'],
+    ['N4', '`AnalyzeText.test_dat_mon_khong_phai_gia_dat`, `test_gia_dat`, `test_phu_dinh`, `test_ten_mon_khong_phai_loi_che`, `test_sot_do`; với LLM: `ExtractTests.test_dung_13_ma`, `test_dau_ra_hop_le`, `test_bo_van_de_khong_co_bang_chung`, `test_ma_la_roi_ve_tu_dien`, `test_json_hong_va_loi_mang_roi_ve_tu_dien`, `test_thieu_id`, `test_het_han_muc_dung_goi`, `test_chong_chen_lenh_trong_review`, `test_few_shot_them_vi_du`', 'Đo độ chính xác trích vấn đề trên bộ nhãn trong `eval/labeling` (kết quả ở `eval/results.json`).'],
+    ['N5', '`PromoIdeas`: năm kiểm thử (cầu co giãn mạnh thì đề xuất và không lỗ ở trường hợp xấu; cầu ít co giãn, khoảng tin cậy rộng, chưa đủ dữ liệu hoặc nhu cầu đang cao thì không giảm giá)', 'Đo độ co giãn so với đáp án ẩn trong `eval/run_eval.py`.'],
+    ['N6', '`Combos.test_chi_goi_y_cap_that_su_di_cung_nhau`, `Combos.test_bo_cap_lift_thap`', '—'],
+    ['N7', 'Chưa có.', 'Đo bằng hai kịch bản có đáp án ẩn S12 và S13 (mục 14.15); quan sát giao diện.'],
+    ['N8', 'Cách ly: `TenantIsolation.test_thieu_token`, `test_quan_lay_theo_chu_so_huu_trong_token`, `test_khong_so_huu_quan`. Lời bản tin: `Narrate`, bốn kiểm thử (không khóa, lời đúng số, lời bịa số, LLM lỗi). Chưa có kiểm thử riêng cho `chat`, `decide`.', 'Kiểm thử trên trình duyệt ngày 10/12/2026 (khai nguyên liệu, ca làm, ngày nghỉ, hỏi đáp, bỏ qua đề xuất).'],
+    ['N9', '`GeminiClientTests` (thành công, thử lại, không thử lại khi lỗi khóa, hết lần thử lại, phản hồi hỏng, hạn mức, thiếu khóa); `CriticTests` (số khớp định dạng Việt, số sai, phần trăm, số trong câu hỏi và ngày, không công cụ thì mọi số sai, trích dẫn sai, đánh số đầu dòng, redact); `AgentTests` (đa tác tử dùng công cụ và đúng số, phản biện sửa số sai, phản biện lược bỏ, không phản biện giữ số sai, chuyên gia không dùng công cụ người khác, lựa chọn hỏng rơi về từ khóa, LLM hỏng rơi về quy tắc, công cụ tuân thủ tham số); `RouteTests` (503 khi không khóa, cần JWT, chat llm, kiểm đầu vào, extract chỉ đọc review của quán mình, lỗi nhà cung cấp thành 502)', 'Kiểm thử tự động dùng `FakeClient`, không gọi mạng. Đo với Gemini thật bằng `eval/run_llm_eval.py` (400 đánh giá, 36 câu hỏi), kết quả ở mục 14.9 và 14.10.'],
     ['Ngang (hạn mức, độ bền)', '`InsightsTests` (từ chối khi ẩn danh, quyền theo vai trò, kết quả có cấu trúc và có giới hạn, hạn mức dùng chung chặn trước lời gọi trả phí, lược đồ sai không trả như hợp lệ, không gọi LLM khi không có đánh giá, đầu vào có giới hạn, từ chối khi đầy tải, tách sống và sẵn sàng, lỗi không lộ bí mật); `SharedQuotaTests` (hạn mức người dùng và quán dùng chung nguyên tử giữa hai bản sao)', '—'],
   ], [1.4, 7.0, 4.0], { size: 18 }));
-  o.push(P('Kết luận từ ' + tref('b-t-tv3') + ' cần được đọc thẳng thắn: phần có kiểm thử tự động dày nhất là LLM (FR-09) và cách ly dữ liệu, phần phân tích thống kê cốt lõi (FR-01, FR-02, FR-05, FR-07) chưa có kiểm thử đơn vị mà chỉ có kịch bản đo ngoài mẫu trên dữ liệu mô phỏng. Hai nhóm kiểm chứng này khác tính chất: kiểm thử đơn vị bảo vệ khỏi hồi quy khi sửa mã, còn kịch bản đo cho biết chất lượng ước lượng; chưa nhóm nào thay được nhóm kia. Đây là việc nhóm ghi nhận cần bổ sung, trước hết cho `forecast.newsvendor`, `inventory.cusum` và `pricing.promo_ideas` vì đây là các hàm thuần, dễ kiểm thử.'));
-  o.push(P('**Tổng kết chương.** Về kiến trúc, Advisor là một mô-đun Python trong dịch vụ AI sẵn có, đọc chéo cơ sở dữ liệu của các dịch vụ khác và ghi kết quả vào lược đồ riêng; phần nhập liệu nghiệp vụ (nguyên liệu, kho, giờ, ca) nằm ở dịch vụ nhà hàng và nhận sự kiện đơn hàng qua Kafka. Về dữ liệu, có 7 bảng của Advisor trong `eatzy_ai_db` (3 bảng kết quả, 4 bảng hành vi), 8 bảng vận hành mới và 9 cột mới của `dishes`. Về API, 17 điểm cuối Advisor, 4 điểm cuối cũ và 20 điểm cuối vận hành. Những điểm chưa hoàn tất, theo đúng hiện trạng mã, là: tiến trình lập lịch và nghe Kafka phía AI, hạn mức theo người dùng cho các điểm cuối Advisor, giao diện cho độ co giãn giá và cho LLM, và kiểm thử đơn vị cho các bộ phân tích thống kê.'));
+  o.push(P('Kết luận từ ' + tref('b-t-tv3') + ' cần được đọc thẳng thắn: phần có kiểm thử tự động dày nhất là LLM (N9) và cách ly dữ liệu. Các hàm phân tích thuần (newsvendor, CUSUM, gợi ý nhập, khuyến mãi) đã có kiểm thử đơn vị; mô hình dự báo (N1), giờ mở cửa (N7) và ước lượng độ co giãn thì mới chỉ có kịch bản đo ngoài mẫu trên dữ liệu mô phỏng. Hai nhóm kiểm chứng này khác tính chất: kiểm thử đơn vị bảo vệ khỏi hồi quy khi sửa mã, còn kịch bản đo cho biết chất lượng ước lượng; chưa nhóm nào thay được nhóm kia.'));
+  o.push(P('**Tổng kết chương.** Về kiến trúc, Advisor là một mô-đun Python trong dịch vụ AI sẵn có, đọc chéo cơ sở dữ liệu của các dịch vụ khác và ghi kết quả vào lược đồ riêng; phần nhập liệu nghiệp vụ (nguyên liệu, kho, giờ, ca) nằm ở dịch vụ nhà hàng và nhận sự kiện đơn hàng qua Kafka. Về dữ liệu, có 7 bảng của Advisor trong `eatzy_ai_db` (3 bảng kết quả, 4 bảng hành vi), 8 bảng vận hành mới và 9 cột mới của `dishes`. Về API, 17 điểm cuối Advisor, 4 điểm cuối cũ và 20 điểm cuối vận hành. Những điểm chưa hoàn tất, theo đúng hiện trạng mã, là: tiến trình lập lịch và nghe Kafka phía AI, hạn mức theo người dùng cho các điểm cuối Advisor, giao diện cho bảng độ co giãn giá, và kiểm thử đơn vị cho mô hình dự báo và phần giờ mở cửa.'));
   return o;
 }
 

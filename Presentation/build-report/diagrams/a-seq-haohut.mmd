@@ -4,7 +4,7 @@ sequenceDiagram
   participant GW as API<br/>Gateway
   participant OC as OpsController<br/>OpsService
   participant AI as eatzy-ai-service<br/>inventory
-  participant DB as MySQL
+  participant DB as MariaDB
   FE->>GW: POST .../my/inventory/<br/>stocktakes {số đếm}
   GW->>OC: chuyển tiếp
   OC->>DB: insert STOCKTAKE,<br/>on_hand = số đếm

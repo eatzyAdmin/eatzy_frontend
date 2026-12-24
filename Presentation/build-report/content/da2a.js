@@ -89,19 +89,19 @@ function ch1() {
     ['MT1', 'Dự báo số phần bán theo món, 1–7 ngày, có khoảng dao động', 'WAPE, pinball loss, độ phủ khoảng 80%', 'Đã làm, đã đo'],
     ['MT2', 'Đề xuất số phần chuẩn bị giảm chi phí thừa và thiếu', 'Lãi so với chính sách của chủ quán', 'Đã làm, đã đo'],
     ['MT3', 'Quản lý nguyên liệu: định mức, tự trừ kho, gợi ý nhập, phát hiện hao hụt', 'Trừ kho đúng định mức; độ trễ phát hiện hao hụt', 'Đã làm, đã đo'],
-    ['MT4', 'Phân tích đánh giá, phát hiện vấn đề tăng, gợi ý hành động, nháp trả lời', 'F1 theo mã; độ trễ phát hiện; cảnh báo nhầm', 'Đã làm, đã đo (bằng quy tắc)'],
+    ['MT4', 'Phân tích đánh giá, phát hiện vấn đề tăng, gợi ý hành động, nháp trả lời', 'F1 theo mã; độ trễ phát hiện; cảnh báo nhầm', 'Đã làm, đã đo'],
     ['MT5', 'Độ co giãn giá và đề xuất khuyến mãi không lỗ', 'Sai số so với độ co giãn thật của mô phỏng', 'Đã làm, đã đo'],
-    ['MT6', 'Ma trận thực đơn, combo, giờ mở cửa', 'Đối chiếu kịch bản cài sẵn; lift', 'Đã làm, đo một phần'],
-    ['MT7', 'Bản tin hằng ngày và hỏi đáp có trích dẫn', 'Số trích dẫn khớp với dữ liệu', 'Đã làm (bằng quy tắc và mẫu câu)'],
-    ['MT8', 'Dùng mô hình ngôn ngữ lớn để trích xuất, soạn phản hồi, trả lời tự do', 'Độ chính xác trên văn bản người viết', 'Chưa làm (cần khóa API)'],
-    ['MT9', 'Hệ đa tác tử có tác tử phản biện, so với một tác tử', 'Độ đúng số liệu, chi phí', 'Chưa làm'],
+    ['MT6', 'Ma trận thực đơn, combo, giờ mở cửa', 'Đối chiếu kịch bản cài sẵn; lift', 'Đã làm; giờ mở cửa và xu hướng món đã đo'],
+    ['MT7', 'Bản tin hằng ngày và hỏi đáp có trích dẫn', 'Số trích dẫn khớp với dữ liệu', 'Đã làm, có cả trả lời nhanh và phân tích bằng AI'],
+    ['MT8', 'Dùng mô hình ngôn ngữ lớn để trích xuất đánh giá và trả lời câu hỏi tự do', 'F1 so với bộ nhãn 400 đánh giá; tỷ lệ con số có căn cứ', 'Đã làm, đã đo (chương 13, mục 14.9)'],
+    ['MT9', 'Hệ đa tác tử có tác tử phản biện, so với một tác tử', 'Độ đúng và độ phủ số liệu, token, chi phí, độ trễ', 'Đã làm, đã đo (mục 14.10)'],
   ], [0.9, 4.2, 3.4, 2.4], { zebra: 1, center: [0] }));
   o.push(H2('1.4. Câu hỏi nghiên cứu'));
   o.push(...table('rq', 'Bốn câu hỏi nghiên cứu và tình trạng', ['Mã', 'Câu hỏi', 'Tình trạng'], [
-    ['CH1', 'Thêm đặc trưng thời tiết thì dự báo nhu cầu món ăn giao tận nơi tốt hơn bao nhiêu?', 'Đã đo (mục 13.3): không cải thiện đo được trên dữ liệu mô phỏng'],
-    ['CH2', 'Số phần chuẩn bị theo newsvendor giảm được bao nhiêu chi phí so với quy tắc “trung bình 7 ngày × 1,1”?', 'Đã đo (mục 13.4): lãi ' + (R.stock_policy.gain_pct >= 0 ? 'tăng ' : 'giảm ') + res.num(Math.abs(R.stock_policy.gain_pct), 2) + '%, tức không có lợi trên dữ liệu mô phỏng'],
-    ['CH3', 'Mô hình ngôn ngữ lớn trích xuất khía cạnh từ đánh giá tiếng Việt chính xác đến đâu?', 'Chưa làm; hiện mới có bộ trích xuất bằng từ điển'],
-    ['CH4', 'Hệ đa tác tử có tác tử phản biện trả lời đúng hơn một tác tử, với chi phí bao nhiêu?', 'Chưa làm'],
+    ['CH1', 'Thêm đặc trưng thời tiết thì dự báo nhu cầu món ăn giao tận nơi tốt hơn bao nhiêu?', 'Đã đo (mục 14.3): sai số giảm ' + res.num(res.W.all.relative_gain_pct, 1) + '% tương đối, nhỏ và không đều giữa các quán'],
+    ['CH2', 'Số phần chuẩn bị theo newsvendor giảm được bao nhiêu chi phí so với quy tắc “trung bình 7 ngày × 1,1”?', 'Đã đo (mục 14.4): lãi ' + (R.stock_policy.gain_pct >= 0 ? 'tăng ' : 'giảm ') + res.num(Math.abs(R.stock_policy.gain_pct), 2) + '%, tức không có lợi trên dữ liệu mô phỏng'],
+    ['CH3', 'Mô hình ngôn ngữ lớn trích xuất khía cạnh từ đánh giá tiếng Việt chính xác đến đâu?', 'Đã đo (mục 14.9): F1 ' + res.num(res.L.ch3.llm_zero_shot.issues.micro.f1, 3) + ' so với ' + res.num(res.L.ch3.dictionary.issues.micro.f1, 3) + ' của từ điển, trên văn bản mô phỏng và nhãn do mô hình gán'],
+    ['CH4', 'Hệ đa tác tử có tác tử phản biện trả lời đúng hơn một tác tử, với chi phí bao nhiêu?', res.ch4Short()],
   ], [0.8, 6.2, 4.2], { zebra: 1, center: [0] }));
   o.push(H2('1.5. Đối tượng và phạm vi'));
   o.push(P('**Trong phạm vi.** Phía chủ quán (ứng dụng `apps/restaurant`); các chức năng ở mục 7.3 đã làm; sửa và bổ sung các dịch vụ hiện có để có đủ dữ liệu (giá vốn, nguyên liệu, giờ mở cửa, ca làm, mốc thời gian của đơn); bộ mô phỏng dữ liệu; khu vực Thủ Đức, TP. Hồ Chí Minh.'));
@@ -112,10 +112,11 @@ function ch1() {
     '**Bộ mô phỏng thị trường giao đồ ăn có đáp án ẩn**: dùng thời tiết thật nhưng cho phép đo những thứ dữ liệu thật không cho đo (độ co giãn thật, nhu cầu bị che bởi hết hàng, độ trễ phát hiện sự cố).',
     '**Quy trình chuẩn bị số phần dựa trên phân phối dự báo**: bù nhu cầu bị che, dự báo đếm có khoảng dao động, rồi chọn phân vị theo tỷ lệ chi phí thiếu và thừa.',
     '**Vòng khép kín từ ý kiến khách đến hành động**: mã vấn đề, kiểm định thống kê, sổ tay hành động có tham số, chủ quán duyệt, lưu vết để đo lại.',
-    '**Báo cáo trung thực các kết quả âm**: thời tiết không giúp dự báo, chính sách chuẩn bị theo newsvendor không có lợi hơn cách làm hiện tại trên dữ liệu mô phỏng, chỉ ' + R.elasticity.reliable + '/' + R.elasticity.dishes + ' món đủ dữ liệu để kết luận độ co giãn.',
+    '**Hỏi đáp bằng mô hình ngôn ngữ lớn mà con số vẫn kiểm chứng được**: mô hình chỉ chọn công cụ và diễn đạt, tác tử phản biện viết bằng mã đối chiếu từng con số với kết quả công cụ trước khi câu trả lời tới chủ quán.',
+    '**Báo cáo trung thực các kết quả không có lợi**: chính sách chuẩn bị theo newsvendor không lãi hơn cách làm hiện tại trên dữ liệu mô phỏng, thời tiết chỉ giúp dự báo một chút, chỉ ' + R.elasticity.reliable + '/' + R.elasticity.dishes + ' món đủ dữ liệu để kết luận độ co giãn.',
   ]));
   o.push(H2('1.7. Cấu trúc báo cáo'));
-  o.push(P('Phần mở rộng này gồm các chương 7 đến 14 của báo cáo: chương 8 trình bày cơ sở lý thuyết, chương 9 định nghĩa bài toán và dữ liệu, chương 10 phân tích và thiết kế hệ thống, chương 11 phương pháp, chương 12 hiện thực, chương 13 thực nghiệm và kết quả, chương 14 kết luận chung của toàn đề tài.'));
+  o.push(P('Phần mở rộng này gồm các chương 7 đến 15 của báo cáo: chương 8 trình bày cơ sở lý thuyết, chương 9 định nghĩa bài toán và dữ liệu, chương 10 phân tích và thiết kế hệ thống, chương 11 phương pháp, chương 12 hiện thực, chương 13 mô-đun mô hình ngôn ngữ lớn và hệ đa tác tử, chương 14 thực nghiệm và kết quả, chương 15 kết luận chung của toàn đề tài.'));
   return o;
 }
 
@@ -148,7 +149,7 @@ function ch2() {
   o.push(eq([mr('S = d·(L + s + 1),    Q = max(0, S − I)')], '2.5'));
   o.push(P('với d là tiêu hao trung bình mỗi ngày, s số ngày dự phòng, I tồn hiện có. Lượng đặt Q được làm tròn lên theo quy cách gói và không nhỏ hơn số lượng đặt tối thiểu của nhà cung cấp.'));
   o.push(H2('2.4. Phân tích văn bản đánh giá'));
-  o.push(P('Phân tích cảm xúc theo khía cạnh (ABSA) tách mỗi đánh giá thành các cặp (khía cạnh, cảm xúc), ví dụ (đóng gói, tiêu cực). Cuộc thi VLSP 2018 [11] cung cấp bộ dữ liệu ABSA tiếng Việt cho miền nhà hàng và khách sạn. Cách làm hiện đại dùng mô hình ngôn ngữ lớn hoặc mô hình tinh chỉnh; đề tài bước đầu dùng bộ trích xuất bằng từ điển đã bỏ dấu và quy tắc phủ định (“không mặn”), vì nó chạy tức thì, giải thích được và cho một mốc so sánh cho các hướng nâng cao sau này.'));
+  o.push(P('Phân tích cảm xúc theo khía cạnh (ABSA) tách mỗi đánh giá thành các cặp (khía cạnh, cảm xúc), ví dụ (đóng gói, tiêu cực). Cuộc thi VLSP 2018 [11] cung cấp bộ dữ liệu ABSA tiếng Việt cho miền nhà hàng và khách sạn. Cách làm hiện đại dùng mô hình ngôn ngữ lớn hoặc mô hình tinh chỉnh. Đề tài làm cả hai hướng để so sánh: bộ trích xuất bằng từ điển đã bỏ dấu kèm quy tắc phủ định (“không mặn”), chạy tức thì và giải thích được, dùng mặc định trong cảnh báo; và bộ trích xuất bằng mô hình ngôn ngữ lớn có kiểm tra bằng chứng (chương 13).'));
   o.push(P('Để biết một vấn đề đang **tăng** hay chỉ dao động ngẫu nhiên, đề tài so tỷ lệ đánh giá chứa vấn đề đó trong 14 ngày gần nhất với 56 ngày trước đó bằng kiểm định hai tỷ lệ [16]:'));
   o.push(eq([mr('z = '), frac(['p̂₁ − p̂₀'], ['√( p̂(1 − p̂)(1/n₁ + 1/n₀) )']), mr(',    p̂ = '), frac(['k₁ + k₀'], ['n₁ + n₀'])], '2.6'));
   o.push(H2('2.5. Độ co giãn của cầu theo giá'));
@@ -156,7 +157,13 @@ function ch2() {
   o.push(H2('2.6. Kỹ thuật thực đơn và luật kết hợp'));
   o.push(P('Kasavana và Smith [4] phân loại món theo hai trục: mức độ bán chạy (so với ngưỡng 70% của mức đều chia) và lãi gộp mỗi phần (so với trung bình thực đơn), cho bốn nhóm Star, Plowhorse, Puzzle và Dog. Với combo, độ nâng (lift) của luật “mua A thì mua B” so sánh tần suất cùng xuất hiện với mức kỳ vọng nếu hai món độc lập [5]:'));
   o.push(eq([mr('lift(A, B) = '), frac(['P(A ∧ B)'], ['P(A)·P(B)'])], '2.7'));
-  o.push(H2('2.7. Kiến trúc vi dịch vụ và truyền sự kiện tin cậy'));
+  o.push(H2('2.7. Mô hình ngôn ngữ lớn, tác tử và công cụ'));
+  o.push(P('Mô hình ngôn ngữ lớn (LLM) hiểu câu hỏi tự do và diễn đạt tốt, nhưng có thể sinh ra nội dung nghe hợp lý mà không có căn cứ, thường gọi là **ảo giác** (hallucination) [21]. Với một hệ cố vấn kinh doanh, một con số bịa nguy hiểm hơn một câu trả lời thiếu. Hướng xử lý phổ biến là cho mô hình **gọi công cụ**: mô hình quyết định cần thông tin gì, chương trình chạy truy vấn hoặc phép tính, mô hình diễn đạt kết quả. ReAct [19] là một mẫu thiết kế tiêu biểu, đan xen bước suy luận và bước gọi công cụ.'));
+  o.push(P('**Hệ đa tác tử** chia việc cho nhiều vai, mỗi vai có lời dẫn và bộ công cụ riêng, rồi ghép kết quả qua hội thoại hoặc qua một tác tử điều phối; AutoGen [20] là một khung phổ biến theo hướng này. Lợi ích kỳ vọng là mỗi tác tử tập trung hơn, và có thể thêm một tác tử chuyên phản biện. Cái giá là nhiều lần gọi mô hình hơn, tức tốn token và chậm hơn. Vì lợi ích không hiển nhiên, đề tài đặt nó thành câu hỏi nghiên cứu CH4 và đo trên cùng một bộ câu hỏi.'));
+  o.push(P('Một rủi ro riêng của LLM là **chèn lệnh gián tiếp** [22]: văn bản mô hình đọc vào (ở đây là đánh giá của khách) có thể chứa câu ra lệnh cho mô hình. Vì vậy đề tài coi mọi văn bản của khách là dữ liệu không tin cậy, không cho mô hình công cụ nào có quyền ghi, và kiểm tra đầu ra bằng mã.'));
+  o.push(H2('2.8. Phát hiện dịch chuyển nhỏ bằng CUSUM'));
+  o.push(P('Kiểm định tổng tích lũy CUSUM do Page đề xuất [18] theo dõi một chuỗi quan trắc và cộng dồn phần vượt quá mức cho phép. Một lần lệch nhỏ không đủ báo động, nhưng nhiều lần lệch cùng chiều sẽ cộng lại vượt ngưỡng. So với luật “vượt ngưỡng ở từng lần đo”, CUSUM nhạy hơn với dịch chuyển nhỏ kéo dài, đúng dạng của thất thoát nguyên liệu. Đề tài dùng CUSUM một phía vì chỉ quan tâm hao hụt tăng.'));
+  o.push(H2('2.9. Kiến trúc vi dịch vụ và truyền sự kiện tin cậy'));
   o.push(P('Hệ thống Eatzy gồm các dịch vụ Spring Boot độc lập, mỗi dịch vụ một cơ sở dữ liệu, giao tiếp qua cổng API và Kafka. Khi một thay đổi dữ liệu phải đi kèm một sự kiện (ví dụ đơn đổi trạng thái), cách an toàn là mẫu transactional outbox [14]: sự kiện được ghi vào bảng outbox trong cùng giao dịch với dữ liệu, rồi một tiến trình riêng đẩy lên Kafka, bảo đảm không mất sự kiện và không phát sự kiện cho giao dịch đã hủy. Advisor dùng đúng cơ chế này cho sự kiện trạng thái đơn và tồn món.'));
   o.push(H2('2.8. Công trình liên quan và khoảng trống'));
   o.push(P('Các giải pháp hiện có phục vụ chủ quán nhỏ thường chia thành ba nhóm riêng rẽ, mỗi nhóm giải một phần bài toán:'));
@@ -165,7 +172,8 @@ function ch2() {
     ['Phần mềm quản lý kho, bán hàng (POS)', 'Tồn kho, nhập xuất, báo cáo', 'Không dự báo nhu cầu theo thời tiết; không nối với đánh giá của khách; chủ quán phải nhập liệu thủ công'],
     ['Nghiên cứu dự báo bán lẻ (như M5 [8])', 'Dự báo chính xác cho chuỗi lớn', 'Dữ liệu nhiều, không gắn với quyết định chuẩn bị món và nguyên liệu của quán nhỏ'],
     ['Phân tích đánh giá (ABSA, [11])', 'Tách khía cạnh và cảm xúc', 'Dừng ở nhãn; không biến thành hành động và không đo lại'],
-    ['**Eatzy Advisor**', 'Nối dự báo, kho, đánh giá, giá, thực đơn thành một danh sách việc nên làm', 'Dữ liệu mô phỏng; chưa có mô hình ngôn ngữ lớn và hệ đa tác tử'],
+    ['Trợ lý hỏi đáp dùng LLM (theo hướng [19], [20])', 'Hiểu câu hỏi tự do, diễn đạt tự nhiên', 'Dễ bịa số nếu không kiểm tra; không tự có số liệu của quán'],
+    ['**Eatzy Advisor**', 'Nối dự báo, kho, đánh giá, giá, thực đơn thành một danh sách việc nên làm', 'Kết quả mới kiểm chứng trên dữ liệu mô phỏng, chưa thử với quán thật'],
   ], [3, 3.6, 4.6], { zebra: 1 }));
   return o;
 }
@@ -226,10 +234,10 @@ function ch3() {
     ['S1', 'Gà rán A', '05/10–18/10', 'Đổi hộp, sốt hay đổ: đánh giá “đóng gói” tiêu cực tăng từ 4% lên khoảng 25%', 'Độ trễ phát hiện'],
     ['S3', 'Bún bò C', '02/11–15/11', 'Đầu bếp mới, nước dùng nhạt', 'Độ trễ phát hiện'],
     ['S14', 'Cơm tấm B', 'từ 09/11', 'Ướp mặn sau khi đổi nguồn nước mắm', 'Độ trễ phát hiện'],
-    ['S9', 'Gà rán A', 'từ 23/11', 'Thất thoát đùi gà ngoài định mức', 'Phát hiện hao hụt'],
-    ['S4', 'Trà sữa D', 'các đợt nắng nóng', 'Cầu tăng mạnh, hết hàng nhiều buổi chiều', 'Bù nhu cầu bị che'],
+    ['S9', 'Gà rán A', 'từ 23/11', 'Thất thoát 8% đùi gà và ức gà ngoài định mức', 'Phát hiện hao hụt'],
+    ['S4', 'Trà sữa D', 'các đợt nắng nóng', 'Cầu tăng mạnh, hết hàng nhiều buổi chiều', 'Bù nhu cầu bị che (mục 14.5)'],
     ['S2, S5–S8', 'nhiều quán', 'rải rác', 'Tăng giá, mùa thi, mưa lớn, combo trưa, ngày rằm', 'Dữ liệu có quy luật, chưa chấm riêng'],
-    ['S10–S13', '—', '—', 'Trận bóng đá (lịch tự đặt), xu hướng loại món, nhu cầu khuya, khung giờ vắng', 'Đã đo (chương 13)'],
+    ['S10–S13', '—', '—', 'Trận bóng đá (lịch tự đặt), xu hướng loại món, nhu cầu khuya, khung giờ vắng', 'Đã đo (mục 14.6, 14.14, 14.15)'],
   ], [1.2, 1.7, 2, 5.3, 2.2], { zebra: 1 }));
   o.push(H2('3.5. Thống kê bộ dữ liệu'));
   o.push(...table('stats', 'Thống kê dữ liệu sau khi chạy bộ mô phỏng (01/09/2026 đến 08/12/2026)', ['Đối tượng', 'Số lượng'], [
@@ -242,8 +250,8 @@ function ch3() {
   o.push(P('Việc dùng dữ liệu mô phỏng cho phép đo những điều dữ liệu thật không cho đo, nhưng cũng đặt ra giới hạn cần nêu rõ ngay từ đầu:'));
   o.push(...bullets([
     '**Quy luật nằm sẵn trong dữ liệu.** Mô hình chỉ có thể tìm lại quy luật mà bộ mô phỏng đã cài; kết quả chứng minh hệ thống **hoạt động đúng và phát hiện được điều đã biết trước**, không chứng minh độ chính xác ngoài đời.',
-    '**Văn bản đánh giá sinh từ mẫu.** Chỉ số trích xuất vấn đề (F1 0,95) là cận trên, vì từ điển và mẫu câu cùng do nhóm viết; không suy ra độ chính xác trên văn bản người thật.',
-    '**Tất cả quán cùng một khu vực.** Hệ số thời tiết và lịch gần như giống nhau giữa các quán, nên mô hình có ít thông tin để phân biệt tác động của thời tiết (xem mục 13.3).',
+    '**Văn bản đánh giá sinh từ mẫu.** Chỉ số trích xuất vấn đề (F1 ' + res.num(R.extraction.micro.f1, 2) + ') là cận trên, vì từ điển và mẫu câu cùng do nhóm viết; không suy ra độ chính xác trên văn bản người thật.',
+    '**Tất cả quán cùng một khu vực.** Hệ số thời tiết và lịch gần như giống nhau giữa các quán, nên mô hình có ít thông tin để phân biệt tác động của thời tiết (xem mục 14.3).',
     '**Bù đắp.** Thời tiết và lịch là dữ liệu thật; mỗi kết quả đều ghi kèm cấu hình đo; và phương pháp (chứ không phải con số) là phần có thể chuyển sang dữ liệu thật khi nền tảng có người dùng.',
   ]));
   return o;

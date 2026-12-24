@@ -1,12 +1,12 @@
 %%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
 sequenceDiagram
-  participant OS as order-service<br/>OrderService
+  participant OS as order-service<br/>(lệnh đơn, Saga)
   participant OB as OrderEventProducer<br/>OrderOutboxPublisher
   participant K as Kafka<br/>order_status_<br/>events_topic
   participant LS as OrderStatus-<br/>StockListener
   participant OP as OpsService
-  participant DB as MySQL
-  OS->>OS: publishStatusEvent:<br/>mốc thời gian, items
+  participant DB as MariaDB
+  OS->>OS: OrderStatusEvents.record:<br/>mốc thời gian, items
   OS->>OB: publishOrderStatusEvent
   OB->>OB: append vào outbox<br/>cùng giao dịch
   OB-)K: gửi theo lịch (1 giây)<br/>khóa orderId
@@ -26,4 +26,4 @@ sequenceDiagram
       end
     end
   end
-  Note over LS: ngoại lệ chỉ ghi log,<br/>không ảnh hưởng đơn hàng
+  Note over LS: lỗi: thử lại 4 lần<br/>rồi sang DLT

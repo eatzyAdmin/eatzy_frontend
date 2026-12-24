@@ -42,7 +42,7 @@ const run = (t, o = {}) => `<w:r>${rpr(o)}<w:t xml:space="preserve">${esc(t)}</w
 function runs(text, o = {}) {
   const out = []; const re = /(\*\*[^*]+\*\*|`[^`]+`|__[^_]+__)/g; let last = 0, m;
   text = String(text);
-  if (st.refOff) text = text.replace(/\[(\d+(?:, ?\d+)*)\]/g, (m, n) => { const a = n.split(/, ?/).map(Number); return a.every(x => x >= 1 && x <= 17) ? '[' + a.map(x => x + st.refOff).join(', ') + ']' : m; });
+  if (st.refOff) text = text.replace(/\[(\d+(?:, ?\d+)*)\]/g, (m, n) => { const a = n.split(/, ?/).map(Number); return a.every(x => x >= 1 && x <= 24) ? '[' + a.map(x => x + st.refOff).join(', ') + ']' : m; });
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(run(text.slice(last, m.index), o));
     const t = m[0];
@@ -92,6 +92,7 @@ function numbered(items) {
 
 // ---- chú thích (caption) có trường SEQ theo chương
 function captionP(kind, key, text, o = {}) {
+  text = String(text).replace(/`/g, "");
   const isT = kind === 'Bảng';
   if (isT) st.tbl++; else st.fig++;
   const n = isT ? st.tbl : st.fig;

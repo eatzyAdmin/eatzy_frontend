@@ -1,0 +1,14 @@
+%%{init: {"flowchart": {"wrappingWidth": 700, "padding": 8, "nodeSpacing": 28, "rankSpacing": 42}}}%%
+flowchart TB
+  Q["Câu hỏi của chủ quán"] --> DP["Tác tử điều phối (LLM)<br/>chọn 1–3 chuyên gia"]
+  DP --> E1["Chuyên gia đánh giá (LLM)"]
+  DP --> E2["Chuyên gia nhu cầu và vận hành (LLM)"]
+  DP --> E3["Chuyên gia giá và thực đơn (LLM)"]
+  E1 <--> T1["review_summary<br/>review_alerts"]
+  E2 <--> T2["demand_forecast, inventory_plan<br/>opening_hours, revenue_orders"]
+  E3 <--> T3["promo_ideas, menu_matrix<br/>combo_rules"]
+  T1 & T2 & T3 --- P[("Bộ phân tích của Advisor<br/>và cơ sở dữ liệu của quán")]
+  E1 & E2 & E3 -->|"phát hiện"| W["Tác tử viết (LLM)<br/>gộp ý, ghi nguồn"]
+  W --> C["Tác tử phản biện (mã Python)<br/>đối chiếu từng con số"]
+  C -->|"còn số sai, tối đa 2 vòng"| W
+  C --> A["Câu trả lời cho chủ quán"]

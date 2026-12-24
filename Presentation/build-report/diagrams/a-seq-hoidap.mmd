@@ -5,7 +5,7 @@ sequenceDiagram
   participant GW as API<br/>Gateway
   participant AI as advisor.routes<br/>post_chat
   participant CH as chat.answer
-  participant MD as Bộ phân tích<br/>và MySQL
+  participant MD as Bộ phân tích<br/>và MariaDB
   CQ->>FE: Gõ câu hỏi, bấm Gửi
   FE->>GW: POST .../advisor/chat<br/>{message}
   GW->>AI: chuyển tiếp

@@ -4,19 +4,19 @@ sequenceDiagram
   participant GW as API<br/>Gateway
   participant AI as eatzy-ai-service<br/>reviews
   participant IS as interaction-<br/>service
-  participant DB as MySQL
+  participant DB as MariaDB
   FE->>GW: GET .../advisor/briefing
   GW->>AI: chuyển tiếp
   AI->>DB: đánh giá, phản hồi cũ
   AI->>AI: tone_of: đoán giọng văn<br/>lọc chưa trả lời, từ 3 sao<br/>ghép nháp, kiểm tra cam kết
   AI-->>FE: reviews.drafts<br/>[review_id, draft, checks]
-  Note over FE: chủ quán đọc nháp,<br/>bấm Sao chép
-  FE->>GW: PUT /api/v1/reviews<br/>{id, reply}
+  Note over FE: chủ quán đọc nháp,<br/>sửa rồi bấm Gửi phản hồi
+  FE->>GW: PUT /api/v1/reviews<br/>{id, reply, replySource}
   GW->>IS: chuyển tiếp
   IS->>IS: ownsRestaurant,<br/>validateText(reply)
   alt không phải chủ quán
     IS-->>FE: từ chối
   else hợp lệ
-    IS->>DB: update reviews: reply,<br/>replied_at, reply_source = MANUAL
+    IS->>DB: update reviews: reply,<br/>replied_at, reply_source = AI_ASSISTED
     IS-->>FE: ResReviewDTO
   end

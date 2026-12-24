@@ -1,0 +1,12 @@
+%%{init: {"flowchart": {"wrappingWidth": 700, "padding": 8, "nodeSpacing": 30, "rankSpacing": 34}}}%%
+flowchart TB
+  A["Lô 10 đánh giá có lời"] --> B["Bọc từng đánh giá trong thẻ review<br/>coi là dữ liệu không tin cậy"]
+  B --> C["Gemini trả JSON theo lược đồ<br/>mã vấn đề, trích dẫn, khía cạnh, cảm xúc"]
+  C --> D{"Gọi được và đúng<br/>lược đồ, đúng 13 mã?"}
+  D -->|"không"| F["Dùng bộ từ điển cho đánh giá đó"]
+  D -->|"có"| E{"Trích dẫn có nguyên văn<br/>trong đánh giá?"}
+  E -->|"không"| G["Bỏ vấn đề đó, ghi vào thống kê"]
+  E -->|"có"| H["Nhận vấn đề kèm bằng chứng"]
+  F --> K["Kết quả đủ cho mọi đánh giá trong lô"]
+  G --> K
+  H --> K

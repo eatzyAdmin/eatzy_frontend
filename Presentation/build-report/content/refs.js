@@ -17,4 +17,11 @@ module.exports = [
     'H. R. Varian, Intermediate Microeconomics: A Modern Approach, W. W. Norton, 2014 (độ co giãn của cầu).',
     'D. C. Montgomery và G. C. Runger, Applied Statistics and Probability for Engineers, Wiley, 2014 (kiểm định hai tỷ lệ).',
     'N. Agrawal và S. A. Smith, “Estimating negative binomial demand for retail inventory management with unobservable lost sales,” Naval Research Logistics, vol. 43, no. 6, pp. 839–861, 1996.',
+    'E. S. Page, “Continuous inspection schemes,” Biometrika, vol. 41, no. 1–2, pp. 100–115, 1954 (kiểm định CUSUM).',
+    'S. Yao et al., “ReAct: Synergizing Reasoning and Acting in Language Models,” International Conference on Learning Representations (ICLR), 2023.',
+    'Q. Wu et al., “AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation,” arXiv:2308.08155, 2023.',
+    'Z. Ji et al., “Survey of Hallucination in Natural Language Generation,” ACM Computing Surveys, vol. 55, no. 12, art. 248, 2023.',
+    'K. Greshake et al., “Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection,” ACM Workshop on Artificial Intelligence and Security (AISec), 2023.',
+    'F. Wilcoxon, “Individual comparisons by ranking methods,” Biometrics Bulletin, vol. 1, no. 6, pp. 80–83, 1945.',
+    'Google, “Gemini API: Structured output,” https://ai.google.dev/gemini-api/docs/structured-output (truy cập 12/2026).',
   ];

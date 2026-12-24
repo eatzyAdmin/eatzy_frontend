@@ -5,7 +5,7 @@ sequenceDiagram
   participant GW as API<br/>Gateway
   participant AI as eatzy-ai-<br/>service
   participant AS as auth-<br/>service
-  participant DB as MySQL
+  participant DB as MariaDB
   CQ->>FE: Mở trang Cố vấn AI
   FE->>GW: GET /api/v1/ai/advisor/<br/>briefing (Bearer JWT)
   GW->>AI: Path=/api/v1/ai/**

@@ -4,7 +4,7 @@ sequenceDiagram
   participant FE as Next.js<br/>advisor/page.tsx
   participant GW as API<br/>Gateway
   participant AI as advisor.routes<br/>decide
-  participant DB as MySQL<br/>eatzy_ai_db
+  participant DB as MariaDB<br/>eatzy_ai_db
   CQ->>FE: Bấm Đã làm hoặc Bỏ qua
   FE->>GW: POST .../advisor/actions/<br/>{id}/decision {status}
   GW->>AI: chuyển tiếp, Bearer JWT

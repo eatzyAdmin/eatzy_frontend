@@ -1,0 +1,10 @@
+%%{init: {"flowchart": {"wrappingWidth": 700, "padding": 8, "nodeSpacing": 34, "rankSpacing": 34}}}%%
+flowchart TB
+  A["Bản nháp của tác tử viết"] --> B["Rút mọi con số và nguồn trích dẫn"]
+  B --> C{"Mọi số khớp kết quả công cụ<br/>và mọi nguồn đã chạy?"}
+  C -->|"có"| Z["Gửi câu trả lời"]
+  C -->|"không"| D{"Đã sửa đủ 2 vòng?"}
+  D -->|"chưa"| E["Gửi lại tác tử viết<br/>kèm danh sách số sai"]
+  E --> B
+  D -->|"rồi"| F["Lược câu chứa số sai,<br/>ghi rõ là đã lược"]
+  F --> Z

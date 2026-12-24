@@ -5,7 +5,7 @@ sequenceDiagram
   participant DT as data.py
   participant WX as weather.py
   participant OM as Open-Meteo
-  participant DB as MySQL
+  participant DB as MariaDB
   BR->>FC: predict(rid, horizon=3)
   alt chưa có _cache[(rid, hôm nay)]
     FC->>DT: demand_table(rid)

@@ -10,7 +10,7 @@ const DA = 'Đã làm', MP = 'Một phần', CH = 'Chưa';
 const FR = {
   bantin: [
     ['FR-01', 'Tạo bản tin hằng ngày cho một quán: câu tiêu đề, danh sách việc nên làm xếp theo mức ưu tiên, bảng chuẩn bị hôm nay, nguyên liệu cần đặt, tóm tắt đánh giá, đề xuất giá, ma trận thực đơn, khung giờ bỏ lỡ.', 'Cao', DA, 'briefing.build; GET /advisor/briefing'],
-    ['FR-02', 'Diễn đạt phần mở đầu bản tin bằng LLM khi có khóa API; nếu không có khóa hoặc gọi lỗi thì dùng câu tiêu đề dựng bằng mẫu.', 'Thấp', DA, 'briefing.narrate'],
+    ['FR-02', 'Diễn đạt phần mở đầu bản tin bằng LLM khi có khóa API; mọi con số trong lời đó phải khớp dữ kiện, nếu không khớp, không có khóa hoặc gọi lỗi thì dùng câu dựng sẵn.', 'Thấp', DA, 'briefing.narrate, critic.verify'],
     ['FR-03', 'Lưu mỗi bản tin và từng hành động đề xuất để truy vết về sau; hành động chưa được quyết định thì cập nhật theo số liệu mới, đã quyết định thì giữ nguyên.', 'Cao', DA, 'briefing.persist; advisor_report, action_audit'],
     ['FR-04', 'Chủ quán quyết định từng việc: chấp nhận, từ chối hoặc đã áp dụng; hệ thống ghi thời điểm, người quyết định và ghi chú.', 'Cao', DA, 'POST /advisor/actions/{id}/decision'],
     ['FR-05', 'Xem lại danh sách hành động của quán, lọc theo trạng thái, mới nhất trước, tối đa 100 dòng.', 'Trung bình', DA, 'GET /advisor/actions'],
@@ -41,8 +41,8 @@ const FR = {
     ['FR-24', 'Phát hiện vấn đề đang tăng: so tỉ lệ nhắc trong 14 ngày gần nhất với 56 ngày trước đó; cảnh báo khi có ít nhất 4 lượt và z từ 2,5 trở lên; ghi ngày bắt đầu.', 'Cao', DA, 'reviews.alerts; GET /advisor/reviews/summary'],
     ['FR-25', 'Gắn cho mỗi cảnh báo nguyên nhân thường gặp, hành động đề xuất và câu hỏi kiểm tra từ sổ tay theo mã vấn đề.', 'Cao', DA, 'playbook.ISSUES'],
     ['FR-26', 'Soạn nháp trả lời cho đánh giá có chữ, chưa trả lời, từ 3 sao trở xuống, theo giọng văn quán đang dùng; kiểm tra bằng mã rằng nháp không hứa hoàn tiền, đền bù, tặng, giảm giá.', 'Trung bình', DA, 'reviews.draft_replies; GET /advisor/reviews/drafts'],
-    ['FR-27', 'Gửi phản hồi ngay từ giao diện Advisor và ghi nguồn phản hồi là AI_ASSISTED.', 'Trung bình', MP, 'Giao diện chỉ có nút Sao chép; phản hồi gửi ở trang Đánh giá, reply_source mặc định MANUAL; CSDL đã có reply_source và ai_draft_id'],
-    ['FR-28', 'Trích xuất khía cạnh, vấn đề, cảm xúc bằng LLM, mỗi vấn đề phải kèm trích dẫn nguyên văn kiểm tra bằng mã.', 'Trung bình', MP, 'POST /advisor/reviews/extract-llm; chưa có giao diện, chưa nối vào cảnh báo'],
+    ['FR-27', 'Gửi phản hồi ngay từ giao diện Advisor và ghi nguồn phản hồi là AI_ASSISTED.', 'Trung bình', DA, 'Nút “Gửi phản hồi” trên từng nháp; PUT /reviews với replySource = AI_ASSISTED'],
+    ['FR-28', 'Trích xuất khía cạnh, vấn đề, cảm xúc bằng LLM, mỗi vấn đề phải kèm trích dẫn nguyên văn kiểm tra bằng mã.', 'Trung bình', MP, 'POST /advisor/reviews/extract-llm; dùng qua API; cảnh báo vẫn dùng từ điển'],
     ['FR-29', 'Phân tích xu hướng loại món toàn khu (RISING, STABLE, DECLINING) từ tỷ trọng theo tuần.', 'Thấp', MP, 'trends.py đã viết nhưng chưa được route hay bản tin gọi tới'],
   ],
   gia: [
@@ -56,7 +56,7 @@ const FR = {
   ],
   hoidap: [
     ['FR-37', 'Hỏi đáp tiếng Việt về tồn kho, đánh giá, dự báo, giá, thực đơn, giờ, doanh thu: định tuyến theo ý định, trả lời từ số liệu tính được kèm danh sách nguồn, không sinh SQL tự do.', 'Cao', DA, 'chat.answer; POST /advisor/chat'],
-    ['FR-38', 'Hỏi đáp bằng LLM ở hai chế độ (một tác tử, đa tác tử), công cụ chỉ đọc, phản biện bằng mã đối chiếu mọi con số, hạn mức gọi và dự phòng về bộ quy tắc.', 'Trung bình', MP, 'routes_llm.chat_llm, llm/agents.py; giao diện chưa gọi, mới dùng được qua API'],
+    ['FR-38', 'Hỏi đáp bằng LLM ở hai chế độ (một tác tử, đa tác tử), công cụ chỉ đọc, phản biện bằng mã đối chiếu mọi con số, hạn mức gọi và dự phòng về bộ quy tắc.', 'Trung bình', DA, 'routes_llm.chat_llm, llm/agents.py; giao diện: Hỏi cố vấn, chế độ “Hỏi AI” và “Phân tích sâu”'],
   ],
   nen: [
     ['FR-39', 'Nhận sự kiện trạng thái đơn hàng (kèm danh sách món, mốc thời gian) từ order-service qua Kafka.', 'Cao', DA, 'OrderEventProducer (outbox); order_status_events_topic'],
@@ -121,7 +121,7 @@ function actorSection(o) {
     ['Nhân viên, quản lý quán', 'Người dùng phụ (chưa có)', 'Kế hoạch có nêu vai trò quản lý ca; trên thực tế Advisor không phân biệt.', 'Mã chỉ nhận chủ sở hữu quán. Chưa có bảng hay quyền cho nhân viên nên chưa đưa vào use case.'],
     ['Quản trị viên', 'Người dùng phụ', 'Vận hành hệ thống: cấu hình khóa LLM, biến môi trường, chạy bộ mô phỏng, theo dõi dịch vụ.', 'Trong dịch vụ đánh giá có quyền ADMIN (xem, sửa mọi đánh giá). Advisor không có màn hình quản trị riêng; vai trò này chủ yếu là vận hành, không phải người dùng nghiệp vụ.'],
     ['Hệ thống đơn hàng', 'Hệ thống ngoài (nội bộ)', 'order-service phát sự kiện trạng thái đơn (order_status_events_topic) cho Advisor trừ kho và đo thời gian chế biến.', 'Phát qua bảng outbox rồi tới Kafka; Advisor không gọi ngược order-service.'],
-    ['Dịch vụ nhà hàng', 'Hệ thống ngoài (nội bộ)', 'Phát sự kiện tồn món (dish_stock_events_topic) khi chủ quán đổi số lượng món; giữ dữ liệu kho và định mức mà dịch vụ AI đọc.', 'Hai dịch vụ dùng chung máy chủ cơ sở dữ liệu MySQL nhưng khác lược đồ; dịch vụ AI chỉ đọc lược đồ của dịch vụ khác.'],
+    ['Dịch vụ nhà hàng', 'Hệ thống ngoài (nội bộ)', 'Phát sự kiện tồn món (dish_stock_events_topic) khi chủ quán đổi số lượng món; giữ dữ liệu kho và định mức mà dịch vụ AI đọc.', 'Hai dịch vụ dùng chung máy chủ cơ sở dữ liệu MariaDB nhưng khác lược đồ; dịch vụ AI chỉ đọc lược đồ của dịch vụ khác.'],
     ['Open-Meteo', 'Dịch vụ ngoài', 'Cung cấp thời tiết lịch sử (archive) và dự báo (forecast) theo giờ cho vị trí quán.', 'Có nhớ tạm bằng tệp; lỗi thì dùng giá trị mặc định.'],
     ['Nhà cung cấp LLM (Gemini)', 'Dịch vụ ngoài', 'Diễn đạt bản tin, trích xuất đánh giá, điều phối và viết câu trả lời hỏi đáp.', 'Chỉ dùng khi có GOOGLE_API_KEY hoặc GEMINI_API_KEY; không có khóa thì các chức năng LLM trả 503, phần còn lại vẫn chạy.'],
     ['Bộ mô phỏng dữ liệu', 'Công cụ ngoài hệ thống', 'Sinh đơn hàng, đánh giá, lượt xem theo giờ, ảnh chụp tồn món có đáp án ẩn và nạp vào cơ sở dữ liệu.', 'Nằm ở tools/eatzy-sim; không phải một phần của hệ thống chạy thật, chỉ thay cho người dùng thật trong đề tài.'],
@@ -142,14 +142,14 @@ const UCS = [
   ['UC-09', 'Xem gợi ý nhập hàng', 'Chủ quán', 'FR-19', 'GET /advisor/inventory/plan (và bản tin)', DA],
   ['UC-10', 'Xem cảnh báo hao hụt', 'Chủ quán', 'FR-20', 'GET /advisor/inventory/variance (và bản tin)', DA],
   ['UC-11', 'Xem vấn đề đang tăng và hành động đề xuất', 'Chủ quán', 'FR-23 đến 25', 'GET /advisor/reviews/summary', DA],
-  ['UC-12', 'Soạn và duyệt nháp trả lời đánh giá', 'Chủ quán', 'FR-26, 27', 'GET /advisor/reviews/drafts', MP],
+  ['UC-12', 'Soạn và duyệt nháp trả lời đánh giá', 'Chủ quán', 'FR-26, 27', 'GET /advisor/reviews/drafts', DA],
   ['UC-13', 'Trích xuất đánh giá bằng LLM', 'Chủ quán, Nhà cung cấp LLM', 'FR-28', 'POST /advisor/reviews/extract-llm', MP],
   ['UC-14', 'Xem độ co giãn giá và đề xuất khuyến mãi', 'Chủ quán', 'FR-30, 31', 'GET /advisor/pricing/elasticity, ideas', DA],
   ['UC-15', 'Xem ma trận thực đơn và combo', 'Chủ quán', 'FR-32, 33', 'GET /advisor/menu', DA],
   ['UC-16', 'Xem giờ mở cửa và khung giờ bỏ lỡ', 'Chủ quán', 'FR-34', 'GET /advisor/hours', DA],
   ['UC-17', 'Khai báo giờ mở cửa, ca làm, ngày nghỉ', 'Chủ quán', 'FR-35', 'PUT /restaurants/my/opening-hours, shifts; POST closures', DA],
   ['UC-18', 'Hỏi đáp có trích dẫn số liệu', 'Chủ quán', 'FR-37', 'POST /advisor/chat', DA],
-  ['UC-19', 'Hỏi đáp bằng LLM đa tác tử', 'Chủ quán, Nhà cung cấp LLM', 'FR-38', 'POST /advisor/chat/llm', MP],
+  ['UC-19', 'Hỏi đáp bằng LLM', 'Chủ quán, Nhà cung cấp LLM', 'FR-38', 'POST /advisor/chat/llm', DA],
   ['UC-20', 'Cập nhật giá vốn và độ dễ hỏng của món', 'Chủ quán', 'FR-21', 'PUT /restaurants/my/dish-ops/{dishId}', DA],
   ['UC-21', 'Trừ kho tự động theo định mức', 'Hệ thống đơn hàng', 'FR-18, 39', 'Kafka order_status_events_topic', DA],
   ['UC-22', 'Ghi nhận sự kiện tồn món', 'Dịch vụ nhà hàng', 'FR-40', 'Kafka dish_stock_events_topic', MP],
@@ -187,7 +187,7 @@ function ucDiagramSection(o) {
   o.push(H3('Danh sách use case'));
   o.push(P(tref('a-uclist') + ' tổng hợp toàn bộ use case, tác nhân chính, yêu cầu chức năng liên quan và điểm vào trong hệ thống. Mười bảy use case quan trọng nhất được đặc tả chi tiết ở mục tiếp theo.'));
   o.push(...table('a-uclist', 'Danh sách use case của Advisor', ['Mã', 'Tên use case', 'Tác nhân', 'Yêu cầu', 'Điểm vào', 'Trạng thái'], UCS, [0.9, 3.2, 2.1, 1.6, 4.0, 1.3], { size: 20, center: [0, 5] }));
-  o.push(P('Trong ' + tref('a-uclist') + ', năm use case có trạng thái Một phần: UC-04 (có API nhưng giao diện chưa hiển thị riêng), UC-12 (chỉ sao chép nháp, chưa gửi từ Advisor), UC-13 và UC-19 (có API nhưng giao diện chưa gọi), UC-22 (phát sự kiện nhưng chưa có bộ tiêu thụ). Lý do từng trường hợp đã nêu ở các yêu cầu chức năng tương ứng.'));
+  o.push(P('Trong ' + tref('a-uclist') + ', ba use case có trạng thái Một phần: UC-04 (có API nhưng giao diện chưa hiển thị riêng), UC-13 (có API nhưng cảnh báo và giao diện vẫn dùng từ điển), UC-22 (phát sự kiện nhưng chưa có bộ tiêu thụ). Lý do từng trường hợp đã nêu ở các yêu cầu chức năng tương ứng.'));
 }
 
 function ucSpecSection(o) {
@@ -203,7 +203,7 @@ function ucSpecSection(o) {
     ['Tiền điều kiện', T + ' Dịch vụ AI đang chạy và đã có dữ liệu đơn hàng, đánh giá của quán.'],
     ['Hậu điều kiện', 'Bản tin được trả về giao diện và nhớ tạm theo khóa (quán, ngày). Mỗi bản tin dựng mới được ghi vào advisor_report; mỗi hành động đề xuất có một dòng action_audit với trạng thái PROPOSED.'],
     ['Luồng chính', '1. Chủ quán mở trang; giao diện gọi `advisorApi.getBriefing()` và đồng thời lấy danh sách hành động PROPOSED.\n2. API Gateway chuyển yêu cầu `/api/v1/ai/**` tới eatzy-ai-service.\n3. `auth.current_restaurant` xác thực JWT và tìm quán theo owner_id.\n4. Nếu khóa (quán, ngày) đã có trong bộ nhớ tạm và không có refresh thì trả ngay.\n5. Nếu không, `briefing.build` gọi lần lượt dự báo, kế hoạch nhập hàng, hao hụt, cảnh báo và tóm tắt đánh giá, đề xuất khuyến mãi, ma trận thực đơn, combo, giờ mở cửa, nháp trả lời.\n6. Mỗi bộ phân tích có thể sinh một việc; các việc được sắp giảm dần theo độ ưu tiên.\n7. `narrate` diễn đạt phần mở đầu (LLM nếu có khóa, nếu không là câu tiêu đề mẫu).\n8. `persist` ghi advisor_report và tạo hoặc cập nhật action_audit.\n9. Giao diện hiển thị bản tin; mỗi việc có nút Đã làm và Bỏ qua.'],
-    ['Luồng thay thế, ngoại lệ', 'A1. Token thiếu hoặc sai: 401, giao diện hiện thông báo không tải được bản tin.\nA2. Tài khoản không sở hữu quán: 403.\nA3. Quán chưa có dữ liệu bán hàng: các bộ phân tích trả danh sách rỗng, bản tin ghi Hôm nay chưa có việc nào cần chú ý.\nA4. Open-Meteo lỗi: dự báo dùng mưa 0 mm và 32 độ C.\nA5. LLM lỗi hoặc không có khóa: giữ câu tiêu đề mẫu (kèm tên lỗi nếu có khóa mà gọi hỏng).\nA6. Chủ quán bấm Phân tích lại: gọi lại với refresh=true, bỏ qua bộ nhớ tạm.'],
+    ['Luồng thay thế, ngoại lệ', 'A1. Token thiếu hoặc sai: 401, giao diện hiện thông báo không tải được bản tin.\nA2. Tài khoản không sở hữu quán: 403.\nA3. Quán chưa có dữ liệu bán hàng: các bộ phân tích trả danh sách rỗng, bản tin ghi Hôm nay chưa có việc nào cần chú ý.\nA4. Open-Meteo lỗi: dự báo dùng mưa 0 mm và 32 độ C.\nA5. LLM lỗi, không có khóa, hoặc lời LLM có số không khớp dữ kiện: dùng câu tiêu đề dựng sẵn.\nA6. Chủ quán bấm Phân tích lại: gọi lại với refresh=true, bỏ qua bộ nhớ tạm.'],
     ['Quy tắc nghiệp vụ liên quan', '• Độ ưu tiên: cảnh báo đánh giá 100 cộng z; hao hụt 95; đặt nguyên liệu 90; khuyến mãi 60 cộng lợi nhuận kỳ vọng chia 1.000; giờ mở cửa 55; thực đơn 40.\n• Số việc từng loại bị giới hạn: tối đa 2 khuyến mãi, 1 khung giờ, 1 món Plowhorse; nhập hàng chỉ nêu mục khẩn có số lượng đặt lớn hơn 0.\n• Bản tin luôn kèm data_notes về dữ liệu mô phỏng (NFR-07).\n• Bản tin của hôm nay không đổi trong ngày trừ khi làm mới.'],
   ]));
   o.push(...ucTable('a-uc-02', 'Đặc tả use case UC-02 Quyết định việc được đề xuất', 'Use case UC-02 Quyết định việc được đề xuất', [
@@ -290,12 +290,12 @@ function ucSpecSection(o) {
     ['Mô tả', 'Advisor soạn sẵn nháp trả lời cho các đánh giá thấp chưa được trả lời, theo giọng văn quán thường dùng; chủ quán đọc, sửa và tự gửi.'],
     ['Tác nhân', 'Chủ quán.'],
     ['Tiền điều kiện', T + ' Có đánh giá có chữ, chưa có phản hồi, từ 3 sao trở xuống trong 30 ngày.'],
-    ['Hậu điều kiện', 'Nháp được trả về giao diện (không lưu vào cơ sở dữ liệu). Sau khi chủ quán gửi ở trang Đánh giá, reviews.reply và replied_at được ghi với reply_source là MANUAL.'],
-    ['Luồng chính', '1. Bản tin được dựng; `draft_replies` đoán giọng văn từ tối đa 300 phản hồi cũ của quán (thân thiện, lịch sự hoặc suồng sã).\n2. Lọc đánh giá thỏa điều kiện, mới nhất trước, giới hạn số lượng (5 trong bản tin, mặc định 8 qua API).\n3. Với mỗi đánh giá, lấy tối đa hai câu khắc phục ứng với mã vấn đề đã trích.\n4. Ghép lời mở, lời xin lỗi (nhắc tên vấn đề), câu khắc phục, lời kết theo giọng văn.\n5. Kiểm tra bằng mã: không chứa từ hứa hoàn tiền, đền, tặng, miễn phí, giảm giá, voucher, bồi thường và dưới 400 ký tự.\n6. Giao diện hiển thị nháp kèm nút Sao chép.\n7. Chủ quán sao chép, mở trang Đánh giá, chỉnh sửa và gửi (UC-25).'],
+    ['Hậu điều kiện', 'Nháp được trả về giao diện (không lưu vào cơ sở dữ liệu). Sau khi chủ quán bấm gửi, reviews.reply và replied_at được ghi với reply_source là AI_ASSISTED, và nháp biến mất khỏi danh sách.'],
+    ['Luồng chính', '1. Bản tin được dựng; `draft_replies` đoán giọng văn từ tối đa 300 phản hồi cũ của quán (thân thiện, lịch sự hoặc suồng sã).\n2. Lọc đánh giá thỏa điều kiện, mới nhất trước, giới hạn số lượng (5 trong bản tin, mặc định 8 qua API).\n3. Với mỗi đánh giá, lấy tối đa hai câu khắc phục ứng với mã vấn đề đã trích.\n4. Ghép lời mở, lời xin lỗi (nhắc tên vấn đề), câu khắc phục, lời kết theo giọng văn.\n5. Kiểm tra bằng mã: không chứa từ hứa hoàn tiền, đền, tặng, miễn phí, giảm giá, voucher, bồi thường và dưới 400 ký tự.\n6. Giao diện hiển thị nháp kèm nút Gửi phản hồi và Sửa.\n7. Chủ quán đọc, sửa nếu cần rồi bấm Gửi phản hồi; giao diện gọi dịch vụ đánh giá (UC-25).'],
     ['Luồng thay thế, ngoại lệ', 'A1. Không còn đánh giá thấp chưa trả lời: giao diện báo không còn.\nA2. Đánh giá không có mã vấn đề: dùng câu ghi nhận chung, không hứa khắc phục cụ thể.\nA3. Quán chưa có phản hồi cũ để đoán giọng: dùng giọng thân thiện.\nA4. Nháp không qua kiểm tra: cờ checks cho biết lý do; chủ quán quyết định.'],
-    ['Quy tắc nghiệp vụ liên quan', '• Nháp chỉ là gợi ý; hệ thống không bao giờ tự gửi phản hồi.\n• Không được cam kết bồi thường thay chủ quán; quy tắc được kiểm bằng mã, không dựa vào lời nhắc.\n• Phản hồi chỉ gửi được bởi chủ quán sở hữu đánh giá (kiểm tra ở dịch vụ đánh giá).\n• Nháp không được lưu nên mỗi lần xem được tính lại; cột ai_draft_id và reply_source = AI_ASSISTED có sẵn trong CSDL nhưng giao diện chưa dùng.'],
+    ['Quy tắc nghiệp vụ liên quan', '• Nháp chỉ là gợi ý; hệ thống không bao giờ tự gửi phản hồi.\n• Không được cam kết bồi thường thay chủ quán; quy tắc được kiểm bằng mã, không dựa vào lời nhắc.\n• Phản hồi chỉ gửi được bởi chủ quán sở hữu đánh giá (kiểm tra ở dịch vụ đánh giá).\n• Nháp không được lưu nên mỗi lần xem được tính lại; phản hồi gửi từ nháp được ghi reply_source = AI_ASSISTED, phản hồi viết tay ghi MANUAL.'],
   ]));
-  o.push(P('Hàng quy tắc cuối của ' + tref('a-uc-12') + ' là lý do FR-27 chỉ ở mức Một phần. Nhóm giữ nguyên thiết kế gửi thủ công vì hai lý do: chủ quán cần chịu trách nhiệm với lời đã gửi cho khách, và kiểm tra bằng mã chỉ chặn được những cam kết đã biết trước, chưa đủ để tự gửi.'));
+  o.push(P('Hàng quy tắc cuối của ' + tref('a-uc-12') + ' nêu ranh giới của FR-27: gửi được ngay trên trang Cố vấn AI nhưng luôn do người bấm. Nhóm giữ thiết kế này vì hai lý do: chủ quán cần chịu trách nhiệm với lời đã gửi cho khách, và kiểm tra bằng mã chỉ chặn được những cam kết đã biết trước, chưa đủ để tự gửi.'));
 
   o.push(H3('Nhóm giá, thực đơn và giờ mở cửa'));
   o.push(P('Ba use case sau là các phân tích chiến lược, đặc tả ở ' + tref('a-uc-14') + ', ' + tref('a-uc-15') + ' và ' + tref('a-uc-16') + '.'));
@@ -338,12 +338,12 @@ function ucSpecSection(o) {
     ['Luồng thay thế, ngoại lệ', 'A1. Câu hỏi rỗng: 400 Thiếu câu hỏi.\nA2. Không khớp nhóm nào: dựng bản tin và lấy ba việc đầu.\nA3. Lỗi dịch vụ: giao diện hiện Chưa trả lời được lúc này, bạn thử lại sau nhé.\nA4. Câu hỏi về doanh thu: khoảng ngày suy từ từ khóa (tuần, tháng, hôm qua hoặc hôm nay; mặc định 7 ngày).'],
     ['Quy tắc nghiệp vụ liên quan', '• Không sinh SQL tự do: chỉ hai truy vấn mẫu METRICS với tham số hóa (quán, từ ngày, đến ngày).\n• Mọi con số đến từ bộ phân tích có sẵn, nên cùng câu hỏi cho cùng đáp án.\n• Bộ quy tắc có thể nhận nhầm ý định khi câu hỏi chứa từ khóa của nhóm đứng trước; đây là hạn chế đã biết.'],
   ]));
-  o.push(...ucTable('a-uc-19', 'Đặc tả use case UC-19 Hỏi đáp bằng LLM đa tác tử', 'Use case UC-19 Hỏi đáp bằng LLM đa tác tử', [
+  o.push(...ucTable('a-uc-19', 'Đặc tả use case UC-19 Hỏi đáp bằng LLM', 'Use case UC-19 Hỏi đáp bằng LLM', [
     ['Mô tả', 'Chủ quán hỏi câu tự do; một bộ điều phối chọn chuyên gia (đánh giá, dự báo và vận hành, giá và thực đơn), mỗi chuyên gia gọi công cụ chỉ đọc rồi viết phát hiện, người viết gộp thành câu trả lời có trích dẫn nguồn, và một bước phản biện bằng mã đối chiếu mọi con số.'],
     ['Tác nhân', 'Chủ quán; Nhà cung cấp LLM.'],
     ['Tiền điều kiện', T + ' Đã cấu hình khóa API (UC-26).'],
     ['Hậu điều kiện', 'Trả câu trả lời, thông tin phản biện (số vòng, số bị lược), danh sách chuyên gia và công cụ đã dùng, vết thực thi và mức dùng token; công cụ trả về lớn bị lược khỏi phản hồi.'],
-    ['Luồng chính', '1. Máy khách gửi POST /advisor/chat/llm với message, mode (multi hoặc single), critic.\n2. Máy chủ kiểm tra câu hỏi (không rỗng, tối đa 1.000 ký tự) và tạo ngân sách 24 lần gọi và 80.000 token.\n3. Bộ điều phối chọn tối đa 3 chuyên gia.\n4. Với mỗi chuyên gia: LLM chọn tối đa 4 công cụ trong bộ công cụ của chuyên gia đó; công cụ chạy với quán do máy chủ gán; chuyên gia viết 2 đến 5 gạch đầu dòng phát hiện.\n5. Người viết gộp thành câu trả lời, mỗi ý có số liệu phải kèm nguồn dạng [tên_công_cụ].\n6. Phản biện đối chiếu từng con số; nếu có số không có nguồn thì viết lại (tối đa 2 vòng), sau đó lược các số còn sai.\n7. Trả kết quả.'],
+    ['Luồng chính', '1. Máy khách gửi POST /advisor/chat/llm với message, mode (single là mặc định, hoặc multi), critic. Các bước 3 đến 5 dưới đây là của chế độ multi.\n2. Máy chủ kiểm tra câu hỏi (không rỗng, tối đa 1.000 ký tự) và tạo ngân sách 24 lần gọi và 80.000 token.\n3. Bộ điều phối chọn tối đa 3 chuyên gia.\n4. Với mỗi chuyên gia: LLM chọn tối đa 4 công cụ trong bộ công cụ của chuyên gia đó; công cụ chạy với quán do máy chủ gán; chuyên gia viết 2 đến 5 gạch đầu dòng phát hiện.\n5. Người viết gộp thành câu trả lời, mỗi ý có số liệu phải kèm nguồn dạng [tên_công_cụ].\n6. Phản biện đối chiếu từng con số; nếu có số không có nguồn thì viết lại (tối đa 2 vòng), sau đó lược các số còn sai.\n7. Trả kết quả.'],
     ['Luồng thay thế, ngoại lệ', 'A1. Chưa có khóa API: 503 nêu rõ chưa cấu hình.\nA2. LLM trả lỗi hoặc hết hạn mức giữa chừng: trả lời bằng bộ quy tắc của UC-18, đặt fallback = true.\nA3. LLM chọn công cụ không thuộc chuyên gia: bị từ chối và ghi vào violations.\nA4. LLM chọn lỗi: chọn công cụ theo từ khóa.\nA5. Nhà cung cấp lỗi mạng: 502 thông báo tạm thời lỗi.'],
     ['Quy tắc nghiệp vụ liên quan', '• LLM chỉ chọn công cụ và diễn đạt; con số do công cụ tính.\n• Không có công cụ ghi dữ liệu, không có text-to-SQL.\n• Nội dung trong câu hỏi là dữ liệu của người dùng, không phải mệnh lệnh đổi quy tắc.\n• Chế độ single dùng chung bộ công cụ nhưng không có điều phối và chuyên gia; critic có thể bật hoặc tắt (bốn cấu hình dùng để so sánh trong thực nghiệm).'],
   ]));
@@ -356,7 +356,7 @@ function ucSpecSection(o) {
     ['Tiền điều kiện', 'Món trong đơn đã có định mức (UC-06); dịch vụ nhà hàng đang chạy và nghe topic.'],
     ['Hậu điều kiện', 'Mỗi nguyên liệu bị dùng có một giao dịch CONSUMPTION gắn sourceOrderId; on_hand giảm tương ứng.'],
     ['Luồng chính', '1. order-service đổi trạng thái đơn, ghi các mốc thời gian (nhận làm, sẵn sàng, lấy hàng, từ chối).\n2. Dựng sự kiện gồm orderId, restaurantId, trạng thái, danh sách món (dishId, qty, giá lúc mua), ghi vào bảng outbox cùng giao dịch.\n3. `OrderOutboxPublisher` (chạy theo lịch, mặc định mỗi giây) phát sự kiện lên topic order_status_events_topic, khóa là orderId.\n4. `OrderStatusStockListener` (nhóm restaurant-stock-group) nhận sự kiện.\n5. Nếu trạng thái khác DELIVERED thì bỏ qua.\n6. `consumeForOrder` kiểm tra đơn đã có giao dịch tiêu hao chưa.\n7. Nếu chưa: đọc định mức, tính nhu cầu từng nguyên liệu, ghi giao dịch và trừ tồn.'],
-    ['Luồng thay thế, ngoại lệ', 'A1. Sự kiện đến lặp lại (giao lại, tái phát): kiểm tra phát hiện đã có giao dịch, không trừ lần hai.\nA2. Món không có định mức: không trừ nguyên liệu nào cho món đó.\nA3. Ngoại lệ khi xử lý: chỉ ghi log cảnh báo, không làm hỏng luồng đơn hàng.\nA4. Kafka tạm ngưng: sự kiện nằm trong outbox, được phát sau khi hồi phục.'],
+    ['Luồng thay thế, ngoại lệ', 'A1. Sự kiện đến lặp lại (giao lại, tái phát): kiểm tra phát hiện đã có giao dịch, không trừ lần hai.\nA2. Món không có định mức: không trừ nguyên liệu nào cho món đó.\nA3. Lỗi khi xử lý: thử lại bốn lần, mỗi lần cách một giây, vẫn hỏng thì chuyển sang hàng đợi thư chết; đơn hàng không bị ảnh hưởng.\nA4. Kafka tạm ngưng: sự kiện nằm trong outbox, được phát sau khi hồi phục.'],
     ['Quy tắc nghiệp vụ liên quan', '• Nhu cầu bằng định lượng một phần nhân số phần nhân (1 cộng % hao hụt), làm tròn 4 chữ số thập phân.\n• Idempotent theo mã đơn (NFR-05).\n• Chỉ trạng thái DELIVERED mới trừ kho; đơn bị từ chối không trừ.'],
   ]));
   o.push(...ucTable('a-uc-22', 'Đặc tả use case UC-22 Ghi nhận sự kiện tồn món', 'Use case UC-22 Ghi nhận sự kiện tồn món', [
@@ -438,7 +438,7 @@ function sequenceSection(o) {
   o.push(H3('Trừ kho khi đơn được giao'));
   o.push(P(fref('a-seq-trukho') + ' là luồng bất đồng bộ duy nhất của Advisor phía Java. Nó đi từ order-service qua Kafka tới dịch vụ nhà hàng, không có người dùng nào đứng chờ kết quả.'));
   o.push(...F('a-seq-trukho', 'Sơ đồ tuần tự: trừ kho theo định mức khi đơn được giao', 'a-seq-trukho'));
-  o.push(P('Hai chi tiết ở ' + fref('a-seq-trukho') + ' cho thấy cách hệ thống giữ độ tin cậy. Một là sự kiện được ghi vào bảng outbox trong cùng giao dịch với việc đổi trạng thái đơn rồi một bộ gửi theo lịch phát lên Kafka; nhờ vậy không có tình huống đơn đã giao mà sự kiện bị mất. Hai là bộ nghe bắt mọi ngoại lệ và chỉ ghi log, nên một lỗi định mức không làm Kafka gửi lại mãi và không ảnh hưởng đơn hàng. Cái giá là một sự kiện lỗi có thể bị bỏ qua mà không ai biết nếu không đọc log; hệ thống chưa có hàng đợi thư chết cho riêng luồng này.'));
+  o.push(P('Hai chi tiết ở ' + fref('a-seq-trukho') + ' cho thấy cách hệ thống giữ độ tin cậy. Một là sự kiện được ghi vào bảng outbox trong cùng giao dịch với việc đổi trạng thái đơn rồi một bộ gửi theo lịch phát lên Kafka; nhờ vậy không có tình huống đơn đã giao mà sự kiện bị mất. Hai là khi trừ kho gặp lỗi, bộ xử lý lỗi dùng chung thử lại bốn lần rồi chuyển sự kiện sang hàng đợi thư chết, nên lỗi tạm thời tự hồi phục, còn sự kiện hỏng không chặn các đơn sau. Thử lại không gây trừ hai lần vì đã kiểm tra theo mã đơn.'));
 
   o.push(H3('Quyết định một việc đề xuất'));
   o.push(P(fref('a-seq-quyetdinh') + ' mô tả UC-02. Đây là luồng ghi duy nhất của chủ quán đối với dữ liệu của dịch vụ AI.'));
@@ -450,7 +450,7 @@ function sequenceSection(o) {
   o.push(...F('a-seq-hoidap', 'Sơ đồ tuần tự: hỏi đáp theo bộ quy tắc', 'a-seq-hoidap'));
   o.push(P('Ở ' + fref('a-seq-hoidap') + ', nhánh doanh thu và số đơn là chỗ duy nhất mã chạm trực tiếp vào cơ sở dữ liệu bằng truy vấn viết sẵn, với ba tham số (quán, từ ngày, đến ngày) truyền riêng, không ghép chuỗi. Điều này loại bỏ nguy cơ chèn mã SQL qua câu hỏi, nên nhóm không cần lọc nội dung câu hỏi ở đường này.'));
 
-  o.push(H3('Hỏi đáp bằng LLM đa tác tử'));
+  o.push(H3('Hỏi đáp bằng LLM'));
   o.push(P(fref('a-seq-llm') + ' mô tả UC-19, luồng phức tạp nhất. Điểm khác biệt là có nhiều lần gọi LLM xen kẽ với việc chạy công cụ, và một vòng phản biện bằng mã.'));
   o.push(...F('a-seq-llm', 'Sơ đồ tuần tự: hỏi đáp bằng LLM đa tác tử', 'a-seq-llm'));
   o.push(P('Đọc ' + fref('a-seq-llm') + ' theo ba tầng. Tầng điều phối chỉ quyết định hỏi ai, không chạm dữ liệu. Tầng chuyên gia mới gọi công cụ, và mỗi chuyên gia chỉ được dùng công cụ của mình, nên một lần LLM chọn sai không thể lấy dữ liệu ngoài phạm vi. Tầng phản biện không dùng LLM để kiểm LLM: nó là mã đối chiếu từng con số trong câu trả lời với kết quả công cụ, nên không bị chính loại lỗi cần phát hiện (bịa số) đánh lừa. Khi hết hai vòng sửa mà vẫn còn số sai, số đó bị lược bỏ chứ không được giữ. Ghi chú cuối sơ đồ nhắc rằng toàn bộ luồng có đường lùi về bộ quy tắc khi LLM lỗi, nên chủ quán luôn nhận được câu trả lời.'));
@@ -463,7 +463,7 @@ function sequenceSection(o) {
   o.push(H3('Từ nháp của Advisor đến phản hồi gửi khách'));
   o.push(P(fref('a-seq-traloi') + ' đi qua ranh giới giữa Advisor và dịch vụ đánh giá. Nửa đầu là việc của dịch vụ AI; nửa sau là việc của interaction-service.'));
   o.push(...F('a-seq-traloi', 'Sơ đồ tuần tự: từ nháp của Advisor đến phản hồi gửi khách', 'a-seq-traloi'));
-  o.push(P('Ghi chú giữa ' + fref('a-seq-traloi') + ' là chỗ hai thế giới gặp nhau: chủ quán tự đọc, sao chép, sửa rồi gửi. Dịch vụ đánh giá không biết nháp từ đâu tới (reply_source mặc định MANUAL). Nhóm cố ý để vậy ở giai đoạn này: nếu hai dịch vụ nối trực tiếp, lỗi của Advisor có thể gửi nội dung tới khách mà không ai xem. Cột reply_source và ai_draft_id đã sẵn sàng để nối ở giai đoạn sau, khi cần đo tỉ lệ chủ quán dùng nháp.'));
+  o.push(P('Ghi chú giữa ' + fref('a-seq-traloi') + ' là chỗ hai thế giới gặp nhau: chủ quán đọc nháp, sửa rồi tự bấm gửi. Giao diện gọi thẳng dịch vụ đánh giá, kèm reply_source = AI_ASSISTED; dịch vụ AI không có quyền ghi vào đánh giá. Nhóm cố ý để vậy: nếu dịch vụ AI tự gửi được, một lỗi của Advisor có thể đưa nội dung tới khách mà không ai xem. Cột ai_draft_id còn để trống vì nháp chưa được lưu, nên mới biết phản hồi nào bắt đầu từ nháp chứ chưa đo được chủ quán đã sửa bao nhiêu.'));
 
   o.push(H3('Ghi nhận sự kiện tồn món'));
   o.push(P(fref('a-seq-tonmon') + ' mô tả UC-22: nửa phát của luồng tồn món.'));
@@ -524,15 +524,15 @@ function closingSection(o) {
   o.push(...table('a-khac', 'Khác biệt giữa kế hoạch và mã nguồn hiện tại', ['Điểm', 'Kế hoạch', 'Thực tế trong mã', 'Tác động'], [
     ['Lập lịch bản tin', 'Chạy tự động mỗi sáng và gửi thông báo', 'Bản tin chỉ dựng khi có người mở trang hoặc làm mới', 'Chủ quán không được nhắc; lần mở đầu tiên mỗi ngày chậm hơn'],
     ['Nhận sự kiện tồn món', 'Dịch vụ AI nhận và ghi dish_stock_event', 'Dịch vụ nhà hàng phát; chưa có bên tiêu thụ; bộ mô phỏng ghi trực tiếp', 'Dữ liệu thật sẽ không có giờ hết hàng cho tới khi viết bộ tiêu thụ'],
-    ['Nháp trả lời', 'Lưu nháp, duyệt và gửi từ Advisor, ghi AI_ASSISTED', 'Nháp tính tại chỗ, chỉ sao chép; phản hồi gửi ở trang Đánh giá, nguồn MANUAL', 'Chưa đo được tỉ lệ dùng nháp'],
-    ['Hỏi đáp LLM trên giao diện', 'Chủ quán dùng hỏi đáp đa tác tử', 'API đã xong, giao diện vẫn gọi bộ quy tắc', 'Phần đa tác tử mới đánh giá được qua API và thực nghiệm'],
+    ['Nháp trả lời', 'Lưu nháp vào CSDL, duyệt và gửi từ Advisor, ghi AI_ASSISTED', 'Duyệt, sửa và gửi ngay trên trang Cố vấn AI, ghi AI_ASSISTED; bản nháp gốc không lưu', 'Biết phản hồi nào dùng nháp, nhưng chưa đo được chủ quán sửa bao nhiêu'],
+    ['Lưu vết hỏi đáp LLM', 'Lưu câu hỏi, câu trả lời và vết tác tử để kiểm toán', 'Chỉ có nhật ký số token, độ trễ, chi phí; không lưu nội dung', 'Không xem lại được một câu trả lời cũ'],
     ['Trích xuất đánh giá bằng LLM', 'Thay từ điển trong cảnh báo', 'Chạy riêng qua API, cảnh báo vẫn dùng từ điển', 'Độ chính xác trên văn bản thật vẫn chưa kiểm chứng'],
-    ['Xu hướng loại món toàn khu', 'Có trong bản tin', 'trends.py chưa được nối vào route hay bản tin', 'Chức năng chưa tới tay người dùng'],
+    ['Xu hướng loại món toàn khu', 'Có trong bản tin', 'Trả về qua GET /menu (trường area_trends), chỉ loại món có từ ba quán bán; chưa hiện trên bản tin', 'Chủ quán chưa thấy trực tiếp'],
     ['Trạng thái hành động', 'Chuyển trạng thái có kiểm soát', 'Ghi đè không kiểm tra trạng thái hiện tại', 'Không có lịch sử thay đổi quyết định'],
-    ['Hai đường gọi LLM', 'Một lớp khách chung', 'Bản tin gọi thư viện google-genai trực tiếp; module llm dùng khách HTTP riêng có hạn mức', 'Bản tin chưa chịu hạn mức và sổ chi phí như phần còn lại'],
+    ['Mô hình nguồn', 'Gemini 2.5 Flash', 'Mặc định gemini-3.5-flash-lite vì mô hình cũ không mở cho tài khoản mới', 'Số đo ở chương 13 và 14 gắn với mô hình này'],
     ['Nguồn thời tiết khi lỗi', 'Cho biết đang thiếu thời tiết', 'Dùng giá trị mặc định mà không đánh dấu', 'Dòng thời tiết có thể hiển thị số mặc định như số thật'],
   ], [2.4, 3.2, 4.2, 3.4], { size: 20 }));
-  o.push(P('Nhìn chung các khác biệt ở ' + tref('a-khac') + ' đều rơi vào hai loại: khâu cuối cùng của một chuỗi chưa nối (nhận sự kiện, gửi phản hồi, giao diện LLM) và tự động hóa theo lịch. Cả hai đều không ảnh hưởng đến các kết quả cốt lõi của đề tài (dự báo, gợi ý nhập hàng, cảnh báo đánh giá), vốn chạy được từ đầu đến cuối với dữ liệu mô phỏng. Nhưng chúng là điều kiện cần để chuyển từ nguyên mẫu sang dùng thật, nên được nhóm ghi lại trong hướng phát triển.'));
+  o.push(P('Nhìn chung các khác biệt ở ' + tref('a-khac') + ' đều rơi vào hai loại: khâu cuối cùng của một chuỗi chưa nối (nhận sự kiện tồn món, hiện xu hướng toàn khu, lưu vết hỏi đáp) và tự động hóa theo lịch. Cả hai đều không ảnh hưởng đến các kết quả cốt lõi của đề tài (dự báo, gợi ý nhập hàng, cảnh báo đánh giá), vốn chạy được từ đầu đến cuối với dữ liệu mô phỏng. Nhưng chúng là điều kiện cần để chuyển từ nguyên mẫu sang dùng thật, nên được nhóm ghi lại trong hướng phát triển.'));
 }
 
 function ch10a() {

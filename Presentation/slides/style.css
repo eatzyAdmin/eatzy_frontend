@@ -434,3 +434,6 @@
 .slidev-layout li { margin: 0.05rem 0; }
 .g2, .g3, .g4 { gap: 0.6rem; }
 .tag { font-size: 0.64rem; }
+
+/* Chữ trong khung nhỏ: giãn dòng gọn để đủ chỗ cho dòng kết luận */
+.slidev-layout .box.sm p, .slidev-layout .sm .box li { line-height: 1.45 !important; margin: 0.15rem 0 !important; }

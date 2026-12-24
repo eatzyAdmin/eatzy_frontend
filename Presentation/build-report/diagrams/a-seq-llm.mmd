@@ -16,7 +16,7 @@ sequenceDiagram
     G-->>A: tối đa 3 chuyên gia
     loop mỗi chuyên gia
       A->>G: chọn công cụ (schema JSON)
-      G-->>A: calls: tool, days, horizon
+      G-->>A: calls: tool, days, day_offset
       A->>T: run(rid, args)<br/>chỉ công cụ của chuyên gia
       T-->>A: kết quả đã cắt gọn
       A->>G: viết phát hiện
