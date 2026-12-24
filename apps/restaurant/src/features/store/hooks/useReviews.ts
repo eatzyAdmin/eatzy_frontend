@@ -91,8 +91,8 @@ export function useReplyToReview() {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: async ({ reviewId, reply }: { reviewId: number; reply: string }) => {
-      const response = await reviewApi.replyToReview(reviewId, reply) as unknown as { statusCode: number; data?: unknown; message?: string };
+    mutationFn: async ({ reviewId, reply, replySource }: { reviewId: number; reply: string; replySource?: 'MANUAL' | 'AI_ASSISTED' }) => {
+      const response = await reviewApi.replyToReview(reviewId, reply, replySource) as unknown as { statusCode: number; data?: unknown; message?: string };
       if (response.statusCode !== 200) {
         throw new Error(response.message || 'Failed to reply to review');
       }

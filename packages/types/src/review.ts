@@ -20,6 +20,8 @@ export interface ReviewDTO {
 export interface ReviewReplyRequest {
   id: number;
   reply: string;
+  /** AI_ASSISTED khi chủ quán gửi từ nháp do Cố vấn AI soạn. */
+  replySource?: 'MANUAL' | 'AI_ASSISTED';
 }
 
 export interface CreateReviewRequest {

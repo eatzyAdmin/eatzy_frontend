@@ -11,7 +11,8 @@ const withSerwist = withSerwistInit({
 const nextConfig = {
   env: { NEXT_PUBLIC_EATZY_APP: 'restaurant' },
   output: 'standalone',
-  experimental: { cpus: 2 },
+  // proxyTimeout: mặc định 30 giây không đủ cho hỏi đáp đa tác tử khi nhà cung cấp LLM bắt chờ
+  experimental: { cpus: 2, proxyTimeout: 120_000 },
   transpilePackages: ["@repo/ui", "@repo/models", "@repo/api", "@repo/socket"],
   eslint: {
     ignoreDuringBuilds: true,

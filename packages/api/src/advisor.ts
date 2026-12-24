@@ -101,6 +101,23 @@ export interface AdvisorChatReply {
   sources: string[];
 }
 
+/** Trả lời của hệ đa tác tử: mọi con số đã được phản biện bằng mã đối chiếu với kết quả công cụ. */
+export interface AdvisorLlmReply {
+  answer: string;
+  mode: "multi" | "single";
+  agents: string[];
+  tools: { tool: string; args: Record<string, unknown> }[];
+  /** true khi LLM lỗi giữa chừng và câu trả lời đến từ bộ quy tắc. */
+  fallback: boolean;
+  critic: { final_ok?: boolean; numbers_checked?: number; rounds?: number; redacted?: number };
+}
+
+export interface AdvisorStatus {
+  ok: boolean;
+  today: string;
+  llm: boolean;
+}
+
 const base = "/api/v1/ai/advisor";
 const get = <T>(url: string) => http.get(url) as unknown as Promise<T>;
 
@@ -110,6 +127,9 @@ export const advisorApi = {
   decide: (id: number, status: "ACCEPTED" | "REJECTED" | "APPLIED", note?: string) =>
     http.post(`${base}/actions/${id}/decision`, { status, note }) as unknown as Promise<{ id: number; status: string }>,
   chat: (message: string) => http.post(`${base}/chat`, { message }) as unknown as Promise<AdvisorChatReply>,
+  /** Hỏi AI: single là một tác tử (nhanh), multi là nhiều chuyên gia; cả hai đều qua phản biện số liệu. 503 khi dịch vụ chưa có khóa, 502 khi nhà cung cấp lỗi. */
+  chatLlm: (message: string, mode: 'single' | 'multi' = 'single') => http.post(`${base}/chat/llm`, { message, mode }, { timeout: 120_000 }) as unknown as Promise<AdvisorLlmReply>,
+  getStatus: () => get<AdvisorStatus>(`${base}/status`),
 };
 
 // ======== Quản lý vận hành của quán (restaurant-service, /restaurants/my/...) ========

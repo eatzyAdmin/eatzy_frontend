@@ -3,8 +3,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { advisorApi, type AdvisorBriefing, type AdvisorAuditAction } from '@repo/api';
-import { Sparkles, Send, CheckCircle2, X } from '@repo/ui/icons';
+import { Sparkles, CheckCircle2, X } from '@repo/ui/icons';
 import { useLoading } from '@repo/ui';
+import { AdvisorChat } from '@/features/advisor/AdvisorChat';
+import { ReplyDraftCard } from '@/features/advisor/ReplyDraftCard';
 
 const CAT_LABEL: Record<string, string> = {
   REVIEW: 'Đánh giá', INVENTORY: 'Kho', PURCHASING: 'Nhập hàng', PRICING: 'Giá', HOURS: 'Giờ mở cửa', MENU: 'Thực đơn',
@@ -14,7 +16,6 @@ const CAT_COLOR: Record<string, string> = {
   PRICING: 'bg-violet-100 text-violet-700', HOURS: 'bg-teal-100 text-teal-700', MENU: 'bg-lime-100 text-lime-700',
 };
 const DOW = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
-const TONE_LABEL: Record<string, string> = { friendly: 'thân thiện', formal: 'lịch sự' };
 const viDate = (iso: string) => iso.split('-').reverse().join('/');
 const money = (v: number) => `${Math.round(v).toLocaleString('vi-VN')}đ`;
 const num = (v: number) => Math.round(v).toLocaleString('vi-VN');
@@ -54,16 +55,12 @@ export default function AdvisorPage() {
     return m;
   }, [audit.data]);
 
-  const [question, setQuestion] = useState('');
-  const [thread, setThread] = useState<{ q: string; a: string; sources?: string[] }[]>([]);
-  const ask = useMutation({
-    mutationFn: (q: string) => advisorApi.chat(q),
-    onSuccess: (r, q) => setThread((t) => [...t, { q, a: r.answer, sources: r.sources }]),
-    onError: (_e, q) => setThread((t) => [...t, { q, a: 'Chưa trả lời được lúc này. Bạn thử lại sau nhé.' }]),
-  });
+  const [sent, setSent] = useState<number[]>([]);
 
   if (briefing.isLoading) return <div className="p-8 text-gray-500">Đang phân tích dữ liệu quán của bạn...</div>;
   if (briefing.error || !b) return <div className="p-8 text-rose-600">Không tải được bản tin. Kiểm tra dịch vụ AI đang chạy (cổng 8089) và thử lại.</div>;
+
+  const drafts = b.reviews.drafts.filter((d) => !sent.includes(d.review_id));
 
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-8 space-y-5 md:pl-32">
@@ -150,17 +147,8 @@ export default function AdvisorPage() {
         )}
         <h3 className="text-sm font-medium text-gray-700 mb-2">Nháp phản hồi chờ bạn duyệt</h3>
         <div className="space-y-3">
-          {b.reviews.drafts.map((d) => (
-            <div key={d.review_id} className="rounded-xl border border-gray-100 p-3 text-sm">
-              <p className="text-gray-500">“{d.comment}” · {d.rating}★</p>
-              <p className="mt-1 text-gray-900">{d.draft}</p>
-              <div className="mt-2 flex items-center gap-3 text-xs text-gray-400">
-                <button className="text-[#4c9a2a] font-medium" onClick={() => navigator.clipboard?.writeText(d.draft)}>Sao chép</button>
-                <span>giọng: {TONE_LABEL[d.tone] ?? d.tone}</span>{!d.checks.no_compensation_promise && <span className="text-rose-500">có lời hứa bồi thường, hãy sửa</span>}
-              </div>
-            </div>
-          ))}
-          {b.reviews.drafts.length === 0 && <p className="text-sm text-gray-500">Không còn đánh giá thấp nào chưa trả lời.</p>}
+          {drafts.map((d) => <ReplyDraftCard key={d.review_id} draft={d} onSent={(id) => setSent((s) => [...s, id])} />)}
+          {drafts.length === 0 && <p className="text-sm text-gray-500">Không còn đánh giá thấp nào chưa trả lời.</p>}
         </div>
       </Card>
 
@@ -184,18 +172,7 @@ export default function AdvisorPage() {
         </Card>
       </div>
 
-      <Card title="Hỏi cố vấn">
-        <div className="space-y-3 mb-3">
-          {thread.map((t, i) => (
-            <div key={i}><p className="text-sm font-medium text-gray-900">{t.q}</p><p className="text-sm text-gray-700 whitespace-pre-line mt-1">{t.a}</p>
-              {t.sources && <p className="text-xs text-gray-400 mt-1">Nguồn: {t.sources.join(', ')}</p>}</div>
-          ))}
-        </div>
-        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (question.trim()) { ask.mutate(question.trim()); setQuestion(''); } }}>
-          <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ví dụ: Hôm nay chuẩn bị bao nhiêu gà sốt cay? Nguyên liệu nào sắp hết?" className="flex-1 rounded-xl border border-gray-200 px-4 py-2 text-sm" />
-          <button type="submit" disabled={ask.isPending} className="rounded-xl bg-[#78C841] text-white px-4 inline-flex items-center gap-1"><Send className="w-4 h-4" /></button>
-        </form>
-      </Card>
+      <Card title="Hỏi cố vấn"><AdvisorChat /></Card>
 
       <footer className="text-xs text-gray-400 space-y-0.5 pb-8">{b.data_notes.map((n, i) => <p key={i}>• {n}</p>)}</footer>
     </div>
