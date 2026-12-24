@@ -1,0 +1,16 @@
+%%{init: {"flowchart": {"diagramPadding": 4, "wrappingWidth": 600, "padding": 3}}}%%
+%% sp 20
+flowchart TD
+  S([Chủ quán mở trang Thực đơn]) --> A{"Thao tác"}
+  A -- "Thêm, sửa món" --> B["Nhập tên, giá, danh mục,<br/>số phần, nhóm tùy chọn"]
+  A -- "Xóa món" --> C["Xác nhận xóa"]
+  A -- "Danh mục" --> D["Thêm, đổi tên,<br/>sắp thứ tự"]
+  B --> E{"Hợp lệ?"}
+  C --> E
+  D --> E
+  E -- "Không" --> X(["Báo lỗi, giữ nguyên dữ liệu"])
+  E -- "Có" --> F["Lưu món, nhóm tùy chọn và tùy chọn<br/>trong một giao dịch"]
+  F --> G{"Số phần đổi?"}
+  G -- "Có" --> H["Ghi sự kiện tồn món<br/>vào event_outbox"]
+  H --> I([Thực đơn mới hiện cho khách])
+  G -- "Không" --> I

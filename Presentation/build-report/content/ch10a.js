@@ -43,7 +43,7 @@ const FR = {
     ['FR-26', 'Soạn nháp trả lời cho đánh giá có chữ, chưa trả lời, từ 3 sao trở xuống, theo giọng văn quán đang dùng; kiểm tra bằng mã rằng nháp không hứa hoàn tiền, đền bù, tặng, giảm giá.', 'Trung bình', DA, 'reviews.draft_replies; GET /advisor/reviews/drafts'],
     ['FR-27', 'Gửi phản hồi ngay từ giao diện Advisor và ghi nguồn phản hồi là AI_ASSISTED.', 'Trung bình', DA, 'Nút “Gửi phản hồi” trên từng nháp; PUT /reviews với replySource = AI_ASSISTED'],
     ['FR-28', 'Trích xuất khía cạnh, vấn đề, cảm xúc bằng LLM, mỗi vấn đề phải kèm trích dẫn nguyên văn kiểm tra bằng mã.', 'Trung bình', MP, 'POST /advisor/reviews/extract-llm; dùng qua API; cảnh báo vẫn dùng từ điển'],
-    ['FR-29', 'Phân tích xu hướng loại món toàn khu (RISING, STABLE, DECLINING) từ tỷ trọng theo tuần.', 'Thấp', MP, 'trends.py đã viết nhưng chưa được route hay bản tin gọi tới'],
+    ['FR-29', 'Phân tích xu hướng loại món toàn khu (RISING, STABLE, DECLINING) từ tỷ trọng theo tuần.', 'Thấp', MP, 'Đã trả về qua GET /menu (trường area_trends, chỉ nhãn RISING hoặc DECLINING và loại món có từ ba quán bán); giao diện và bản tin chưa hiện'],
   ],
   gia: [
     ['FR-30', 'Ước lượng độ co giãn của cầu theo giá cho từng món (riêng theo món khi đủ biến động giá, nếu không thì theo nhóm loại món), kèm khoảng tin cậy 90% và cờ đủ tin cậy.', 'Cao', DA, 'pricing.elasticities; GET /advisor/pricing/elasticity'],
@@ -381,7 +381,7 @@ function activitySection(o) {
   o.push(P('Hai quyết định thiết kế thể hiện trong ' + fref('a-act-dubao') + '. Thứ nhất, bù phần nhu cầu bị che đặt ngay đầu chuỗi, trước cả khi dựng đặc trưng, vì nếu để mô hình học trên số bán đã bị cắt do hết hàng thì nó sẽ học rằng nhu cầu thấp vào những ngày thật ra đắt khách. Thứ hai, thời tiết tương lai có đường lùi: nếu Open-Meteo không trả lời, dự báo vẫn chạy với giá trị mặc định thay vì lỗi. Cái giá phải trả là khi mất kết nối, dự báo mất thông tin thời tiết mà chủ quán không được báo: dòng thời tiết của bản tin lấy từ chính các giá trị này nên vẫn hiện 32 độ C và mưa 0 mm như thể là số thật. Nhóm ghi nhận đây là một hạn chế cần sửa (đánh dấu nguồn của giá trị thời tiết) và chưa sửa trong phạm vi đồ án.'));
 
   o.push(H3('Đề xuất số phần nên chuẩn bị'));
-  o.push(P(fref('a-act-chuanbi') + ' tách riêng bước cuối của dự báo: từ ba phân vị đến một con số hành động. Luồng này nằm trong `forecast.newsvendor` và `forecast.expected_profit`.'));
+  o.push(P(fref('a-act-chuanbi') + ' tách riêng bước cuối của dự báo: từ phân phối dự báo đến một con số hành động. Luồng này nằm trong `forecast.newsvendor` và `forecast.expected_profit`.'));
   o.push(...F('a-act-chuanbi', 'Sơ đồ hoạt động: đề xuất số phần nên chuẩn bị', 'a-act-chuanbi', 13));
   o.push(P('Nhánh đầu của ' + fref('a-act-chuanbi') + ' loại các món có độ dễ hỏng LOW (đồ khô, đóng gói, giữ được nhiều ngày): với các món này dư một vài phần không làm mất tiền ngay nên bài toán người bán báo không còn ý nghĩa, và mã chỉ hiển thị khoảng dự báo. Với các món còn lại, phân vị cần lấy là tỷ lệ tới hạn: món có biên lãi cao so với chi phí thừa sẽ có cr lớn, nên số phần đề xuất nghiêng về phía nhiều hơn. Việc so với cách làm hiện tại (trung bình 7 ngày nhân 1,1) cho chủ quán một con số dễ hiểu là đề xuất mới lợi hơn bao nhiêu mỗi ngày, thay vì chỉ một con số trừu tượng.'));
 
@@ -418,17 +418,19 @@ function activitySection(o) {
 
 function sequenceSection(o) {
   o.push(H2('Sơ đồ tuần tự'));
-  o.push(P('Sơ đồ tuần tự cho thấy các thành phần trao đổi thông điệp theo thời gian. Nhóm vẽ mười luồng thật trong mã, đi từ giao diện Next.js qua API Gateway tới dịch vụ AI hoặc dịch vụ nhà hàng và tới cơ sở dữ liệu, Kafka, Open-Meteo và nhà cung cấp LLM. Tên lớp, hàm và đường dẫn đều lấy từ mã nguồn. Để chữ đọc được, các luồng dài được tách thành nhiều sơ đồ (ví dụ bản tin tách khỏi phần dự báo bên trong). Quy ước: mũi tên liền là lời gọi, mũi tên nét đứt là phản hồi, mũi tên có đầu mở là thông điệp bất đồng bộ qua Kafka, khung alt là rẽ nhánh, khung loop là lặp, khung opt là bước tùy chọn.'));
+  o.push(P('Sơ đồ tuần tự cho thấy các thành phần trao đổi thông điệp theo thời gian. Nhóm vẽ mười luồng thật trong mã, đi từ giao diện Next.js qua API Gateway tới dịch vụ AI hoặc dịch vụ nhà hàng và tới cơ sở dữ liệu, Kafka, Open-Meteo và nhà cung cấp LLM. Tên lớp, hàm và đường dẫn đều lấy từ mã nguồn. Để chữ đọc được, các luồng dài được tách thành nhiều sơ đồ (ví dụ bản tin tách khỏi phần dự báo bên trong, và bốn luồng dài nhất vẽ thành hai hình nối tiếp). Quy ước: mũi tên liền là lời gọi, mũi tên nét đứt là phản hồi, mũi tên có đầu mở là thông điệp bất đồng bộ qua Kafka, khung alt là rẽ nhánh, khung loop là lặp, khung opt là bước tùy chọn.'));
 
   o.push(H3('Tải bản tin hằng ngày'));
   o.push(P(fref('a-seq-bantin') + ' là luồng người dùng thường gặp nhất: mở trang Cố vấn AI. Giao diện gửi hai yêu cầu liên tiếp (bản tin và danh sách hành động chờ), cả hai đi qua API Gateway theo quy tắc định tuyến Path=/api/v1/ai/** tới eatzy-ai-service.'));
-  o.push(...F('a-seq-bantin', 'Sơ đồ tuần tự: tải bản tin hằng ngày', 'a-seq-bantin'));
-  o.push(P('Điểm đáng chú ý ở ' + fref('a-seq-bantin') + ' là thứ tự kiểm tra: xác thực chữ ký bằng khóa công khai trước, tìm quán theo chủ sở hữu sau, và chỉ sau cùng mới tới bộ nhớ tạm hay tính toán. Mọi yêu cầu không hợp lệ bị loại ở rìa, không tốn tài nguyên phân tích. Khóa công khai chỉ tải từ auth-service ở lần đầu (có nhớ tạm), nên xác thực không tạo thêm một cuộc gọi mạng cho mỗi yêu cầu. Việc lưu advisor_report và action_audit nằm trong nhánh dựng mới; yêu cầu thứ hai trong ngày phục vụ từ bộ nhớ tạm nên không ghi thêm.'));
+  o.push(...F('a-seq-bantin', 'Sơ đồ tuần tự: tải bản tin hằng ngày, phần xác thực', 'a-seq-bantin'));
+  o.push(...F('a-seq-bantin2', 'Sơ đồ tuần tự: tải bản tin hằng ngày, phần dựng bản tin', 'a-seq-bantin2'));
+  o.push(P('Điểm đáng chú ý ở ' + fref('a-seq-bantin') + ' là thứ tự kiểm tra: xác thực chữ ký bằng khóa công khai trước, tìm quán theo chủ sở hữu sau, và chỉ sau cùng mới tới bộ nhớ tạm hay tính toán. Mọi yêu cầu không hợp lệ bị loại ở rìa, không tốn tài nguyên phân tích. Khóa công khai chỉ tải từ auth-service ở lần đầu (có nhớ tạm), nên xác thực không tạo thêm một cuộc gọi mạng cho mỗi yêu cầu. ' + fref('a-seq-bantin2') + ' vẽ tiếp phần dựng bản tin. Việc lưu advisor_report và action_audit nằm trong nhánh dựng mới; yêu cầu thứ hai trong ngày phục vụ từ bộ nhớ tạm nên không ghi thêm.'));
 
   o.push(H3('Dự báo bên trong bản tin'));
   o.push(P(fref('a-seq-dubao') + ' phóng to bước dự báo của luồng trước. Nó cho thấy dữ liệu từ đâu tới: bảng nhu cầu từ cơ sở dữ liệu, thời tiết từ Open-Meteo (có tệp nhớ tạm), khuyến mãi từ bảng vouchers.'));
-  o.push(...F('a-seq-dubao', 'Sơ đồ tuần tự: dự báo bên trong bản tin', 'a-seq-dubao'));
-  o.push(P('Khối alt đầu tiên của ' + fref('a-seq-dubao') + ' chứa toàn bộ phần nặng (đọc dữ liệu, gọi Open-Meteo lịch sử, huấn luyện) và chỉ chạy một lần mỗi ngày cho mỗi quán. Khối alt thứ hai xử lý thất bại của thời tiết dự báo. Vòng lặp cuối tính phân vị và số nên chuẩn bị cho từng cặp (món, ngày); đây là phần rẻ, nên dự báo thêm ngày hay thêm món chỉ tăng thời gian tuyến tính.'));
+  o.push(...F('a-seq-dubao', 'Sơ đồ tuần tự: dự báo bên trong bản tin, phần huấn luyện', 'a-seq-dubao'));
+  o.push(...F('a-seq-dubao2', 'Sơ đồ tuần tự: dự báo bên trong bản tin, phần dự báo từng ngày', 'a-seq-dubao2'));
+  o.push(P('Khối alt của ' + fref('a-seq-dubao') + ' chứa toàn bộ phần nặng (đọc dữ liệu, gọi Open-Meteo lịch sử, huấn luyện) và chỉ chạy một lần mỗi ngày cho mỗi quán. Khối alt của ' + fref('a-seq-dubao2') + ' xử lý thất bại của thời tiết dự báo. Vòng lặp cuối tính phân vị và số nên chuẩn bị cho từng cặp (món, ngày); đây là phần rẻ, nên dự báo thêm ngày hay thêm món chỉ tăng thời gian tuyến tính.'));
 
   o.push(H3('Nhập kho'));
   o.push(P(fref('a-seq-nhapkho') + ' là luồng chủ quán ghi một phiếu nhập. Lưu ý đây là luồng của dịch vụ nhà hàng (Java), không đi qua dịch vụ AI.'));
@@ -437,8 +439,9 @@ function sequenceSection(o) {
 
   o.push(H3('Trừ kho khi đơn được giao'));
   o.push(P(fref('a-seq-trukho') + ' là luồng bất đồng bộ duy nhất của Advisor phía Java. Nó đi từ order-service qua Kafka tới dịch vụ nhà hàng, không có người dùng nào đứng chờ kết quả.'));
-  o.push(...F('a-seq-trukho', 'Sơ đồ tuần tự: trừ kho theo định mức khi đơn được giao', 'a-seq-trukho'));
-  o.push(P('Hai chi tiết ở ' + fref('a-seq-trukho') + ' cho thấy cách hệ thống giữ độ tin cậy. Một là sự kiện được ghi vào bảng outbox trong cùng giao dịch với việc đổi trạng thái đơn rồi một bộ gửi theo lịch phát lên Kafka; nhờ vậy không có tình huống đơn đã giao mà sự kiện bị mất. Hai là khi trừ kho gặp lỗi, bộ xử lý lỗi dùng chung thử lại bốn lần rồi chuyển sự kiện sang hàng đợi thư chết, nên lỗi tạm thời tự hồi phục, còn sự kiện hỏng không chặn các đơn sau. Thử lại không gây trừ hai lần vì đã kiểm tra theo mã đơn.'));
+  o.push(...F('a-seq-trukho', 'Sơ đồ tuần tự: phát sự kiện khi đơn được giao', 'a-seq-trukho'));
+  o.push(...F('a-seq-trukho2', 'Sơ đồ tuần tự: trừ kho theo định mức khi nhận sự kiện', 'a-seq-trukho2'));
+  o.push(P('Hai chi tiết ở ' + fref('a-seq-trukho') + ' và ' + fref('a-seq-trukho2') + ' cho thấy cách hệ thống giữ độ tin cậy. Một là sự kiện được ghi vào bảng outbox trong cùng giao dịch với việc đổi trạng thái đơn rồi một bộ gửi theo lịch phát lên Kafka; nhờ vậy không có tình huống đơn đã giao mà sự kiện bị mất. Hai là khi trừ kho gặp lỗi, bộ xử lý lỗi dùng chung thử lại bốn lần rồi chuyển sự kiện sang hàng đợi thư chết, nên lỗi tạm thời tự hồi phục, còn sự kiện hỏng không chặn các đơn sau. Thử lại không gây trừ hai lần vì đã kiểm tra theo mã đơn.'));
 
   o.push(H3('Quyết định một việc đề xuất'));
   o.push(P(fref('a-seq-quyetdinh') + ' mô tả UC-02. Đây là luồng ghi duy nhất của chủ quán đối với dữ liệu của dịch vụ AI.'));
@@ -452,8 +455,9 @@ function sequenceSection(o) {
 
   o.push(H3('Hỏi đáp bằng LLM'));
   o.push(P(fref('a-seq-llm') + ' mô tả UC-19, luồng phức tạp nhất. Điểm khác biệt là có nhiều lần gọi LLM xen kẽ với việc chạy công cụ, và một vòng phản biện bằng mã.'));
-  o.push(...F('a-seq-llm', 'Sơ đồ tuần tự: hỏi đáp bằng LLM đa tác tử', 'a-seq-llm'));
-  o.push(P('Đọc ' + fref('a-seq-llm') + ' theo ba tầng. Tầng điều phối chỉ quyết định hỏi ai, không chạm dữ liệu. Tầng chuyên gia mới gọi công cụ, và mỗi chuyên gia chỉ được dùng công cụ của mình, nên một lần LLM chọn sai không thể lấy dữ liệu ngoài phạm vi. Tầng phản biện không dùng LLM để kiểm LLM: nó là mã đối chiếu từng con số trong câu trả lời với kết quả công cụ, nên không bị chính loại lỗi cần phát hiện (bịa số) đánh lừa. Khi hết hai vòng sửa mà vẫn còn số sai, số đó bị lược bỏ chứ không được giữ. Ghi chú cuối sơ đồ nhắc rằng toàn bộ luồng có đường lùi về bộ quy tắc khi LLM lỗi, nên chủ quán luôn nhận được câu trả lời.'));
+  o.push(...F('a-seq-llm', 'Sơ đồ tuần tự: hỏi đáp bằng LLM đa tác tử, phần điều phối và chuyên gia', 'a-seq-llm'));
+  o.push(...F('a-seq-llm2', 'Sơ đồ tuần tự: hỏi đáp bằng LLM đa tác tử, phần viết và phản biện', 'a-seq-llm2'));
+  o.push(P('Đọc ' + fref('a-seq-llm') + ' và ' + fref('a-seq-llm2') + ' theo ba tầng. Tầng điều phối chỉ quyết định hỏi ai, không chạm dữ liệu. Tầng chuyên gia mới gọi công cụ, và mỗi chuyên gia chỉ được dùng công cụ của mình, nên một lần LLM chọn sai không thể lấy dữ liệu ngoài phạm vi. Tầng phản biện không dùng LLM để kiểm LLM: nó là mã đối chiếu từng con số trong câu trả lời với kết quả công cụ, nên không bị chính loại lỗi cần phát hiện (bịa số) đánh lừa. Khi hết hai vòng sửa mà vẫn còn số sai, số đó bị lược bỏ chứ không được giữ. Ghi chú cuối sơ đồ nhắc rằng toàn bộ luồng có đường lùi về bộ quy tắc khi LLM lỗi, nên chủ quán luôn nhận được câu trả lời.'));
 
   o.push(H3('Kiểm kê và phát hiện hao hụt'));
   o.push(P(fref('a-seq-haohut') + ' nối hai dịch vụ: dịch vụ nhà hàng ghi số đếm, dịch vụ AI phân tích. Chúng chỉ nối nhau qua cơ sở dữ liệu dùng chung.'));

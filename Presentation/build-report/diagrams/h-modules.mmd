@@ -1,17 +1,11 @@
+%%{init: {"flowchart": {"padding": 6}}}%%
 flowchart TB
+%% sp 24
   R["routes.py, routes_llm.py<br/>(FastAPI router)"]
   A["auth.py<br/>JWT, chủ quán"]
   B["briefing.py<br/>bản tin, sổ hành động"]
   C["chat.py<br/>hỏi đáp"]
-  subgraph AN["Bộ phân tích"]
-    direction LR
-    F["forecast.py"]
-    I["inventory.py"]
-    V["reviews.py"]
-    P["pricing.py"]
-    M["menu.py"]
-    H["hours.py"]
-  end
+  AN["Bộ phân tích<br/>forecast.py, inventory.py, reviews.py<br/>pricing.py, menu.py, hours.py"]
   D["data.py<br/>bảng nhu cầu"]
   W["weather.py, calendar.py,<br/>events.py"]
   PB["playbook.py<br/>sổ tay"]
@@ -23,7 +17,7 @@ flowchart TB
   C --> B
   B --> AN
   AN --> D
-  F --> W
-  V --> PB
+  AN -->|"forecast"| W
+  AN -->|"reviews"| PB
   D --> DB
   A --> DB

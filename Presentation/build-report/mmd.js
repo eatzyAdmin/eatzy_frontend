@@ -13,12 +13,14 @@ const dDir = path.join(__dirname, 'diagrams'), fDir = path.join(__dirname, 'figs
   const b = await chromium.launch();
   const p = await b.newPage({ deviceScaleFactor: 2, viewport: { width: 1400, height: 1000 } });
   await p.setContent('<html><body style="margin:0;background:#fff"><div id="o" style="display:inline-block;padding:12px;background:#fff"></div></body></html>');
-  await p.addScriptTag({ path: MERMAID });
-  await p.evaluate(() => mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose', fontFamily: 'Arial, "Segoe UI", sans-serif', flowchart: { htmlLabels: true, useMaxWidth: false, curve: 'basis' }, sequence: { useMaxWidth: false, mirrorActors: false, wrap: true }, class: { useMaxWidth: false }, er: { useMaxWidth: false }, state: { useMaxWidth: false } }));
+  // mermaid 12 xếp bằng ELK với khoảng cách cố định 40; dòng "%% sp <n>" trong .mmd đổi khoảng cách đó để hình gọn hơn
+  const js = fs.readFileSync(MERMAID, 'utf8').replace('"elk.direction":"DOWN","spacing.baseValue":40', '"elk.direction":"DOWN","spacing.baseValue":window.__sp||40');
+  await p.addScriptTag({ content: js });
+  await p.evaluate(() => mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose', fontFamily: 'Arial, "Segoe UI", sans-serif', themeVariables: { noteBkgColor: '#f2f2f2', noteTextColor: '#222', noteBorderColor: '#888' }, themeCSS: '.messageText,.loopText,.loopText>tspan{paint-order:stroke;stroke:#fff;stroke-width:4px;} .actor-line{stroke:#999;}', flowchart: { htmlLabels: true, useMaxWidth: false, curve: 'basis' }, sequence: { useMaxWidth: false, mirrorActors: false, wrap: true }, class: { useMaxWidth: false }, er: { useMaxWidth: false }, state: { useMaxWidth: false } }));
   for (const f of todo) {
     const id = f.replace('.mmd', ''); const src = fs.readFileSync(path.join(dDir, f), 'utf8');
     try {
-      await p.evaluate(async ([src, id]) => { const { svg } = await mermaid.render('m_' + id.replace(/[^a-z0-9]/gi, '_'), src); document.getElementById('o').innerHTML = svg; }, [src, id]);
+      await p.evaluate(async ([src, id]) => { const sp = src.match(/^%% sp (\d+)/m); window.__sp = sp ? +sp[1] : 0; const { svg } = await mermaid.render('m_' + id.replace(/[^a-z0-9]/gi, '_'), src); document.getElementById('o').innerHTML = svg; }, [src, id]);
       const el = await p.$('#o');
       await el.screenshot({ path: path.join(fDir, id + '.png') });
       console.log('ok', id);

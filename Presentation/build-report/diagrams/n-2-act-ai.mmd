@@ -1,0 +1,12 @@
+%%{init: {"flowchart": {"diagramPadding": 4, "wrappingWidth": 600, "padding": 3}}}%%
+%% sp 20
+flowchart TD
+  S([Yêu cầu tổng hợp đánh giá của một quán]) --> A{"Có quyền?"}
+  A -- "Không" --> X(["Từ chối truy cập"])
+  A -- "Có" --> B{"Có bản lưu?"}
+  B -- "Có, trong 300 giây" --> Z(["Trả kết quả đã lưu"])
+  B -- "Không" --> C{"Còn hạn mức?"}
+  C -- "Không" --> Y(["Báo tạm thời<br/>không dùng được"])
+  C -- "Còn" --> D["Lấy tối đa 50 đánh giá gần nhất,<br/>gọi Gemini, yêu cầu JSON có cấu trúc"]
+  D -- "Lỗi, sai cấu trúc<br/>hoặc quá 25 giây" --> Y
+  D -- "Đúng cấu trúc" --> G(["Lưu Redis và trả về tóm tắt, điểm mạnh,<br/>điểm cần cải thiện, hành động"])

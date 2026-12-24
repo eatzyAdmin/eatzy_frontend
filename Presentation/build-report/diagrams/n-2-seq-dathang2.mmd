@@ -1,0 +1,25 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant S as order-service<br/>(Saga)
+  participant R as restaurant-<br/>service
+  participant P as payment-<br/>service
+  participant B as Kafka
+  participant C as communication-<br/>service
+  actor Q as Chủ quán
+  S->>S: nhận lệnh<br/>INITIATE
+  S->>R: /{orderId}/<br/>reserve
+  R-->>S: đã giữ món
+  S->>P: /operations/{key} (INITIATE)
+  P-->>S: trạng thái thanh toán
+  alt PAID hoặc UNPAID (COD)
+    S->>S: ACTIVE, ghi<br/>order_outbox
+    S->>B: order-created
+    B->>C: tiêu thụ
+    C-->>Q: /user/queue/<br/>orders
+  else VNPay chưa trả tiền
+    S->>S: WAITING_<br/>PAYMENT, 10 giây<br/>hỏi lại
+  else bị từ chối
+    S->>S: REJECTED,<br/>lệnh CANCEL
+    S->>P: hủy khoản thu, hoàn tiền
+    S->>R: /{orderId}/<br/>release
+  end

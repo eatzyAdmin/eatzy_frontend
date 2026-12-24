@@ -103,13 +103,13 @@ function txt(x, y, t, o = {}) { return `<text x="${x}" y="${y}" font-size="${o.s
   const sx = k => X0 + (k / K) * (X1 - X0), mx = 0.066, sy = v => Y0 - (v / mx) * (Y0 - Y1);
   let pts = []; for (let k = 0; k <= K; k++) pts.push([sx(k), sy(P(k))]);
   const area = (from, to, col) => { let d = `M${sx(from)} ${Y0}`; for (let k = from; k <= to; k++) d += ` L${sx(k)} ${sy(P(k))}`; d += ` L${sx(to)} ${Y0} Z`; return `<path d="${d}" fill="${col}" opacity="0.55"/>`; };
-  b += area(0, 31, C.goldS) + area(31, K, C.warnS);
+  b += area(0, 29, C.goldS) + area(29, K, C.warnS);
   b += `<polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="${C.accD}" stroke-width="3"/>`;
   b += `<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="${C.ink}"/>`;
   [0, 10, 20, 30, 40, 50].forEach(k => { b += `<line x1="${sx(k)}" y1="${Y0}" x2="${sx(k)}" y2="${Y0 + 6}" stroke="${C.ink}"/>` + txt(sx(k), Y0 + 24, k, { a: 'middle', c: C.ink }); });
   b += txt((X0 + X1) / 2, Y0 + 50, 'Số phần khách muốn mua trong ngày (nhu cầu)', { a: 'middle', c: C.ink, s: 15 });
   const mark = (k, col, lab, y) => `<line x1="${sx(k)}" y1="${y}" x2="${sx(k)}" y2="${Y0}" stroke="${col}" stroke-width="2.5" stroke-dasharray="7 4"/>` + txt(sx(k), y - 8, lab, { a: 'middle', c: col, b: 1, s: 15 });
-  b += mark(14, C.mut, 'P10 = 14', 150) + mark(24, C.accD, 'Trung vị = 24', 64) + mark(31, C.ok, 'Nên chuẩn bị = 31 (phân vị 0,69)', 100) + mark(37, C.mut, 'P90 = 37', 180);
+  b += mark(14, C.mut, 'P10 = 14', 150) + mark(24, C.accD, 'Trung vị = 24', 64) + mark(29, C.ok, 'Nên chuẩn bị = 29 (phân vị 0,69)', 100) + mark(37, C.mut, 'P90 = 37', 180);
   b += txt(sx(44), 250, 'Thiếu hàng', { c: C.warn, b: 1, a: 'middle', s: 16 }) + txt(sx(44), 270, 'mất lãi 44.800đ / phần', { c: C.warn, a: 'middle' });
   b += txt(sx(19), 290, 'Thừa hàng', { c: C.gold, b: 1, a: 'middle', s: 16 }) + txt(sx(19), 310, 'mất vốn 20.200đ / phần', { c: C.gold, a: 'middle' });
   b += txt(X0, 26, 'Ví dụ: Gà sốt cay, giá 65.000đ, vốn 20.200đ, phần thừa bỏ hết. τ = 44.800 / (44.800 + 20.200) = 0,69', { c: C.ink, s: 15, b: 1 });
@@ -169,15 +169,15 @@ function txt(x, y, t, o = {}) { return `<text x="${x}" y="${y}" font-size="${o.s
   const id = 'fig-inv'; let b = '';
   const X0 = 90, X1 = 1140, Y0 = 290, Y1 = 60;
   const px = d => X0 + d * 160, py = v => Y0 - v / 32000 * (Y0 - Y1);
-  b += txt(X0, 24, 'Ví dụ: Khoai tây. Cần có = 5.840 g × (2 ngày giao + 2 dự phòng + 1) = 29.200 g; còn 8.285 g → đặt 21.000 g', { c: C.ink, s: 15, b: 1 });
+  b += txt(X0, 24, 'Ví dụ: Khoai tây. Cần có = 5.377 g × (2 ngày giao + 2 dự phòng + 1) = 26.883 g; còn 8.285 g → đặt 19.000 g', { c: C.ink, s: 15, b: 1 });
   [0, 10000, 20000, 30000].forEach(v => { b += `<line x1="${X0}" y1="${py(v)}" x2="${X1}" y2="${py(v)}" stroke="#e3e7ec"/>` + txt(X0 - 8, py(v) + 4, v.toLocaleString('vi-VN'), { a: 'end', s: 12 }); });
   for (let d = 0; d <= 6; d++) b += txt(px(d), Y0 + 22, d, { a: 'middle', c: C.ink, s: 13 });
   b += txt((X0 + X1) / 2, Y0 + 46, 'Ngày kể từ hôm nay', { a: 'middle', c: C.ink, s: 14 });
   b += `<text x="26" y="180" font-size="14" fill="${C.ink}" font-weight="700" transform="rotate(-90 26 180)">Tồn kho (g)</text>`;
-  b += `<rect x="${px(1.42)}" y="${Y1 - 10}" width="${px(2) - px(1.42)}" height="${Y0 - Y1 + 10}" fill="${C.warnS}" opacity=".8"/>` + txt((px(1.42) + px(2)) / 2, Y1 + 12, 'thiếu hàng', { a: 'middle', c: C.warn, b: 1, s: 13 });
-  b += `<polyline points="${px(0)},${py(8285)} ${px(1.42)},${py(0)} ${px(2)},${py(0)} ${px(2)},${py(21000)} ${px(5.6)},${py(0)}" fill="none" stroke="${C.accD}" stroke-width="3.2"/>`;
-  b += `<line x1="${X0}" y1="${py(29200)}" x2="${X1}" y2="${py(29200)}" stroke="${C.ok}" stroke-width="2" stroke-dasharray="7 4"/>` + txt(X1, py(29200) - 6, 'mức cần có 29.200 g', { a: 'end', c: C.ok, b: 1, s: 13 });
-  b += txt(px(0) + 6, py(8285) - 8, 'còn 8.285 g', { c: C.accD, b: 1, s: 13 }) + txt(px(2) + 8, py(21000) - 10, 'hàng về: +21.000 g', { c: C.accD, b: 1, s: 13 }) + txt(px(4.2), py(11000), 'tiêu hao ~5.840 g/ngày', { c: C.accD, s: 13 });
+  b += `<rect x="${px(1.54)}" y="${Y1 - 10}" width="${px(2) - px(1.54)}" height="${Y0 - Y1 + 10}" fill="${C.warnS}" opacity=".8"/>` + txt((px(1.54) + px(2)) / 2, Y1 + 12, 'thiếu hàng', { a: 'middle', c: C.warn, b: 1, s: 13 });
+  b += `<polyline points="${px(0)},${py(8285)} ${px(1.54)},${py(0)} ${px(2)},${py(0)} ${px(2)},${py(19000)} ${px(5.53)},${py(0)}" fill="none" stroke="${C.accD}" stroke-width="3.2"/>`;
+  b += `<line x1="${X0}" y1="${py(26883)}" x2="${X1}" y2="${py(26883)}" stroke="${C.ok}" stroke-width="2" stroke-dasharray="7 4"/>` + txt(X1, py(26883) - 6, 'mức cần có 26.883 g', { a: 'end', c: C.ok, b: 1, s: 13 });
+  b += txt(px(0) + 6, py(8285) - 8, 'còn 8.285 g', { c: C.accD, b: 1, s: 13 }) + txt(px(2) + 8, py(19000) - 10, 'hàng về: +19.000 g', { c: C.accD, b: 1, s: 13 }) + txt(px(4.2), py(11000), 'tiêu hao ~5.377 g/ngày', { c: C.accD, s: 13 });
   svg(id, 1200, 350, b);
 }
 

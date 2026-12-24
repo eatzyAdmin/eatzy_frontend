@@ -1,8 +1,10 @@
+%%{init: {"flowchart": {"padding": 6}}}%%
 flowchart TB
+%% sp 18
   OWNER["Chủ quán"] --> FE["Ứng dụng Next.js<br/>/advisor, /inventory"]
   FE --> GW["API Gateway"]
   GW -->|"/api/v1/ai/**"| AI
-  GW -->|"/api/v1/restaurants/my/**"| REST["restaurant-service<br/>(vận hành quán)"]
+  GW -->|"/api/v1/<br/>restaurants/my/**"| REST["restaurant-service<br/>(vận hành quán)"]
   subgraph AI["eatzy-ai-service (FastAPI)"]
     direction TB
     RT["Tuyến API + xác thực JWT"]

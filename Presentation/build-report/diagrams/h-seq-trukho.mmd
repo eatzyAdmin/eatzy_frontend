@@ -1,20 +1,21 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 124, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
 sequenceDiagram
-  participant S as Dịch vụ đơn hàng
+  participant S as Dịch vụ đơn<br/>hàng
   participant OB as order outbox
   participant K as Kafka
-  participant L as OrderStatusStockListener
+  participant L as OrderStatus-<br/>StockListener
   participant O as OpsService
-  participant DB as MariaDB (restaurant)
-  S->>S: đổi trạng thái đơn, ghi mốc thời gian
-  S->>OB: ghi order_status_events_topic (cùng giao dịch)
-  OB->>K: bộ phát outbox gửi sự kiện
-  K->>L: sự kiện DELIVERED
-  L->>O: consumeForOrder(đơn, món, số phần)
-  O->>DB: đã có CONSUMPTION cho đơn này?
+  participant DB as MariaDB<br/>(restaurant)
+  S->>S: đổi trạng thái<br/>đơn, ghi mốc<br/>thời gian
+  S->>OB: ghi order_<br/>status_events_<br/>topic (cùng giao<br/>dịch)
+  OB->>K: bộ phát outbox<br/>gửi sự kiện
+  K->>L: sự kiện<br/>DELIVERED
+  L->>O: consumeForOrder(<br/>đơn, món, số<br/>phần)
+  O->>DB: đã có<br/>CONSUMPTION<br/>cho đơn này?
   alt đã có
-    O-->>L: 0 (bỏ qua, idempotent)
+    O-->>L: 0 (bỏ qua,<br/>idempotent)
   else chưa có
-    O->>DB: ghi stock_transactions CONSUMPTION cho từng nguyên liệu
-    O->>DB: cập nhật ingredient_stock
-    O-->>L: số nguyên liệu đã trừ
+    O->>DB: ghi stock_<br/>transactions<br/>CONSUMPTION<br/>cho từng nguyên<br/>liệu
+    O->>DB: cập nhật<br/>ingredient_stock
+    O-->>L: số nguyên liệu<br/>đã trừ
   end

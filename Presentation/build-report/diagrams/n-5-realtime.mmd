@@ -1,0 +1,21 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant FE as Next.js<br/>SocketProvider
+  participant GW as API Gateway
+  participant C as communication-<br/>service
+  participant K as Kafka
+  participant X as Redis
+  FE->>GW: SockJS /ws,<br/>CONNECT + JWT
+  GW->>C: /ws/**
+  C->>C: kiểm JWT
+  C-->>FE: CONNECTED
+  FE->>C: SUBSCRIBE /user/queue/...
+  K->>C: order-events
+  C->>C: tạo thông báo
+  C->>X: phát qua kênh<br/>fanout
+  X-->>C: mọi bản sao<br/>cùng nhận
+  C-->>FE: MESSAGE tới đúng người dùng
+  FE->>FE: làm mới<br/>dữ liệu
+  opt mất kết nối
+    FE->>GW: nối lại, tải<br/>hộp thông báo
+  end

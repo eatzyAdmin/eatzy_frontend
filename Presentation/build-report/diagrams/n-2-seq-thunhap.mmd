@@ -1,0 +1,17 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor T as Tài xế
+  participant F as Next.js<br/>driver
+  participant P as payment-<br/>service
+  participant O as order-service
+  T->>F: mở trang Ví
+  F->>P: GET /wallets/<br/>my-wallet
+  P-->>F: số dư
+  F->>P: GET /wallet-transactions/<br/>my-transactions
+  P-->>F: giao dịch, số dư sau
+  F-->>T: số dư và danh sách
+  T->>F: mở trang Lịch sử
+  F->>O: GET /orders/my-driver
+  O->>O: ghép với<br/>order_earnings_summary
+  O-->>F: đơn, phí giao, hoa hồng, thực nhận
+  F-->>T: danh sách chuyến

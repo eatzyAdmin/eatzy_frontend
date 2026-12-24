@@ -1,23 +1,23 @@
-%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 152, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
 sequenceDiagram
   actor CQ as Chủ quán
   participant FE as Next.js<br/>advisor/page.tsx
-  participant GW as API<br/>Gateway
+  participant GW as API Gateway
   participant AI as advisor.routes<br/>decide
   participant DB as MariaDB<br/>eatzy_ai_db
-  CQ->>FE: Bấm Đã làm hoặc Bỏ qua
-  FE->>GW: POST .../advisor/actions/<br/>{id}/decision {status}
-  GW->>AI: chuyển tiếp, Bearer JWT
+  CQ->>FE: Bấm Đã làm hoặc<br/>Bỏ qua
+  FE->>GW: POST .../advisor/<br/>actions/{id}/<br/>decision {status}
+  GW->>AI: chuyển tiếp, Bearer<br/>JWT
   AI->>AI: current_restaurant
   alt status không phải<br/>ACCEPTED, REJECTED, APPLIED
     AI-->>FE: 400
   else hợp lệ
-    AI->>DB: action_audit có id<br/>và restaurant_id của token?
+    AI->>DB: action_audit có id<br/>và restaurant_id của<br/>token?
     alt không có
       AI-->>FE: 404
     else có
-      AI->>DB: update status, decided_at,<br/>decided_by, note
+      AI->>DB: update status,<br/>decided_at,<br/>decided_by, note
       AI-->>FE: {id, status}
-      FE-->>CQ: Việc rời danh sách chờ
+      FE-->>CQ: Việc rời danh sách<br/>chờ
     end
   end

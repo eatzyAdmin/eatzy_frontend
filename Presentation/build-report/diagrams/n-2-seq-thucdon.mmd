@@ -1,0 +1,23 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor Q as Chủ quán
+  participant F as Next.js<br/>restaurant
+  participant S as DishService
+  participant D as MariaDB
+  participant K as Kafka
+  Q->>F: sửa món,<br/>bấm lưu
+  F->>S: PUT /dishes
+  S->>D: đọc món hiện tại
+  S->>S: kiểm quyền,<br/>min, max nhóm
+  alt không hợp lệ
+    S-->>F: IdInvalid<br/>Exception
+    F-->>Q: báo lỗi
+  else hợp lệ
+    S->>D: lưu món, nhóm,<br/>tùy chọn
+    opt số phần thay đổi
+      S->>D: ghi event_outbox
+      D-->>K: dish_stock_<br/>events_topic
+    end
+    S-->>F: ResDishDTO
+    F-->>Q: đã cập nhật
+  end

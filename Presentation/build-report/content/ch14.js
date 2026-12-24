@@ -49,15 +49,18 @@ function ch14() {
   o.push(P('Hai điều cần biết khi dùng kết quả này. Phép đo dùng thời tiết **đã xảy ra**; khi vận hành, mô hình chỉ có thời tiết dự báo, nên mức cải thiện thật sẽ thấp hơn. Và trong giai đoạn đo không có ngày nào nóng từ 34°C trở lên, nên tác động của nắng nóng lên quán trà sữa, nhóm nhạy với nhiệt nhất, chưa kiểm được. Trên bộ dữ liệu sinh lần trước, cùng phép đo này gần như không thấy cải thiện (0,1%); điều đó nhắc rằng kết luận phụ thuộc vào bộ dữ liệu.'));
 
   /* 14.4 */
-  const du = sp.units_served_newsvendor - sp.units_served_baseline;
+  const af = sp.all_folds, od = sp.interpolated, T0 = af.totals.baseline, T1 = af.totals.newsvendor, T2 = af.totals.interpolated, rel = (x, y) => sgn((x / y - 1) * 100, 1) + '%';
   o.push(H2('Số phần chuẩn bị theo newsvendor (CH2)'));
-  o.push(P('Trên 14 ngày cuối, hai chính sách cùng chuẩn bị số phần cho từng món từng ngày: cách làm hiện tại (trung bình 7 ngày × 1,1) và newsvendor (phân vị tối ưu của dự báo). Nhu cầu thật từ đáp án ẩn quyết định số bán, số thừa và số thiếu.', { keepNext: true }));
-  o.push(...table('nv', 'So hai chính sách chuẩn bị, tổng mọi quán trong 14 ngày', ['Chỉ số', 'Cách hiện tại', 'Newsvendor', 'Chênh lệch'], [
-    ['Lãi gộp (đồng)', int(sp.profit_baseline), int(sp.profit_newsvendor), sgn(sp.gain_pct) + '%'],
-    ['Số phần bán được', int(sp.units_served_baseline), int(sp.units_served_newsvendor), sgn(du / sp.units_served_baseline * 100, 1) + '%'],
-  ], [3.6, 2.8, 2.8, 2.2], { center: [1, 2, 3] }));
-  o.push(note(`**Trả lời CH2:** trên dữ liệu này newsvendor **không** lãi hơn. Nó phục vụ thêm ${int(du)} phần nhưng lãi thấp hơn ${num(Math.abs(sp.gain_pct), 1)}%, vì chi phí hàng thừa vượt phần lãi bán thêm.`));
-  o.push(P('Công thức newsvendor chỉ tối ưu khi phân phối nhu cầu đưa vào là đúng. Ở đây có ba nguyên nhân khả dĩ, chưa tách riêng để đo từng cái: khoảng dự báo hơi rộng (mục 14.2) đẩy các phân vị cao lên; bước bù cầu bị che còn cộng dư khoảng ' + num(s4.estimation_on_stockout_cells.all.bias_pct_compensated, 0) + '% (mục 14.5); và hệ số 1,1 của cách làm hiện tại vốn đã gần phân vị tối ưu của nhiều món. Hệ quả cho sản phẩm: số phần đề xuất được trình bày như gợi ý kèm khoảng dự báo và mức hiện tại để chủ quán so, không được quảng bá là làm tăng lãi. Hiệu chuẩn lại phân vị là việc nên làm tiếp theo.'));
+  o.push(P(`Trên ${af.days} ngày cuối, chia thành ba khoảng 14 ngày, hai chính sách cùng chuẩn bị số phần cho từng món từng ngày: cách làm hiện tại (trung bình 7 ngày × 1,1) và newsvendor (phân vị tối ưu của phân phối dự báo). Ở mỗi khoảng, mô hình chỉ học dữ liệu trước khoảng đó. Nhu cầu thật từ đáp án ẩn quyết định số bán, số thừa và số thiếu. Cột “bản đầu” là cách tính trước khi sửa, giữ lại để đối chiếu.`, { keepNext: true }));
+  o.push(...table('nv', `So các chính sách chuẩn bị, tổng 15 quán trong ${af.days} ngày`, ['Chỉ số', 'Cách hiện tại', 'Newsvendor', 'Chênh lệch', 'Bản đầu'], [
+    ['Lãi gộp (đồng)', int(T0.profit), int(T1.profit), rel(T1.profit, T0.profit), rel(T2.profit, T0.profit)],
+    ['Số phần bán được', int(T0.served), int(T1.served), rel(T1.served, T0.served), rel(T2.served, T0.served)],
+    ['Số phần thừa', int(T0.wasted), int(T1.wasted), rel(T1.wasted, T0.wasted), rel(T2.wasted, T0.wasted)],
+    ['Tiền hàng thừa (đồng)', int(T0.waste_cost), int(T1.waste_cost), rel(T1.waste_cost, T0.waste_cost), rel(T2.waste_cost, T0.waste_cost)],
+  ], [3, 2.6, 2.6, 1.9, 1.7], { center: [1, 2, 3, 4] }));
+  o.push(note(`**Trả lời CH2:** newsvendor có dấu hiệu lãi hơn, nhưng chưa chắc chắn. Lãi gộp tăng **${num(af.gain_pct, 1)}%**, ba khoảng lần lượt ${af.gain_pct_by_fold.map(x => sgn(x, 1) + '%').join(', ')}; khoảng tin cậy 95% (bootstrap theo quán) từ ${sgn(af.gain_ci95_pct[0], 1)}% đến ${num(af.gain_ci95_pct[1], 1)}% vẫn chạm 0, và chỉ ${af.restaurants_better} quán lãi hơn.`));
+  o.push(P(`**Bản đầu cho kết luận ngược lại.** Mô hình dự báo ra một phân phối nhị thức âm, nhưng bản đầu chỉ giữ ba phân vị 10%, 50%, 90% rồi nối thẳng để tìm số phần. Phân phối lệch phải nên cách nối thẳng cho số cao hơn đúng, hệ thống khuyên chuẩn bị dư: tiền hàng thừa tăng ${num(od.waste_cost_change_pct, 0)}% và lãi giảm ${num(Math.abs(od.gain_pct), 1)}%. Bản hiện tại lấy phân vị trực tiếp từ phân phối và có kiểm thử giữ điều này. Bài học về phương pháp: một kết quả xấu cần được truy nguyên nhân trước khi kết luận rằng phương pháp không có ích.`));
+  o.push(P(`Mức tăng nhỏ là hợp lý, vì hệ số 1,1 của cách làm hiện tại vốn đã gần phân vị tối ưu của nhiều món. Phần lợi chủ yếu đến từ việc bớt hàng thừa (${sgn(af.waste_cost_change_pct, 1)}% tiền hàng thừa) trong khi số phần bán gần như không đổi. Khoảng dự báo hơi rộng (mục 14.2) và bước bù cầu còn cộng dư (mục 14.5) có thể còn kéo kết quả xuống. Trên sản phẩm, số phần đề xuất được trình bày như gợi ý, đặt cạnh khoảng dự báo và mức hiện tại để chủ quán so.`));
 
   /* 14.5 */
   const e = s4.estimation_on_stockout_cells, fw = s4.forecast_wape_vs_true_demand;
@@ -98,7 +101,7 @@ function ch14() {
   const D = c3.dictionary, Z = c3.llm_zero_shot, F = c3.llm_few_shot, m = x => x.issues.micro;
   const lowD = Object.entries(D.issues.per_code).filter(([, v]) => v.support >= 5 || v.f1 < 0.8).sort((a, b) => a[1].f1 - b[1].f1).slice(0, 3);
   o.push(H2('Trích xuất bằng mô hình ngôn ngữ lớn (CH3)'));
-  o.push(P('Bộ đo gồm 400 đánh giá lấy phân tầng theo số sao và quán. **Nhãn chuẩn do một mô hình khác (Claude) gán theo bản hướng dẫn gán nhãn, không phải do người gán**; mô hình gán nhãn không được xem đáp án của bộ mô phỏng, kết quả của từ điển hay của Gemini. ' + tref('ch3res') + ' và ' + fref('c-ch3') + ' so ba cách trích xuất trên cùng bộ nhãn.', { keepNext: true }));
+  o.push(P('Bộ đo gồm 400 đánh giá lấy phân tầng theo số sao và quán. **Nhãn chuẩn do một mô hình khác (Claude) gán theo bản hướng dẫn gán nhãn, không phải do người gán**; mô hình gán nhãn không được xem đáp án của bộ mô phỏng, kết quả của từ điển hay của Gemini. Việc dùng mô hình ngôn ngữ làm người chấm đã được nghiên cứu cùng các thiên lệch của nó [36], nên kết quả ở đây chỉ là tham khảo cho tới khi có nhãn do người gán. ' + tref('ch3res') + ' và ' + fref('c-ch3') + ' so ba cách trích xuất trên cùng bộ nhãn.', { keepNext: true }));
   const r3 = (l, x) => [l, num(m(x).precision, 3), num(m(x).recall, 3), num(m(x).f1, 3), num(x.aspect_sentiment_pairs.micro.f1, 3), num(x.sentiment_accuracy, 3), num(x.issue_set_exact_match, 3)];
   o.push(...table('ch3res', 'Ba cách trích xuất trên 400 đánh giá (nhãn do mô hình gán)', ['Cách trích xuất', 'Precision', 'Recall', 'F1 vấn đề', 'F1 cặp khía cạnh–cảm xúc', 'Đúng cảm xúc', 'Khớp cả tập vấn đề'], [r3('Từ điển', D), r3('Gemini, không ví dụ', Z), r3('Gemini, ba ví dụ', F)], [2.8, 1.9, 1.5, 1.5, 2.2, 1.6, 1.9], { center: [1, 2, 3, 4, 5, 6], size: 24 }));
   o.push(...figure('c-ch3', 'F1 của từ điển và của mô hình ngôn ngữ lớn trên cùng bộ nhãn', FIG + 'c-ch3.png', { width: 13.5 }));
@@ -138,7 +141,7 @@ function ch14() {
   const dw = ['thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy', 'Chủ nhật'];
   o.push(H2('Giờ mở cửa'));
   o.push(P(`**Nhu cầu lúc đóng cửa (S12).** Quán Cơm tấm B có khách xem từ 21 đến 23 giờ tối cuối tuần nhưng đã đóng cửa. Advisor nêu ${ms.length} khung, đều đúng: ${ms.map(x => `${x.hour} giờ ${dw[x.dow]} (khoảng ${num(x.est_orders_per_week, 1)} đơn mỗi tuần, lãi gộp ước tính ${int(x.est_profit_per_week)} đồng)`).join(' và ')}. Không quán nào khác bị nêu nhầm. Khung 22 và 23 giờ không được nêu dù khách vẫn xem, vì quán chưa từng mở giờ đó nên tỷ lệ chuyển đổi dùng để ước lượng gần bằng 0; đây là giới hạn của cách ước lượng.`));
-  o.push(P(`**Giờ mở lỗ (S13).** Quán Cơm gà G vắng lúc 14 và 15 giờ. Hai giờ này đứng đầu danh sách, nhưng danh sách có tới ${lo.length} giờ, và các quán không có kịch bản cũng bị nêu từ ${Math.min(...oth.map(x => x.low_hours.length))} đến ${Math.max(...oth.map(x => x.low_hours.length))} giờ. Nguyên nhân là phép so dùng chi phí ca trung bình chia đều cho mọi giờ, nên giờ đầu và giờ cuối ngày nào cũng trông như lỗ. Thứ tự xếp hạng dùng được, còn số lượng cảnh báo thì quá nhiều; giao diện vì vậy chỉ hiện vài giờ đầu danh sách kèm giả định đã dùng.`));
+  o.push(P(`**Giờ mở lỗ (S13).** Quán Cơm gà G vắng lúc 14 và 15 giờ. Hai giờ này đứng đầu danh sách, nhưng danh sách có tới ${lo.length} giờ, và các quán không có kịch bản cũng bị nêu từ ${Math.min(...oth.map(x => x.low_hours.length))} đến ${Math.max(...oth.map(x => x.low_hours.length))} giờ. Nguyên nhân là quán khai một ca phủ hết giờ mở cửa với số người như nhau, nên những giờ vắng tự nhiên (đầu ngày, giữa chiều, cuối ngày) đều có lãi gộp thấp hơn tiền công. Khi quán chia ca theo giờ cao điểm, phép so chỉ cộng ca đang trực nên danh sách sẽ ngắn lại. Thứ tự xếp hạng dùng được, còn số lượng cảnh báo thì quá nhiều; giao diện vì vậy chỉ hiện vài giờ đầu danh sách kèm giả định đã dùng.`));
 
   /* 14.16 */
   const B = c4.configs.B_single_critic, X = c4.configs.D_multi_critic;
@@ -158,7 +161,7 @@ function ch14() {
     ['Xu hướng loại món', `Đúng sau nhiều tuần; ${nf} nhãn sai lúc đầu`, 'Cần từ mười một tuần dữ liệu'],
     ['Giờ mở cửa', 'Bỏ lỡ: đúng; giờ lỗ: nhiều cảnh báo', 'Hiện vài giờ đầu danh sách'],
     { group: 'Không có lợi trên dữ liệu này' },
-    ['CH2: newsvendor', `Lãi ${sgn(sp.gain_pct, 1)}%`, 'Chỉ là gợi ý để so sánh'],
+    ['CH2: newsvendor', `Lãi ${sgn(sp.all_folds.gain_pct, 1)}%, khoảng tin cậy chạm 0`, 'Hiện như gợi ý, cạnh mức hiện tại'],
     ['Lịch bóng đá trong dự báo ngày', `Sai số giảm ${num(fb.football_restaurants.all.relative_gain_pct, 1)}% (nhiễu)`, 'Cần dự báo theo giờ'],
   ], [3.8, 4.4, 4.4], { size: 24 }));
   o.push(P('**Hạn chế chung của phần thực nghiệm.** (1) Dữ liệu mô phỏng một khu vực trong khoảng 100 ngày, quy luật do nhóm cài sẵn. (2) Đánh giá sinh từ mẫu câu, và nhãn chấm CH3 do mô hình gán chứ không phải người. (3) CH4 chỉ đo con số, chưa đo câu trả lời có dễ hiểu và lời khuyên có hợp lý hay không. (4) Mỗi loại sự cố chỉ có một đến ba kịch bản. (5) Tham số của CUSUM và bộ câu hỏi CH4 được chỉnh sau khi xem kết quả chạy thử, nên các con số của chúng có thể hơi lạc quan. (6) Chưa có chủ quán thật dùng thử, nên chưa biết đề xuất nào sẽ được làm theo và có hiệu quả hay không.'));

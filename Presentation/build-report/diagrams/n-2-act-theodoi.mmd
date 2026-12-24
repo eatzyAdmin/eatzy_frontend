@@ -1,0 +1,12 @@
+%%{init: {"flowchart": {"diagramPadding": 4, "wrappingWidth": 600, "padding": 3}}}%%
+%% sp 20
+flowchart TD
+  S([Khách mở đơn đang chạy]) --> A["Tải đơn hiện tại, mở kết nối WebSocket"]
+  A --> C["Hiện mốc trạng thái hiện tại; khi đã có tài xế thì hiện<br/>vị trí trên bản đồ, nút nhắn tin và gọi điện"]
+  C --> G["Chờ tin từ máy chủ"]
+  G --> B{"Loại tin"}
+  B -- "Vị trí mới" --> H["Di chuyển biểu tượng xe<br/>theo đường nội suy"]
+  H --> G
+  B -- "Trạng thái mới" --> K{"Đã kết thúc?"}
+  K -- "Chưa" --> C
+  K -- "Rồi" --> Z(["Hiện kết quả: đã giao hoặc đã hủy"])

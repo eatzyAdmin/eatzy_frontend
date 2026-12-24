@@ -1,4 +1,6 @@
+%%{init: {"flowchart": {"padding": 6}}}%%
 flowchart TB
+%% sp 18
   A["order-service"] --> DB1[("eatzy_order_db<br/>orders, order_items")]
   A -->|"Kafka: order_status_events_topic<br/>(trạng thái DELIVERED)"| R["restaurant-service<br/>trừ kho theo định mức"]
   R --> DB2[("eatzy_restaurant_db<br/>stock_transactions,<br/>ingredient_stock")]

@@ -1,26 +1,26 @@
-%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 124, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
 sequenceDiagram
   actor CQ as Chủ quán
-  participant FE as Next.js<br/>advisor/page.tsx
-  participant GW as API<br/>Gateway
+  participant FE as Next.js<br/>advisor/page.<br/>tsx
+  participant GW as API Gateway
   participant AI as advisor.routes<br/>post_chat
   participant CH as chat.answer
   participant MD as Bộ phân tích<br/>và MariaDB
-  CQ->>FE: Gõ câu hỏi, bấm Gửi
-  FE->>GW: POST .../advisor/chat<br/>{message}
+  CQ->>FE: Gõ câu hỏi, bấm<br/>Gửi
+  FE->>GW: POST<br/>.../advisor/chat<br/>{message}
   GW->>AI: chuyển tiếp
-  AI->>AI: current_restaurant,<br/>message không rỗng
-  AI->>CH: answer(rid, tên quán, message)
-  CH->>CH: norm: bỏ dấu,<br/>chọn ý định theo từ khóa
-  alt khớp nhóm tồn kho, đánh giá,<br/>dự báo, giá, thực đơn, giờ
-    CH->>MD: gọi hàm phân tích
+  AI->>AI: current_<br/>restaurant,<br/>message không<br/>rỗng
+  AI->>CH: answer(rid, tên<br/>quán, message)
+  CH->>CH: norm: bỏ dấu,<br/>chọn ý định<br/>theo từ khóa
+  alt khớp nhóm phân tích
+    CH->>MD: gọi hàm phân<br/>tích
     MD-->>CH: số liệu của quán
   else doanh thu, số đơn
-    CH->>MD: truy vấn mẫu METRICS<br/>(quán, từ ngày, đến ngày)
+    CH->>MD: truy vấn mẫu<br/>METRICS (quán,<br/>từ ngày, đến<br/>ngày)
     MD-->>CH: v, n
   else không khớp
-    CH->>MD: briefing.build, lấy 3 việc đầu
+    CH->>MD: briefing.build, lấy<br/>3 việc đầu
   end
-  CH-->>AI: answer, intent, data, sources
+  CH-->>AI: answer, intent,<br/>data, sources
   AI-->>FE: 200 JSON
-  FE-->>CQ: Câu trả lời kèm nguồn số liệu
+  FE-->>CQ: Câu trả lời kèm<br/>nguồn số liệu

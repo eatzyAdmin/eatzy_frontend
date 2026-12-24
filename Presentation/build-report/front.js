@@ -33,7 +33,9 @@ function cover(da) {
 
 const title = (t, brk = true) => para('Title', run(t), { pageBreakBefore: brk });
 function tocParagraph(instr, hint) {
-  return `<w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> ${instr} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>${esc(hint)}</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`;
+  return `<w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> ${instr} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>${esc(hint)}</w:t></w:r></w:p>` +
+    // dấu kết thúc trường nằm ở đoạn riêng cao 1 pt, để mục lục đầy trang không sinh thêm một trang trắng
+    `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="2"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r></w:p>`;
 }
 function abbreviations() {
   const rows = [
@@ -41,9 +43,9 @@ function abbreviations() {
     ['BOM', 'Bill of Materials, định mức nguyên liệu của một món'], ['CI', 'Confidence Interval, khoảng tin cậy'], ['COD', 'Cash on Delivery, thanh toán khi nhận hàng'],
     ['DDD', 'Domain-Driven Design, thiết kế hướng miền'], ['DSS', 'Decision Support System, hệ hỗ trợ ra quyết định'], ['GBDT', 'Gradient Boosted Decision Trees, cây quyết định tăng cường theo độ dốc'],
     ['GoF', 'Gang of Four, nhóm bốn tác giả của các mẫu thiết kế hướng đối tượng'], ['HC1', 'Heteroskedasticity-Consistent estimator (biến thể 1), ước lượng sai số chuẩn vững'],
-    ['JWT', 'JSON Web Token'], ['LLM', 'Large Language Model, mô hình ngôn ngữ lớn'], ['MAE', 'Mean Absolute Error, sai số tuyệt đối trung bình'], ['MASE', 'Mean Absolute Scaled Error'],
+    ['JWT', 'JSON Web Token'], ['KYC', 'Know Your Customer, xác minh danh tính (ở đây là hồ sơ tài xế)'], ['LLM', 'Large Language Model, mô hình ngôn ngữ lớn'], ['MAE', 'Mean Absolute Error, sai số tuyệt đối trung bình'], ['MASE', 'Mean Absolute Scaled Error'],
     ['MOQ', 'Minimum Order Quantity, số lượng đặt tối thiểu'], ['NB', 'Negative Binomial, phân phối nhị thức âm'], ['OLS', 'Ordinary Least Squares, bình phương tối thiểu'],
-    ['P10, P50, P90', 'Phân vị 10%, 50% (trung vị) và 90% của phân phối dự báo'], ['RAG', 'Retrieval-Augmented Generation, sinh văn bản có truy hồi tri thức'], ['REST', 'Representational State Transfer'],
+    ['OTP', 'One-Time Password, mã xác minh dùng một lần'], ['P10, P50, P90', 'Phân vị 10%, 50% (trung vị) và 90% của phân phối dự báo'], ['PWA', 'Progressive Web App, ứng dụng web cài được lên màn hình chính'], ['RAG', 'Retrieval-Augmented Generation, sinh văn bản có truy hồi tri thức (phương án thiết kế ban đầu, không hiện thực)'], ['REST', 'Representational State Transfer'],
     ['SRS', 'Software Requirements Specification, đặc tả yêu cầu phần mềm'], ['UML', 'Unified Modeling Language, ngôn ngữ mô hình hóa thống nhất'], ['WAPE', 'Weighted Absolute Percentage Error, sai số phần trăm tuyệt đối có trọng số'],
   ];
   const w = [2300, 7033];

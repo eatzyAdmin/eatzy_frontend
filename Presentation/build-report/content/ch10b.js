@@ -15,7 +15,7 @@ function kienTruc() {
 
   o.push(H3('Sơ đồ thành phần và ngữ cảnh'));
   o.push(P(fref('b-h-context') + ' cho thấy vị trí của Advisor. Chủ quán dùng ứng dụng Next.js `apps/restaurant`, trong đó hai trang liên quan là `/advisor` (Cố vấn AI) và `/inventory` (Kho và vận hành). Mọi lời gọi đi qua API Gateway: đường dẫn `/api/v1/ai/**` được chuyển tới `eatzy-ai-service`, còn `/api/v1/restaurants/my/**` đi tới `eatzy-restaurant-service`. Dịch vụ AI không có cơ sở dữ liệu riêng tách biệt về máy chủ: nó dùng cùng một máy chủ MariaDB với các dịch vụ khác, đọc các lược đồ `eatzy_order_db`, `eatzy_restaurant_db`, `eatzy_interaction_db`, `eatzy_payment_db` và ghi kết quả vào lược đồ riêng `eatzy_ai_db`.'));
-  o.push(...figure('b-h-context', 'Sơ đồ thành phần của Eatzy Advisor trong hệ thống Eatzy (nét đứt là phụ thuộc tùy chọn hoặc bên ngoài)', FIG + 'b-context.png', { width: 13.5 }));
+  o.push(...figure('b-h-context', 'Sơ đồ thành phần của Eatzy Advisor trong hệ thống Eatzy (nét đứt là phụ thuộc tùy chọn hoặc bên ngoài)', FIG + 'b-context.png', { width: 15.5 }));
   o.push(P('Nhìn vào ' + fref('b-h-context') + ' có ba điểm đáng chú ý. Thứ nhất, bên trong dịch vụ AI có ba tầng: tầng tuyến API và xác thực, tầng bộ phân tích (dự báo, kho, đánh giá, giá, thực đơn, giờ) và tầng LLM chỉ gọi lại các bộ phân tích chứ không tự truy vấn dữ liệu. Thứ hai, các phụ thuộc ngoài (Open-Meteo, Gemini, Redis, JWKS của auth-service) đều là phụ thuộc mềm: thiếu chúng thì từng chức năng suy giảm chứ không làm sập cả dịch vụ (xem mục về chế độ không có khóa LLM). Thứ ba, Kafka hiện chỉ có một người nghe có thật cho Advisor là restaurant-service (trừ kho nguyên liệu khi đơn giao xong); dịch vụ AI chưa nghe Kafka, điều này được phân tích ở mục luồng dữ liệu.'));
 
   o.push(H3('Các thành phần và trách nhiệm'));
@@ -41,7 +41,7 @@ function kienTruc() {
 
   o.push(H3('Sơ đồ triển khai'));
   o.push(P(fref('b-h-deploy') + ' mô tả các container thật khi chạy bằng Docker Compose. Tệp `docker-compose.yml` định nghĩa hạ tầng (zookeeper, kafka, redis) cùng các dịch vụ Spring Boot và `eatzy-ai-service`; tệp `docker-compose.local.yml` bổ sung `eatzy-mariadb` (image `mariadb:10.11`, cổng 3307 ở máy chủ) và ghi đè cấu hình dịch vụ AI cho môi trường phát triển: kết nối tới MariaDB bằng `host.docker.internal:3307`, nạp mã bằng volume để sửa mà không cần dựng lại ảnh, và đặt `ADVISOR_TODAY=2026-12-09` để cố định "hôm nay" khi trình diễn và đánh giá.'));
-  o.push(...figure('b-h-deploy', 'Sơ đồ triển khai Docker Compose của Eatzy Advisor', FIG + 'b-deploy.png', { width: 15 }));
+  o.push(...figure('b-h-deploy', 'Sơ đồ triển khai Docker Compose của Eatzy Advisor', FIG + 'b-deploy.png', { width: 15.5 }));
   o.push(P('Dịch vụ AI được đóng gói từ `python:3.12-slim`, cài thư viện theo tệp khóa có mã băm (`--require-hashes`), cài thêm `libgomp1` vì LightGBM cần OpenMP, và chạy bằng người dùng không đặc quyền (`uid 10001`). Kiểm tra sống dùng `GET /api/v1/ai/health`; kiểm tra sẵn sàng `GET /api/v1/ai/ready` tách riêng (cần khóa Gemini, đã đăng ký Eureka và Redis trả lời). Việc tách "sống" khỏi "sẵn sàng" giúp bộ điều phối không khởi động lại container chỉ vì thiếu khóa LLM, một tình huống bình thường khi chạy chế độ không LLM. ' + tref('b-t-container') + ' tóm tắt các container.'));
   o.push(...table('b-t-container', 'Các container liên quan đến Advisor khi chạy Docker Compose', ['Container', 'Ảnh', 'Cổng', 'Vai trò với Advisor'], [
     ['eatzy-ai-service', 'ảnh dựng từ `eatzy-ai-service/Dockerfile` (python:3.12-slim)', '8089', 'Chạy toàn bộ API Advisor và LLM; đăng ký Eureka; xuất số liệu Prometheus ở `/actuator/prometheus`.'],
@@ -94,7 +94,7 @@ function kienTruc() {
     ['Quyết định hành động', 'Cập nhật `action_audit` chỉ khi `id` và `restaurant_id` cùng khớp; nếu không trả 404.', '`routes.decide`', 'Đọc mã'],
     ['Dịch vụ vận hành', 'Quán lấy từ `SecurityUtils.getCurrentUserId()`; kiểm món và nguyên liệu thuộc quán trước khi ghi.', '`OpsService.myRestaurant`, `myDish`, `saveIngredient`, `replaceBom`', 'Đọc mã; chưa có kiểm thử tự động cho Java ở phần này'],
   ], [1.8, 4.2, 3.0, 3.0], { size: 20 }));
-  o.push(P('Có một ngoại lệ có chủ đích: `trends.weekly_shares` cộng gộp số phần bán theo loại món của nhiều quán để tính xu hướng toàn khu vực. Hàm này hiện chưa được nối vào điểm cuối nào, và nếu nối sau này thì chỉ nên trả tỉ trọng đã tổng hợp, không trả dòng dữ liệu của quán khác.'));
+  o.push(P('Có một ngoại lệ có chủ đích: `trends.weekly_shares` cộng gộp số phần bán theo loại món của nhiều quán để tính xu hướng toàn khu vực. Kết quả được trả qua `GET /menu` ở trường `area_trends`, chỉ gồm nhãn đang tăng hoặc đang giảm và chỉ với loại món có từ ba quán bán trở lên, nên một quán không suy ra được doanh số của quán khác. Giao diện hiện chưa hiển thị trường này.'));
 
   o.push(H3('Xác thực và phân quyền qua cổng'));
   o.push(P('Mọi lời gọi từ trình duyệt mang tiêu đề `Authorization: Bearer <JWT>` do auth-service cấp. Cổng API (`SecurityConfig`) cho phép CORS theo danh sách nguồn cấu hình, từ chối các đường dẫn chứa đoạn `internal`, và chỉ cho `GET /actuator/prometheus` khi có thông tin xác thực số liệu; cổng không giải mã JWT mà chuyển tiếp tiêu đề. Việc kiểm chữ ký diễn ra tại từng dịch vụ đích. Với dịch vụ AI, `PyJWKClient` tải khóa công khai từ `AUTH_JWKS_URI` (mặc định `http://host.docker.internal:8081/.well-known/jwks.json`) và giữ khóa trong bộ nhớ; chấp nhận thuật toán RS256, tắt kiểm `aud` (`verify_aud=False`). Lỗi giải mã trả 401 với thông điệp "Token không hợp lệ".'));
@@ -149,7 +149,7 @@ function duLieu() {
   o.push(...figure('b-h-er-sched', 'Nhóm bảng giờ mở cửa, ngày nghỉ và ca làm', FIG + 'b-er-sched.png', { width: 12.5 }));
   o.push(P('Ba bảng ở ' + fref('b-h-er-sched') + ' đều đơn giản nhưng là đầu vào cho bài toán giờ mở cửa: `opening_hours` cho biết giờ nào quán mở (kể cả ca qua đêm khi giờ đóng nhỏ hơn giờ mở), `restaurant_closures` loại các ngày nghỉ, `staff_shifts` cho chi phí nhân công theo giờ để so với lãi gộp.'));
   o.push(P(fref('b-h-er-src') + ' vẽ các bảng nguồn mà Advisor đọc. Sơ đồ chỉ giữ những cột mà mã phân tích thực sự dùng, không phải toàn bộ lược đồ của các dịch vụ này (ví dụ `orders` thật có hơn 25 cột).'));
-  o.push(...figure('b-h-er-src', 'Các bảng nguồn do dịch vụ khác sở hữu mà Advisor đọc (chỉ hiện các cột được dùng)', FIG + 'b-er-src.png', { width: 12.5 }));
+  o.push(...figure('b-h-er-src', 'Các bảng nguồn do dịch vụ khác sở hữu mà Advisor đọc (chỉ hiện các cột được dùng)', FIG + 'b-er-src.png', { width: 15.5 }));
   o.push(P('Ở ' + fref('b-h-er-src') + ', các đường liên kết là liên kết logic xuyên lược đồ: ví dụ `orders.restaurant_id` trỏ tới `eatzy_restaurant_db.restaurants.id` nhưng cơ sở dữ liệu không ép. Việc đọc chéo lược đồ vì thế phải qua tên đầy đủ (`eatzy_order_db.orders`), và đó chính là điểm ghép chặt đã nêu ở ADR-02.'));
 
   o.push(H3('Sơ đồ lớp'));
@@ -451,21 +451,21 @@ function api() {
   o.push(P('Các thao tác "thay toàn bộ" (PUT trên `/opening-hours`, `/shifts`, `/inventory/bom/{dishId}`) được chọn thay cho thêm và sửa từng dòng vì giao diện soạn cả bảng rồi lưu một lần (xem mục giao diện), nên cách này đơn giản hóa cả hai phía. Cái giá là một yêu cầu lỗi giữa chừng có thể để lại bảng ở trạng thái cũ chứ không phải nửa mới nửa cũ, nhờ `@Transactional`; ngoài ra, định mức phải xóa rồi `flush` trước khi chèn lại để không vi phạm ràng buộc duy nhất `(dish_id, ingredient_id)`, một lỗi nhóm đã gặp và sửa.'));
 
   o.push(H3('Ví dụ yêu cầu và phản hồi'));
-  o.push(P('Các ví dụ dưới đây rút gọn từ cấu trúc thật trong mã. Một số giá trị ở ví dụ 1 và 3 lấy từ bản tin của quán trình diễn trên dữ liệu mô phỏng ngày 09/12/2026 (ảnh chụp ở mục giao diện), phần còn lại (mã, giá, giá vốn, một số hệ số) là minh họa định dạng; ví dụ về LLM chỉ minh họa cấu trúc, không phải số đo; kết quả đo với mô hình thật nằm ở chương 14.'));
+  o.push(P('Các ví dụ dưới đây rút gọn từ cấu trúc thật trong mã. Các giá trị ở ví dụ 1 và một số giá trị ở ví dụ 3 lấy từ bản tin của quán trình diễn trên dữ liệu mô phỏng ngày 09/12/2026 (ảnh chụp ở mục giao diện), phần còn lại (mã, giá, giá vốn, một số hệ số) là minh họa định dạng; ví dụ về LLM chỉ minh họa cấu trúc, không phải số đo; kết quả đo với mô hình thật nằm ở chương 14.'));
   o.push(H4('Ví dụ 1. Dự báo và số phần nên chuẩn bị'));
   o.push(...code([
     'GET /api/v1/ai/advisor/forecast?horizon=1',
     'Authorization: Bearer <JWT chủ quán>',
     '',
     '200 OK',
-    '[ { "date": "2026-12-09", "dish_id": 301, "name": "Gà sốt cay",',
-    '    "perishability": "HIGH", "price": 45000.0, "cost": 18375.0,',
-    '    "q10": 7.0, "q50": 17.0, "q90": 34.0,',
-    '    "recommended_qty": 26, "baseline_qty": 23.0,',
-    '    "critical_ratio": 0.62, "exp_profit_gain": 6200.0,',
-    '    "rain_mm": 2.0, "tmax": 34.0 } ]',
+    '[ { "date": "2026-12-09", "dish_id": 35, "name": "Gà sốt cay",',
+    '    "perishability": "HIGH", "price": 65000.0, "cost": 20200.0,',
+    '    "q10": 14.0, "q50": 24.0, "q90": 37.0,',
+    '    "recommended_qty": 29, "baseline_qty": 25.5,',
+    '    "critical_ratio": 0.69, "exp_profit_gain": 12595.4,',
+    '    "rain_mm": 2.0, "tmax": 33.7 } ]',
   ]));
-  o.push(P('Trong ví dụ 1, `q10`, `q50`, `q90` là ba phân vị dự báo của số phần bán; `recommended_qty` là phân vị tới hạn `critical_ratio` = Cu / (Cu + Co) của phân phối nội suy từ ba phân vị (newsvendor), nên khác với `q50`. Các trường `dish_id`, `price`, `cost`, `perishability`, `critical_ratio`, `exp_profit_gain` ở ví dụ là minh họa định dạng; các số `q10/q50/q90`, `recommended_qty` và `baseline_qty` khớp bảng "Chuẩn bị hôm nay" trong ảnh chụp.'));
+  o.push(P('Trong ví dụ 1, `q10`, `q50`, `q90` là ba phân vị dự báo của số phần bán; `recommended_qty` là phân vị tới hạn `critical_ratio` = Cu / (Cu + Co) của phân phối nhị thức âm đã dự báo (newsvendor), nên khác với `q50`. Các con số là phản hồi thật của dịch vụ và khớp bảng “Chuẩn bị hôm nay” trong ảnh chụp.'));
   o.push(H4('Ví dụ 2. Quyết định một hành động đề xuất'));
   o.push(...code([
     'POST /api/v1/ai/advisor/actions/57/decision',
@@ -561,7 +561,7 @@ function giaoDien() {
   o.push(P('Giao diện của Advisor nằm trong ứng dụng dành cho chủ quán (`apps/restaurant`, Next.js với React Query và Tailwind), dùng chung thanh điều hướng bên trái với các chức năng đã có (đơn hàng, thực đơn, lịch sử, đánh giá, khuyến mãi, báo cáo, ví). Advisor thêm hai mục vào thanh này: **Cố vấn AI** (`/advisor`) và **Kho và vận hành** (`/inventory`). Cách đặt này chủ ý: chủ quán không phải vào một "ứng dụng AI" riêng mà gặp cố vấn ngay trong công cụ họ dùng hằng ngày.'));
   o.push(H3('Sơ đồ điều hướng'));
   o.push(P(fref('b-h-nav') + ' vẽ điều hướng từ đăng nhập đến các màn hình và vùng chức năng của Advisor. Nét đứt là các liên kết ngữ cảnh: khai nguyên liệu và định mức ở trang Kho làm thay đổi gợi ý nhập ở trang Cố vấn, và phản hồi gửi từ nháp ở Cố vấn xuất hiện ở trang Đánh giá.'));
-  o.push(...figure('b-h-nav', 'Sơ đồ điều hướng màn hình liên quan đến Advisor', FIG + 'b-nav.png', { width: 13 }));
+  o.push(...figure('b-h-nav', 'Sơ đồ điều hướng màn hình liên quan đến Advisor', FIG + 'b-nav.png', { width: 15.5 }));
   o.push(P('Ở ' + fref('b-h-nav') + ', trang Cố vấn AI là một trang cuộn dọc gồm nhiều thẻ (card), không chia tab, vì mục tiêu của nó là cho chủ quán "đọc một lượt" buổi sáng: việc nên làm ở trên cùng, rồi chuẩn bị, nguyên liệu, đánh giá, thực đơn, giờ mở cửa, và cuối cùng là ô hỏi cố vấn. Trang Kho và vận hành thì ngược lại: đây là trang nhập liệu nên chia sáu tab (tồn kho, nguyên liệu theo món, giá vốn, giờ mở cửa, ca làm, ngày nghỉ).'));
 
   o.push(H3('Danh sách màn hình và vùng chức năng'));
@@ -586,7 +586,7 @@ function giaoDien() {
   o.push(P('Từ ' + tref('b-t-manhinh') + ' có thể thấy giao diện chưa phủ hết chức năng của API: phân tích độ co giãn giá (N5) chỉ xuất hiện dưới dạng các hành động "Giảm giá..." trong thẻ Việc nên làm chứ chưa có màn hình riêng cho bảng độ co giãn; trích xuất đánh giá bằng LLM (một phần của N9) mới dùng được qua API. Đây là phần việc còn lại và được ghi vào ma trận truy vết như một khoảng trống, không giấu đi.'));
 
   o.push(H3('Hình ảnh các màn hình'));
-  o.push(P('Các ảnh dưới đây chụp từ ứng dụng đang chạy với dữ liệu mô phỏng của quán "Gà Rán Giòn Tan" vào ngày trình diễn 09/12/2026. ' + fref('b-h-scr-adv1') + ' là nửa trên của trang Cố vấn AI.'));
+  o.push(P('Các ảnh dưới đây chụp giao diện thật với dữ liệu mô phỏng của quán "Gà Rán Giòn Tan" vào ngày trình diễn 09/12/2026. Các ảnh trang Cố vấn AI được chụp lại sau khi sửa cách tính số phần và tiền công theo giờ: giao diện là bản đang dùng, số liệu và câu trả lời là kết quả thật của dịch vụ AI (gọi thẳng các hàm của dịch vụ), riêng bước đăng nhập và cổng API được giả lập để khỏi chạy toàn bộ hệ thống. ' + fref('b-h-scr-adv1') + ' là nửa trên của trang Cố vấn AI.'));
   o.push(...figure('b-h-scr-adv1', 'Trang Cố vấn AI: phần đầu và danh sách việc nên làm', FIG + 'b-man-hinh-advisor-1.png', { width: 13.5 }));
   o.push(P('Trong ' + fref('b-h-scr-adv1') + ', hành động ưu tiên cao nhất là "Hao hụt bất thường: Đùi gà", với bằng chứng ghi ngay trong câu: kiểm kê hai tuần gần nhất thấp hơn tồn lý thuyết khoảng 11% lượng tiêu hao, trước đó thường chỉ 3%; ba gợi ý kiểm tra đi kèm. Các hành động đặt hàng nêu rõ tồn, số ngày còn đủ, thời gian giao, giờ chốt đơn và số lượng gợi ý. Thiết kế "có bằng chứng ngay trên thẻ" là chủ đích: chủ quán cần đủ lý do để tin hoặc bác bỏ gợi ý trước khi bấm. ' + fref('b-h-scr-adv2') + ' là nửa dưới.'));
   o.push(...figure('b-h-scr-adv2', 'Trang Cố vấn AI: chuẩn bị, nguyên liệu, đánh giá, thực đơn, giờ mở cửa và hỏi cố vấn', FIG + 'b-man-hinh-advisor-2.png', { width: 11.2 }));
@@ -664,7 +664,7 @@ function truyVet() {
     ['N9', '`GeminiClientTests` (thành công, thử lại, không thử lại khi lỗi khóa, hết lần thử lại, phản hồi hỏng, hạn mức, thiếu khóa); `CriticTests` (số khớp định dạng Việt, số sai, phần trăm, số trong câu hỏi và ngày, không công cụ thì mọi số sai, trích dẫn sai, đánh số đầu dòng, redact); `AgentTests` (đa tác tử dùng công cụ và đúng số, phản biện sửa số sai, phản biện lược bỏ, không phản biện giữ số sai, chuyên gia không dùng công cụ người khác, lựa chọn hỏng rơi về từ khóa, LLM hỏng rơi về quy tắc, công cụ tuân thủ tham số); `RouteTests` (503 khi không khóa, cần JWT, chat llm, kiểm đầu vào, extract chỉ đọc review của quán mình, lỗi nhà cung cấp thành 502)', 'Kiểm thử tự động dùng `FakeClient`, không gọi mạng. Đo với Gemini thật bằng `eval/run_llm_eval.py` (400 đánh giá, 36 câu hỏi), kết quả ở mục 14.9 và 14.10.'],
     ['Ngang (hạn mức, độ bền)', '`InsightsTests` (từ chối khi ẩn danh, quyền theo vai trò, kết quả có cấu trúc và có giới hạn, hạn mức dùng chung chặn trước lời gọi trả phí, lược đồ sai không trả như hợp lệ, không gọi LLM khi không có đánh giá, đầu vào có giới hạn, từ chối khi đầy tải, tách sống và sẵn sàng, lỗi không lộ bí mật); `SharedQuotaTests` (hạn mức người dùng và quán dùng chung nguyên tử giữa hai bản sao)', '—'],
   ], [1.4, 7.0, 4.0], { size: 18 }));
-  o.push(P('Kết luận từ ' + tref('b-t-tv3') + ' cần được đọc thẳng thắn: phần có kiểm thử tự động dày nhất là LLM (N9) và cách ly dữ liệu. Các hàm phân tích thuần (newsvendor, CUSUM, gợi ý nhập, khuyến mãi) đã có kiểm thử đơn vị; mô hình dự báo (N1), giờ mở cửa (N7) và ước lượng độ co giãn thì mới chỉ có kịch bản đo ngoài mẫu trên dữ liệu mô phỏng. Hai nhóm kiểm chứng này khác tính chất: kiểm thử đơn vị bảo vệ khỏi hồi quy khi sửa mã, còn kịch bản đo cho biết chất lượng ước lượng; chưa nhóm nào thay được nhóm kia.'));
+  o.push(P('Kết luận từ ' + tref('b-t-tv3') + ' cần được đọc thẳng thắn: phần có kiểm thử tự động dày nhất là LLM (N9) và cách ly dữ liệu. Các hàm phân tích thuần (newsvendor, CUSUM, gợi ý nhập, khuyến mãi, tiền công theo giờ) đã có kiểm thử đơn vị; mô hình dự báo (N1), phần ước lượng nhu cầu bỏ lỡ (N7) và ước lượng độ co giãn thì mới chỉ có kịch bản đo ngoài mẫu trên dữ liệu mô phỏng. Hai nhóm kiểm chứng này khác tính chất: kiểm thử đơn vị bảo vệ khỏi hồi quy khi sửa mã, còn kịch bản đo cho biết chất lượng ước lượng; chưa nhóm nào thay được nhóm kia.'));
   o.push(P('**Tổng kết chương.** Về kiến trúc, Advisor là một mô-đun Python trong dịch vụ AI sẵn có, đọc chéo cơ sở dữ liệu của các dịch vụ khác và ghi kết quả vào lược đồ riêng; phần nhập liệu nghiệp vụ (nguyên liệu, kho, giờ, ca) nằm ở dịch vụ nhà hàng và nhận sự kiện đơn hàng qua Kafka. Về dữ liệu, có 7 bảng của Advisor trong `eatzy_ai_db` (3 bảng kết quả, 4 bảng hành vi), 8 bảng vận hành mới và 9 cột mới của `dishes`. Về API, 17 điểm cuối Advisor, 4 điểm cuối cũ và 20 điểm cuối vận hành. Những điểm chưa hoàn tất, theo đúng hiện trạng mã, là: tiến trình lập lịch và nghe Kafka phía AI, hạn mức theo người dùng cho các điểm cuối Advisor, giao diện cho bảng độ co giãn giá, và kiểm thử đơn vị cho mô hình dự báo và phần giờ mở cửa.'));
   return o;
 }

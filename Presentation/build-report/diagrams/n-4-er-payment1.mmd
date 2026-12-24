@@ -1,0 +1,33 @@
+%% sp 32
+erDiagram
+  direction TB
+  wallets ||--o{ wallet_transactions : "sổ cái"
+  order_payments |o..o{ wallet_transactions : "theo order_id"
+  order_payments |o..o{ payment_operations : "theo order_id"
+  wallets {
+    bigint id PK
+    bigint user_id UK
+    decimal balance
+  }
+  wallet_transactions {
+    bigint id PK
+    bigint wallet_id FK
+    varchar transaction_type
+    decimal amount
+    decimal balance_after
+    bigint order_id
+  }
+  order_payments {
+    bigint order_id PK
+    varchar method
+    varchar status
+    decimal amount
+    bit settled
+    bit cancelled
+  }
+  payment_operations {
+    varchar operation_key PK
+    bigint order_id
+    varchar payload_hash
+    longtext result_json
+  }

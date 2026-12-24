@@ -1,29 +1,19 @@
-%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 152, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
 sequenceDiagram
-  participant OS as order-service<br/>(lệnh đơn, Saga)
-  participant OB as OrderEventProducer<br/>OrderOutboxPublisher
+  participant OS as order-service (lệnh<br/>đơn, Saga)
+  participant OB as OrderEvent-<br/>Producer
+  participant PB as OrderOutbox-<br/>Publisher
   participant K as Kafka<br/>order_status_<br/>events_topic
   participant LS as OrderStatus-<br/>StockListener
-  participant OP as OpsService
-  participant DB as MariaDB
-  OS->>OS: OrderStatusEvents.record:<br/>mốc thời gian, items
-  OS->>OB: publishOrderStatusEvent
-  OB->>OB: append vào outbox<br/>cùng giao dịch
-  OB-)K: gửi theo lịch (1 giây)<br/>khóa orderId
-  K-)LS: onOrderStatus(event)
-  alt status khác DELIVERED
+  OS->>OS: OrderStatusEvents.<br/>record: mốc thời<br/>gian, items
+  OS->>OB: publishOrder<br/>StatusEvent
+  OB->>OB: append vào outbox,<br/>cùng giao dịch
+  PB->>PB: đọc outbox theo<br/>lịch (1 giây)
+  PB-)K: gửi sự kiện, khóa =<br/>orderId
+  K-)LS: onOrderStatus<br/>(event)
+  alt chưa giao xong
     LS->>LS: bỏ qua
-  else DELIVERED
-    LS->>OP: consumeForOrder(<br/>quán, đơn, dishQty, ts)
-    OP->>DB: đã có CONSUMPTION<br/>với sourceOrderId?
-    alt đã có
-      OP-->>LS: 0, không trừ lần hai
-    else chưa có
-      OP->>DB: đọc dish_ingredients
-      OP->>OP: need = qtyPerPortion x qty<br/>x (1 + wastePct)
-      loop mỗi nguyên liệu
-        OP->>DB: insert CONSUMPTION<br/>on_hand - need
-      end
-    end
+  else đã giao
+    LS->>LS: trừ kho (hình sau)
   end
-  Note over LS: lỗi: thử lại 4 lần<br/>rồi sang DLT
+  Note over K,LS: lỗi: thử lại 4 lần<br/>rồi sang DLT

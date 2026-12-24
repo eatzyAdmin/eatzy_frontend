@@ -1,0 +1,21 @@
+%%{init: {"flowchart": {"wrappingWidth": 600, "padding": 8}}}%%
+%% sp 28
+flowchart LR
+  subgraph M["Dịch vụ giữ mã tham chiếu"]
+    direction TB
+    CA["cart<br/>carts, cart_items"]
+    OR["order<br/>orders, order_items"]
+    IN["interaction<br/>reviews, favorites, điểm"]
+    PA["payment<br/>wallets, order_payments"]
+    CO["communication<br/>chat_messages"]
+  end
+  CA -.->|"dish_id"| DI["restaurant<br/>dishes"]
+  OR -.->|"dish_id"| DI
+  CA -.->|"restaurant_id"| RE["restaurant<br/>restaurants"]
+  OR -.->|"restaurant_id"| RE
+  IN -.->|"restaurant_id"| RE
+  CA -.->|"customer_id"| U["auth<br/>users"]
+  OR -.->|"customer_id, driver_id"| U
+  IN -.->|"customer_id"| U
+  PA -.->|"user_id"| U
+  CO -.->|"sender_id, recipient_id"| U

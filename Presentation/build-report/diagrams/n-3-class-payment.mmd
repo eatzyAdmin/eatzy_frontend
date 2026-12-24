@@ -1,0 +1,48 @@
+%% sp 16
+classDiagram
+  direction LR
+  class PaymentParticipantService {
+    <<Service>>
+    +execute()
+    +providerCallback()
+    +status()
+  }
+  class Wallet {
+    +Long userId
+    +BigDecimal balance
+  }
+  class WalletTransaction {
+    +type
+    +BigDecimal amount
+    +balanceAfter
+    +Long orderId
+  }
+  class OrderPayment {
+    +Long orderId
+    +BigDecimal amount
+    +String method, status
+    +Boolean settled
+    +Boolean cancelled
+  }
+  class PaymentOperation {
+    +String operationKey
+    +String payloadHash
+    +String resultJson
+  }
+  class Voucher {
+    +String code
+    +String discountType
+    +BigDecimal value
+    +Integer remaining
+  }
+  class VoucherReservation {
+    +Long orderId
+    +Long customerId
+    +Boolean active
+  }
+  PaymentParticipantService ..> PaymentOperation
+  PaymentParticipantService ..> OrderPayment
+  PaymentParticipantService ..> Wallet
+  PaymentParticipantService ..> VoucherReservation
+  Wallet "1" *-- "*" WalletTransaction
+  VoucherReservation "*" --> "1" Voucher

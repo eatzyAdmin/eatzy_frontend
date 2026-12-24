@@ -2,6 +2,7 @@
 // Mọi hàm trả về chuỗi XML (một đoạn) hoặc mảng chuỗi (nhiều đoạn); dùng được với toán tử "..." trong mảng nội dung.
 // Style dùng: Heading1-4, Thanbai (thân bài), Gachdaudong (gạch đầu dòng), Obang (chữ trong bảng), Chunho, Caption, Code, Ghichu.
 const fs = require('fs');
+const REFS = require('./content/refs').length; // số tài liệu của phần Advisor (trích dẫn đánh số từ 1 trong content/)
 const path = require('path');
 
 const CONTENT_W = 9333; // 11906 - 1440 - 1133 (dxa)
@@ -42,7 +43,7 @@ const run = (t, o = {}) => `<w:r>${rpr(o)}<w:t xml:space="preserve">${esc(t)}</w
 function runs(text, o = {}) {
   const out = []; const re = /(\*\*[^*]+\*\*|`[^`]+`|__[^_]+__)/g; let last = 0, m;
   text = String(text);
-  if (st.refOff) text = text.replace(/\[(\d+(?:, ?\d+)*)\]/g, (m, n) => { const a = n.split(/, ?/).map(Number); return a.every(x => x >= 1 && x <= 24) ? '[' + a.map(x => x + st.refOff).join(', ') + ']' : m; });
+  if (st.refOff) text = text.replace(/\[(\d+(?:, ?\d+)*)\]/g, (m, n) => { const a = n.split(/, ?/).map(Number); return a.every(x => x >= 1 && x <= REFS) ? '[' + a.map(x => x + st.refOff).join(', ') + ']' : m; });
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(run(text.slice(last, m.index), o));
     const t = m[0];

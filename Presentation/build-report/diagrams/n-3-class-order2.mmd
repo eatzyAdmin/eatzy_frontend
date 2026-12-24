@@ -1,0 +1,43 @@
+%% sp 30
+classDiagram
+  direction LR
+  class OrderSagaService {
+    <<Service>>
+    +create(order, ip)
+    +submit(id, action, ...)
+    +resumeDue()
+    +runForOrder(id)
+  }
+  class OrderOperation {
+    +String action, state
+    +Integer attempts
+    +Instant nextAttemptAt
+    +String payload
+  }
+  class OrderOutboxEvent {
+    +String topic, messageKey
+    +String payload
+    +Boolean published
+  }
+  class SagaPaymentClient {
+    <<FeignClient>>
+    +execute(key, command)
+    +state(orderId)
+  }
+  class StockServiceClient {
+    <<FeignClient>>
+    +reserve()
+    +release()
+    +consume()
+  }
+  class AuthServiceClient {
+    <<FeignClient>>
+    +reserveDriver()
+    +releaseDriver()
+    +completeDriverTrip()
+  }
+  OrderSagaService ..> OrderOperation
+  OrderSagaService ..> OrderOutboxEvent
+  OrderSagaService --> SagaPaymentClient
+  OrderSagaService --> StockServiceClient
+  OrderSagaService --> AuthServiceClient

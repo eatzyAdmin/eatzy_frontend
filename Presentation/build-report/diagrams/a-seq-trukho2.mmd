@@ -1,0 +1,18 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 262, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant LS as OrderStatus-<br/>StockListener
+  participant OP as OpsService
+  participant DB as MariaDB restaurant_db
+  LS->>OP: consumeForOrder(quán, đơn,<br/>dishQty, ts)
+  OP->>DB: đã có CONSUMPTION với<br/>sourceOrderId?
+  alt đã có
+    OP-->>LS: 0, không trừ lần hai
+  else chưa có
+    OP->>DB: đọc dish_ingredients
+    OP->>OP: need = qtyPerPortion x qty x (1 +<br/>wastePct)
+    loop mỗi nguyên liệu
+      OP->>DB: insert CONSUMPTION
+      OP->>DB: on_hand = on_hand - need
+    end
+    OP-->>LS: số nguyên liệu đã trừ
+  end

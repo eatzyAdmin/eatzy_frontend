@@ -1,0 +1,22 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor K as Khách hàng
+  participant O as order-service<br/>OrderCreationFacade
+  participant A as auth-service
+  participant R as restaurant-<br/>service
+  participant P as payment-<br/>service
+  K->>O: POST /orders<br/>(Idempotency-Key)
+  O->>O: tìm đơn theo khóa,<br/>so vân tay SHA-256
+  O->>A: thông tin khách
+  O->>R: đọc quán, trạng thái mở cửa
+  O->>O: tính phí giao hàng
+  O->>R: POST /restaurants/{id}/quote
+  R-->>O: đơn giá món và tùy chọn tại máy chủ
+  opt có mã giảm giá
+    O->>P: POST /payment/calculate-discount
+    P-->>O: số tiền giảm
+  end
+  O->>P: GET /payment/calculate-commissions
+  P-->>O: phần của quán, phần của tài xế
+  O->>O: lưu orders và<br/>order_operations
+  O-->>K: đơn vừa tạo

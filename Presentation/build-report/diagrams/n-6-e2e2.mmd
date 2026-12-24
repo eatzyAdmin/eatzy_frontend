@@ -1,0 +1,17 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor K as Khách hàng
+  actor Q as Chủ quán
+  participant O as order-service
+  participant P as payment-<br/>service
+  actor T as Tài xế
+  Q->>O: món đã xong (READY)
+  T->>O: đã lấy hàng (PICKED_UP)
+  O-->>K: vị trí xe di chuyển trên bản đồ
+  T->>O: đã đến nơi (ARRIVED)
+  T->>O: giao xong (DELIVERED)
+  O->>P: SETTLE
+  P->>P: ví quỹ trả<br/>tài xế và quán
+  P-->>O: SETTLED
+  O-->>K: đơn đã giao, mời đánh giá
+  O->>O: ghi order_<br/>earnings_summary

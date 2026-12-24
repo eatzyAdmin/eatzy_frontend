@@ -52,7 +52,7 @@ function patchNumbering() {
 // ---------- gói ----------
 async function pack(outFile, parts, o = {}) {
   const zip = new JSZip();
-  const walk = (dir, rel = '') => { for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) { const r = rel ? rel + '/' + e.name : e.name; if (e.isDirectory()) walk(dir, r); else if (!(r in parts) && !(o.skipMedia && r.startsWith('word/media/'))) zip.file(r, fs.readFileSync(path.join(dir, r))); } };
+  const walk = (dir, rel = '') => { for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) { const r = rel ? rel + '/' + e.name : e.name; if (e.isDirectory()) walk(dir, r); else if (!(r in parts) && !(o.skipMedia && r.startsWith('word/media/')) && !(o.drop && o.drop.has(r))) zip.file(r, fs.readFileSync(path.join(dir, r))); } };
   zip.file('[Content_Types].xml', parts['[Content_Types].xml']);
   walk(X1);
   for (const k in parts) if (k !== '[Content_Types].xml') zip.file(k, parts[k]);
@@ -61,49 +61,14 @@ async function pack(outFile, parts, o = {}) {
   fs.writeFileSync(outFile, buf); return buf.length;
 }
 
-// Hai ảnh điện thoại đặt cạnh nhau (chương 5): lề mới hẹp hơn nên cặp ảnh bị rớt dòng. Thu nhỏ, canh giữa, bỏ thụt dòng.
-function pairPhones(xml, log) {
-  return xml.replace(/<w:p[ >](?:(?!<\/w:p>)[\s\S])*<\/w:p>/g, p => {
-    const d = [...p.matchAll(/<wp:extent cx="(\d+)" cy="(\d+)"/g)];
-    if (d.length !== 2 || !d.every(m => +m[2] > 3600000)) return p;
-    log.pairs = (log.pairs || 0) + 1;
-    const k = 6.5 * 360000 / Math.max(+d[0][1], +d[1][1]);
-    let q = p.replace(/(<(?:wp:extent|a:ext) cx=")(\d+)(" cy=")(\d+)"/g, (m, a, x, b, y) => a + Math.round(x * k) + b + Math.round(y * k) + '"');
-    const ppr = (q.match(/<w:pPr>[\s\S]*?<\/w:pPr>/) || [''])[0];
-    const style = (ppr.match(/<w:pStyle [^>]*>/) || [''])[0];
-    const neu = `<w:pPr>${style}<w:keepNext/><w:spacing w:before="60" w:after="60"/><w:ind w:firstLine="0"/><w:jc w:val="center"/></w:pPr>`;
-    return ppr ? q.replace(ppr, () => neu) : q.replace(/^<w:p[^>]*>/, m => m + neu);
-  });
-}
-
-// Chương 6 của Đồ án 1: bỏ liên kết kiểu Markdown trỏ vào ổ đĩa cá nhân, đưa dòng lệnh ra khỏi danh sách đánh số.
-function cleanDa1Text(xml, log) {
-  const CMD = /^(#\s|[A-Z_]{6,}=|cd |python |source |pip |pnpm |docker-compose )/;
-  return xml.replace(/<w:p[ >](?:(?!<\/w:p>)[\s\S])*<\/w:p>/g, p => {
-    const ts = [...p.matchAll(/(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/g)]; if (!ts.length) return p;
-    const all = ts.map(m => m[2]).join('');
-    if (all.includes('](file:///')) {
-      const del = new Set();
-      for (const m of all.matchAll(/\[([^\]]+)\]\(file:\/\/\/[^)]*\)/g)) { del.add(m.index); for (let i = m.index + 1 + m[1].length; i < m.index + m[0].length; i++) del.add(i); }
-      let pos = 0; log.links = (log.links || 0) + 1;
-      return p.replace(/(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/g, (m, o, t, c) => { const r = [...t].length === t.length ? t.split('').filter((_, i) => !del.has(pos + i)).join('') : t; pos += t.length; return '<w:t xml:space="preserve">' + r + c; });
-    }
-    if (all.length < 90 && CMD.test(all.trim()) && !/w:val="Code"/.test(p)) {
-      log.cmds = (log.cmds || 0) + 1;
-      return ox.para('Code', '<w:r><w:t xml:space="preserve">' + all.trim() + '</w:t></w:r>', { ind: 'w:left="567"' });
-    }
-    return p;
-  });
-}
-
 function makeBody(da, opt) {
   const log = {}; const out = [];
   const content = require('./content');
   out.push(...front.cover(da), ...front.frontMatter(), ...front.summary());
-  // ĐA1 chương 1-6 (đã chuyển định dạng)
-  out.push(cleanDa1Text(ox.flat([...D.convert(da.chapters, log, content.hooks())]), log));
+  // chương 1-6 viết lại trong content/n1.js đến n6.js (không còn lấy từ docx Đồ án 1)
+  out.push(...content.base());
   out.push(...content.afterDa1(da, D, log));
-  return { body: pairPhones(ox.flat(out), log), log };
+  return { body: ox.flat(out), log };
 }
 
 async function main() {
@@ -116,13 +81,17 @@ async function main() {
   const docXml = da.head + bodyXml + da.tail;
   let rels = rd(X1, 'word/_rels/document.xml.rels');
   rels = rels.replace('</Relationships>', st.media.map(m => `<Relationship Id="${m.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.name}"/>`).join('') + '</Relationships>');
+  // bỏ ảnh của docx Đồ án 1 không còn được nhắc tới (ảnh dùng lại đã được ox.figure thêm vào st.media)
+  const drop = new Set();
+  rels = rels.replace(/<Relationship [^>]*relationships\/image"[^>]*\/>/g, r => { const id = r.match(/Id="([^"]+)"/)[1]; if (docXml.includes('"' + id + '"')) return r; drop.add('word/' + r.match(/Target="([^"]+)"/)[1]); return ''; });
+  for (const m of rels.matchAll(/Target="(media\/[^"]+)"/g)) drop.delete('word/' + m[1]);
   let ct = rd(X1, '[Content_Types].xml');
   for (const ext of ['png', 'jpeg']) if (!ct.includes('Extension="' + ext + '"')) ct = ct.replace('<Default ', `<Default Extension="${ext}" ContentType="image/${ext}"/><Default `);
   const parts = {
     'word/document.xml': docXml, 'word/styles.xml': patchStyles(), 'word/numbering.xml': patchNumbering(),
     'word/_rels/document.xml.rels': rels, '[Content_Types].xml': ct, 'word/footer1.xml': rd(XS, 'word/footer1.xml'),
   };
-  const size = await pack(outFile, parts);
+  const size = await pack(outFile, parts, { drop });
   console.log('đã ghi', outFile, Math.round(size / 1024) + ' KB', JSON.stringify({ ...st.stats, chap: st.chap }), JSON.stringify(log));
 }
 module.exports = { patchStyles, patchNumbering, pack, rd, X1, XS };

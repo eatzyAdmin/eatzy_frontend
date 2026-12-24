@@ -1,0 +1,21 @@
+%%{init: {"flowchart": {"wrappingWidth": 600, "padding": 8}}}%%
+%% sp 28
+flowchart LR
+  AU["auth"] --> T1(["user-events"])
+  AU --> T2(["driver-events"])
+  RS["restaurant"] --> T3(["restaurant-events"])
+  RS --> T4(["search_events_topic"])
+  CR["cart"] --> T5(["cart_events_topic"])
+  OD["order"] --> T6(["order_events_topic"])
+  OD --> T7(["order-events"])
+  OD --> T8(["order_status_events_topic"])
+  IT["interaction"] --> T9(["review_rating_topic"])
+  T1 --> C1["order, restaurant,<br/>communication"]
+  T2 --> C2["order"]
+  T3 --> C3["communication"]
+  T4 --> C4["interaction"]
+  T5 --> C4
+  T6 --> C4
+  T7 --> C5["communication,<br/>payment"]
+  T8 --> C6["restaurant<br/>(trừ kho nguyên liệu)"]
+  T9 --> C7["auth, restaurant<br/>(điểm sao)"]

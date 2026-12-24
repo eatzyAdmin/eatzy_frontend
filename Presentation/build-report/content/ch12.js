@@ -51,7 +51,7 @@ function ch12() {
     ['`eval/`', '—', 'Chương trình đo (`run_eval.py`, `scenarios_eval.py`, `run_weather_ablation.py`, `run_llm_eval.py`), bộ nhãn 400 đánh giá và các tệp kết quả JSON'],
     ['`tests/`', '6 tệp', 'Kiểm thử đơn vị và tích hợp nhẹ (mục 12.7)'],
   ], [4.2, 1.4, 8.4], { size: 20, zebra: 1 }));
-  o.push(...figure('h-modules', 'Quan hệ phụ thuộc giữa các mô-đun trong gói `advisor`', FIG + 'h-modules.png', { width: 15 }));
+  o.push(...figure('h-modules', 'Quan hệ phụ thuộc giữa các mô-đun trong gói `advisor`', FIG + 'h-modules.png', { width: 11.5 }));
   o.push(P('Điểm đáng chú ý của ' + fref('h-modules') + ' là hướng phụ thuộc chỉ đi xuống: bản tin (`briefing`) và hỏi đáp (`chat`) gọi các bộ phân tích, các bộ phân tích gọi `data` và `forecast`, không có chiều ngược lại. Nhờ vậy mỗi bộ phân tích kiểm thử riêng được bằng cách thay hàm đọc dữ liệu bằng dữ liệu giả (kỹ thuật dùng trong `tests/test_advisor.py`, mục 12.7). Đổi lại, vài bộ phân tích tính lặp việc của nhau: bản tin gọi `forecast.predict` một lần rồi truyền kết quả cho `inventory.purchasing` và `pricing.promo_ideas` để không huấn luyện lại, nhưng các điểm cuối riêng lẻ (ví dụ `/inventory/plan`) tự gọi lại `forecast.predict`; lần gọi thứ hai nhanh hơn nhờ bộ nhớ đệm mô hình theo quán và theo ngày (mục 12.3.3).'));
 
   o.push(H3('Dịch vụ nhà hàng, dịch vụ đơn hàng và giao diện'));
@@ -161,20 +161,19 @@ def _pred(models, x):
 
   // 12.3.4
   o.push(H3('Chính sách chuẩn bị theo mô hình người bán báo'));
-  o.push(P('**Mục tiêu.** Biến phân phối dự báo thành một con số cụ thể chủ quán có thể làm theo: nên chuẩn bị bao nhiêu phần. Với món dễ hỏng, chuẩn bị thiếu mất lãi gộp của phần bán lỡ, chuẩn bị thừa mất phần vốn không thu hồi. Hàm `newsvendor` tính chi phí thiếu `cu = max(giá − giá vốn, 1)`, chi phí thừa `co = max(giá vốn × (1 − tỷ lệ thu hồi), 1)` và tỷ lệ tới hạn `cr = cu / (cu + co)`, rồi lấy phân vị `cr` của nhu cầu. Vì chỉ có ba phân vị, hàm `_quantile_fn` nội suy tuyến tính qua năm điểm (2%, 10%, 50%, 90%, 98%), ngoại suy đuôi theo độ dốc hai phía và chặn ở 0:'));
+  o.push(P('**Mục tiêu.** Biến phân phối dự báo thành một con số cụ thể chủ quán có thể làm theo: nên chuẩn bị bao nhiêu phần. Với món dễ hỏng, chuẩn bị thiếu mất lãi gộp của phần bán lỡ, chuẩn bị thừa mất phần vốn không thu hồi. Hàm `newsvendor` tính chi phí thiếu `cu = max(giá − giá vốn, 1)`, chi phí thừa `co = max(giá vốn × (1 − tỷ lệ thu hồi), 1)` và tỷ lệ tới hạn `cr = cu / (cu + co)`, rồi lấy phân vị `cr` **trực tiếp từ phân phối nhị thức âm** mà mô hình đã dự báo (trung bình `mu`, độ phân tán `alpha`):'));
   o.push(...code(L`
-def _quantile_fn(q10, q50, q90):
-    xs = np.array([0.02, 0.1, 0.5, 0.9, 0.98])
-    lo_slope, hi_slope = (q50 - q10) / 0.4, (q90 - q50) / 0.4
-    ys = np.array([max(q10 - lo_slope * 0.08, 0), q10, q50, q90, q90 + hi_slope * 0.08])
-    return lambda u: np.interp(u, xs, ys)
+def _nb_ppf(u, mu, alpha):
+    r = 1.0 / alpha
+    return stats.nbinom.ppf(u, r, r / (r + mu)).astype(float)
 
-def newsvendor(q10, q50, q90, price, cost, salvage):
+def newsvendor(mu, alpha, price, cost, salvage):
     cu = max(price - cost, 1.0)
     co = max(cost * (1 - (salvage or 0)), 1.0)
     cr = cu / (cu + co)
-    return float(_quantile_fn(q10, q50, q90)(cr)), cu, co, cr
+    return float(_nb_ppf(cr, mu, alpha)), cu, co, cr
 `));
+  o.push(P('Bản đầu của nhóm nội suy thẳng giữa ba phân vị 10%, 50%, 90% nên đề xuất cao hơn đúng; mục 14.4 đo tác hại của cách đó. Kiểm thử `test_dung_phan_vi_cua_phan_phoi_da_du_bao` giữ cho lỗi không quay lại.'));
   o.push(P('Lợi nhuận kỳ vọng của một mức chuẩn bị `q` được ước lượng bằng 400 điểm phân vị đều (`expected_profit`), và bản tin so sánh mức đề xuất với **mốc của chủ quán** là trung bình số bán 7 ngày gần nhất nhân 1,1 (`baseline_qty`). Hai quy ước biên: món có độ dễ hỏng `LOW` (đóng sẵn, bảo quản lâu) không được đề xuất số chuẩn bị (`recommended_qty = None`, giao diện hiện dấu “—”), vì hao hụt không đáng kể và bài toán không có ý nghĩa; thiếu giá vốn thì dùng 35% giá bán. Sàn 1 đồng cho `cu` và `co` bảo đảm tỷ lệ tới hạn luôn nằm trong (0, 1) kể cả khi giá bán thấp hơn giá vốn nhập sai.'));
 
   // 12.3.5
@@ -331,7 +330,7 @@ for (a, b), c in pair.items():
 
   // 12.3.9
   o.push(H3('Giờ mở cửa và xu hướng loại món'));
-  o.push(P('`hours.analyze` cho hai kết quả trên cửa sổ 56 ngày. Thứ nhất, **nhu cầu bỏ lỡ**: trong `browse_hourly`, các (thứ, giờ) quán đóng cửa nhưng khách vẫn xem; số đơn bỏ lỡ ước lượng bằng lượt xem mỗi tuần nhân tỷ lệ chuyển đổi (đơn / lượt xem) của cùng giờ lúc quán mở, và chỉ giữ khung có ít nhất 1 đơn mỗi tuần; lãi gộp ước tính = số đơn × giá trị đơn trung bình × biên lãi (1 − tỷ lệ giá vốn trung bình). Thứ hai, **giờ mở nhưng lỗ**: so lãi gộp trung bình mỗi giờ với chi phí ca (tổng số người nhân lương giờ của `staff_shifts`, chia 7). Chi phí ca được đơn giản hóa thành một con số chung cho mọi giờ, nên kết luận “giờ lỗ” chỉ nên xem là gợi ý; mã ghi sẵn điều này trong trường `assumptions` (“ước lượng nhu cầu bỏ lỡ = lượt xem lúc đóng cửa × tỉ lệ chuyển đổi cùng giờ lúc mở; chưa tính huỷ/nhập thêm hàng”) và giao diện hiện nó dưới danh sách. Bản tin chỉ gợi ý “mở thử hai tuần rồi đo lại”, không bảo đảm doanh thu.'));
+  o.push(P('`hours.analyze` cho hai kết quả trên cửa sổ 56 ngày. Thứ nhất, **nhu cầu bỏ lỡ**: trong `browse_hourly`, các (thứ, giờ) quán đóng cửa nhưng khách vẫn xem; số đơn bỏ lỡ ước lượng bằng lượt xem mỗi tuần nhân tỷ lệ chuyển đổi (đơn / lượt xem) của cùng giờ lúc quán mở, và chỉ giữ khung có ít nhất 1 đơn mỗi tuần; lãi gộp ước tính = số đơn × giá trị đơn trung bình × biên lãi (1 − tỷ lệ giá vốn trung bình). Thứ hai, **giờ mở nhưng lỗ**: so lãi gộp trung bình mỗi giờ với chi phí ca của **chính giờ đó** (`shift_cost_by_hour`: tổng số người nhân lương giờ của các ca đang trực trong `staff_shifts`; ca trực nửa giờ tính nửa, ca qua đêm tính sang ngày sau; lấy trung bình theo bảy ngày trong tuần), nêu khi lãi gộp thấp hơn 90% chi phí ca. Ví dụ quán Gà Rán Giòn Tan có 3 người bếp × 30.000 đồng và 2 người đóng gói × 24.000 đồng, tức 138.000 đồng mỗi giờ. Kết luận “giờ lỗ” chỉ nên xem là gợi ý vì giờ vắng có thể vẫn cần người sơ chế; giả định về nhu cầu bỏ lỡ được ghi trong trường `assumptions` (“ước lượng nhu cầu bỏ lỡ = lượt xem lúc đóng cửa × tỉ lệ chuyển đổi cùng giờ lúc mở; chưa tính huỷ/nhập thêm hàng”) và giao diện hiện nó dưới danh sách. Bản tin chỉ gợi ý “mở thử hai tuần rồi đo lại”, không bảo đảm doanh thu.'));
   o.push(P('`trends.py` tính xu hướng loại món toàn khu: tỷ trọng theo tuần (thứ Hai đến Chủ nhật, chỉ tuần đủ 7 ngày) của từng `dish_type` trong những quán có bán loại đó, rồi hồi quy tuyến tính có trọng số nghịch đảo phương sai nhị thức trên 6 tuần gần nhất. Nhãn `RISING` hoặc `DECLINING` đòi hỏi |z| ≥ 3 và thay đổi tương đối ≥ 15%; dưới 30 phần mỗi tuần hoặc thiếu tuần thì nhãn `NO_DATA`. Mô-đun này đã hiện thực và được `eval/scenarios_eval.py` gọi để đo, nhưng **chưa được nối vào điểm cuối HTTP hay giao diện**; nhóm ghi rõ để báo cáo không nói quá phạm vi.'));
 
   // 12.3.10
@@ -492,18 +491,18 @@ docker exec eatzy-ai-service python -m unittest discover -s tests -v
     ['`tests/test_advisor.py`', '10', 'Trích xuất, combo, cô lập dữ liệu', 'Không bắt nhầm “đặt món”, “gia đình” thành “đắt”; bắt đúng “giá hơi cao”, “mắc quá”; phủ định “không mặn” không thành vấn đề; tên món “Xôi mặn” không bị tính là chê; bắt “sốt đổ”. Combo chỉ gợi ý cặp thật sự đi cùng nhau và loại cặp lift ≤ 1. Thiếu token 401; quán lấy theo `owner_id` trong token; không sở hữu quán 403'],
     ['`tests/test_insights.py`', '10', 'Điểm cuối phân tích đánh giá của Đồ án 1 (có LLM giả)', 'Không token 401, khách hàng và sai chủ quán 403, không gọi nhà cung cấp trước khi qua xác thực; kết quả có cấu trúc, giới hạn và được đệm (một lần gọi cho hai yêu cầu); hạn mức dùng chung từ chối trước khi tốn tiền (429); lược đồ sai trả 502 không lộ trường lạ; không có đánh giá thì không gọi nhà cung cấp; đầu vào bị giới hạn (≤ 50 đánh giá, ≤ 24 000 ký tự); hết chỗ xử lý trả 503; `health` khác `ready`; lỗi không lộ bí mật và có `X-Trace-Id`'],
     ['`tests/test_llm.py`', '49', 'Mô-đun LLM và đa tác tử (với bản giả)', 'Ghi token và chi phí; thử lại khi lỗi tạm thời, không thử lại khi lỗi khóa; hạn mức; trích xuất đủ 13 mã, bỏ vấn đề không có bằng chứng, chống chèn lệnh trong đánh giá; kiểm tra số trong câu trả lời với kết quả công cụ (định dạng Việt Nam, phần trăm, ngày); phản biện sửa hoặc lược bỏ số sai; chuyên gia chỉ dùng công cụ của mình; lỗi LLM rơi về quy tắc; các điểm cuối 503/401/200/400/502'],
-    ['`tests/test_analytics.py`', '15', 'Newsvendor, khuyến mãi, gợi ý nhập, lời bản tin', 'Tỷ lệ tới hạn đúng công thức; món lãi cao được chuẩn bị nhiều hơn trung vị; bán lỗ không gây chia cho 0; chỉ đề xuất giảm giá khi cầu co giãn rõ và không lỗ ở trường hợp xấu; đặt hàng theo gói và mức tối thiểu; lời LLM có số bịa thì bị bỏ'],
+    ['`tests/test_analytics.py`', '18', 'Newsvendor, tiền công theo giờ, khuyến mãi, gợi ý nhập, lời bản tin', 'Số phần đề xuất đúng phân vị của phân phối đã dự báo; tiền công chỉ cộng ca đang trực, kể cả ca qua đêm; Tỷ lệ tới hạn đúng công thức; món lãi cao được chuẩn bị nhiều hơn trung vị; bán lỗ không gây chia cho 0; chỉ đề xuất giảm giá khi cầu co giãn rõ và không lỗ ở trường hợp xấu; đặt hàng theo gói và mức tối thiểu; lời LLM có số bịa thì bị bỏ'],
     ['`tests/test_shrinkage_cusum.py`', '4', 'Phát hiện hao hụt', 'Chuỗi ổn định không báo; hao hụt tăng thì báo ngay kỳ đầu; lệch dưới 3 điểm phần trăm không báo; chưa đủ kỳ khởi động không báo'],
     ['`tests/test_quota_redis.py`', '2', 'Hạn mức Redis dùng chung', 'Hai bản dịch vụ chia sẻ hạn mức người dùng nguyên tử và có hết hạn; hạn mức theo quán chia sẻ giữa người dùng. Chỉ chạy khi `EATZY_AUDIT_REDIS=true` (cần Redis cách ly)'],
   ], [3.2, 1.6, 3, 6.2], { size: 20, zebra: 1, center: [1] }));
-  o.push(P('Tổng cộng có **90** kiểm thử (10 + 10 + 49 + 15 + 4 + 2), xem ' + tref('h-tests') + '. Hai kiểm thử Redis chỉ chạy khi có Redis cách ly nên mặc định bị bỏ qua. Lệnh chạy là `python -m pytest tests`; ảnh Docker của dịch vụ không cài sẵn `pytest` nên cần cài thêm khi kiểm thử. Với trích xuất, nhóm ưu tiên những mẫu dễ nhầm (“đặt món”, “Xôi mặn”, “không mặn”) hơn mẫu dễ, vì từ điển biểu thức chính quy hay hỏng đúng ở các trường hợp ngữ cảnh.'));
-  o.push(P('**Kết quả chạy** ngày 24/12/2026 trên mã hiện tại, trong container của dịch vụ AI: **88 đạt, 2 bỏ qua, 0 lỗi**, mất dưới 15 giây. Trình kiểm tra kiểu TypeScript của ứng dụng chủ quán chạy không còn lỗi.'));
+  o.push(P('Tổng cộng có **93** kiểm thử (10 + 10 + 49 + 18 + 4 + 2), xem ' + tref('h-tests') + '. Hai kiểm thử Redis chỉ chạy khi có Redis cách ly nên mặc định bị bỏ qua. Lệnh chạy là `python -m pytest tests`; ảnh Docker của dịch vụ không cài sẵn `pytest` nên cần cài thêm khi kiểm thử. Với trích xuất, nhóm ưu tiên những mẫu dễ nhầm (“đặt món”, “Xôi mặn”, “không mặn”) hơn mẫu dễ, vì từ điển biểu thức chính quy hay hỏng đúng ở các trường hợp ngữ cảnh.'));
+  o.push(P('**Kết quả chạy** ngày 24/12/2026 trên mã hiện tại, trong container của dịch vụ AI: **91 đạt, 2 bỏ qua, 0 lỗi**, mất dưới 15 giây. Trình kiểm tra kiểu TypeScript của ứng dụng chủ quán chạy không còn lỗi.'));
   o.push(H3('Kiểm thử của các dịch vụ Java'));
   o.push(P('Các dịch vụ Java có bộ kiểm thử riêng (JUnit, Spring Boot Test, một phần dùng cơ sở dữ liệu H2). Sau khi gộp `main`, kết quả là: dịch vụ thanh toán **121** kiểm thử đạt hết (chạy ngày 23/12/2026); dịch vụ đơn hàng **743** kiểm thử và dịch vụ nhà hàng **210** kiểm thử (chạy ngày 24/12/2026), mỗi dịch vụ có 2 bài bỏ qua vì cần hạ tầng riêng, còn lại đạt hết. Các tệp migration Flyway chạy tuần tự trên cơ sở dữ liệu trống đều thành công. Riêng phần Advisor có hai nhóm: `OrderStatusStockListenerTest` (7 bài: trừ đúng định mức cộng hao hụt, gộp nguyên liệu dùng chung giữa hai món, sự kiện đến lặp không trừ hai lần, trạng thái khác không động đến kho, lỗi hạ tầng được đẩy ra để thử lại) và các bài ở dịch vụ đơn hàng (mỗi bước giao hàng phát đúng một sự kiện, đơn giao xong kèm danh sách món, ghi đủ mốc thời gian và bên hủy).'));
   o.push(H3('Kiểm thử tích hợp và đầu cuối'));
   o.push(P('Ngày 24/12/2026 nhóm dựng toàn hệ thống trên một cơ sở dữ liệu trống: Flyway tạo bảng, nạp dữ liệu mô phỏng, rồi chạy các dịch vụ Java, dịch vụ AI và ứng dụng chủ quán; mọi lời gọi đi qua cổng API. Đây là phép kiểm chạy tay, không tính vào số kiểm thử tự động ở trên. ' + tref('h-e2e') + ' tóm tắt kết quả.'));
   o.push(...table('h-e2e', 'Kiểm thử toàn tuyến ngày 24/12/2026', ['Luồng', 'Cách kiểm', 'Kết quả'], [
-    ['Bản tin và các trang Advisor', 'Đăng nhập chủ quán Gà Rán, mở trang và chụp màn hình', 'Hiển thị đủ số liệu, gồm bảy việc nên làm'],
+    ['Bản tin và các trang Advisor', 'Đăng nhập chủ quán Gà Rán, mở trang và chụp màn hình', 'Hiển thị đủ số liệu, gồm bảy việc nên làm; sau khi sửa cách tính số phần còn sáu việc (ảnh chụp lại với bước đăng nhập giả lập)'],
     ['Hỏi đáp', 'Hỏi ở chế độ “Hỏi AI” và “Phân tích sâu” với Gemini thật', 'Trả lời trong khoảng 6 giây, có dòng đối chiếu con số'],
     ['Gửi phản hồi đánh giá', 'Bấm Gửi phản hồi trên một nháp', 'Lưu vào đánh giá, đánh dấu `AI_ASSISTED`; nháp biến khỏi danh sách'],
     ['Đơn hàng đến trừ kho', 'Khách đặt 2 Gà sốt cay và 1 Khoai tây chiên; quán nhận, sẵn sàng; tài xế nhận, lấy hàng, đến nơi, giao xong', 'Đơn `DELIVERED`, đã thanh toán; cả 6 nguyên liệu giảm đúng bằng định mức (ví dụ đùi gà 370,8 g)'],

@@ -1,0 +1,21 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 152, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor CQ as Chủ quán
+  participant FE as Next.js<br/>advisor/page.tsx
+  participant AI as eatzy-ai-service
+  participant GM as Gemini
+  participant DB as MariaDB
+  alt refresh, hoặc chưa có _cache của (quán, ngày)
+    AI->>DB: đọc đơn, đánh giá, kho, định mức
+    AI->>AI: briefing.build: ghép<br/>việc, sắp theo<br/>priority
+    opt có khóa API
+      AI->>GM: narrate: diễn đạt bản<br/>tin
+      GM-->>AI: đoạn mở đầu
+    end
+    AI->>DB: insert advisor_report
+    AI->>DB: upsert action_audit (PROPOSED)
+  end
+  AI-->>FE: 200 JSON bản tin
+  FE->>AI: GET<br/>.../advisor/actions<br/>?status=PROPOSED<br/>(qua API Gateway)
+  AI-->>FE: việc chờ quyết định
+  FE-->>CQ: Bản tin, việc nên<br/>làm, chuẩn bị hôm<br/>nay

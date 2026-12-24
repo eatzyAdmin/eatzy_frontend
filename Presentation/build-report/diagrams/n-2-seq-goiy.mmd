@@ -1,0 +1,23 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor K as Khách hàng
+  participant S as restaurant-<br/>service
+  participant D as MariaDB
+  participant M as Mapbox
+  participant I as interaction-<br/>service
+  K->>S: GET /restaurants/<br/>nearby
+  S->>D: lọc quán, tối đa<br/>200
+  S->>M: quãng đường theo lô, tối đa 4 giây
+  M-->>S: khoảng cách từng quán
+  alt khách đã đăng nhập
+    S->>I: POST /interaction/batch-scores
+    alt trả về được
+      I-->>S: điểm theo loại quán và theo quán
+    else lỗi hoặc quá hạn
+      S->>S: coi điểm<br/>sở thích là 0
+    end
+    S->>S: chiến lược<br/>Personalized
+  else khách vãng lai
+    S->>S: chiến lược Guest
+  end
+  S-->>K: danh sách đã<br/>xếp hạng

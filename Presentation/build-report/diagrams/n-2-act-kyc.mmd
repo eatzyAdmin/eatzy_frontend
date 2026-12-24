@@ -1,0 +1,13 @@
+%%{init: {"flowchart": {"diagramPadding": 4, "wrappingWidth": 600, "padding": 3}}}%%
+%% sp 20
+flowchart TD
+  S([Tài xế đăng ký bằng email]) --> A["Hệ thống gửi mã OTP 6 số, hạn 15 phút"]
+  A --> B{"Mã đúng?"}
+  B -- "Không" --> A
+  B -- "Đúng" --> C["Khai báo hồ sơ: giấy tờ tùy thân, bằng lái,<br/>phương tiện, lý lịch, ngân hàng, thuế"]
+  C --> D["Quản trị viên xem từng nhóm giấy tờ"]
+  D --> E{"Đủ, còn hạn?"}
+  E -- "Không" --> F["Từ chối kèm lý do"]
+  F --> C
+  E -- "Có" --> G["Hồ sơ được duyệt, lưu bản gốc"]
+  G --> H(["Tài xế được phép trực tuyến;<br/>muốn đổi giấy tờ thì gửi bản sửa đổi để duyệt lại"])

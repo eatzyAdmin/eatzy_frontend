@@ -111,7 +111,7 @@ function ch5() {
     ['AI', '`advisor_report`, `action_audit`, `model_metric`, `browse_hourly`, `dish_stock_event`, `dish_stock_snapshot`', 'Kết quả, quyết định, số đo, lượt xem, tồn món'],
   ], [2, 6.8, 3.6], { zebra: 1 }));
   o.push(H2('5.3. Giao diện chủ quán'));
-  o.push(P('Ứng dụng chủ quán có thêm trang **Cố vấn AI** (bản tin, đề xuất, dự báo, nhập hàng, đánh giá, giá, thực đơn) và mở rộng các trang quản lý thực đơn, kho nguyên liệu (định mức, nhập kho, kiểm kê, hủy) và ca làm. Các hình sau chụp từ hệ thống chạy trên máy với dữ liệu mô phỏng.'));
+  o.push(P('Ứng dụng chủ quán có thêm trang **Cố vấn AI** (bản tin, đề xuất, dự báo, nhập hàng, đánh giá, giá, thực đơn) và mở rộng các trang quản lý thực đơn, kho nguyên liệu (định mức, nhập kho, kiểm kê, hủy) và ca làm. Các hình sau chụp giao diện thật với dữ liệu mô phỏng; cách chụp nêu ở chương 10.'));
   o.push(...figure('ui1', 'Trang Cố vấn AI: bản tin hằng ngày với các việc cần làm xếp theo mức cần xử lý', SHOT + 'advisor.png', { width: 400 }));
   o.push(...figure('ui2', 'Trang kho nguyên liệu: tồn, nhập, kiểm kê và trạng thái từng nguyên liệu', FIG + 'crop-inventory.png', { width: 580 }));
   o.push(...figure('ui3', 'Màn hình định mức nguyên liệu của một món', FIG + 'crop-recipe.png', { width: 580 }));

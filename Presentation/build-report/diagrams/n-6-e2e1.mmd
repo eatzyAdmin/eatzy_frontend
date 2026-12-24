@@ -1,0 +1,17 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor K as Khách hàng
+  actor Q as Chủ quán
+  participant O as order-service
+  participant P as payment-<br/>service
+  actor T as Tài xế
+  K->>O: đặt đơn, trả bằng ví
+  O->>P: INITIATE: trừ ví khách,<br/>cộng ví quỹ
+  P-->>O: PAID
+  O-->>Q: có đơn mới
+  Q->>O: nhận đơn (PREPARING)
+  T->>O: đang trực tuyến, gửi vị trí
+  O->>O: chọn tài xế<br/>gần nhất
+  O-->>T: gợi ý đơn
+  T->>O: vuốt để nhận đơn (DRIVER_ASSIGNED)
+  O-->>K: đã có tài xế, hiện bản đồ

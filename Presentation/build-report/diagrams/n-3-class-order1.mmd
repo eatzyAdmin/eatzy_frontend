@@ -1,0 +1,35 @@
+%% sp 30
+classDiagram
+  direction TB
+  class Order {
+    +Long customerId
+    +Long restaurantId
+    +Long driverId
+    +String requestKey
+    +String orderStatus
+    +String workflowStatus
+    +String paymentMethod
+    +String paymentStatus
+    +BigDecimal subtotal
+    +BigDecimal deliveryFee
+    +BigDecimal discountAmount
+    +BigDecimal totalAmount
+    +Long version
+  }
+  class OrderItem {
+    +Long dishId
+    +Integer quantity
+    +BigDecimal priceAtPurchase
+  }
+  class OrderItemOption {
+    +Long menuOptionId
+    +BigDecimal priceAtPurchase
+  }
+  class OrderEarningsSummary {
+    +BigDecimal driverNetEarning
+    +BigDecimal restaurantNetEarning
+    +BigDecimal platformTotalEarning
+  }
+  Order "1" *-- "1..*" OrderItem
+  OrderItem "1" *-- "*" OrderItemOption
+  Order "1" -- "0..1" OrderEarningsSummary

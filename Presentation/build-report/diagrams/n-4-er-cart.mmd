@@ -1,0 +1,21 @@
+%% sp 32
+erDiagram
+  direction LR
+  carts ||--o{ cart_items : ""
+  cart_items ||--o{ cart_item_options : ""
+  carts {
+    bigint cart_id PK
+    bigint customer_id
+    bigint restaurant_id
+  }
+  cart_items {
+    bigint cart_item_id PK
+    bigint cart_id FK
+    bigint dish_id
+    int quantity
+  }
+  cart_item_options {
+    bigint cart_option_id PK
+    bigint cart_item_id FK
+    bigint option_id
+  }

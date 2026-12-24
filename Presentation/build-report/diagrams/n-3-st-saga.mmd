@@ -1,0 +1,15 @@
+%% sp 30
+stateDiagram-v2
+  direction TB
+  [*] --> READY : lưu cùng đơn
+  READY --> PROCESSING : bộ quét nhận lệnh
+  PROCESSING --> READY : lỗi mạng, chờ rồi thử lại
+  PROCESSING --> PROCESSING : quá 120 giây
+  PROCESSING --> WAITING : chờ VNPay
+  WAITING --> PROCESSING : hỏi lại sau 10 giây
+  PROCESSING --> COMPLETED : thành công
+  PROCESSING --> FAILED : bị từ chối
+  PROCESSING --> SUPERSEDED : đơn đã hủy
+  FAILED --> [*]
+  COMPLETED --> [*]
+  SUPERSEDED --> [*]

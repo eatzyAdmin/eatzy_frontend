@@ -1,0 +1,23 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor Q as Chủ quán
+  participant A as eatzy-ai-<br/>service
+  participant X as Redis
+  participant R as restaurant-<br/>service
+  participant I as interaction-<br/>service
+  participant G as Gemini API
+  Q->>A: POST /ai/<br/>restaurants/<br/>{id}/insights
+  A->>A: kiểm chữ ký<br/>JWT
+  A->>R: quán thuộc về ai?
+  A->>X: đọc bản lưu
+  alt có sẵn
+    A-->>Q: bản đã lưu
+  else chưa có
+    A->>X: trừ hạn mức
+    A->>I: 50 đánh giá gần nhất
+    I-->>A: điểm sao, bình luận
+    A->>G: lời nhắc kèm đánh giá, lược đồ JSON
+    G-->>A: summary, strengths, improvements, actions
+    A->>X: lưu 300 giây
+    A-->>Q: báo cáo<br/>tiếng Việt
+  end

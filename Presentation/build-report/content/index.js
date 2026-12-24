@@ -2,7 +2,7 @@
 const ox = require('../ox'); const { st, P, H2, H3, H4, bullets, table, code, note, tref } = ox;
 const a = require('./da2a'), b = require('./da2b'), refs = require('./refs');
 const ch10a = require('./ch10a').ch10a, ch10b = require('./ch10b').ch10b, ch12 = require('./ch12').ch12, ch14 = require('./ch14').ch14;
-const llm = require('./chllm');
+const llm = require('./chllm'), n15 = require('./n15');
 // chương mới viết theo API ox nhưng trích dẫn đánh số từ 1 như refs.js: dịch theo số tài liệu của Đồ án 1
 const withRefs = (N, fn) => { st.refOff = N; const x = fn(); st.refOff = 0; return x; };
 
@@ -55,31 +55,26 @@ function afterDa1(da, D, log) {
 
 function conclusion(da, D, log, N) {
   const o = [];
-  const it = da.conclusion; const txt = x => D.unesc(D.txt(x)).trim();
-  const idx = re => it.findIndex(x => re.test(txt(x)));
-  const iKQ = idx(/^Những kết quả đạt được$/), iHC = idx(/^Những mặt hạn chế còn tồn tại$/), iHP = idx(/^Hướng phát triển trong tương lai$/), iAI = idx(/^Mở rộng ứng dụng Trí tuệ nhân tạo/);
-  const iForecast = it.findIndex((x, i) => i > iAI && /Dự báo nhu cầu đặt đơn và Điều phối tài xế/.test(txt(x)));
   o.push(ox.H1('Kết luận và hướng phát triển'));
   o.push(ox.intro('Chương này tổng kết toàn bộ đề tài gồm hai giai đoạn: hệ thống nền Eatzy (Đồ án 1) và hệ cố vấn Eatzy Advisor (Đồ án 2), nêu các hạn chế còn tồn tại và hướng phát triển tiếp theo.'));
   o.push(H2('Kết luận'));
   o.push(H3('Kết quả đạt được ở hệ thống nền Eatzy (Đồ án 1)'));
-  o.push(D.convert(it.slice(iKQ + 1, iHC), log));
+  o.push(n15.results());
   o.push(H3('Kết quả đạt được ở hệ cố vấn Eatzy Advisor (Đồ án 2)'));
   o.push(...bullets([
     'Xây dựng được Eatzy Advisor chạy trọn vẹn trên hệ thống Eatzy: dữ liệu từ các dịch vụ Java, bộ phân tích Python và giao diện của chủ quán, kèm bộ mô phỏng có đáp án ẩn.',
     'Hiện thực tám nhóm chức năng và một vòng khép kín “đề xuất, chủ quán duyệt, ghi vết”.',
     'Đưa mô hình ngôn ngữ lớn và hệ đa tác tử vào hỏi đáp mà mọi con số vẫn kiểm chứng được bằng mã; có so sánh định lượng với từ điển và với một tác tử.',
-    'Có số đo cho từng chức năng chính (chương 14) và trả lời đủ bốn câu hỏi nghiên cứu, kể cả các kết quả không có lợi: newsvendor không tăng lãi, thời tiết chỉ giúp dự báo một chút.',
+    'Có số đo cho từng chức năng chính (chương 14) và trả lời đủ bốn câu hỏi nghiên cứu, kể cả các kết quả yếu hoặc không có lợi: newsvendor mới có dấu hiệu tăng lãi, thời tiết chỉ giúp dự báo một chút, nhiều tác tử không đúng hơn một tác tử.',
     'Tích hợp với hệ thống nền theo đúng kiến trúc sự kiện đã có: tồn món và đơn hàng đi qua Kafka, dữ liệu vận hành nằm ở dịch vụ nhà hàng, kiểm thử tự động của các dịch vụ Java đều đạt.',
   ]));
   o.push(H3('Những mặt hạn chế còn tồn tại ở hệ thống nền'));
-  o.push(D.convert(it.slice(iHC + 1, iHP), log));
+  o.push(n15.limits());
   o.push(H3('Hạn chế của hệ cố vấn Eatzy Advisor'));
   o.push(P('Hạn chế của Advisor được nêu chi tiết ở mục 9.6, mục 13.5 và mục 14.16. Quan trọng nhất: kết luận chỉ có giá trị trong phạm vi dữ liệu mô phỏng, chưa kiểm chứng với dữ liệu thật; văn bản đánh giá do mẫu sinh và nhãn chấm do mô hình gán nên chỉ số trích xuất là cận trên; chưa có người chấm chất lượng câu trả lời của trợ lý hỏi đáp; một số thiếu sót kỹ thuật được ghi ở bảng khác biệt giữa thiết kế và mã (chương 12).'));
   o.push(H2('Hướng phát triển trong tương lai'));
-  const keep = it.slice(iHP + 1, iForecast >= 0 ? iForecast : it.length);
-  o.push(D.convert(keep, log));
-  if (iForecast >= 0) o.push(P('Bài toán dự báo nhu cầu đặt đơn theo khung giờ, vốn được nêu ở đây như một hướng phát triển, đã được hiện thực ở mức từng món của từng quán trong Eatzy Advisor (chương 7 đến 14); hướng còn lại là mở rộng sang dự báo theo khu vực để điều phối tài xế trước.'));
+  o.push(n15.future());
+  o.push(P('Bài toán dự báo nhu cầu đặt đơn theo khung giờ, vốn được nêu ở đây như một hướng phát triển, đã được hiện thực ở mức từng món của từng quán trong Eatzy Advisor (chương 7 đến 14); hướng còn lại là mở rộng sang dự báo theo khu vực để điều phối tài xế trước.'));
   o.push(H3('Hướng phát triển cho hệ cố vấn Eatzy Advisor'));
   o.push(...table('future', 'Công việc tiếp theo cho Advisor', ['Việc', 'Mô tả', 'Điều kiện'], [
     ['Kiểm chứng LLM bằng người', 'Hai người gán nhãn độc lập một mẫu đánh giá thật rồi đo lại F1; chủ quán chấm mức hữu ích của câu trả lời', 'Người tham gia'],
@@ -139,7 +134,7 @@ function structure() {
       '**Chương 3. Thiết kế hệ thống:** kiến trúc vi dịch vụ, cơ chế giao tiếp, thiết kế hướng miền, mô hình hành vi và các mẫu thiết kế.',
       '**Chương 4. Thiết kế cơ sở dữ liệu:** các cơ sở dữ liệu của từng dịch vụ, quan hệ liên dịch vụ, đồng bộ qua Kafka và tối ưu bằng Redis.',
       '**Chương 5. Thiết kế giao diện:** hệ thống thiết kế và các giao diện của khách hàng, tài xế, nhà hàng và quản trị viên.',
-      '**Chương 6. Cài đặt và kiểm thử hệ thống:** cài đặt, kịch bản kiểm thử đầu cuối, kiểm thử tải và khả năng chịu lỗi.',
+      '**Chương 6. Cài đặt và kiểm thử hệ thống:** cài đặt, kịch bản kiểm thử đầu cuối, kiểm thử tự động, kịch bản kiểm thử tải và cơ chế chịu lỗi.',
       '**Chương 7. Hệ cố vấn Eatzy Advisor, tổng quan:** bài toán hỗ trợ quyết định cho chủ quán, mục tiêu, câu hỏi nghiên cứu, phạm vi và đóng góp.',
       '**Chương 8. Cơ sở lý thuyết và công trình liên quan:** dự báo nhu cầu, newsvendor, phân tích đánh giá, độ co giãn giá, kỹ thuật thực đơn, mô hình ngôn ngữ lớn và tác tử, CUSUM.',
       '**Chương 9. Định nghĩa bài toán và dữ liệu:** phát biểu bài toán, nguyên tắc minh bạch về dữ liệu mô phỏng, bộ mô phỏng và thống kê dữ liệu.',
@@ -152,5 +147,6 @@ function structure() {
     ]),
   ];
 }
-const hooks = () => [{ re: /^Cấu trúc báo cáo/, fn: structure }];
-module.exports = { afterDa1, hooks };
+// chương 1 đến 6: viết lại theo mã nguồn (n1.js đến n6.js)
+const base = () => [require('./n1')(structure), ...['n2', 'n3', 'n4', 'n5', 'n6'].map(f => require('./' + f)())];
+module.exports = { afterDa1, base };

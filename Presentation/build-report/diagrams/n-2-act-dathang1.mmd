@@ -1,0 +1,13 @@
+%%{init: {"flowchart": {"diagramPadding": 4, "wrappingWidth": 600, "padding": 3}}}%%
+%% sp 20
+flowchart TD
+  S([Khách mở trang thanh toán]) --> A["Chọn địa chỉ, phương thức thanh toán, mã giảm giá;<br/>xem phí giao hàng rồi bấm đặt hàng"]
+  A --> D{"Khóa đã dùng?"}
+  D -- "Rồi" --> D1(["Trả lại đơn cũ,<br/>không tạo thêm"])
+  D -- "Chưa" --> E{"Dữ liệu hợp lệ?"}
+  E -- "Không" --> X(["Báo lỗi,<br/>không tạo đơn"])
+  E -- "Có" --> F["Tính lại tại máy chủ: tiền món, phí giao hàng,<br/>tiền giảm và phần chia cho từng bên"]
+  F --> G{"Tổng tiền > 0?"}
+  G -- "Không" --> X
+  G -- "Có" --> H["Lưu đơn PENDING và lệnh INITIATE<br/>trong cùng một giao dịch cơ sở dữ liệu"]
+  H --> I([Chuyển sang xử lý Saga])

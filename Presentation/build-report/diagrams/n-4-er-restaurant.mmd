@@ -1,0 +1,45 @@
+%% sp 22
+erDiagram
+  direction TB
+  restaurants ||--o{ restaurant_restaurant_type : ""
+  restaurant_types ||--o{ restaurant_restaurant_type : ""
+  restaurants ||--o{ dishes : ""
+  dishes }o--|| dish_categories : ""
+  dishes ||--o{ menu_option_groups : ""
+  menu_option_groups ||--o{ menu_options : ""
+  restaurants {
+    bigint id PK
+    bigint owner_id
+    varchar name
+    varchar status
+  }
+  restaurant_types {
+    bigint id PK
+    varchar name
+  }
+  restaurant_restaurant_type {
+    bigint restaurant_id FK
+    bigint restaurant_type_id FK
+  }
+  dish_categories {
+    bigint id PK
+    bigint restaurant_id FK
+    varchar name
+  }
+  dishes {
+    bigint id PK
+    bigint restaurant_id FK
+    bigint category_id FK
+    decimal price
+    int availability_quantity
+  }
+  menu_option_groups {
+    bigint id PK
+    bigint dish_id FK
+    int min_choices
+  }
+  menu_options {
+    bigint id PK
+    bigint group_id FK
+    decimal price_adjustment
+  }

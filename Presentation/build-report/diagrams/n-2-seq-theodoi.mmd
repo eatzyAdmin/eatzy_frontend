@@ -1,0 +1,27 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor T as Tài xế
+  participant O as order-service
+  participant B as Kafka
+  participant C as communication-<br/>service
+  participant X as Redis GEO
+  actor K as Khách hàng
+  T->>O: driver/<br/>picked-up
+  O->>O: PICKED_UP,<br/>ghi outbox
+  O->>B: status-changed
+  B->>C: tiêu thụ
+  C-->>K: /user/queue/orders
+  loop khi trực tuyến, tối thiểu 2 giây một lần
+    T->>C: /app/driver/location (vĩ độ, kinh độ)
+    C->>X: cập nhật
+    C-->>K: /user/queue/driver-location
+  end
+  T->>O: driver/arrived
+  O->>B: status-changed
+  B->>C: tiêu thụ
+  C-->>K: tài xế đã đến
+  T->>O: driver/<br/>delivered
+  O->>O: Saga DELIVER,<br/>DELIVERED
+  O->>B: order-delivered
+  B->>C: tiêu thụ
+  C-->>K: đơn đã giao

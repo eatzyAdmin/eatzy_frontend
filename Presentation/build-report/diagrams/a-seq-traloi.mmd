@@ -1,22 +1,22 @@
-%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 155, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
 sequenceDiagram
-  participant FE as Next.js<br/>advisor, reviews
-  participant GW as API<br/>Gateway
+  participant FE as Next.js advisor,<br/>reviews
+  participant GW as API Gateway
   participant AI as eatzy-ai-service<br/>reviews
   participant IS as interaction-<br/>service
   participant DB as MariaDB
-  FE->>GW: GET .../advisor/briefing
+  FE->>GW: GET<br/>.../advisor/briefing
   GW->>AI: chuyển tiếp
   AI->>DB: đánh giá, phản hồi cũ
-  AI->>AI: tone_of: đoán giọng văn<br/>lọc chưa trả lời, từ 3 sao<br/>ghép nháp, kiểm tra cam kết
-  AI-->>FE: reviews.drafts<br/>[review_id, draft, checks]
-  Note over FE: chủ quán đọc nháp,<br/>sửa rồi bấm Gửi phản hồi
-  FE->>GW: PUT /api/v1/reviews<br/>{id, reply, replySource}
+  AI->>AI: tone_of: đoán giọng<br/>văn lọc chưa trả lời,<br/>từ 3 sao ghép nháp,<br/>kiểm tra cam kết
+  AI-->>FE: reviews.drafts [review_id, draft, checks]
+  Note over FE: chủ quán đọc nháp,<br/>sửa rồi bấm Gửi<br/>phản hồi
+  FE->>GW: PUT /api/v1/reviews<br/>{id, reply,<br/>replySource}
   GW->>IS: chuyển tiếp
   IS->>IS: ownsRestaurant,<br/>validateText(reply)
   alt không phải chủ quán
     IS-->>FE: từ chối
   else hợp lệ
-    IS->>DB: update reviews: reply,<br/>replied_at, reply_source = AI_ASSISTED
+    IS->>DB: update reviews:<br/>reply, replied_at,<br/>reply_source =<br/>AI_ASSISTED
     IS-->>FE: ResReviewDTO
   end

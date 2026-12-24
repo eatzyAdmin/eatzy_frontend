@@ -1,0 +1,22 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor Q as Chủ quán
+  participant F as Next.js<br/>restaurant
+  participant R as restaurant-<br/>service
+  participant D as MariaDB
+  participant O as order-service
+  actor K as Khách hàng
+  Q->>F: Đóng cửa
+  F->>R: POST /<br/>restaurants/<br/>close
+  R->>D: đọc quán
+  alt chưa được duyệt
+    R-->>F: báo lỗi
+  else đã duyệt
+    R->>D: CLOSED
+    R-->>F: 200
+    F-->>Q: đã đóng
+  end
+  K->>O: POST /orders
+  O->>R: đọc trạng thái quán
+  R-->>O: CLOSED
+  O-->>K: từ chối,<br/>quán đang đóng

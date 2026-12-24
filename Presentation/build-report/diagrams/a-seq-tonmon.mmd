@@ -1,16 +1,16 @@
-%%{init: {"sequence": {"actorMargin": 25, "width": 130, "messageMargin": 30, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 152, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
 sequenceDiagram
-  participant FE as Next.js<br/>trang Thực đơn
-  participant GW as API<br/>Gateway
+  participant FE as Next.js trang Thực<br/>đơn
+  participant GW as API Gateway
   participant DS as DishService
   participant EP as RestaurantEvent-<br/>Producer
-  participant K as Kafka<br/>dish_stock_<br/>events_topic
+  participant K as Kafka dish_stock_<br/>events_topic
   FE->>GW: PUT /api/v1/dishes
-  GW->>DS: updateDishWithMenuOptions
-  DS->>DS: lưu món,<br/>publishStock(món, số cũ)
+  GW->>DS: updateDish<br/>WithMenuOptions
+  DS->>DS: lưu món,<br/>publishStock(món,<br/>số cũ)
   alt số lượng thay đổi<br/>và có producer
-    DS->>EP: publishDishStock(dishId,<br/>restaurantId, availableQty,<br/>delta, OWNER_SET)
-    EP-)K: append, khóa = dishId
+    DS->>EP: publishDishStock(<br/>dishId, restaurantId,<br/>availableQty, delta,<br/>OWNER_SET)
+    EP-)K: append, khóa =<br/>dishId
   end
   DS-->>FE: món đã cập nhật
-  Note over K: Chưa có bộ tiêu thụ trong mã.<br/>Bảng dish_stock_event do bộ<br/>mô phỏng ghi trực tiếp.
+  Note over K: Chưa có bộ tiêu thụ<br/>trong mã. Bảng<br/>dish_stock_event<br/>do bộ mô phỏng<br/>ghi trực tiếp.

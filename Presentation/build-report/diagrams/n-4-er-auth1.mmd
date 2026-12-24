@@ -1,0 +1,45 @@
+%% sp 32
+erDiagram
+  direction TB
+  roles ||--o{ users : "có"
+  roles ||--o{ permission_role : ""
+  permissions ||--o{ permission_role : ""
+  users ||--o| customer_profiles : ""
+  users ||--o{ addresses : "lưu"
+  users ||--o| email_verifications : "xác minh"
+  users {
+    bigint id PK
+    varchar email UK
+    varchar password
+    bigint role_id FK
+    bit is_active
+    varchar session_id
+  }
+  roles {
+    bigint id PK
+    varchar name
+  }
+  permissions {
+    bigint id PK
+    varchar api_path
+    varchar method
+  }
+  permission_role {
+    bigint role_id FK
+    bigint permission_id FK
+  }
+  customer_profiles {
+    bigint id PK
+    bigint user_id FK
+  }
+  addresses {
+    bigint id PK
+    bigint customer_id FK
+    varchar address_line
+  }
+  email_verifications {
+    bigint id PK
+    bigint user_id FK
+    varchar otp_code
+    datetime expires_at
+  }

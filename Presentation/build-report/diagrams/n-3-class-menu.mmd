@@ -1,0 +1,37 @@
+%% sp 30
+classDiagram
+  direction TB
+  class Restaurant {
+    +Long ownerId
+    +String name, slug, status
+    +BigDecimal latitude, longitude
+    +BigDecimal averageRating
+  }
+  class RestaurantType {
+    +String name, slug
+  }
+  class DishCategory {
+    +String name
+    +Integer displayOrder
+  }
+  class Dish {
+    +String name
+    +BigDecimal price
+    +Integer availabilityQuantity
+    +Long version
+  }
+  class MenuOptionGroup {
+    +String groupName
+    +Integer minChoices
+    +Integer maxChoices
+  }
+  class MenuOption {
+    +String name
+    +BigDecimal priceAdjustment
+    +Boolean isAvailable
+  }
+  Restaurant "*" --> "*" RestaurantType
+  Restaurant "1" *-- "*" Dish
+  Dish "*" --> "1" DishCategory
+  Dish "1" *-- "*" MenuOptionGroup
+  MenuOptionGroup "1" *-- "*" MenuOption

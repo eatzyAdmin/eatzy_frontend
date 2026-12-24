@@ -1,0 +1,21 @@
+%% sp 46
+classDiagram
+  direction TB
+  class RestaurantService {
+    <<Service>>
+    -guestRankingStrategy
+    -personalizedRankingStrategy
+  }
+  class RankingStrategy {
+    <<interface>>
+    +calculateAndSort(restaurants, lat, lng, ...)
+  }
+  class GuestRankingStrategy {
+    +calculateAndSort()
+  }
+  class PersonalizedRankingStrategy {
+    +calculateAndSort()
+  }
+  RestaurantService --> RankingStrategy
+  RankingStrategy <|.. GuestRankingStrategy
+  RankingStrategy <|.. PersonalizedRankingStrategy

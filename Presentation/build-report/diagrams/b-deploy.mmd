@@ -1,25 +1,16 @@
+%%{init: {"flowchart": {"padding": 6}}}%%
 flowchart TB
-  FEA["Next.js (3000 đến 3004)"] --> GWY["eatzy-api-gateway :8080"]
-  GWY --> AIS["eatzy-ai-service :8089<br/>python:3.12-slim + uvicorn"]
-  GWY --> RS["eatzy-restaurant-service"]
-  OS["eatzy-order-service"] --> KF
-  KF --> RS
-  subgraph OTHER["Dịch vụ khác"]
-    direction LR
-    AU["auth-service :8081"]
-    DS["discovery :8761"]
-    MORE["config, cart, payment,<br/>interaction, communication,<br/>system-config"]
-  end
-  AIS -.->|"JWKS"| AU
-  AIS -.->|"Eureka"| DS
-  subgraph INFRA["Hạ tầng (container)"]
-    direction LR
-    ZK["zookeeper :2181"]
-    KF["kafka :9092"]
-    RD["redis:7-alpine :6379"]
-    MDB["eatzy-mariadb<br/>mariadb:10.11 :3307"]
-  end
-  AIS --> RD
-  AIS --> MDB
+%% sp 24
+  FEA["Next.js<br/>(3000 đến 3004)"] --> GWY["eatzy-api-gateway<br/>:8080"]
+  GWY --> AIS["eatzy-ai-service :8089<br/>python:3.12-slim,<br/>uvicorn"]
+  GWY --> RS["eatzy-restaurant-<br/>service"]
+  GWY --> OS["eatzy-order-<br/>service"]
+  GWY --> MORE["config, cart, payment,<br/>interaction,<br/>communication,<br/>system-config"]
+  AIS -.->|"JWKS"| AU["auth-service<br/>:8081"]
+  AIS -.->|"Eureka"| DS["discovery<br/>:8761"]
+  AIS --> RD["redis:7-alpine<br/>:6379"]
+  AIS --> MDB["eatzy-mariadb<br/>mariadb:10.11<br/>:3307"]
   RS --> MDB
   OS --> MDB
+  OS --> KF["kafka :9092<br/>zookeeper :2181"]
+  KF --> RS
