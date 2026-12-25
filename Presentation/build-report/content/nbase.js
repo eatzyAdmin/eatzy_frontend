@@ -1,11 +1,11 @@
-// nbase.js - hàm dùng chung cho các chương hệ thống nền (n1.js đến n6.js)
+// nbase.js - hàm dùng chung cho các chương n1.js đến n6.js
 const path = require('path');
 const ox = require('../ox');
 const { fit } = require('../figpt');
 const FIG = path.join(__dirname, '..', 'figs'), OLD = path.join(__dirname, '..', 'x1_', 'word', 'media');
 // sơ đồ: bề rộng theo cỡ chữ (xem figpt.js)
 const D = (key, caption, name) => { const f = path.join(FIG, name + '.png'); return ox.figure(key, caption, f, { width: fit(f), maxH: 20 }); };
-// ảnh chụp màn hình của Đồ án 1 (imageN.png); hai ảnh điện thoại đặt cạnh nhau
+// ảnh chụp màn hình (imageN.png); hai ảnh điện thoại đặt cạnh nhau
 const shot = n => path.join(OLD, `image${n}.png`);
 const S = (key, caption, n, width) => {
   if (!Array.isArray(n)) return ox.figure(key, caption, shot(n), { width: width || 15.5, maxH: 13 });

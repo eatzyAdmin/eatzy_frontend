@@ -1,12 +1,12 @@
 const A = (id, label) => ({ id, label });
 module.exports = {
-  'a-uc-tongquat': { title: 'Hệ thống Eatzy Advisor', left: [A('cq', 'Chủ quán'), A('ht', 'Hệ thống nền (đơn hàng, Kafka)'), A('qt', 'Quản trị, vận hành')], right: [A('om', 'Open-Meteo'), A('llm', 'Nhà cung cấp LLM')],
+  'a-uc-tongquat': { title: 'Hệ thống Eatzy Advisor', left: [A('cq', 'Chủ quán'), A('ht', 'Hệ thống Eatzy (đơn hàng, Kafka)'), A('qt', 'Quản trị, vận hành')], right: [A('om', 'Open-Meteo'), A('llm', 'Nhà cung cấp LLM')],
     ucs: [A('u1', 'Bản tin và việc nên làm'), A('u2', 'Dự báo và số phần nên chuẩn bị'), A('u3', 'Quản lý nguyên liệu và nhập hàng'), A('u4', 'Phân tích đánh giá của khách'), A('u5', 'Giá và khuyến mãi'), A('u6', 'Thực đơn và combo'), A('u7', 'Giờ mở cửa và ca làm'), A('u8', 'Hỏi đáp có trích dẫn số liệu'), A('u9', 'Ghi nhận dữ liệu nền'), A('u10', 'Cấu hình và vận hành')],
     assoc: [['cq', 'u1'], ['cq', 'u2'], ['cq', 'u3'], ['cq', 'u4'], ['cq', 'u5'], ['cq', 'u6'], ['cq', 'u7'], ['cq', 'u8'], ['ht', 'u9'], ['qt', 'u10'], ['om', 'u2'], ['llm', 'u8']], rel: [] },
   'a-uc-nhom1': { title: 'Dự báo và gợi ý nhập hàng', left: [A('cq', 'Chủ quán')], right: [A('om', 'Open-Meteo')],
     ucs: [A('u03', 'UC-03 Xem dự báo và số phần nên chuẩn bị'), A('u24', 'UC-24 Lấy thời tiết'), A('u04', 'UC-04 Xem độ chính xác dự báo'), A('u09', 'UC-09 Xem gợi ý nhập hàng'), A('u20', 'UC-20 Cập nhật giá vốn và độ dễ hỏng của món')],
     assoc: [['cq', 'u03'], ['cq', 'u04'], ['cq', 'u09'], ['cq', 'u20'], ['om', 'u24']], rel: [['u03', 'u24', 'include'], ['u09', 'u03', 'include']] },
-  'a-uc-nhom1b': { title: 'Quản lý kho nguyên liệu', left: [A('cq', 'Chủ quán'), A('ht', 'Hệ thống nền')], right: [],
+  'a-uc-nhom1b': { title: 'Quản lý kho nguyên liệu', left: [A('cq', 'Chủ quán'), A('ht', 'Hệ thống Eatzy')], right: [],
     ucs: [A('u05', 'UC-05 Khai báo nguyên liệu và nhà cung cấp'), A('u06', 'UC-06 Khai báo định mức món'), A('u21', 'UC-21 Trừ kho tự động theo định mức'), A('u07', 'UC-07 Nhập kho'), A('u08', 'UC-08 Kiểm kê và ghi hủy'), A('u10', 'UC-10 Xem cảnh báo hao hụt')],
     assoc: [['cq', 'u05'], ['cq', 'u06'], ['cq', 'u07'], ['cq', 'u08'], ['cq', 'u10'], ['ht', 'u21']], rel: [['u21', 'u06', 'include'], ['u10', 'u08', 'include']] },
   'a-uc-nhom2': { title: 'Phân tích đánh giá và hành động', left: [A('cq', 'Chủ quán')], right: [A('llm', 'Nhà cung cấp LLM')],
@@ -15,10 +15,10 @@ module.exports = {
   'a-uc-nhom3': { title: 'Giá, thực đơn và giờ mở cửa', left: [A('cq', 'Chủ quán')], right: [],
     ucs: [A('u14', 'UC-14 Xem độ co giãn giá và đề xuất khuyến mãi'), A('u20', 'UC-20 Cập nhật giá vốn và độ dễ hỏng của món'), A('u15', 'UC-15 Xem ma trận thực đơn và combo'), A('u16', 'UC-16 Xem giờ mở cửa và khung giờ bỏ lỡ'), A('u17', 'UC-17 Khai báo giờ mở cửa, ca làm, ngày nghỉ')],
     assoc: [['cq', 'u14'], ['cq', 'u15'], ['cq', 'u16'], ['cq', 'u17'], ['cq', 'u20']], rel: [['u14', 'u20', 'include'], ['u15', 'u20', 'include'], ['u16', 'u17', 'include']] },
-  'a-uc-nhom4': { title: 'Bản tin, hỏi đáp và dữ liệu nền', left: [A('cq', 'Chủ quán'), A('ht', 'Hệ thống nền'), A('qt', 'Quản trị, vận hành')], right: [A('llm', 'Nhà cung cấp LLM')],
+  'a-uc-nhom4': { title: 'Bản tin, hỏi đáp và dữ liệu nền', left: [A('cq', 'Chủ quán'), A('ht', 'Hệ thống Eatzy'), A('qt', 'Quản trị, vận hành')], right: [A('llm', 'Nhà cung cấp LLM')],
     ucs: [A('u01', 'UC-01 Xem bản tin hằng ngày'), A('u18', 'UC-18 Hỏi đáp có trích dẫn số liệu'), A('u19', 'UC-19 Hỏi đáp bằng LLM đa tác tử'), A('u26', 'UC-26 Cấu hình khóa LLM và kết nối'), A('u22', 'UC-22 Ghi nhận sự kiện tồn món'), A('u23', 'UC-23 Nạp dữ liệu mô phỏng')],
     assoc: [['cq', 'u01'], ['cq', 'u18'], ['cq', 'u19'], ['ht', 'u22'], ['qt', 'u23'], ['qt', 'u26'], ['llm', 'u19']], rel: [['u19', 'u18', 'extend'], ['u19', 'u26', 'include']] },
-  // ===== Hệ thống nền (chương 2). Căn cứ: các controller và trang giao diện hiện có =====
+  // ===== Sơ đồ của chương 3. Căn cứ: các controller và trang giao diện hiện có =====
   'n-uc-khach1': { title: 'Khách hàng: tìm món, đặt hàng, theo dõi đơn', left: [A('kh', 'Khách hàng')], right: [A('mb', 'Mapbox'), A('vn', 'VNPay')],
     ucs: [A('tim', 'Tìm quán, món và xem quán gần đây'), A('td', 'Xem thực đơn và tùy chọn món'), A('gio', 'Quản lý giỏ hàng theo từng quán'), A('vou', 'Áp dụng mã giảm giá'), A('dat', 'Đặt hàng'), A('phi', 'Tính phí giao hàng'), A('tt', 'Thanh toán bằng tiền mặt, ví hoặc VNPay'), A('theo', 'Theo dõi đơn và vị trí tài xế'), A('huy', 'Hủy đơn đang chờ hoặc đang chuẩn bị')],
     assoc: [['kh', 'tim'], ['kh', 'td'], ['kh', 'gio'], ['kh', 'dat'], ['kh', 'theo'], ['kh', 'huy'], ['mb', 'phi'], ['vn', 'tt']], rel: [['dat', 'phi', 'include'], ['vou', 'dat', 'extend'], ['dat', 'tt', 'include'], ['huy', 'theo', 'extend']] },

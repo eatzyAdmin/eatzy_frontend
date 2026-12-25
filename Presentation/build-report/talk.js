@@ -107,7 +107,7 @@ function content() {
   c.push(...table('rq', 'Bốn câu hỏi nghiên cứu', ['Câu hỏi', 'Kết quả đo', 'Trả lời'], [
     ['CH1. Thời tiết có giúp dự báo?', `WAPE ${num(wx.wape_with_weather, 3)} so với ${num(wx.wape_without_weather, 3)} (−${num(wx.relative_gain_pct, 1)}%)`, `Có, nhưng ít và không đều (${W.restaurants_better_with_weather} quán tốt lên)`],
     ['CH2. Newsvendor có lãi hơn?', `Lãi gộp ${sig(af.gain_pct)}% (KTC 95%: ${neg(num(af.gain_ci95_pct[0], 1))} đến ${num(af.gain_ci95_pct[1], 1)}%); tiền hàng thừa ${sig(af.waste_cost_change_pct)}%`, `Có dấu hiệu tốt, chưa chắc chắn (${af.restaurants_better} quán lãi hơn)`],
-    ['CH3. LLM đọc đánh giá tốt hơn từ điển?', `F1 ${num(m(Z3).f1, 3)} so với ${num(m(D3).f1, 3)}`, 'Có; là mức trần vì nhãn do mô hình gán'],
+    ['CH3. LLM đọc đánh giá tốt hơn từ điển?', `F1 ${num(m(Z3).f1, 3)} so với ${num(m(D3).f1, 3)}`, 'Không, ngang nhau; là mức trần vì nhãn do mô hình gán'],
     ['CH4. Nhiều tác tử có đúng hơn?', C4.result, C4.answer],
   ], [3.2, 4.4, 3.8], { zebra: 1 }));
   c.push(P('**Kết luận chung:** với quán nhỏ, giá trị đến từ hiểu đúng dữ liệu và kiểm chứng được, hơn là từ mô hình phức tạp. Mã nguồn tính số, mô hình diễn đạt, con người quyết định.'));

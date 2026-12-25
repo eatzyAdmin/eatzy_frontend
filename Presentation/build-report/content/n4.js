@@ -1,4 +1,4 @@
-// Chương 4. Thiết kế cơ sở dữ liệu - bảng cột sinh từ lược đồ Flyway thật
+// Chương 5. Thiết kế cơ sở dữ liệu - bảng cột sinh từ lược đồ Flyway thật
 const { H1, H2, H3, H4, P, intro, bullets, table, D, tref, fref } = require('./nbase');
 const SCH = require('./schema.json'), COT = require('./n4-cot');
 const key = (s, t) => 'n-t-' + s + '-' + t;
@@ -29,7 +29,7 @@ module.exports = () => [
   H1('Thiết kế cơ sở dữ liệu'),
   intro(`Chương này mô tả tám cơ sở dữ liệu của hệ thống, cách dữ liệu liên kết qua ranh giới dịch vụ, cách đồng bộ bằng Kafka và vai trò của Redis. Lược đồ được trích trực tiếp từ các tệp di trú Flyway trong mã nguồn, tổng cộng ${all} bảng.`),
   H2('Tổng quan kiến trúc cơ sở dữ liệu'),
-  P('Hệ thống theo mẫu Database-per-Service: mỗi dịch vụ sở hữu một cơ sở dữ liệu và là nơi duy nhất được đọc, ghi vào đó [10]. ' + fref('n-db-tong') + ' liệt kê các cơ sở dữ liệu và số bảng của từng nơi.'),
+  P('Hệ thống theo mẫu Database-per-Service: mỗi dịch vụ sở hữu một cơ sở dữ liệu và là nơi duy nhất được đọc, ghi vào đó [47]. ' + fref('n-db-tong') + ' liệt kê các cơ sở dữ liệu và số bảng của từng nơi.'),
   ...D('n-db-tong', 'Tổng quan các cơ sở dữ liệu của hệ thống', 'n-4-tongquan'),
   P('Các nguyên tắc thiết kế chính:'),
   ...bullets([
@@ -59,7 +59,7 @@ module.exports = () => [
   P('Bảng `review_rating_projection` của dịch vụ này giống ' + R('restaurant', 'review_rating_projection') + ', dùng để tính số sao của tài xế.'),
 
   H3('Cơ sở dữ liệu eatzy_restaurant_db (Restaurant Service)'),
-  P('Lưu nhà hàng, thực đơn (' + fref('n-er-res') + ') và số phần món đã giữ cho đơn (' + fref('n-er-stock') + '). Tám bảng còn lại phục vụ kho nguyên liệu và giờ mở cửa (nhà cung cấp, nguyên liệu, định mức, tồn kho, sổ kho, giờ mở cửa, ngày nghỉ, ca làm) được thêm ở giai đoạn hai và mô tả ở chương 10.'),
+  P('Lưu nhà hàng, thực đơn (' + fref('n-er-res') + ') và số phần món đã giữ cho đơn (' + fref('n-er-stock') + '). Tám bảng còn lại phục vụ kho nguyên liệu và giờ mở cửa (nhà cung cấp, nguyên liệu, định mức, tồn kho, sổ kho, giờ mở cửa, ngày nghỉ, ca làm) được mô tả cùng phần hỗ trợ ra quyết định ở chương 8.'),
   ...D('n-er-res', 'Sơ đồ quan hệ thực thể: nhà hàng và thực đơn', 'n-4-er-restaurant'),
   ...D('n-er-stock', 'Sơ đồ quan hệ thực thể: giữ số phần món cho đơn', 'n-4-er-stock'),
   ...['restaurants', 'restaurant_types', 'restaurant_restaurant_type', 'dish_categories', 'dishes', 'menu_option_groups', 'menu_options'].flatMap(t => T('restaurant', t)),
@@ -87,7 +87,7 @@ module.exports = () => [
   ...['reviews', 'favorites', 'user_restaurant_scores', 'user_type_scores', 'scoring_inbox'].flatMap(t => T('interaction', t)),
 
   H3('Cơ sở dữ liệu eatzy_communication_db (Communication Service)'),
-  P('Tin nhắn của đơn đang chạy nằm trong Redis và bị xóa khi giao xong (mục 4.5.2). ' + R('communication', 'chat_messages') + ' là cấu trúc dành cho việc lưu lâu dài. Thông báo được lưu ở ' + R('communication', 'notification_inbox') + ' để người dùng xem lại khi vừa ngoại tuyến.'),
+  P('Tin nhắn của đơn đang chạy nằm trong Redis và bị xóa khi giao xong (mục 5.5.2). ' + R('communication', 'chat_messages') + ' là cấu trúc dành cho việc lưu lâu dài. Thông báo được lưu ở ' + R('communication', 'notification_inbox') + ' để người dùng xem lại khi vừa ngoại tuyến.'),
   ...T('communication', 'chat_messages'), ...T('communication', 'notification_inbox'),
 
   H3('Cơ sở dữ liệu eatzy_system_config_db (System Config Service)'),
@@ -132,7 +132,7 @@ module.exports = () => [
     ['`review_score_topic`', 'Tương tác', 'Chính dịch vụ tương tác đổi số sao thành điểm sở thích.'],
     ['`dish_stock_events_topic`', 'Nhà hàng', 'Chưa có bên nhận; dành cho cập nhật tồn món theo thời gian thực.'],
   ], [3.1, 1.8, 5.2], { size: 22 }),
-  P('Tiền và số phần món __không__ đồng bộ theo cách này. Việc trừ tiền, hoàn tiền, giữ và trả số phần do Saga gọi trực tiếp (mục 3.3.2), vì đơn hàng cần biết chắc kết quả trước khi đi tiếp.'),
+  P('Tiền và số phần món __không__ đồng bộ theo cách này. Việc trừ tiền, hoàn tiền, giữ và trả số phần do Saga gọi trực tiếp (mục 4.3.2), vì đơn hàng cần biết chắc kết quả trước khi đi tiếp.'),
   P('Ba biện pháp giữ sự kiện đáng tin cậy: ghi sự kiện cùng giao dịch với dữ liệu (outbox); bên nhận nhớ sự kiện đã xử lý để bỏ qua bản trùng; sự kiện lỗi được thử lại bốn lần cách nhau một giây rồi chuyển vào topic `.DLT`.'),
 
   H2('Tối ưu hệ thống với Redis'),

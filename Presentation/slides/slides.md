@@ -998,7 +998,7 @@ Khi đo, nhóm giữ ba nguyên tắc: không nhìn trước tương lai; luôn 
 
 <div class="takeaway mt">Bài học: <b>hiểu đúng dữ liệu</b> (bán ít vì hết hàng) đem lại nhiều hơn việc <b>thêm dữ liệu</b> (thời tiết).</div>
 
-<p class="source">Số đo của nhóm trên dữ liệu mô phỏng, mục 14.2, 14.3, 14.5 của báo cáo · M5: Makridakis và cộng sự (2022), khác bộ dữ liệu và thước đo</p>
+<p class="source">Số đo của nhóm trên dữ liệu mô phỏng, chương Thực nghiệm và kết quả của báo cáo · M5: Makridakis và cộng sự (2022), khác bộ dữ liệu và thước đo</p>
 
 <!--
 **33:00 – 34:20 · Kết quả dự báo và CH1**
@@ -1046,7 +1046,7 @@ Mô hình LightGBM có sai số 0,311, so với 0,326 của cách lấy trung b�
   <div class="box"><h3>Vẫn có chỗ bỏ sót</h3><p>Ức gà cũng bị mất nhưng chỉ lệch 2,6 điểm phần trăm, dưới ngưỡng 3 điểm, nên không báo.</p></div>
 </div>
 
-<p class="source">Số đo của nhóm trên dữ liệu mô phỏng, mục 14.4, 14.7, 14.12. Luật cũ: báo khi hai kỳ kiểm kê liên tiếp cùng cao.</p>
+<p class="source">Số đo của nhóm trên dữ liệu mô phỏng, chương Thực nghiệm và kết quả của báo cáo. Luật cũ: báo khi hai kỳ kiểm kê liên tiếp cùng cao.</p>
 
 <!--
 **34:20 – 36:10 · Kết quả CH2, sự cố, hao hụt**
@@ -1068,15 +1068,15 @@ Vẫn có chỗ bỏ sót: ức gà cũng bị thất thoát cùng lúc nhưng m
 
 <p class="stage">5 · Kết quả: CH3 và CH4</p>
 
-# Gemini đọc đánh giá tốt hơn; nhiều tác tử thì không đúng hơn
+# Gemini đọc đánh giá ngang từ điển; nhiều tác tử không đúng hơn
 
 <div class="g2">
   <div class="bars" style="--lab: 9.5rem">
     <h3>CH3: gắn đúng vấn đề trên 400 đánh giá (F1)</h3>
     <div class="bar on"><span>Gemini, không ví dụ</span><i style="--v:98.7"></i><b>0,987</b></div>
     <div class="bar on"><span>Gemini, ba ví dụ</span><i style="--v:98.5"></i><b>0,985</b></div>
-    <div class="bar"><span>Từ điển và luật</span><i style="--v:94.7"></i><b>0,947</b></div>
-    <p class="note">Từ điển nhầm “thịt nguội” là món bị nguội; Gemini hiểu ngữ cảnh. Riêng việc bắt cặp khía cạnh với cảm xúc, từ điển lại nhỉnh hơn: 0,967 so với 0,935.</p>
+    <div class="bar"><span>Từ điển và luật</span><i style="--v:99"></i><b>0,990</b></div>
+    <p class="note">Từ điển phải biết tên món của quán; nếu không, nó nhầm “thịt nguội” là món bị nguội và chỉ còn 0,947. Gemini nhỉnh hơn ở cảm xúc chung: 0,965 so với 0,940.</p>
   </div>
   <div class="box">
     <h3>CH4: một hay nhiều tác tử? Trên 36 câu hỏi</h3>
@@ -1092,19 +1092,19 @@ Vẫn có chỗ bỏ sót: ức gà cũng bị thất thoát cùng lúc nhưng m
 
 <div class="g2 mt">
   <div class="box focus"><h3>Phản biện bằng mã có tác dụng</h3><p>Nhóm cố ý sửa sai số trong câu trả lời thật, 8.669 lượt: bắt được <b>93%</b>. Khi tráo hai số đúng cho nhau thì chỉ bắt được <b>61%</b>.</p></div>
-  <div class="box" style="border-color:var(--alert)"><h3>Vì sao 0,987 là mức trần</h3><p>Nhãn dùng để chấm do <b>một mô hình khác (Claude) gán, không phải người</b>, và lời đánh giá ghép từ mẫu câu. Với đánh giá thật, điểm sẽ thấp hơn.</p></div>
+  <div class="box" style="border-color:var(--alert)"><h3>Vì sao điểm CH3 là mức trần</h3><p>Nhãn dùng để chấm do <b>một mô hình khác (Claude) gán, không phải người</b>, và lời đánh giá ghép từ mẫu câu. Với đánh giá thật, điểm sẽ thấp hơn.</p></div>
 </div>
 
-<p class="source">Số đo của nhóm, mục 14.9 – 14.11 · Mô hình làm giám khảo có thể thiên lệch: Zheng và cộng sự (2023) · Kết quả CH4 cùng chiều với Cemri và cộng sự (2025)</p>
+<p class="source">Số đo của nhóm, chương Thực nghiệm và kết quả của báo cáo · Mô hình làm giám khảo có thể thiên lệch: Zheng và cộng sự (2023) · Kết quả CH4 cùng chiều với Cemri và cộng sự (2025)</p>
 
 <!--
 **36:10 – 37:50 · Kết quả CH3 và CH4**
 
 [Chuyển slide 28. Nói CH3, CH4, rồi bắt buộc nói khung viền đỏ về nhãn.]
 
-**Trả lời câu hỏi ba:** Gemini đọc đánh giá đúng hơn từ điển, F1 **0,987 so với 0,947**. Từ điển hay nhầm tên món, chẳng hạn thấy “thịt nguội” thì tưởng khách chê món nguội. Nhưng ở việc bắt cặp khía cạnh với cảm xúc thì từ điển lại nhỉnh hơn một chút.
+**Trả lời câu hỏi ba:** Gemini đọc đánh giá **ngang** từ điển chứ không hơn, F1 **0,987 so với 0,990**. Có một điều kiện: từ điển phải được biết trước tên các món của quán để bỏ qua. Nếu không, nó thấy “thịt nguội” thì tưởng khách chê món nguội, và điểm chỉ còn 0,947. Gemini nhỉnh hơn ở việc đoán cảm xúc chung.
 
-Em xin nói rõ một điều: nhãn dùng để chấm do **một mô hình khác là Claude gán, không phải người gán**, và lời đánh giá ghép từ mẫu câu. Vì vậy 0,987 nên hiểu là mức trần, với đánh giá thật thì sẽ thấp hơn.
+Em xin nói rõ một điều: nhãn dùng để chấm do **một mô hình khác là Claude gán, không phải người gán**, và lời đánh giá ghép từ mẫu câu. Vì vậy các điểm này nên hiểu là mức trần, với đánh giá thật thì sẽ thấp hơn.
 
 **Trả lời câu hỏi bốn:** trên 36 câu hỏi, nhiều tác tử **không đúng hơn** một tác tử. Cả hai đều nêu đủ 32 trên 33 số liệu chính, nhưng nhiều tác tử tốn gấp 2,1 lần token và chậm gấp 2,8 lần. Lý do là phần khó, tức tính toán, đã nằm trong mã nguồn. Kết quả này cùng chiều với nghiên cứu của Cemri năm 2025. Vì vậy sản phẩm mặc định dùng một tác tử.
 
@@ -1121,7 +1121,7 @@ Còn bước phản biện thì có tác dụng: nhóm cố ý sửa sai số tr
   <div><span></span><span>Câu hỏi</span><span>Trả lời</span><span>Nhóm làm gì với kết quả</span></div>
   <div><span class="accent"><b>CH1</b></span><span>Thời tiết có giúp dự báo?</span><span>Có, nhưng ít: sai số giảm 2,6%</span><span>Giữ lại, không coi là điểm mạnh</span></div>
   <div><span class="accent"><b>CH2</b></span><span>Newsvendor có lãi hơn?</span><span>Có dấu hiệu: +1,4%, chưa chắc chắn</span><span>Hiện như gợi ý, cạnh mức đang làm</span></div>
-  <div><span class="accent"><b>CH3</b></span><span>LLM đọc đánh giá tốt hơn?</span><span>Có: F1 0,987 so với 0,947</span><span>Cần đo lại với nhãn do người gán</span></div>
+  <div><span class="accent"><b>CH3</b></span><span>LLM đọc đánh giá tốt hơn?</span><span>Không, ngang nhau: F1 0,987 và 0,990</span><span>Cần đo lại với nhãn do người gán</span></div>
   <div><span class="accent"><b>CH4</b></span><span>Nhiều tác tử có đúng hơn?</span><span>Không, mà tốn gấp đôi</span><span>Mặc định một tác tử, có phản biện</span></div>
 </div>
 
@@ -1138,7 +1138,7 @@ Còn bước phản biện thì có tác dụng: nhóm cố ý sửa sai số tr
 
 [Chuyển slide 29. Đọc cột “Trả lời”, rồi ba khung, rồi dừng ở câu kết luận chung.]
 
-Tổng kết lại bốn câu hỏi. Thời tiết có giúp, nhưng ít. Newsvendor có dấu hiệu lãi hơn, nhưng chưa chắc chắn. Mô hình ngôn ngữ lớn đọc đánh giá tốt hơn từ điển. Nhiều tác tử thì không đúng hơn mà tốn gấp đôi. Nhóm đã dùng chính các kết quả này để chỉnh sản phẩm, như cột bên phải.
+Tổng kết lại bốn câu hỏi. Thời tiết có giúp, nhưng ít. Newsvendor có dấu hiệu lãi hơn, nhưng chưa chắc chắn. Mô hình ngôn ngữ lớn đọc đánh giá ngang với từ điển. Nhiều tác tử thì không đúng hơn mà tốn gấp đôi. Nhóm đã dùng chính các kết quả này để chỉnh sản phẩm, như cột bên phải.
 
 Có ích rõ nhất là bốn thứ: bù nhu cầu bị che, phát hiện sự cố qua đánh giá, phát hiện hao hụt, và kiểm số bằng mã nguồn. Có ích nhưng cần điều kiện là newsvendor, vì phải dùng đúng phân phối, và độ nhạy giá, mới có 4 trên 96 món đủ tin cậy. Chưa có lợi là dùng nhiều tác tử và lịch bóng đá.
 

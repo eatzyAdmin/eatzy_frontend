@@ -1,0 +1,4944 @@
+{
+ "auth": {
+  "addresses": {
+   "cols": [
+    {
+     "n": "latitude",
+     "t": "DECIMAL(10,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "longitude",
+     "t": "DECIMAL(11,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "customer_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "address_line",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "label",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "customer_id",
+     "users"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "customer_profiles": {
+   "cols": [
+    {
+     "n": "date_of_birth",
+     "t": "DATE",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "user_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "hometown",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "user_id",
+     "users"
+    ]
+   ],
+   "uq": [
+    "user_id"
+   ],
+   "v": "1"
+  },
+  "driver_completed_trips": {
+   "cols": [
+    {
+     "n": "completed_at",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_user_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "driver_profiles": {
+   "cols": [
+    {
+     "n": "average_rating",
+     "t": "DECIMAL(3,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "bank_account_status",
+     "t": "TINYINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "cod_limit",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "completed_trips",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "criminal_record_issue_date",
+     "t": "DATE",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "criminal_record_status",
+     "t": "TINYINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "current_latitude",
+     "t": "DECIMAL(10,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "current_longitude",
+     "t": "DECIMAL(11,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_license_expiry",
+     "t": "DATE",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_license_status",
+     "t": "TINYINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "national_id_status",
+     "t": "TINYINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "profile_photo_status",
+     "t": "TINYINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_insurance_expiry",
+     "t": "DATE",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_insurance_status",
+     "t": "TINYINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_photo_status",
+     "t": "TINYINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_registration_status",
+     "t": "TINYINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_year",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "reserved_order_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "user_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "bank_account_holder",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "bank_account_image",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "bank_account_number",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "bank_account_rejection_reason",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "bank_branch",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "bank_name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "criminal_record_image",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "criminal_record_number",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "criminal_record_rejection_reason",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_license_class",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_license_image",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_license_number",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_license_rejection_reason",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "national_id_back",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "national_id_front",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "national_id_number",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "national_id_rejection_reason",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "profile_photo",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "profile_photo_rejection_reason",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "status",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "tax_code",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_brand",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_details",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_insurance_image",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_insurance_rejection_reason",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_license_plate",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_model",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_photo",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_photo_rejection_reason",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_registration_image",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_registration_rejection_reason",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "vehicle_type",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "active_kyc_revision_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "pending_kyc_revision_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "next_kyc_revision_number",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "def": "0",
+     "v": "4"
+    },
+    {
+     "n": "geo_projection_sequence",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "def": "0",
+     "v": "5"
+    }
+   ],
+   "fk": [
+    [
+     "user_id",
+     "users"
+    ]
+   ],
+   "uq": [
+    "user_id"
+   ],
+   "v": "1"
+  },
+  "driver_reservations": {
+   "cols": [
+    {
+     "n": "driver_user_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "status",
+     "t": "VARCHAR(20)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "VARCHAR(100)",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "driver_user_id,order_id"
+   ],
+   "v": "1"
+  },
+  "email_verifications": {
+   "cols": [
+    {
+     "n": "failed_attempts",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "is_verified",
+     "t": "BIT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "expires_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "user_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "verified_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "email",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "otp_code",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "user_id",
+     "users"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "event_outbox": {
+   "cols": [
+    {
+     "n": "attempts",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "next_attempt_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "topic",
+     "t": "VARCHAR(80)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "message_key",
+     "t": "VARCHAR(120)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload_type",
+     "t": "VARCHAR(180)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload",
+     "t": "LONGTEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "otp_deliveries": {
+   "cols": [
+    {
+     "n": "attempts",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "challenge_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "expires_at",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "lease_until",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "next_attempt",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "status",
+     "t": "VARCHAR(16)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "VARCHAR(36)",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "encrypted_payload",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "lease_owner",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "permission_role": {
+   "cols": [
+    {
+     "n": "permission_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "role_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "permission_id",
+     "permissions"
+    ],
+    [
+     "role_id",
+     "roles"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "permissions": {
+   "cols": [
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "updated_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "api_path",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_by",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "method",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "module",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "updated_by",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "def": "0",
+     "v": "9"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "api_path,method,module"
+   ],
+   "v": "1"
+  },
+  "roles": {
+   "cols": [
+    {
+     "n": "active",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "updated_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_by",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "description",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "updated_by",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "def": "0",
+     "v": "8"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "name"
+   ],
+   "v": "1"
+  },
+  "users": {
+   "cols": [
+    {
+     "n": "account_blocked",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "age",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "is_active",
+     "t": "BIT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "role_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "updated_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "address",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_by",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "email",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "password",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "phone_number",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "refresh_token",
+     "t": "MEDIUMTEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "updated_by",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "gender",
+     "t": "ENUM('FEMALE','MALE','OTHER')",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "session_id",
+     "t": "VARCHAR(36)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    }
+   ],
+   "fk": [
+    [
+     "role_id",
+     "roles"
+    ]
+   ],
+   "uq": [
+    "email"
+   ],
+   "v": "1"
+  },
+  "driver_kyc_revisions": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "driver_profile_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "revision_number",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "base_revision_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "pending_profile_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "revision_status",
+     "t": "VARCHAR(16)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "lock_version",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "documents",
+     "t": "LONGTEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "payload_schema",
+     "t": "INT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "submitted_by",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "submitted_at",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "reviewed_by",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "reviewed_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "review_reason",
+     "t": "VARCHAR(1000)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "review_source",
+     "t": "VARCHAR(24)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [
+    [
+     "driver_profile_id",
+     "driver_profiles"
+    ]
+   ],
+   "uq": [
+    "driver_profile_id,revision_number",
+    "pending_profile_id"
+   ],
+   "v": "4"
+  },
+  "driver_geo_projections": {
+   "cols": [
+    {
+     "n": "user_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "5"
+    },
+    {
+     "n": "projection_version",
+     "t": "VARCHAR(39)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "5"
+    },
+    {
+     "n": "online",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "5"
+    },
+    {
+     "n": "latitude",
+     "t": "DECIMAL(10,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "5"
+    },
+    {
+     "n": "longitude",
+     "t": "DECIMAL(11,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "5"
+    },
+    {
+     "n": "observed_at",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "5"
+    },
+    {
+     "n": "published",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "5"
+    },
+    {
+     "n": "next_attempt_at",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "5"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "5"
+  },
+  "review_rating_projection": {
+   "cols": [
+    {
+     "n": "review_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "10"
+    },
+    {
+     "n": "target_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "10"
+    },
+    {
+     "n": "revision",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "10"
+    },
+    {
+     "n": "rating",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "10"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "10"
+  }
+ },
+ "restaurant": {
+  "dish_categories": {
+   "cols": [
+    {
+     "n": "display_order",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "slug",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "restaurant_id",
+     "restaurants"
+    ]
+   ],
+   "uq": [
+    "slug"
+   ],
+   "v": "1"
+  },
+  "dishes": {
+   "cols": [
+    {
+     "n": "availability_quantity",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "price",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "category_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "description",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "image_url",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "cost_price",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "perishability",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "salvage_rate",
+     "t": "DECIMAL(3,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "batch_size",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "max_daily_qty",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "prep_time_minutes",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "dish_type",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "active",
+     "t": "BIT(1)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "stock_updated_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [
+    [
+     "category_id",
+     "dish_categories"
+    ],
+    [
+     "restaurant_id",
+     "restaurants"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "event_outbox": {
+   "cols": [
+    {
+     "n": "attempts",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "next_attempt_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "topic",
+     "t": "VARCHAR(80)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "message_key",
+     "t": "VARCHAR(120)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload_type",
+     "t": "VARCHAR(180)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload",
+     "t": "LONGTEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "menu_option_groups": {
+   "cols": [
+    {
+     "n": "max_choices",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "min_choices",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "dish_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "group_name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "dish_id",
+     "dishes"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "menu_options": {
+   "cols": [
+    {
+     "n": "is_available",
+     "t": "BIT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "price_adjustment",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "group_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "group_id",
+     "menu_option_groups"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "restaurant_restaurant_type": {
+   "cols": [
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_type_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "restaurant_type_id",
+     "restaurant_types"
+    ],
+    [
+     "restaurant_id",
+     "restaurants"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "restaurant_types": {
+   "cols": [
+    {
+     "n": "display_order",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "image",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "slug",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "slug"
+   ],
+   "v": "1"
+  },
+  "restaurants": {
+   "cols": [
+    {
+     "n": "average_rating",
+     "t": "DECIMAL(3,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "commission_rate",
+     "t": "DECIMAL(5,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "five_star_count",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "four_star_count",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "latitude",
+     "t": "DECIMAL(10,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "longitude",
+     "t": "DECIMAL(11,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "one_star_count",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "three_star_count",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "two_star_count",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "owner_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "address",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "avatar_url",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "contact_phone",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "cover_image_url",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "description",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "schedule",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "slug",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "status",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "slug"
+   ],
+   "v": "1"
+  },
+  "stock_reservation_items": {
+   "cols": [
+    {
+     "n": "quantity",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "dish_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "order_id",
+     "stock_reservations"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "stock_reservations": {
+   "cols": [
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "state",
+     "t": "VARCHAR(20)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "fingerprint",
+     "t": "VARCHAR(64)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "review_rating_projection": {
+   "cols": [
+    {
+     "n": "review_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "target_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "revision",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "rating",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "3"
+  },
+  "suppliers": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "lead_time_days",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "note",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "order_cutoff_time",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "phone",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "4"
+  },
+  "ingredients": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "active",
+     "t": "BIT(1)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "min_order_qty",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "pack_size",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "safety_days",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "shelf_life_days",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "supplier_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "unit",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "unit_cost",
+     "t": "DECIMAL(12,4)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "4"
+  },
+  "dish_ingredients": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "dish_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "ingredient_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "qty_per_portion",
+     "t": "DECIMAL(12,4)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "waste_pct",
+     "t": "DECIMAL(5,4)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "dish_id,ingredient_id"
+   ],
+   "v": "4"
+  },
+  "ingredient_stock": {
+   "cols": [
+    {
+     "n": "ingredient_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "last_stocktake_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "on_hand_qty",
+     "t": "DECIMAL(14,4)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "updated_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "4"
+  },
+  "stock_transactions": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "created_by",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "ingredient_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "note",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "qty",
+     "t": "DECIMAL(14,4)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "source_order_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "ts",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "type",
+     "t": "ENUM('ADJUST','CONSUMPTION','RECEIPT','STOCKTAKE','WASTE')",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "unit_cost",
+     "t": "DECIMAL(12,4)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "4"
+  },
+  "opening_hours": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "close_time",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "day_of_week",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "open_time",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "seq",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "4"
+  },
+  "restaurant_closures": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "closure_date",
+     "t": "DATE",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "reason",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "4"
+  },
+  "staff_shifts": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "day_of_week",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "end_time",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "headcount",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "hourly_wage",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "role",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    },
+    {
+     "n": "start_time",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "4"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "4"
+  }
+ },
+ "cart": {
+  "cart_item_options": {
+   "cols": [
+    {
+     "n": "cart_item_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "cart_option_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "option_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "cart_item_id",
+     "cart_items"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "cart_items": {
+   "cols": [
+    {
+     "n": "quantity",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "cart_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "cart_item_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "dish_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "cart_id",
+     "carts"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "carts": {
+   "cols": [
+    {
+     "n": "cart_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "customer_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "updated_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "customer_id,restaurant_id"
+   ],
+   "v": "1"
+  },
+  "event_outbox": {
+   "cols": [
+    {
+     "n": "attempts",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "next_attempt_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "topic",
+     "t": "VARCHAR(80)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "message_key",
+     "t": "VARCHAR(120)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload_type",
+     "t": "VARCHAR(180)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload",
+     "t": "LONGTEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  }
+ },
+ "order": {
+  "order_earnings_summary": {
+   "cols": [
+    {
+     "n": "delivery_fee",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_commission_amount",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_commission_rate",
+     "t": "DECIMAL(5,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_net_earning",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_subtotal",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "platform_total_earning",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "platform_voucher_cost",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_commission_amount",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_commission_rate",
+     "t": "DECIMAL(5,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_net_earning",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "recorded_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "order_id",
+     "orders"
+    ]
+   ],
+   "uq": [
+    "order_id"
+   ],
+   "v": "1"
+  },
+  "order_item_options": {
+   "cols": [
+    {
+     "n": "price_at_purchase",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "menu_option_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_item_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "option_name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "order_item_id",
+     "order_items"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "order_items": {
+   "cols": [
+    {
+     "n": "price_at_purchase",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "quantity",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "unit_price_snapshot",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "dish_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "dish_name_snapshot",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "order_id",
+     "orders"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "order_operations": {
+   "cols": [
+    {
+     "n": "attempts",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "next_attempt_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "action",
+     "t": "VARCHAR(32)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "state",
+     "t": "VARCHAR(32)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "VARCHAR(160)",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "last_error",
+     "t": "VARCHAR(200)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload",
+     "t": "LONGTEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "order_outbox": {
+   "cols": [
+    {
+     "n": "attempts",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "next_attempt_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "topic",
+     "t": "VARCHAR(80)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "message_key",
+     "t": "VARCHAR(120)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload_type",
+     "t": "VARCHAR(180)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload",
+     "t": "LONGTEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "orders": {
+   "cols": [
+    {
+     "n": "delivery_fee",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "delivery_latitude",
+     "t": "DECIMAL(10,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "delivery_longitude",
+     "t": "DECIMAL(11,8)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "discount_amount",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "distance_snapshot",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_earning_snapshot",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_earning_snapshot",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "subtotal",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "total_amount",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "assigned_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "customer_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "delivered_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "preparing_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_owner_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "request_fingerprint",
+     "t": "VARCHAR(64)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "request_key",
+     "t": "VARCHAR(100)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "active_operation",
+     "t": "VARCHAR(160)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "cancellation_reason",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "customer_name_snapshot",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "customer_phone_snapshot",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "delivery_address",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_status",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payment_method",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payment_status",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payment_url",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_name_snapshot",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "special_instructions",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "workflow_status",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "accepted_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "ready_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "picked_up_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "rejected_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "cancelled_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "cancelled_by",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "rejection_code",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "customer_id,request_key"
+   ],
+   "v": "1"
+  },
+  "voucher_order": {
+   "cols": [
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "voucher_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "order_id",
+     "orders"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  }
+ },
+ "payment": {
+  "order_payments": {
+   "cols": [
+    {
+     "n": "amount",
+     "t": "DECIMAL(15,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "cancelled",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "settled",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "customer_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "driver_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "expires_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "provider_reference",
+     "t": "VARCHAR(100)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "provider_transaction",
+     "t": "VARCHAR(100)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "method",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payment_url",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "status",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "provider_reference",
+    "provider_transaction"
+   ],
+   "v": "1"
+  },
+  "payment_operations": {
+   "cols": [
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload_hash",
+     "t": "VARCHAR(64)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "operation_key",
+     "t": "VARCHAR(160)",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "result_json",
+     "t": "TEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "payment_settlement_review": {
+   "cols": [
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "received_at",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "status",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "event_json",
+     "t": "TEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "voucher_reservations": {
+   "cols": [
+    {
+     "n": "active",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "customer_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "voucher_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "order_id,voucher_id"
+   ],
+   "v": "1"
+  },
+  "voucher_restaurant": {
+   "cols": [
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "voucher_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "voucher_id",
+     "vouchers"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "vouchers": {
+   "cols": [
+    {
+     "n": "active",
+     "t": "BIT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "discount_value",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "max_discount_amount",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "min_order_value",
+     "t": "DECIMAL(10,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "remaining_quantity",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "total_quantity",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "usage_limit_per_user",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "end_date",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "start_date",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "code",
+     "t": "VARCHAR(100)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "description",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "discount_type",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "dish_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "start_hour",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "end_hour",
+     "t": "INT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "days_of_week",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "source",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "code"
+   ],
+   "v": "1"
+  },
+  "wallet_transactions": {
+   "cols": [
+    {
+     "n": "amount",
+     "t": "DECIMAL(15,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "balance_after",
+     "t": "DECIMAL(15,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "transaction_date",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "wallet_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "description",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "status",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "transaction_type",
+     "t": "ENUM('COD_RECEIVED','COMMISSION_PAID','DELIVERY_EARNING','DEPOSIT','DEPOSIT_VNPAY','PAYMENT','PAYMENT_RECEIVED','REFUND','RESTAURANT_EARNING','VNPAY_RECEIVED','WITHDRAWAL')",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [
+    [
+     "wallet_id",
+     "wallets"
+    ]
+   ],
+   "uq": [],
+   "v": "1"
+  },
+  "wallets": {
+   "cols": [
+    {
+     "n": "balance",
+     "t": "DECIMAL(15,2)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "user_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "user_id"
+   ],
+   "v": "1"
+  }
+ },
+ "interaction": {
+  "event_outbox": {
+   "cols": [
+    {
+     "n": "attempts",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published",
+     "t": "BIT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "next_attempt_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "published_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "topic",
+     "t": "VARCHAR(80)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "message_key",
+     "t": "VARCHAR(120)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload_type",
+     "t": "VARCHAR(180)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "payload",
+     "t": "LONGTEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "favorites": {
+   "cols": [
+    {
+     "n": "customer_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "customer_id,restaurant_id"
+   ],
+   "v": "1"
+  },
+  "reviews": {
+   "cols": [
+    {
+     "n": "rating",
+     "t": "INTEGER",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "customer_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "target_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "comment",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "reply",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "review_target",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "target_name",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "replied_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "reply_source",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    },
+    {
+     "n": "ai_draft_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "order_id,review_target"
+   ],
+   "v": "1"
+  },
+  "scoring_inbox": {
+   "cols": [
+    {
+     "n": "received_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "version",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "VARCHAR(64)",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "user_restaurant_scores": {
+   "cols": [
+    {
+     "n": "score",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "last_updated",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "user_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "user_id,restaurant_id"
+   ],
+   "v": "1"
+  },
+  "user_type_scores": {
+   "cols": [
+    {
+     "n": "score",
+     "t": "INTEGER",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "last_updated",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "restaurant_type_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "user_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "user_id,restaurant_type_id"
+   ],
+   "v": "1"
+  }
+ },
+ "communication": {
+  "chat_messages": {
+   "cols": [
+    {
+     "n": "is_read",
+     "t": "BIT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "order_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "recipient_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "sender_id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "sent_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "message_content",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "message_type",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "sender_type",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [],
+   "v": "1"
+  },
+  "notification_inbox": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "delivery_key",
+     "t": "VARCHAR(200)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "recipient_email",
+     "t": "VARCHAR(255)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "payload",
+     "t": "MEDIUMTEXT",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "created_at",
+     "t": "DATETIME(6)",
+     "nn": true,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "read_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "2"
+    },
+    {
+     "n": "recipient_user_id",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "3"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "delivery_key,recipient_email",
+    "delivery_key,recipient_user_id"
+   ],
+   "v": "2"
+  }
+ },
+ "system-config": {
+  "system_configuration": {
+   "cols": [
+    {
+     "n": "id",
+     "t": "BIGINT",
+     "nn": true,
+     "pk": true,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "last_updated_by",
+     "t": "BIGINT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "updated_at",
+     "t": "DATETIME(6)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "config_key",
+     "t": "VARCHAR(255)",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "config_value",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    },
+    {
+     "n": "description",
+     "t": "TEXT",
+     "nn": false,
+     "pk": false,
+     "uk": false,
+     "v": "1"
+    }
+   ],
+   "fk": [],
+   "uq": [
+    "config_key"
+   ],
+   "v": "1"
+  }
+ }
+}

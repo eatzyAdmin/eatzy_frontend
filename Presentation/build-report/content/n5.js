@@ -1,8 +1,8 @@
-// Chương 5. Thiết kế giao diện - mô tả viết lại theo giao diện và mã hiện có; ảnh chụp giữ từ Đồ án 1
+// Chương 6. Thiết kế giao diện - mô tả theo giao diện và mã nguồn
 const { H1, H2, H3, H4, P, intro, bullets, table, D, S, tref, fref } = require('./nbase');
 module.exports = () => [
   H1('Thiết kế giao diện'),
-  intro('Chương này mô tả kiến trúc frontend, hệ thống thiết kế chung, các màn hình của bốn ứng dụng và cơ chế cập nhật thời gian thực. Ảnh chụp màn hình lấy từ bản chạy ở giai đoạn một; một số nhãn trên giao diện vẫn dùng tiếng Anh.'),
+  intro('Chương này mô tả kiến trúc frontend, hệ thống thiết kế chung, các màn hình của bốn ứng dụng và cơ chế cập nhật thời gian thực. Ảnh chụp màn hình lấy từ một bản chạy trước bản hiện tại nên vài chi tiết có thể khác; một số nhãn trên giao diện vẫn dùng tiếng Anh.'),
   H2('Tổng quan kiến trúc Frontend và Hệ thống thiết kế'),
   P('Phần giao diện là một kho mã chung (monorepo) quản lý bằng Turborepo và pnpm (' + fref('n-fe') + '). Bốn ứng dụng khách hàng, tài xế, nhà hàng và quản trị (super-admin) là phần được mô tả trong báo cáo. Kho mã còn một ứng dụng `admin` thứ năm chỉ chạy dữ liệu giả để thử bố cục, không nối với máy chủ.'),
   ...D('n-fe', 'Kiến trúc frontend và các gói dùng chung', 'n-5-kientruc'),
@@ -28,7 +28,7 @@ module.exports = () => [
   P('Khách đăng nhập bằng email và mật khẩu (' + fref('s-1') + ', ' + fref('s-2') + '). Nút đăng nhập bằng Google và liên kết quên mật khẩu mới có trên giao diện, chưa hoạt động.'),
   ...S('s-1', 'Màn hình Đăng nhập', 60), ...S('s-2', 'Màn hình Đăng nhập (điện thoại)', 61, 6.6),
   H4('Trang chủ'),
-  P('Đầu trang có địa chỉ giao hàng, đơn đang chạy, tìm kiếm và giỏ hàng (' + fref('s-3') + '). Khách lướt ngang để đổi loại ẩm thực, nền và danh sách quán đổi theo. Cuộn xuống là các quán gần, xếp theo thuật toán ở mục 1.6.3.'),
+  P('Đầu trang có địa chỉ giao hàng, đơn đang chạy, tìm kiếm và giỏ hàng (' + fref('s-3') + '). Khách lướt ngang để đổi loại ẩm thực, nền và danh sách quán đổi theo. Cuộn xuống là các quán gần, xếp theo thuật toán ở mục 1.7.3.'),
   ...S('s-3', 'Trang chủ ứng dụng khách hàng', 62), ...S('s-4', 'Trang chủ ứng dụng khách hàng (điện thoại)', 63, 6.6),
   H4('Trang chi tiết nhà hàng'),
   P('Trang quán hiện tên, địa chỉ, khoảng cách, phí giao hàng, số sao và các mã giảm giá đang áp dụng (' + fref('s-5') + '). Thực đơn chia theo danh mục; mỗi thẻ món có ảnh, giá và nút thêm nhanh (' + fref('s-6') + ').'),
@@ -64,7 +64,7 @@ module.exports = () => [
   P('Danh sách chuyến lọc theo hoàn tất hoặc đã hủy. Trang chi tiết hiện thu nhập, quãng đường, tuyến đường và các món.'),
   ...S('s-24', 'Màn hình lịch sử và chi tiết chuyến của tài xế', [91, 92]),
   H4('Hồ sơ cá nhân'),
-  P('Trang hồ sơ dẫn tới thông tin cá nhân, phương tiện và tài khoản ngân hàng, mỗi nhóm có nhãn cho biết đã được duyệt hay chưa. Số tài khoản chỉ hiện bốn số cuối. Khi cần đổi giấy tờ đã duyệt, tài xế gửi bản sửa đổi (mục 2.4.8).'),
+  P('Trang hồ sơ dẫn tới thông tin cá nhân, phương tiện và tài khoản ngân hàng, mỗi nhóm có nhãn cho biết đã được duyệt hay chưa. Số tài khoản chỉ hiện bốn số cuối. Khi cần đổi giấy tờ đã duyệt, tài xế gửi bản sửa đổi (mục 3.4.7).'),
   ...S('s-25', 'Màn hình hồ sơ và thông tin cá nhân của tài xế', [93, 94]), ...S('s-26', 'Màn hình phương tiện và tài khoản ngân hàng', [95, 96]),
 
   H3('Kênh Quản lý của Đối tác Nhà hàng (Restaurant App)'),
@@ -84,7 +84,7 @@ module.exports = () => [
   P('Trung tâm báo cáo có năm thẻ: tổng quan, doanh thu, đơn hàng, thực đơn, đánh giá; chọn được kỳ và xuất tệp. Tổng quan (' + fref('s-37') + ') hiện doanh thu, doanh thu thực nhận, số đơn, số sao và món bán chạy. Các ảnh dưới đây chụp ở kỳ chưa có đơn nên một số biểu đồ trống; nhãn phần trăm tăng trưởng trên ảnh là chữ mẫu của bản cũ, không phải số tính được.'),
   ...S('s-37', 'Báo cáo tổng quan', 110), ...S('s-38', 'Báo cáo doanh thu', 111), ...S('s-39', 'Báo cáo thực đơn', 112), ...S('s-40', 'Báo cáo đánh giá', 113),
   ...S('s-41', 'Báo cáo tổng quan và doanh thu (điện thoại)', [114, 115]), ...S('s-42', 'Báo cáo thực đơn và đánh giá (điện thoại)', [116, 117]),
-  P('Các báo cáo này cho biết chuyện đã xảy ra nhưng không nói chủ quán nên làm gì tiếp. Đó là lý do ra đời trang Cố vấn AI ở phần sau của báo cáo.'),
+  P('Các báo cáo này cho biết chuyện đã xảy ra. Để biết nên làm gì tiếp, chủ quán mở trang Cố vấn AI; trang này và trang Kho & vận hành được thiết kế ở chương 8.'),
 
   H3('Giao diện Quản trị viên (Admin App)'),
   P('Ứng dụng quản trị gồm các trang bảng điều khiển, nhà hàng, tài xế, khách hàng, khuyến mãi, tài chính và cấu hình. Trang phân quyền mới là khung chờ, dù máy chủ đã có API vai trò và quyền.'),

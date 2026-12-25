@@ -1,4 +1,4 @@
-// da1.js - chuyển nội dung Đồ án 1 (document.xml gốc) sang định dạng chuẩn SRS: style, đánh số tiêu đề, bảng, chú thích.
+// da1.js - đọc docx khung (x1_): tách bìa, ảnh và các đoạn.
 const ox = require('./ox');
 const { st } = ox;
 const { splitBody } = require('./split');

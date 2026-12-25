@@ -4,31 +4,18 @@ const { run, runs, para, esc } = ox;
 const res = require('./res');
 
 const PGSZ = '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1135" w:right="1133" w:bottom="851" w:left="1440" w:header="708" w:footer="500" w:gutter="0"/>';
-const BORDER = '<w:pgBorders w:offsetFrom="page"><w:top w:val="thinThickSmallGap" w:sz="24" w:space="24" w:color="000000"/><w:left w:val="thinThickSmallGap" w:sz="24" w:space="24" w:color="000000"/><w:bottom w:val="thickThinSmallGap" w:sz="24" w:space="24" w:color="000000"/><w:right w:val="thickThinSmallGap" w:sz="24" w:space="24" w:color="000000"/></w:pgBorders>';
 const TAIL = '<w:cols w:space="720"/><w:docGrid w:linePitch="360"/>';
-const cp = (t, o = {}) => para('Normal', run(t, { bold: o.bold, size: o.size, italic: o.italic }), { align: o.align || 'center', spacing: o.spacing, ind: o.ind });
-
-function logoDrawing(da) {
-  for (const x of da.front) { const m = x.match(/<w:r>(?:(?!<\/w:r>)[\s\S])*?<w:drawing>[\s\S]*?<\/w:drawing><\/w:r>/); if (m) return m[0].replace(/<w:rPr>[\s\S]*?<\/w:rPr>/, '').replace(/ w14:\w+="[^"]*"/g, '').replace(/ wp14:\w+="[^"]*"/g, '').replace(/<wp:docPr [^>]*\/>/, '<wp:docPr id="4999" name="logo" descr="Logo trường"/>'); }
-  return '';
-}
+const TEN_DE_TAI = 'PHÁT TRIỂN NỀN TẢNG GIAO ĐỒ ĂN TRỰC TUYẾN SỬ DỤNG KIẾN TRÚC MICROSERVICES VÀ HỆ HỖ TRỢ RA QUYẾT ĐỊNH CHO CHỦ QUÁN';
+// bìa: giữ nguyên trình bày của khoa (logo, chữ xanh, bảng sinh viên, khung trang), chỉ thay tên đồ án, tên đề tài và ngày
 function cover(da) {
-  const o = [];
-  o.push(cp('ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH', { bold: true, size: 28 }));
-  o.push(cp('TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN', { bold: true, size: 28 }));
-  o.push(cp('KHOA CÔNG NGHỆ PHẦN MỀM', { bold: true, size: 28 }));
-  o.push(`<w:p><w:pPr><w:spacing w:before="600" w:after="600"/><w:jc w:val="center"/></w:pPr>${logoDrawing(da)}</w:p>`);
-  o.push(cp('BÁO CÁO ĐỒ ÁN', { bold: true, size: 28, spacing: 'w:after="240"' }));
-  o.push(cp('XÂY DỰNG NỀN TẢNG GIAO ĐỒ ĂN TRỰC TUYẾN EATZY THEO KIẾN TRÚC MICROSERVICES', { bold: true, size: 34, spacing: 'w:line="300" w:lineRule="auto"' }));
-  o.push(cp('VÀ HỆ HỖ TRỢ RA QUYẾT ĐỊNH EATZY ADVISOR CHO CHỦ CỬA HÀNG', { bold: true, size: 34, spacing: 'w:line="300" w:lineRule="auto"' }));
-  o.push(cp('(Đồ án 1 và Đồ án 2)', { italic: true, spacing: 'w:before="120"' }));
-  o.push(cp('GIẢNG VIÊN HƯỚNG DẪN:', { bold: true, size: 28, spacing: 'w:before="700"' }));
-  o.push(cp('ThS. ĐẶNG VIỆT DŨNG', { bold: true, size: 28 }));
-  o.push(cp('SINH VIÊN THỰC HIỆN:', { bold: true, size: 28, spacing: 'w:before="360"' }));
-  o.push(cp('Nguyễn Hoàng Hiến – 23520461', { size: 28 }));
-  o.push(cp('Dương Đình Hiếu – 23520474', { size: 28 }));
-  o.push(`<w:p><w:pPr><w:spacing w:before="1500"/><w:jc w:val="center"/><w:sectPr>${PGSZ}${BORDER}${TAIL}</w:sectPr></w:pPr>${run('TP. HỒ CHÍ MINH, THÁNG 12 NĂM 2026', { bold: true })}</w:p>`);
-  return o;
+  const src = da.items[da.sect], pg = src.match(/<w:pgBorders[\s\S]*?<\/w:pgBorders>/)[0].replace(' w:display="firstPage"', ''), mar = src.match(/<w:pgMar[^>]*\/>/)[0];
+  const setText = (x, first, last) => { let n = 0; return x.replace(/<w:t(?: [^>]*)?>[^<]*<\/w:t>/g, () => `<w:t xml:space="preserve">${esc(n++ === 0 ? first : n === 2 ? last || '' : '')}</w:t>`); };
+  const f = da.front.slice(0, 15).map(x => x.replace(/ w14:(paraId|textId)="[^"]*"/g, ''));
+  f[7] = setText(f[7], 'BÁO CÁO ĐỒ ÁN 2');
+  f[8] = setText(f[8], 'ĐỀ TÀI: ', TEN_DE_TAI).replace(/w:val="50"/g, 'w:val="44"'); // tên đề tài dài hơn: 22 pt để vừa một trang
+  f[14] = setText(f[14], ' ', 'Tp. Hồ Chí Minh, 12/2026 ');
+  const end = `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:sectPr><w:pgSz w:w="11906" w:h="16838"/>${mar}${pg}${TAIL}</w:sectPr></w:pPr></w:p>`;
+  return [...f, end];
 }
 
 const title = (t, brk = true) => para('Title', run(t), { pageBreakBefore: brk });
@@ -45,7 +32,7 @@ function abbreviations() {
     ['GoF', 'Gang of Four, nhóm bốn tác giả của các mẫu thiết kế hướng đối tượng'], ['HC1', 'Heteroskedasticity-Consistent estimator (biến thể 1), ước lượng sai số chuẩn vững'],
     ['JWT', 'JSON Web Token'], ['KYC', 'Know Your Customer, xác minh danh tính (ở đây là hồ sơ tài xế)'], ['LLM', 'Large Language Model, mô hình ngôn ngữ lớn'], ['MAE', 'Mean Absolute Error, sai số tuyệt đối trung bình'], ['MASE', 'Mean Absolute Scaled Error'],
     ['MOQ', 'Minimum Order Quantity, số lượng đặt tối thiểu'], ['NB', 'Negative Binomial, phân phối nhị thức âm'], ['OLS', 'Ordinary Least Squares, bình phương tối thiểu'],
-    ['OTP', 'One-Time Password, mã xác minh dùng một lần'], ['P10, P50, P90', 'Phân vị 10%, 50% (trung vị) và 90% của phân phối dự báo'], ['PWA', 'Progressive Web App, ứng dụng web cài được lên màn hình chính'], ['RAG', 'Retrieval-Augmented Generation, sinh văn bản có truy hồi tri thức (phương án thiết kế ban đầu, không hiện thực)'], ['REST', 'Representational State Transfer'],
+    ['OTP', 'One-Time Password, mã xác minh dùng một lần'], ['P10, P50, P90', 'Phân vị 10%, 50% (trung vị) và 90% của phân phối dự báo'], ['PWA', 'Progressive Web App, ứng dụng web cài được lên màn hình chính'], ['REST', 'Representational State Transfer'],
     ['SRS', 'Software Requirements Specification, đặc tả yêu cầu phần mềm'], ['UML', 'Unified Modeling Language, ngôn ngữ mô hình hóa thống nhất'], ['WAPE', 'Weighted Absolute Percentage Error, sai số phần trăm tuyệt đối có trọng số'],
   ];
   const w = [2300, 7033];
@@ -56,7 +43,7 @@ function abbreviations() {
 function frontMatter() {
   const o = [];
   o.push(title('LỜI CẢM ƠN', false));
-  o.push(ox.P('Lời đầu tiên, nhóm xin gửi lời cảm ơn chân thành đến ThS. Đặng Việt Dũng, giảng viên hướng dẫn, đã tận tình định hướng đề tài, góp ý về kiến trúc hệ thống và về cách đặt bài toán, cách đánh giá cho phần mở rộng ở Đồ án 2. Những góp ý đó giúp nhóm đi từ việc “làm cho chạy được” đến việc “chứng minh được nó hữu ích”.'));
+  o.push(ox.P('Lời đầu tiên, nhóm xin gửi lời cảm ơn chân thành đến ThS. Đặng Việt Dũng, giảng viên hướng dẫn, đã tận tình định hướng đề tài, góp ý về kiến trúc hệ thống cách đặt bài toán và cách đánh giá kết quả. Những góp ý đó giúp nhóm đi từ việc “làm cho chạy được” đến việc “chứng minh được nó hữu ích”.'));
   o.push(ox.P('Nhóm xin cảm ơn quý Thầy Cô Khoa Công nghệ Phần mềm, Trường Đại học Công nghệ Thông tin, ĐHQG-HCM đã trang bị kiến thức nền tảng về phân tích, thiết kế phần mềm, cơ sở dữ liệu, hệ phân tán và trí tuệ nhân tạo để nhóm hoàn thành đề tài.'));
   o.push(ox.P('Do kinh nghiệm và thời gian còn hạn chế, báo cáo không tránh khỏi thiếu sót. Nhóm kính mong nhận được sự góp ý của quý Thầy Cô để đề tài được hoàn thiện hơn.'));
   o.push(ox.P('Nhóm xin chân thành cảm ơn!'));
@@ -69,7 +56,7 @@ function frontMatter() {
   o.push(para('Normal', run('TP. Hồ Chí Minh, ngày ....... tháng ....... năm 2026', { italic: true }), { align: 'right', spacing: 'w:before="240"' }));
   o.push(para('Normal', run('Giảng viên hướng dẫn', { bold: true }), { align: 'right' }));
   o.push(title('MỤC LỤC'));
-  o.push(tocParagraph('TOC \\o "1-3" \\h \\z \\u', 'Cập nhật trường để hiển thị mục lục.'));
+  o.push(tocParagraph('TOC \\o "1-' + (process.env.BAN === 'thugon' ? 2 : 3) + '" \\h \\z \\u', 'Cập nhật trường để hiển thị mục lục.'));
   o.push(title('DANH MỤC HÌNH'));
   o.push(tocParagraph('TOC \\h \\z \\c "Hình"', 'Cập nhật trường để hiển thị danh mục hình.'));
   o.push(title('DANH MỤC BẢNG'));
@@ -81,7 +68,7 @@ function frontMatter() {
 }
 function summary() {
   const o = [];
-  o.push(para('Heading1', run('TÓM TẮT ĐỒ ÁN'), { pageBreakBefore: true }));
+  o.push(para('Heading1', run('TÓM TẮT'), { pageBreakBefore: true }));
   for (const t of res.summaryParas()) o.push(ox.P(t));
   return o;
 }

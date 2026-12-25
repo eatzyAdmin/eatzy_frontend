@@ -2,7 +2,7 @@
 // Mọi hàm trả về chuỗi XML (một đoạn) hoặc mảng chuỗi (nhiều đoạn); dùng được với toán tử "..." trong mảng nội dung.
 // Style dùng: Heading1-4, Thanbai (thân bài), Gachdaudong (gạch đầu dòng), Obang (chữ trong bảng), Chunho, Caption, Code, Ghichu.
 const fs = require('fs');
-const REFS = require('./content/refs').length; // số tài liệu của phần Advisor (trích dẫn đánh số từ 1 trong content/)
+const REFS = require('./content/refs').length; // trích dẫn [k] trong content/: k là vị trí trong refs.js
 const path = require('path');
 
 const CONTENT_W = 9333; // 11906 - 1440 - 1133 (dxa)
@@ -12,12 +12,13 @@ const st = {
   regT: {}, regF: {}, regE: {}, // khóa -> nhãn (lượt 1) ; lượt 2 dùng nhãn này cho tham chiếu
   media: [], // {name, data, rid}
   numExtra: [], // các w:num thêm
-  docPr: 5000, mediaN: 0, pass: 1, refOff: 0, prevRegT: {}, prevRegF: {}, prevRegE: {},
+  docPr: 5000, mediaN: 0, pass: 1, cites: [], citeLog: [], noCite: false, prevRegT: {}, prevRegF: {}, prevRegE: {},
   stats: { tables: 0, figures: 0, equations: 0, code: 0 },
 };
 function resetPass(startChap) {
   st.prevRegT = st.regT; st.prevRegF = st.regF; st.prevRegE = st.regE;
   st.regT = {}; st.regF = {}; st.regE = {};
+  st.cites = []; st.citeLog = [];
   st.chap = startChap || 0; st.tbl = 0; st.fig = 0; st.eq = 0; st.pass++;
   st.media = []; st.numExtra = []; st.docPr = 5000; st.mediaN = 0; NUM.nextNum = 9100;
   st.stats = { tables: 0, figures: 0, equations: 0, code: 0 };
@@ -39,20 +40,39 @@ function rpr(o = {}) {
   return s ? `<w:rPr>${s}</w:rPr>` : '';
 }
 const run = (t, o = {}) => `<w:r>${rpr(o)}<w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
+// trích dẫn [k] hoặc [k], [m] -> số nhỏ ở trên, đánh số theo thứ tự xuất hiện đầu tiên trong báo cáo
+function citeNo(k) { let i = st.cites.indexOf(k); if (i < 0) { st.cites.push(k); i = st.cites.length - 1; } return i + 1; }
+const CITE = /\s*\[\d+(?:, ?\d+)*\](?:, ?\[\d+(?:, ?\d+)*\])*/g;
+function textRuns(t, o) {
+  if (st.noCite) return run(t, o);
+  let s = '', last = 0;
+  for (const m of t.matchAll(CITE)) {
+    const ks = m[0].match(/\d+/g).map(Number);
+    if (!ks.every(k => k >= 1 && k <= REFS)) continue;
+    const before = t.slice(last, m.index); if (before) s += run(before, o);
+    st.citeLog.push([t.slice(Math.max(0, m.index - 40), m.index), m[0]]);
+    const ns = [...new Set(ks.map(citeNo))].sort((a, b) => a - b);
+    const so = { ...o, bold: false, italic: false, sup: true };
+    s += /\d$/.test(before) ? run('\u2009', so) : ''; // chữ số liền trước: chèn khoảng hẹp để không đọc nhầm thành số mũ
+    s += ns.map(n => `<w:hyperlink w:anchor="TLTK${n}" w:history="1">${run(n, so)}</w:hyperlink>`).join(run(',', so));
+    last = m.index + m[0].length;
+  }
+  if (last < t.length) s += run(t.slice(last), o);
+  return s;
+}
 // **đậm**, `mã`, __nghiêng__
 function runs(text, o = {}) {
   const out = []; const re = /(\*\*[^*]+\*\*|`[^`]+`|__[^_]+__)/g; let last = 0, m;
   text = String(text);
-  if (st.refOff) text = text.replace(/\[(\d+(?:, ?\d+)*)\]/g, (m, n) => { const a = n.split(/, ?/).map(Number); return a.every(x => x >= 1 && x <= REFS) ? '[' + a.map(x => x + st.refOff).join(', ') + ']' : m; });
   while ((m = re.exec(text))) {
-    if (m.index > last) out.push(run(text.slice(last, m.index), o));
+    if (m.index > last) out.push(textRuns(text.slice(last, m.index), o));
     const t = m[0];
-    if (t.startsWith('**')) out.push(run(t.slice(2, -2), { ...o, bold: true }));
-    else if (t.startsWith('__')) out.push(run(t.slice(2, -2), { ...o, italic: true }));
+    if (t.startsWith('**')) out.push(textRuns(t.slice(2, -2), { ...o, bold: true }));
+    else if (t.startsWith('__')) out.push(textRuns(t.slice(2, -2), { ...o, italic: true }));
     else out.push(run(t.slice(1, -1), { ...o, font: 'Consolas', size: (o.size || 26) - 3 }));
     last = m.index + t.length;
   }
-  if (last < text.length) out.push(run(text.slice(last), o));
+  if (last < text.length) out.push(textRuns(text.slice(last), o));
   return out.join('');
 }
 const field = (instr, cached, o = {}) => `<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${instr} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r>${rpr(o)}<w:t>${esc(cached)}</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>`;
@@ -189,7 +209,9 @@ function eq(children, key) {
 // ---- khối mã
 function code(lines) {
   const arr = (Array.isArray(lines) ? lines : String(lines).replace(/\n$/, '').split('\n')); st.stats.code++;
-  return arr.map(l => para('Code', `<w:r><w:t xml:space="preserve">${esc(l === '' ? ' ' : l)}</w:t></w:r>`));
+  // khối ngắn thì giữ trọn trên một trang
+  const giu = arr.length <= 16;
+  return arr.map((l, i) => para('Code', `<w:r><w:t xml:space="preserve">${esc(l === '' ? ' ' : l)}</w:t></w:r>`, { keepNext: giu && i < arr.length - 1 }));
 }
 const note = t => para('Ghichu', runs(t));
 const center = (t, o = {}) => para(o.style || 'Normal', runs(t, o), { align: 'center', spacing: o.spacing });

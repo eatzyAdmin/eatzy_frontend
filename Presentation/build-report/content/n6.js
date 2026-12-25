@@ -1,4 +1,4 @@
-// Chương 6. Cài đặt và kiểm thử - viết lại; bỏ các số đo không có căn cứ của Đồ án 1
+// Chương 12. Cài đặt và kiểm thử - theo mã nguồn
 const { H1, H2, H3, H4, P, intro, bullets, numbered, table, code, D, tref, fref } = require('./nbase');
 module.exports = () => [
   H1('Cài đặt và kiểm thử hệ thống'),
@@ -27,7 +27,7 @@ module.exports = () => [
   ...code(['./gradlew :eatzy-order-service:bootRun']),
   P('Kiểm tra nhanh: trang của danh bạ dịch vụ tại cổng 8761 liệt kê đủ các dịch vụ, và Gateway trả lời ở cổng 8080.'),
   H3('Khởi chạy AI Service (FastAPI)'),
-  P('Dịch vụ AI chạy cùng Docker Compose ở cổng 8089 và tự đăng ký vào Eureka. Khóa Gemini được nạp qua biến môi trường `GEMINI_API_KEY`. Không có khóa thì dịch vụ vẫn chạy, chỉ các chức năng cần mô hình ngôn ngữ báo tạm thời không dùng được. Cách chạy riêng dịch vụ này cùng dữ liệu của Advisor được mô tả ở chương 12.'),
+  P('Dịch vụ AI chạy cùng Docker Compose ở cổng 8089 và tự đăng ký vào Eureka. Khóa Gemini được nạp qua biến môi trường `GEMINI_API_KEY`. Không có khóa thì dịch vụ vẫn chạy, chỉ các chức năng cần mô hình ngôn ngữ báo tạm thời không dùng được. Cách chạy riêng dịch vụ này cùng dữ liệu của Advisor được mô tả ở chương 10.'),
   H3('Khởi chạy các ứng dụng Frontend (Next.js Monorepo)'),
   ...code(['cd eatzy_frontend', 'pnpm install', 'pnpm dev']),
   P('Lệnh `pnpm dev` chạy các ứng dụng cùng lúc: khách hàng ở cổng 3000, tài xế 3001, nhà hàng 3002, quản trị (super-admin) 3003 và bản thử bố cục admin 3004. Máy ít bộ nhớ nên chạy từng ứng dụng.'),
@@ -35,7 +35,7 @@ module.exports = () => [
   H2('Kịch bản kiểm thử hệ thống (System E2E Testing)'),
   P('Ba kịch bản dưới đây đi qua ranh giới của nhiều dịch vụ. Mỗi kịch bản ghi rõ các bước và kết quả mong đợi. Kịch bản 2 có số liệu thật của một đơn đã chạy.'),
   H3('Kịch bản 1: Đăng ký, nộp hồ sơ và phê duyệt tài xế'),
-  P('**Mục đích:** kiểm tra use case ở mục 2.4.8, từ đăng ký đến khi tài xế được phép trực tuyến.'),
+  P('**Mục đích:** kiểm tra use case ở mục 3.4.7, từ đăng ký đến khi tài xế được phép trực tuyến.'),
   ...numbered([
     'Tài xế mở ứng dụng ở cổng 3001, đăng ký bằng email và nhập mã OTP nhận được.',
     'Tài xế điền thông tin cá nhân, giấy tờ tùy thân, bằng lái, phương tiện, lý lịch, ngân hàng rồi gửi. Ứng dụng chuyển sang trang chờ duyệt.',
@@ -56,7 +56,7 @@ module.exports = () => [
   ], [2.6, 4.8, 2.4], { center: [2] }),
   P('Nhánh lỗi cũng được thử: hai đơn khác bị hủy sau khi đã thu tiền và đều chuyển sang trạng thái đã hoàn tiền.'),
   H3('Kịch bản 3: Tổng hợp đánh giá bằng mô hình ngôn ngữ'),
-  P('**Mục đích:** kiểm tra API ở mục 2.4.7. Giao diện nhà hàng không có trang riêng cho API này, nên kịch bản gọi thẳng qua Gateway bằng công cụ gửi yêu cầu HTTP.'),
+  P('**Mục đích:** kiểm tra API ở mục 8.5.4. Giao diện nhà hàng không có trang riêng cho API này, nên kịch bản gọi thẳng qua Gateway bằng công cụ gửi yêu cầu HTTP.'),
   ...numbered([
     'Chuẩn bị một quán có ít nhất hai đánh giá: một 2 sao chê món nguội và giao trễ, một 5 sao khen ngon và đóng gói đẹp.',
     'Đăng nhập bằng tài khoản chủ quán, lấy mã truy cập và gọi `POST /api/v1/ai/restaurants/{id}/insights`.',
@@ -66,7 +66,7 @@ module.exports = () => [
   P('**Kết quả mong đợi:** lần đầu trả bốn phần bằng tiếng Việt, trong đó điểm mạnh nhắc hương vị và đóng gói, điểm cần cải thiện nhắc nhiệt độ món và thời gian giao; lần hai trả nhanh nhờ bản lưu; lần gọi của người khác bị từ chối. Khi bỏ khóa Gemini, API báo tạm thời không dùng được còn đặt hàng vẫn bình thường.'),
 
   H2('Đánh giá chung kết quả kiểm thử'),
-  P('Ngoài kịch bản bằng tay, mỗi dịch vụ có bộ kiểm thử tự động viết bằng JUnit và Spring Boot Test. ' + tref('n-test') + ' đếm số phương thức kiểm thử có trong mã nguồn. Khi chạy, số ca lớn hơn vì một phương thức có thể nhận nhiều bộ dữ liệu: dịch vụ đơn hàng có 121 phương thức nhưng chạy ra 743 ca (mục 12.7).'),
+  P('Ngoài kịch bản bằng tay, mỗi dịch vụ có bộ kiểm thử tự động viết bằng JUnit và Spring Boot Test. ' + tref('n-test') + ' đếm số phương thức kiểm thử có trong mã nguồn. Khi chạy, số ca lớn hơn vì một phương thức có thể nhận nhiều bộ dữ liệu: dịch vụ đơn hàng có 121 phương thức nhưng chạy ra 743 ca (mục 10.7).'),
   ...table('n-test', 'Kiểm thử tự động của phần backend', ['Dịch vụ', 'Phương thức', 'Nội dung chính'], [
     ['Tài khoản (auth)', '225', 'Đăng nhập, phiên, OTP, phân quyền, hồ sơ tài xế, giữ chỗ tài xế.'],
     ['Đơn hàng (order)', '121', 'Chuyển trạng thái, Saga, bù trừ, chống đặt trùng, phí giao hàng.'],
@@ -79,12 +79,12 @@ module.exports = () => [
     ['API Gateway', '11', 'Định tuyến, chặn đường dẫn nội bộ, CORS.'],
     ['Cấu hình (system-config)', '5', 'Đọc và sửa tham số.'],
   ], [3, 1.6, 5.4], { center: [1] }),
-  P('Kết quả chạy được nhóm ghi lại: đợt ngày 07/11/2026, 485 ca của dịch vụ tài khoản và 63 ca của thư viện chung đều đạt với MariaDB và Redis thật; dịch vụ thanh toán đạt 121 ca. Phía giao diện, 22 script kiểm thử gồm 139 ca đều đạt ở mốc nghiệm thu. Kết quả sau khi thêm phần Advisor được trình bày ở mục 12.7.'),
+  P('Kết quả chạy được nhóm ghi lại: đợt ngày 07/11/2026, 485 ca của dịch vụ tài khoản và 63 ca của thư viện chung đều đạt với MariaDB và Redis thật; dịch vụ thanh toán đạt 121 ca. Phía giao diện, 22 script kiểm thử gồm 139 ca đều đạt ở mốc nghiệm thu. Kiểm thử của phần Advisor được trình bày ở mục 10.7.'),
   P('Bộ dữ liệu demo cũng được đối chiếu bằng truy vấn: tám đơn (ba giao thành công, năm bị từ chối) thỏa 25 điều kiện bất biến giữa ví, sổ cái, số phần món và chuyến của tài xế, ví dụ tổng các dòng sổ cái phải bằng số dư ví.'),
   P('Các kiểm thử này chứng tỏ quy tắc nghiệp vụ được giữ đúng trong những tình huống đã nghĩ tới. Chúng không chứng minh được hệ thống chịu được bao nhiêu người dùng; phần đó thuộc mục kế tiếp.'),
 
   H2('Kiểm thử phi chức năng và Đánh giá hiệu năng chịu tải'),
-  P('Bản báo cáo Đồ án 1 từng nêu các con số như độ trễ 50 đến 150 ms, 500 người dùng đồng thời và tỷ lệ thành công 100%. Khi rà soát, nhóm không tìm thấy tệp kết quả đo nào làm căn cứ, nên các con số đó đã được bỏ. Mục này chỉ trình bày kịch bản đã chuẩn bị và cơ chế có thật trong mã.'),
+  P('Mục này trình bày kịch bản đo tải đã chuẩn bị và các cơ chế chịu lỗi có trong mã. Bài tải đầy đủ chưa được chạy nghiệm thu, nên báo cáo không nêu con số về độ trễ hay số người dùng đồng thời.'),
   H3('Kịch bản giả lập tải cao (Load Testing Configuration)'),
   P('Kho mã có kịch bản k6 với sáu kiểu tải (' + tref('n-k6') + '). Kịch bản tự dừng khi vượt ngưỡng để không báo kết quả sai.'),
   ...table('n-k6', 'Các kiểu kiểm thử tải đã chuẩn bị', ['Kiểu', 'Cách tăng tải', 'Mục đích'], [
@@ -99,7 +99,7 @@ module.exports = () => [
   P('Nhóm __chưa có kết quả nghiệm thu__ cho bài tải đầy đủ 30 phút, vì máy phát triển không đủ bộ nhớ để vừa chạy toàn hệ thống vừa phát tải. Do đó báo cáo không khẳng định số người dùng đồng thời mà hệ thống phục vụ được. Việc cần làm tiếp là chạy trên một máy chủ riêng và lưu kết quả cùng phiên bản mã.'),
   P('Công cụ quan sát đã sẵn sàng cho việc đo: các dịch vụ xuất số liệu cho Prometheus; Grafana có bảng theo dõi gồm 13 biểu đồ; tám quy tắc cảnh báo bao gồm dịch vụ mất kết nối, tỷ lệ lỗi cao, đơn Saga cần xem lại, sự kiện tồn đọng trong outbox và sự kiện rơi vào DLT.'),
   H3('Đánh giá cơ chế chịu lỗi và tự phục hồi'),
-  P('Báo cáo Đồ án 1 mô tả bộ ngắt mạch Resilience4j tại Gateway. Mã nguồn không dùng thư viện này. Khả năng chịu lỗi đến từ các cơ chế ở ' + tref('n-chiuloi') + '.'),
+  P('Hệ thống không dùng thư viện ngắt mạch. Khả năng chịu lỗi đến từ thời hạn chờ, giá trị dự phòng, lệnh lưu bền và chạy lại, tổng hợp ở ' + tref('n-chiuloi') + '.'),
   ...table('n-chiuloi', 'Các tình huống lỗi và cách hệ thống xử lý', ['Tình huống', 'Cách xử lý', 'Người dùng thấy gì'], [
     ['Dịch vụ AI hoặc Gemini ngừng', 'Thời hạn 25 giây, trả lỗi 503 cho riêng chức năng này.', 'Phần tổng hợp đánh giá báo tạm ngưng; đặt hàng bình thường.'],
     ['Dịch vụ thời tiết hoặc Mapbox lỗi', 'Dùng hệ số 1 hoặc phí cơ bản.', 'Vẫn đặt được hàng.'],

@@ -1,8 +1,8 @@
-// chllm.js - CHƯƠNG 13 MÔ-ĐUN MÔ HÌNH NGÔN NGỮ LỚN VÀ HỆ ĐA TÁC TỬ (nguồn: eatzy-ai-service/advisor/llm/*, routes_llm.py, briefing.py)
+// chllm.js - CHƯƠNG 11 MÔ-ĐUN MÔ HÌNH NGÔN NGỮ LỚN VÀ HỆ ĐA TÁC TỬ (nguồn: eatzy-ai-service/advisor/llm/*, routes_llm.py, briefing.py)
 const ox = require('../ox');
 const { P, H2, H3, bullets, numbered, table, figure, code, note, tref, fref } = ox;
 const FIG = require('path').join(__dirname, '..', 'figs') + '/';
-const intro = 'Chương này trình bày phần dùng mô hình ngôn ngữ lớn của Advisor: nguyên tắc phân vai giữa mô hình và mã nguồn, cách trích xuất vấn đề từ đánh giá, hệ đa tác tử trả lời câu hỏi của chủ quán, tác tử phản biện và các lớp bảo vệ. Kết quả đo nằm ở chương 14.';
+const intro = 'Chương này trình bày phần dùng mô hình ngôn ngữ lớn của Advisor: nguyên tắc phân vai giữa mô hình và mã nguồn, cách trích xuất vấn đề từ đánh giá, hệ đa tác tử trả lời câu hỏi của chủ quán, tác tử phản biện và các lớp bảo vệ. Kết quả đo nằm ở chương 13.';
 
 function chllm() {
   const o = [];
@@ -28,7 +28,7 @@ function chllm() {
   ], [2.6, 5.4, 5], { size: 24 }));
 
   o.push(H2('Trích xuất vấn đề từ đánh giá (CH3)'));
-  o.push(P('Bộ từ điển ở mục 11.5 nhanh và giải thích được nhưng chỉ bắt được cách nói đã khai báo. Bản dùng LLM nhận cùng đầu vào và trả về cùng 13 mã vấn đề ở Phụ lục A, để hai cách so sánh được với nhau và thay thế được cho nhau. Luồng xử lý ở ' + fref('l-trichxuat') + '.', { keepNext: true }));
+  o.push(P('Bộ từ điển ở mục 9.5 nhanh và giải thích được nhưng chỉ bắt được cách nói đã khai báo. Bản dùng LLM nhận cùng đầu vào và trả về cùng 13 mã vấn đề ở Phụ lục A, để hai cách so sánh được với nhau và thay thế được cho nhau. Luồng xử lý ở ' + fref('l-trichxuat') + '.', { keepNext: true }));
   o.push(...figure('l-trichxuat', 'Luồng trích xuất vấn đề bằng mô hình ngôn ngữ lớn', FIG + 'l-trichxuat.png', { width: 11.5 }));
   o.push(P('Đánh giá được gửi theo lô 10 câu để tiết kiệm lượt gọi. Với mỗi đánh giá, mô hình trả về cảm xúc chung (tích cực, tiêu cực, trung tính, lẫn lộn), danh sách vấn đề và danh sách khía cạnh được nhắc tới. Ba quy tắc quan trọng của lời dẫn: chỉ gán vấn đề khi khách thật sự phàn nàn; không gán khi khách phủ định (“không mặn”) hoặc khi từ đó nằm trong tên món (“xôi mặn”); và **mỗi vấn đề phải kèm đoạn chép nguyên văn làm bằng chứng**. Ví dụ một phần tử đầu ra:', { keepNext: true }));
   o.push(...code([
@@ -47,7 +47,7 @@ function chllm() {
   o.push(...figure('l-kientruc', 'Kiến trúc hệ đa tác tử của Advisor', FIG + 'l-kientruc.png', { width: 15.5 }));
   o.push(P('Hệ thống được viết bằng Python thuần, không dùng khung đa tác tử như AutoGen [20]. Luồng ở đây cố định và ngắn, nên một khung tổng quát chỉ thêm phụ thuộc mà không bớt việc. Về mặt ý tưởng, mỗi chuyên gia đi theo mẫu “suy luận rồi hành động” của ReAct [19] nhưng rút gọn còn một lượt chọn công cụ và một lượt viết, để số lần gọi mô hình có chặn trên rõ ràng: với k chuyên gia, một câu hỏi tốn 2 + 2k lần gọi khi không phải sửa, tức nhiều nhất 8 lần, cộng tối đa 2 lần sửa.'));
   o.push(H3('Công cụ'));
-  o.push(P('Công cụ là các hàm Python bọc lại đúng những bộ phân tích đã trình bày ở chương 11, chỉ đọc dữ liệu và trả kết quả đã cắt gọn (' + tref('l-congcu') + ').', { keepNext: true }));
+  o.push(P('Công cụ là các hàm Python bọc lại đúng những bộ phân tích đã trình bày ở chương 9, chỉ đọc dữ liệu và trả kết quả đã cắt gọn (' + tref('l-congcu') + ').', { keepNext: true }));
   o.push(...table('l-congcu', 'Chín công cụ và chuyên gia được phép dùng', ['Chuyên gia', 'Công cụ', 'Trả về', 'Tham số'], [
     ['Đánh giá', '`review_summary`', 'Số đánh giá, điểm trung bình, tỷ lệ trả lời, vấn đề hay gặp trong 28 ngày', '—'],
     ['Đánh giá', '`review_alerts`', 'Vấn đề đang tăng, tỷ lệ gần đây so với mức nền, việc nên làm', '—'],
@@ -61,7 +61,7 @@ function chllm() {
   ], [2.8, 3.2, 5, 2.4], { size: 24 }));
   o.push(P('Ba quy tắc giữ cho công cụ an toàn. **Mã quán do máy chủ gán** từ token đăng nhập, không phải tham số mô hình điền, nên mô hình không thể đọc dữ liệu quán khác dù bị dụ. **Không có công cụ nào sinh hay chạy SQL tự do**, và không có công cụ nào ghi dữ liệu. **Tham số số nguyên bị kẹp trong khoảng cho phép**: mô hình xin doanh thu 500 ngày thì nhận tối đa 90 ngày. Nếu một chuyên gia gọi công cụ của chuyên gia khác, lời gọi bị từ chối và được ghi lại.'));
   o.push(H3('Phương án một tác tử để so sánh'));
-  o.push(P('Để biết việc chia vai có đáng hay không, hệ thống có thêm phương án một tác tử: một lượt chọn công cụ trong toàn bộ chín công cụ, một lượt viết, dùng chung lời dẫn viết và chung tác tử phản biện. Hai phương án chỉ khác nhau ở cách tổ chức, nên chênh lệch đo được ở mục 14.10 là do kiến trúc chứ không do lời dẫn hay công cụ.'));
+  o.push(P('Để biết việc chia vai có đáng hay không, hệ thống có thêm phương án một tác tử: một lượt chọn công cụ trong toàn bộ chín công cụ, một lượt viết, dùng chung lời dẫn viết và chung tác tử phản biện. Hai phương án chỉ khác nhau ở cách tổ chức, nên chênh lệch đo được ở mục 13.10 là do kiến trúc chứ không do lời dẫn hay công cụ.'));
 
   o.push(H2('Tác tử phản biện'));
   o.push(P('Cách thường gặp là dùng thêm một mô hình để chấm mô hình. Đề tài không chọn cách đó: một mô hình có thể bỏ qua đúng loại lỗi mà nó hay mắc, và kết quả không lặp lại được. Tác tử phản biện của Advisor là **mã Python thuần**, tất định và kiểm thử được. Nó hoạt động theo ' + fref('l-phanbien') + '.', { keepNext: true }));
@@ -73,7 +73,7 @@ function chllm() {
     'bằng số phần tử của một danh sách kết quả (“có 3 món nên giảm giá”);',
     'đã có trong chính câu hỏi của chủ quán (“7 ngày qua”).',
   ]));
-  o.push(P('Có thêm hai luật chặt hơn. Dòng nào nhắc tên một món hay một nguyên liệu thì con số trong dòng chỉ được lấy từ số liệu của đúng món đó, hoặc từ số liệu chung của quán như doanh thu. Ngày tháng được so như ngày tháng: “đến 07/12” là sai khi dữ liệu tính đến 08/12. Hai luật này được thêm sau khi đo độ nhạy của bản đầu (mục 14.11).'));
+  o.push(P('Có thêm hai luật chặt hơn. Dòng nào nhắc tên một món hay một nguyên liệu thì con số trong dòng chỉ được lấy từ số liệu của đúng món đó, hoặc từ số liệu chung của quán như doanh thu. Ngày tháng được so như ngày tháng: “đến 07/12” là sai khi dữ liệu tính đến 08/12. Hai luật này được thêm sau khi đo độ nhạy của bản đầu (mục 13.11).'));
   o.push(P('Nguồn trích dẫn cũng được kiểm tra: tên công cụ trong ngoặc vuông phải là công cụ đã chạy ở lượt đó. Nếu có số hoặc nguồn không hợp lệ, danh sách lỗi được gửi lại cho tác tử viết, tối đa hai vòng. Vẫn còn lỗi thì câu chứa số sai bị lược và câu trả lời ghi rõ điều đó. Chủ quán thà nhận câu trả lời ngắn hơn còn hơn nhận một con số không có nguồn.'));
   o.push(P('**Giới hạn cần biết.** Phản biện biết con số thuộc món nào nhưng không biết nó mang nghĩa gì: nếu mô hình viết dự báo của một món vào chỗ số phần nên chuẩn bị của chính món đó, lỗi vẫn lọt. Nó cũng không đánh giá lời khuyên có hợp lý hay không; việc này cần người đọc và chưa được đo trong đề tài.'));
 
@@ -93,7 +93,7 @@ function chllm() {
   o.push(P('Hai điểm còn thiếu so với một hệ thống vận hành thật: các điểm cuối LLM chưa giới hạn số câu hỏi mỗi ngày của từng quán, và nội dung hỏi đáp chưa được lưu lại để kiểm toán (chỉ ghi nhật ký token, độ trễ, chi phí). Ngoài ra khách có thể tự viết thông tin cá nhân vào đánh giá; hệ thống chưa lọc trước khi gửi đi.'));
 
   o.push(H2('Tóm tắt chương'));
-  o.push(P('Mô-đun LLM của Advisor được xây quanh một ranh giới rõ: mô hình chọn việc và diễn đạt, mã nguồn tính số và kiểm tra. Trích xuất đánh giá buộc mô hình đưa bằng chứng nguyên văn; hỏi đáp buộc mọi con số phải có nguồn; mọi đường đều có phương án dự phòng không cần mô hình. Chương 14 đo xem cách làm này chính xác đến đâu, và việc chia thành nhiều tác tử có đáng với chi phí tăng thêm hay không.'));
+  o.push(P('Mô-đun LLM của Advisor được xây quanh một ranh giới rõ: mô hình chọn việc và diễn đạt, mã nguồn tính số và kiểm tra. Trích xuất đánh giá buộc mô hình đưa bằng chứng nguyên văn; hỏi đáp buộc mọi con số phải có nguồn; mọi đường đều có phương án dự phòng không cần mô hình. Chương 13 đo xem cách làm này chính xác đến đâu, và việc chia thành nhiều tác tử có đáng với chi phí tăng thêm hay không.'));
   return o;
 }
 module.exports = { chllm, intro };

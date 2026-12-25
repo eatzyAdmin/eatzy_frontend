@@ -1,11 +1,11 @@
-// Chương 3. Thiết kế hệ thống - viết lại theo mã nguồn
+// Chương 4. Thiết kế hệ thống - viết lại theo mã nguồn
 const { H1, H2, H3, H4, P, intro, bullets, numbered, table, code, D, tref, fref } = require('./nbase');
 module.exports = () => [
   H1('Thiết kế hệ thống'),
   intro('Chương này trình bày cách hệ thống được chia thành dịch vụ, cách các dịch vụ nói chuyện với nhau, cấu trúc lớp của các miền chính, hành vi khi có lỗi và các mẫu thiết kế đã dùng.'),
 
   H2('Thiết kế kiến trúc tổng thể và cơ chế giao tiếp liên dịch vụ'),
-  P('Eatzy dùng kiến trúc vi dịch vụ hướng sự kiện (' + fref('n-kientruc') + '). Trình duyệt chỉ biết một địa chỉ là API Gateway. Phía sau có tám dịch vụ Spring Boot và một dịch vụ Python. Mỗi dịch vụ Java có cơ sở dữ liệu MariaDB riêng; Redis và Kafka dùng chung [9].'),
+  P('Eatzy dùng kiến trúc vi dịch vụ hướng sự kiện (' + fref('n-kientruc') + '). Trình duyệt chỉ biết một địa chỉ là API Gateway. Phía sau có tám dịch vụ Spring Boot và một dịch vụ Python. Mỗi dịch vụ Java có cơ sở dữ liệu MariaDB riêng; Redis và Kafka dùng chung [46].'),
   ...D('n-kientruc', 'Sơ đồ kiến trúc tổng thể hệ thống', 'n-3-kientruc'),
   P(tref('n-dichvu') + ' nêu trách nhiệm của từng thành phần và cổng mặc định khi chạy ở máy phát triển.'),
   ...table('n-dichvu', 'Các dịch vụ của hệ thống và trách nhiệm chính', ['Dịch vụ', 'Cổng', 'Trách nhiệm chính'], [
@@ -29,14 +29,14 @@ module.exports = () => [
   P('Hệ thống kết hợp hai cách giao tiếp, chọn theo câu hỏi: bên gọi có cần kết quả ngay không?'),
   ...bullets([
     '**Đồng bộ, REST qua OpenFeign:** dùng khi cần câu trả lời để đi tiếp. Khi khách đặt hàng, dịch vụ đơn hàng gọi dịch vụ nhà hàng để lấy giá thật và gọi dịch vụ thanh toán để tính tiền giảm. Mỗi lời gọi có thời hạn chờ.',
-    '**Bất đồng bộ, sự kiện qua Kafka:** dùng khi chỉ cần báo tin. Khi đơn đổi trạng thái, dịch vụ đơn hàng phát sự kiện; dịch vụ truyền thông báo cho người dùng, dịch vụ tương tác cộng điểm sở thích. Bên phát không cần biết ai nhận [8].',
+    '**Bất đồng bộ, sự kiện qua Kafka:** dùng khi chỉ cần báo tin. Khi đơn đổi trạng thái, dịch vụ đơn hàng phát sự kiện; dịch vụ truyền thông báo cho người dùng, dịch vụ tương tác cộng điểm sở thích. Bên phát không cần biết ai nhận [45].',
   ]),
-  P('Thao tác liên quan đến tiền không dựa vào sự kiện mà do dịch vụ đơn hàng gọi trực tiếp theo từng bước của Saga, vì cần biết chắc kết quả (mục 3.3). Danh sách sự kiện đầy đủ nằm ở mục 4.4.'),
+  P('Thao tác liên quan đến tiền không dựa vào sự kiện mà do dịch vụ đơn hàng gọi trực tiếp theo từng bước của Saga, vì cần biết chắc kết quả (mục 4.3). Danh sách sự kiện đầy đủ nằm ở mục 5.4.'),
 
   H2('Thiết kế cấu trúc tĩnh hệ thống theo Thiết kế hướng miền (DDD)'),
-  P('Mỗi dịch vụ là một ngữ cảnh giới hạn (bounded context) của thiết kế hướng miền: có thực thể, quy tắc và dữ liệu riêng [10]. Cùng là món ăn, nhưng dịch vụ nhà hàng hiểu là một mục thực đơn có giá đang bán, còn dịch vụ đơn hàng chỉ giữ mã món và giá tại lúc mua. Nhờ đó chủ quán đổi giá mà đơn cũ không đổi.'),
+  P('Mỗi dịch vụ là một ngữ cảnh giới hạn (bounded context) của thiết kế hướng miền: có thực thể, quy tắc và dữ liệu riêng [47]. Cùng là món ăn, nhưng dịch vụ nhà hàng hiểu là một mục thực đơn có giá đang bán, còn dịch vụ đơn hàng chỉ giữ mã món và giá tại lúc mua. Nhờ đó chủ quán đổi giá mà đơn cũ không đổi.'),
   H3('Sơ đồ cấu trúc lớp chi tiết các thực thể cốt lõi'),
-  P('Phần này trình bày sơ đồ lớp của ba miền chính. Để dễ đọc, sơ đồ chỉ giữ thuộc tính và phương thức cần cho phần giải thích.'),
+  P('Phần này trình bày sơ đồ lớp của ba miền chính; các lớp của phần hỗ trợ ra quyết định nằm ở chương 8. Để dễ đọc, sơ đồ chỉ giữ thuộc tính và phương thức cần cho phần giải thích.'),
   H4('Miền nhà hàng và thực đơn'),
   P('Trong ' + fref('n-cl-menu') + ', một quán thuộc nhiều loại ẩm thực và có nhiều món. Món thuộc một danh mục và có thể có các nhóm tùy chọn, ví dụ nhóm Cỡ bắt buộc chọn một, nhóm Món thêm chọn từ không đến ba. Thuộc tính `availabilityQuantity` là số phần còn bán; `version` giúp phát hiện hai người cùng sửa một món.'),
   ...D('n-cl-menu', 'Sơ đồ lớp miền nhà hàng và thực đơn', 'n-3-class-menu'),
@@ -48,11 +48,9 @@ module.exports = () => [
   H4('Miền thanh toán và ví điện tử'),
   P('Trong ' + fref('n-cl-payment') + ', mỗi người dùng có một ví và nền tảng có một ví quỹ. Mọi thay đổi số dư tạo một dòng `WalletTransaction` có số dư sau giao dịch; hệ thống không sửa hay xóa dòng cũ. `PaymentOperation` nhớ các lệnh đã xử lý theo khóa, nhờ đó gọi lại cùng một lệnh thì nhận kết quả cũ chứ không trừ tiền lần nữa. `VoucherReservation` giữ mã giảm giá cho đơn và trả lại khi đơn hủy.'),
   ...D('n-cl-payment', 'Sơ đồ lớp miền thanh toán và ví', 'n-3-class-payment'),
-  H4('Miền phân tích bằng mô hình ngôn ngữ'),
-  P('Dịch vụ AI viết bằng Python, không có thực thể lưu lâu dài cho phần tổng hợp đánh giá: dữ liệu lấy từ dịch vụ tương tác, kết quả chỉ lưu tạm trong Redis. Các lớp tài liệu, đoạn văn bản và véc-tơ nhúng trong bản thiết kế RAG của Đồ án 1 không có trong mã nguồn nên không được vẽ ở đây. Cấu trúc của phần Advisor nằm ở chương 10 và 12.'),
 
   H2('Mô hình hóa hành vi động của hệ thống (Dynamic Behavioral Modeling)'),
-  P('Các sơ đồ tuần tự của từng use case đã có ở mục 2.4. Mục này đi sâu vào hai cơ chế giữ tiền đúng khi có lỗi: ký quỹ đơn COD và Saga bền vững.'),
+  P('Các sơ đồ tuần tự của từng use case đã có ở mục 3.4. Mục này đi sâu vào hai cơ chế giữ tiền đúng khi có lỗi: ký quỹ đơn COD và Saga bền vững.'),
   H3('Luồng xử lý giao dịch ký quỹ COD'),
   P('Lấy ví dụ một đơn COD có tiền món 35.000 đồng, phí giao hàng 18.000 đồng, tổng 53.000 đồng. Với tỷ lệ mặc định, quán nhận 28.000 đồng (trừ 20%), tài xế nhận 15.300 đồng (trừ 15%) và nền tảng giữ 9.700 đồng. Tiền đi như sau:'),
   ...numbered([
@@ -65,7 +63,7 @@ module.exports = () => [
   ...D('n-seq-cod1', 'Sơ đồ tuần tự thu ký quỹ khi tài xế nhận đơn COD', 'n-3-seq-cod1'),
   ...D('n-seq-cod2', 'Sơ đồ tuần tự chia tiền khi giao xong đơn COD', 'n-3-seq-cod2'),
   H3('Saga bền vững, bù trừ và khôi phục'),
-  P('Một đơn hàng cần nhiều dịch vụ cùng đổi dữ liệu mà không có giao dịch chung. Eatzy dùng mẫu Saga theo kiểu __điều phối__ (orchestration) [3]: dịch vụ đơn hàng ra lệnh từng bước và quyết định bước tiếp theo. Tài liệu Đồ án 1 gọi đây là Saga biên đạo (choreography), tức các dịch vụ tự phản ứng theo sự kiện; mã nguồn hiện tại không làm theo kiểu đó.'),
+  P('Một đơn hàng cần nhiều dịch vụ cùng đổi dữ liệu mà không có giao dịch chung. Eatzy dùng mẫu Saga theo kiểu __điều phối__ (orchestration) [40]: dịch vụ đơn hàng ra lệnh từng bước và quyết định bước tiếp theo. Cách còn lại là biên đạo (choreography), trong đó các dịch vụ tự phản ứng theo sự kiện của nhau; nhóm không chọn vì khi có lỗi khó biết đơn đang dừng ở bước nào.'),
   P(tref('n-saga') + ' liệt kê sáu loại lệnh và cách xử lý khi bên tham gia từ chối.'),
   ...table('n-saga', 'Các lệnh của Saga đơn hàng', ['Lệnh', 'Việc thực hiện theo thứ tự', 'Khi bị từ chối'], [
     ['INITIATE', 'Giữ số phần món, giữ mã giảm giá, thu tiền hoặc ghi nhận COD.', 'Đơn chuyển REJECTED và tạo lệnh CANCEL để bù.'],
@@ -78,8 +76,6 @@ module.exports = () => [
   P('Cần phân biệt __từ chối__ và __lỗi__. Từ chối là câu trả lời chắc chắn, ví dụ ví không đủ tiền. Lỗi là không biết kết quả, ví dụ mạng đứt; khi đó lệnh trở về READY và được chạy lại sau 2, 4, 8 giây, tăng dần đến tối đa khoảng 4 phút. ' + fref('n-st-saga') + ' là vòng đời của một lệnh. Bộ quét chạy mỗi giây; nếu một bản sao của dịch vụ nhận lệnh rồi bị tắt, sau 120 giây bản sao khác sẽ nhận lại.'),
   ...D('n-st-saga', 'Sơ đồ trạng thái của một lệnh Saga', 'n-3-st-saga'),
   P('Sự kiện gửi ra ngoài cũng được bảo vệ bằng mẫu transactional outbox: sự kiện được ghi vào bảng `order_outbox` cùng giao dịch với thay đổi của đơn, rồi mới được gửi lên Kafka. Nhờ đó không có chuyện đơn đã đổi mà sự kiện bị mất, hoặc ngược lại. Phía nhận lưu mã sự kiện đã xử lý để bỏ qua sự kiện trùng. Sự kiện xử lý lỗi sau các lần thử lại được chuyển vào topic có đuôi `.DLT` để xem lại.'),
-  H3('Luồng gọi mô hình ngôn ngữ'),
-  P('Luồng tổng hợp đánh giá đã được vẽ ở ' + fref('n-seq-ai') + '. Về thiết kế, ba lớp bảo vệ được đặt quanh lời gọi Gemini: lưu tạm kết quả để không gọi lặp, hạn mức theo quán để giới hạn chi phí, và thời hạn 25 giây để không giữ kết nối quá lâu. Mô hình lỗi chỉ làm mất chức năng này; đặt hàng và giao hàng không phụ thuộc vào nó.'),
 
   H2('Áp dụng các Mẫu thiết kế hướng đối tượng (GoF Design Patterns)'),
   P('Các mẫu thiết kế được đặt trong gói `designpattern` của từng dịch vụ. ' + tref('n-pattern') + ' tổng hợp những mẫu có thật trong mã nguồn; ba mục sau phân tích kỹ các mẫu quan trọng nhất.'),

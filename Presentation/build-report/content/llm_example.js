@@ -1,4 +1,4 @@
-// llm_example.js - mục 13.6: một lượt hỏi đáp thật, chép nguyên từ eval/ch4_runs.jsonl (không biên tập câu trả lời)
+// llm_example.js - mục 11.6: một lượt hỏi đáp thật, chép nguyên từ eval/ch4_runs.jsonl (không biên tập câu trả lời)
 const fs = require('fs'), path = require('path');
 const ox = require('../ox'), res = require('../res');
 const { P, bullets, table, tref } = ox; const { num, int } = res;

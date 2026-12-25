@@ -1,4 +1,4 @@
-// Chương 10 (phần a): phân tích và thiết kế hệ thống Advisor - yêu cầu, tác nhân, use case, hoạt động, tuần tự, trạng thái.
+// Chương 8 (phần a): phân tích và thiết kế hệ thống Advisor - yêu cầu, tác nhân, use case, hoạt động, tuần tự, trạng thái.
 // Mọi tên hàm, đường dẫn, bảng, ngưỡng đều lấy từ mã nguồn eatzy_microservices và eatzy_frontend ở thời điểm viết.
 const ox = require('../ox');
 const { P, H2, H3, H4, bullets, table, ucTable, figure, tref, fref } = ox;
@@ -81,7 +81,7 @@ function frSection(o) {
     bantin: 'Nhóm này gom các yêu cầu về bản tin hằng ngày và vòng đời của việc được đề xuất. Bản tin là điểm vào chính của chủ quán: hầu hết các bộ phân tích khác đóng góp một mục vào đó, riêng hỏi đáp đi bằng đường riêng.',
     dubao: 'Nhóm dự báo là phần lõi định lượng của đề tài; các yêu cầu ở đây chi phối phần lớn thiết kế dữ liệu (nhu cầu bị che, đặc trưng thời tiết và lịch).',
     kho: 'Nhóm nguyên liệu gồm hai nửa: nửa nghiệp vụ nằm ở dịch vụ nhà hàng (Java, ghi kho và định mức) và nửa phân tích nằm ở dịch vụ AI (Python, gợi ý nhập và phát hiện hao hụt). Hai nửa chỉ giao tiếp qua cơ sở dữ liệu và sự kiện Kafka.',
-    danhgia: 'Nhóm đánh giá biến văn bản tự do của khách thành mã vấn đề đếm được, rồi từ số đếm suy ra cảnh báo và hành động. Bộ trích xuất mặc định là từ điển; bản LLM là phần mở rộng có kiểm chứng bằng trích dẫn.',
+    danhgia: 'Nhóm đánh giá biến văn bản tự do của khách thành mã vấn đề đếm được, rồi từ số đếm suy ra cảnh báo và hành động. Bộ trích xuất mặc định là từ điển; bản LLM chạy khi được gọi, có kiểm chứng bằng trích dẫn.',
     gia: 'Nhóm này gồm các phân tích chiến lược cho chủ quán: giá, thực đơn, giờ mở cửa. Chúng có chu kỳ dài hơn bản tin hằng ngày nhưng cùng được hiển thị trong bản tin để chủ quán thấy ở một chỗ.',
     hoidap: 'Hỏi đáp cho phép chủ quán đặt câu hỏi tự nhiên thay vì lần từng màn hình. Có hai đường: bộ quy tắc xác định (luôn sẵn có) và bộ LLM (cần khóa API).',
     nen: 'Nhóm cuối gồm các yêu cầu về dữ liệu đầu vào mà Advisor phụ thuộc vào. Đây là chỗ các dịch vụ Java và dịch vụ AI gặp nhau.',
@@ -163,7 +163,7 @@ function ucDiagramSection(o) {
   o.push(H2('Sơ đồ use case'));
   o.push(P('Mục này trình bày các use case của Advisor theo hai tầng. Tầng trên là sơ đồ tổng quát ở ' + fref('a-uc-tongquat') + ', chỉ cho thấy các nhóm chức năng và những tác nhân tương tác với từng nhóm. Tầng dưới là năm sơ đồ chi tiết theo nhóm, mỗi sơ đồ thể hiện từng use case có mã UC-xx cùng các quan hệ include và extend. Quy ước vẽ giống báo cáo SRS mẫu: tác nhân là hình chữ nhật bo tròn, use case là hình oval nằm trong khung ranh giới hệ thống, đường liền nối tác nhân với use case, đường nét đứt có mũi tên thể hiện quan hệ giữa các use case.'));
   o.push(...F('a-uc-tongquat', 'Sơ đồ use case tổng quát của Advisor', 'a-uc-tongquat', 11.5));
-  o.push(P('Đọc ' + fref('a-uc-tongquat') + ' từ trái sang phải: chủ quán dùng tám nhóm chức năng; Hệ thống nền (đơn hàng, Kafka) chỉ tác động đến nhóm ghi nhận dữ liệu nền; quản trị viên chỉ tác động đến nhóm cấu hình và vận hành; Open-Meteo gắn với dự báo và nhà cung cấp LLM gắn với hỏi đáp. Việc chỉ có một tác nhân người dùng nghiệp vụ là kết quả của giới hạn đã nêu ở ' + tref('a-actor') + ': Advisor hiện phục vụ chủ sở hữu quán.'));
+  o.push(P('Đọc ' + fref('a-uc-tongquat') + ' từ trái sang phải: chủ quán dùng tám nhóm chức năng; Hệ thống Eatzy (đơn hàng, Kafka) chỉ tác động đến nhóm ghi nhận dữ liệu nền; quản trị viên chỉ tác động đến nhóm cấu hình và vận hành; Open-Meteo gắn với dự báo và nhà cung cấp LLM gắn với hỏi đáp. Việc chỉ có một tác nhân người dùng nghiệp vụ là kết quả của giới hạn đã nêu ở ' + tref('a-actor') + ': Advisor hiện phục vụ chủ sở hữu quán.'));
   o.push(H3('Nhóm dự báo và gợi ý nhập hàng'));
   o.push(P(fref('a-uc-nhom1') + ' mô tả các use case xoay quanh dự báo. UC-03 bao hàm UC-24 vì mọi dự báo đều cần thời tiết; UC-09 bao hàm UC-03 vì nhu cầu nguyên liệu được suy ra từ dự báo món nhân định mức.'));
   o.push(...F('a-uc-nhom1', 'Sơ đồ use case: dự báo và gợi ý nhập hàng', 'a-uc-nhom1', 14.5));
@@ -183,7 +183,7 @@ function ucDiagramSection(o) {
   o.push(H3('Nhóm bản tin, hỏi đáp và dữ liệu nền'));
   o.push(P(fref('a-uc-nhom4') + ' gồm các use case tổng hợp và các use case vận hành. UC-19 mở rộng UC-18 (cùng hỏi đáp, nhưng dùng LLM), và bao hàm UC-26 vì không có khóa LLM thì chức năng này trả 503.'));
   o.push(...F('a-uc-nhom4', 'Sơ đồ use case: bản tin, hỏi đáp và dữ liệu nền', 'a-uc-nhom4', 14.5));
-  o.push(P('Việc UC-19 chỉ mở rộng chứ không thay thế UC-18 là quyết định thiết kế: bộ quy tắc luôn chạy được, không cần khóa, không tốn tiền và cho kết quả lặp lại; LLM chỉ thêm khả năng hiểu câu hỏi tự do. Nếu LLM lỗi giữa chừng, mã tự rơi về bộ quy tắc (xem mục tuần tự). Hai tác nhân Hệ thống nền và Quản trị viên chỉ liên quan tới những use case không có giao diện người dùng.'));
+  o.push(P('Việc UC-19 chỉ mở rộng chứ không thay thế UC-18 là quyết định thiết kế: bộ quy tắc luôn chạy được, không cần khóa, không tốn tiền và cho kết quả lặp lại; LLM chỉ thêm khả năng hiểu câu hỏi tự do. Nếu LLM lỗi giữa chừng, mã tự rơi về bộ quy tắc (xem mục tuần tự). Hai tác nhân Hệ thống Eatzy và Quản trị viên chỉ liên quan tới những use case không có giao diện người dùng.'));
   o.push(H3('Danh sách use case'));
   o.push(P(tref('a-uclist') + ' tổng hợp toàn bộ use case, tác nhân chính, yêu cầu chức năng liên quan và điểm vào trong hệ thống. Mười bảy use case quan trọng nhất được đặc tả chi tiết ở mục tiếp theo.'));
   o.push(...table('a-uclist', 'Danh sách use case của Advisor', ['Mã', 'Tên use case', 'Tác nhân', 'Yêu cầu', 'Điểm vào', 'Trạng thái'], UCS, [0.9, 3.2, 2.1, 1.6, 4.0, 1.3], { size: 20, center: [0, 5] }));
@@ -296,6 +296,8 @@ function ucSpecSection(o) {
     ['Quy tắc nghiệp vụ liên quan', '• Nháp chỉ là gợi ý; hệ thống không bao giờ tự gửi phản hồi.\n• Không được cam kết bồi thường thay chủ quán; quy tắc được kiểm bằng mã, không dựa vào lời nhắc.\n• Phản hồi chỉ gửi được bởi chủ quán sở hữu đánh giá (kiểm tra ở dịch vụ đánh giá).\n• Nháp không được lưu nên mỗi lần xem được tính lại; phản hồi gửi từ nháp được ghi reply_source = AI_ASSISTED, phản hồi viết tay ghi MANUAL.'],
   ]));
   o.push(P('Hàng quy tắc cuối của ' + tref('a-uc-12') + ' nêu ranh giới của FR-27: gửi được ngay trên trang Cố vấn AI nhưng luôn do người bấm. Nhóm giữ thiết kế này vì hai lý do: chủ quán cần chịu trách nhiệm với lời đã gửi cho khách, và kiểm tra bằng mã chỉ chặn được những cam kết đã biết trước, chưa đủ để tự gửi.'));
+
+  o.push(require('./uc-ai')());
 
   o.push(H3('Nhóm giá, thực đơn và giờ mở cửa'));
   o.push(P('Ba use case sau là các phân tích chiến lược, đặc tả ở ' + tref('a-uc-14') + ', ' + tref('a-uc-15') + ' và ' + tref('a-uc-16') + '.'));
@@ -533,7 +535,7 @@ function closingSection(o) {
     ['Trích xuất đánh giá bằng LLM', 'Thay từ điển trong cảnh báo', 'Chạy riêng qua API, cảnh báo vẫn dùng từ điển', 'Độ chính xác trên văn bản thật vẫn chưa kiểm chứng'],
     ['Xu hướng loại món toàn khu', 'Có trong bản tin', 'Trả về qua GET /menu (trường area_trends), chỉ loại món có từ ba quán bán; chưa hiện trên bản tin', 'Chủ quán chưa thấy trực tiếp'],
     ['Trạng thái hành động', 'Chuyển trạng thái có kiểm soát', 'Ghi đè không kiểm tra trạng thái hiện tại', 'Không có lịch sử thay đổi quyết định'],
-    ['Mô hình nguồn', 'Gemini 2.5 Flash', 'Mặc định gemini-3.5-flash-lite vì mô hình cũ không mở cho tài khoản mới', 'Số đo ở chương 13 và 14 gắn với mô hình này'],
+    ['Mô hình nguồn', 'Gemini 2.5 Flash', 'Mặc định gemini-3.5-flash-lite vì mô hình cũ không mở cho tài khoản mới', 'Số đo ở chương 11 và 13 gắn với mô hình này'],
     ['Nguồn thời tiết khi lỗi', 'Cho biết đang thiếu thời tiết', 'Dùng giá trị mặc định mà không đánh dấu', 'Dòng thời tiết có thể hiển thị số mặc định như số thật'],
   ], [2.4, 3.2, 4.2, 3.4], { size: 20 }));
   o.push(P('Nhìn chung các khác biệt ở ' + tref('a-khac') + ' đều rơi vào hai loại: khâu cuối cùng của một chuỗi chưa nối (nhận sự kiện tồn món, hiện xu hướng toàn khu, lưu vết hỏi đáp) và tự động hóa theo lịch. Cả hai đều không ảnh hưởng đến các kết quả cốt lõi của đề tài (dự báo, gợi ý nhập hàng, cảnh báo đánh giá), vốn chạy được từ đầu đến cuối với dữ liệu mô phỏng. Nhưng chúng là điều kiện cần để chuyển từ nguyên mẫu sang dùng thật, nên được nhóm ghi lại trong hướng phát triển.'));

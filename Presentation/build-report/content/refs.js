@@ -1,4 +1,5 @@
-// refs.js - tài liệu tham khảo của phần Advisor (đánh số tiếp sau các tài liệu của Đồ án 1)
+// refs.js - tài liệu tham khảo. Trong content/, trích dẫn viết [k] với k là vị trí trong danh sách này (từ 1);
+// khi dựng, ox.js đánh số lại theo thứ tự xuất hiện đầu tiên trong báo cáo và in thành số nhỏ ở trên.
 module.exports = [
     'G. Ke et al., “LightGBM: A Highly Efficient Gradient Boosting Decision Tree,” Advances in Neural Information Processing Systems 30 (NeurIPS), 2017.',
     'M. Khouja, “The single-period (news-vendor) problem: literature review and suggestions for future research,” Omega, vol. 27, no. 5, pp. 537–553, 1999.',
@@ -37,4 +38,14 @@ module.exports = [
     'M. Cemri et al., “Why Do Multi-Agent LLM Systems Fail?,” arXiv:2503.13657, 2025.',
     'L. Zheng et al., “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,” NeurIPS 2023 Datasets and Benchmarks Track, arXiv:2306.05685.',
     'Grab, “Grab deploys agentic AI to empower merchants and driver partners,” 08/04/2025, https://investors.grab.com (mục News).',
-  ];
+    'Saigon Technology, “Tổng quan về Microservices (Phần 1),” Saigon Technology Careers, 2024, https://careers.saigontechnology.com/blog-detail/tong-quan-ve-microservices-phan-1 (truy cập 07/2026).',
+    'Viblo, “Kiến trúc Microservices,” 2020, https://viblo.asia/p/kien-truc-microservices-3RL1BKj7Vao (truy cập 07/2026).',
+    'S. Karthik, “The Ultimate Saga: Food Delivery system using Microservices,” Medium, 2024, https://medium.com/@saikarthik952/the-ultimate-saga-food-delivery-system-using-microservices-fd85ca8f247d (truy cập 07/2026).',
+    'Kenh14, “Giao nhận đồ ăn trực tuyến tại Việt Nam có thực sự làm nên chuyện?,” 11/09/2020, https://kenh14.vn/giao-nhan-do-an-truc-tuyen-tai-viet-nam-co-thuc-su-lam-nen-chuyen-20200911120930668.chn (truy cập 07/2026).',
+    'VnEconomy, “Nắng nóng và đô thị hóa thúc đẩy xu hướng ‘đi chợ online’,” Tạp chí Kinh tế Việt Nam, 2024, https://vneconomy.vn/nang-nong-va-do-thi-hoa-thuc-day-xu-huong-di-cho-online.htm (truy cập 07/2026).',
+    'VNPT Cloud, “Microservices là gì? Kiến trúc, lợi ích và cách hoạt động,” 2024, https://cloud.vnpt.vn/blog/microservices-la-gi-347 (truy cập 07/2026).',
+    'Viettel IDC, “Microservice là gì? Tìm hiểu về kiến trúc microservice từ A - Z,” 2023, https://viettelidc.com.vn/tin-tuc/microservice-la-gi (truy cập 07/2026).',
+    'Viện FMIT, “Message-driven Microservices là gì,” Từ điển Quản lý FMIT, 2022, https://fmit.vn/tu-dien-quan-ly/message-driven-microservices-la-gi (truy cập 07/2026).',
+    'Folio3 Foodtech, “Food Delivery App Architecture Explained For Foodtech Leaders,” 2023, https://foodtech.folio3.com/blog/food-delivery-app-architecture-explained/ (truy cập 07/2026).',
+    'C. Richardson, “Self-contained service pattern,” Microservices.io, 2023, https://microservices.io/patterns/decomposition/self-contained-service.html (truy cập 07/2026).',
+];

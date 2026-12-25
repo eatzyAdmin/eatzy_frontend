@@ -151,13 +151,13 @@ const slides = [
   'Vẫn có chỗ bỏ sót: ức gà cũng bị thất thoát cùng lúc nhưng mức lệch quá nhỏ, dưới ngưỡng, nên hệ thống không báo.',
 ] },
 { t: 'Kết quả CH3 và CH4', part: '5 · Kết quả', cue: '[Chuyển slide 28. Nói CH3, CH4, rồi bắt buộc nói khung viền đỏ về nhãn.]', ask: ['ch4a', 'nhan', 'ch4b', 'chiphi'], say: [
-  '**Trả lời câu hỏi ba:** Gemini đọc đánh giá đúng hơn từ điển, F1 **0,987 so với 0,947**. Từ điển hay nhầm tên món, chẳng hạn thấy “thịt nguội” thì tưởng khách chê món nguội. Nhưng ở việc bắt cặp khía cạnh với cảm xúc thì từ điển lại nhỉnh hơn một chút.',
-  'Em xin nói rõ một điều: nhãn dùng để chấm do **một mô hình khác là Claude gán, không phải người gán**, và lời đánh giá ghép từ mẫu câu. Vì vậy 0,987 nên hiểu là mức trần, với đánh giá thật thì sẽ thấp hơn.',
+  '**Trả lời câu hỏi ba:** Gemini đọc đánh giá **ngang** từ điển chứ không hơn, F1 **0,987 so với 0,990**. Có một điều kiện: từ điển phải được biết trước tên các món của quán để bỏ qua. Nếu không, nó thấy “thịt nguội” thì tưởng khách chê món nguội, và điểm chỉ còn 0,947. Gemini nhỉnh hơn ở việc đoán cảm xúc chung.',
+  'Em xin nói rõ một điều: nhãn dùng để chấm do **một mô hình khác là Claude gán, không phải người gán**, và lời đánh giá ghép từ mẫu câu. Vì vậy các điểm này nên hiểu là mức trần, với đánh giá thật thì sẽ thấp hơn.',
   '**Trả lời câu hỏi bốn:** trên 36 câu hỏi, nhiều tác tử **không đúng hơn** một tác tử. Cả hai đều nêu đủ 32 trên 33 số liệu chính, nhưng nhiều tác tử tốn gấp 2,1 lần token và chậm gấp 2,8 lần. Lý do là phần khó, tức tính toán, đã nằm trong mã nguồn. Kết quả này cùng chiều với nghiên cứu của Cemri năm 2025. Vì vậy sản phẩm mặc định dùng một tác tử.',
   'Còn bước phản biện thì có tác dụng: nhóm cố ý sửa sai số trong câu trả lời, nó bắt được **93 phần trăm**. Điểm yếu là khi tráo hai số đúng cho nhau thì chỉ bắt được 61 phần trăm.',
 ] },
 { t: 'Kết luận', part: '6 · Kết luận', cue: '[Chuyển slide 29. Đọc cột “Trả lời”, rồi ba khung, rồi dừng ở câu kết luận chung.]', ask: [], say: [
-  'Tổng kết lại bốn câu hỏi. Thời tiết có giúp, nhưng ít. Newsvendor có dấu hiệu lãi hơn, nhưng chưa chắc chắn. Mô hình ngôn ngữ lớn đọc đánh giá tốt hơn từ điển. Nhiều tác tử thì không đúng hơn mà tốn gấp đôi. Nhóm đã dùng chính các kết quả này để chỉnh sản phẩm, như cột bên phải.',
+  'Tổng kết lại bốn câu hỏi. Thời tiết có giúp, nhưng ít. Newsvendor có dấu hiệu lãi hơn, nhưng chưa chắc chắn. Mô hình ngôn ngữ lớn đọc đánh giá ngang với từ điển. Nhiều tác tử thì không đúng hơn mà tốn gấp đôi. Nhóm đã dùng chính các kết quả này để chỉnh sản phẩm, như cột bên phải.',
   'Có ích rõ nhất là bốn thứ: bù nhu cầu bị che, phát hiện sự cố qua đánh giá, phát hiện hao hụt, và kiểm số bằng mã nguồn. Có ích nhưng cần điều kiện là newsvendor, vì phải dùng đúng phân phối, và độ nhạy giá, mới có 4 trên 96 món đủ tin cậy. Chưa có lợi là dùng nhiều tác tử và lịch bóng đá.',
   'Kết luận chung: với quán nhỏ, giá trị đến từ việc **hiểu đúng dữ liệu và kiểm chứng được**, nhiều hơn là từ một mô hình phức tạp hơn.',
 ] },

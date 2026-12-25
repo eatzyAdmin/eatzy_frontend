@@ -1,4 +1,4 @@
-// build.js - dựng báo cáo hợp nhất: giữ Đồ án 1, chuẩn hóa theo định dạng SRS, chèn các chương Eatzy Advisor.
+// build.js - dựng báo cáo từ content/ theo định dạng SRS (khung docx, bìa và ảnh màn hình lấy từ x1_).
 // Chạy: node build.js [đầu-ra.docx]      (sau đó: powershell -File finalize.ps1 để cập nhật mục lục và xuất PDF)
 const fs = require('fs'), path = require('path');
 const JSZip = require('C:/Users/OWNER/source/Eatzy/StructPaper/node_modules/.pnpm/jszip@3.10.2/node_modules/jszip');
@@ -63,11 +63,13 @@ async function pack(outFile, parts, o = {}) {
 
 function makeBody(da, opt) {
   const log = {}; const out = [];
-  const content = require('./content');
+  const content = require(process.env.BAN === 'thugon' ? './content-thugon' : './content'); // BAN=thugon: bản thu gọn
   out.push(...front.cover(da), ...front.frontMatter(), ...front.summary());
-  // chương 1-6 viết lại trong content/n1.js đến n6.js (không còn lấy từ docx Đồ án 1)
-  out.push(...content.base());
-  out.push(...content.afterDa1(da, D, log));
+  out.push(...content.body());
+  if (process.env.XEM_NHANH) { // chỉ bìa, tóm tắt, chương 1, 2, kết luận, tài liệu tham khảo: để xem nhanh trình bày
+    const all = out.flat(Infinity).filter(Boolean), h1 = all.map((x, i) => /<w:pStyle w:val="Heading1"/.test(x) ? i : -1).filter(i => i >= 0); // h1[0] là tóm tắt
+    return { body: [...all.slice(0, h1[3]), ...all.slice(h1[14])].join(''), log };
+  }
   return { body: ox.flat(out), log };
 }
 
@@ -81,7 +83,7 @@ async function main() {
   const docXml = da.head + bodyXml + da.tail;
   let rels = rd(X1, 'word/_rels/document.xml.rels');
   rels = rels.replace('</Relationships>', st.media.map(m => `<Relationship Id="${m.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.name}"/>`).join('') + '</Relationships>');
-  // bỏ ảnh của docx Đồ án 1 không còn được nhắc tới (ảnh dùng lại đã được ox.figure thêm vào st.media)
+  // bỏ ảnh của docx khung không còn được nhắc tới (ảnh dùng lại đã được ox.figure thêm vào st.media)
   const drop = new Set();
   rels = rels.replace(/<Relationship [^>]*relationships\/image"[^>]*\/>/g, r => { const id = r.match(/Id="([^"]+)"/)[1]; if (docXml.includes('"' + id + '"')) return r; drop.add('word/' + r.match(/Target="([^"]+)"/)[1]); return ''; });
   for (const m of rels.matchAll(/Target="(media\/[^"]+)"/g)) drop.delete('word/' + m[1]);

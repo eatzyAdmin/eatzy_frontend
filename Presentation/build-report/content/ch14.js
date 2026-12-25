@@ -1,4 +1,4 @@
-// ch14.js - CHƯƠNG 14 THỰC NGHIỆM VÀ KẾT QUẢ: mọi con số lấy từ eval/results.json, weather_ablation.json, llm_eval.json (qua res.js).
+// ch14.js - CHƯƠNG 13 THỰC NGHIỆM VÀ KẾT QUẢ: mọi con số lấy từ eval/results.json, weather_ablation.json, llm_eval.json (qua res.js).
 const ox = require('../ox'); const res = require('../res');
 const { P, H2, H3, bullets, table, figure, note, tref, fref } = ox; const { R, W, L, num, pct, int } = res;
 const FIG = require('path').join(__dirname, '..', 'figs') + '/';
@@ -22,7 +22,7 @@ function ch14() {
     '**Đáp án ẩn chỉ dùng để chấm.** Script đọc các bảng `sim_*` (nhu cầu thật, độ co giãn thật, sự cố cài sẵn); Advisor không đọc.',
     '**Báo cáo cả kết quả không có lợi**, kèm lý do khả dĩ.',
   ]));
-  o.push(P('Dữ liệu là mô phỏng (mục 9.2). Các con số cho biết phương pháp có tìm lại được điều đã cài sẵn hay không và so các phương án với nhau; chúng không phải mức cải thiện sẽ đạt được ở quán thật.'));
+  o.push(P('Dữ liệu là mô phỏng (mục 7.2). Các con số cho biết phương pháp có tìm lại được điều đã cài sẵn hay không và so các phương án với nhau; chúng không phải mức cải thiện sẽ đạt được ở quán thật.'));
 
   /* 14.2 */
   o.push(H2('Độ chính xác dự báo'));
@@ -33,7 +33,7 @@ function ch14() {
     ['Pinball loss ở phân vị 0,5', num(f.pinball50_model, 3), num(f.pinball50_roll7, 3), '—'],
     ['Tỷ lệ ngày thực tế nằm trong khoảng 80%', pct(f.coverage_80), '—', '—'],
   ], [4.6, 2.4, 2.4, 2.4], { center: [1, 2, 3] }));
-  o.push(P(`Mô hình giảm sai số khoảng **${num((f.wape_roll7 - f.wape_model) / f.wape_roll7 * 100, 1)}%** so với trung bình 7 ngày. Mức này khiêm tốn: số phần mỗi món mỗi ngày nhỏ (thường dưới 30) nên phần nhiễu ngẫu nhiên lớn, và trung bình 7 ngày đã bắt được phần lớn mức nền. Khoảng dự báo 80% phủ ${pct(f.coverage_80)} giá trị thực, tức **hơi rộng** hơn cần thiết: chủ quán được cảnh báo an toàn hơn một chút so với mức danh nghĩa, đổi lại P90 hơi cao. Sai lệch này là một trong các nguyên nhân của kết quả ở mục 14.4.`));
+  o.push(P(`Mô hình giảm sai số khoảng **${num((f.wape_roll7 - f.wape_model) / f.wape_roll7 * 100, 1)}%** so với trung bình 7 ngày. Mức này khiêm tốn: số phần mỗi món mỗi ngày nhỏ (thường dưới 30) nên phần nhiễu ngẫu nhiên lớn, và trung bình 7 ngày đã bắt được phần lớn mức nền. Khoảng dự báo 80% phủ ${pct(f.coverage_80)} giá trị thực, tức **hơi rộng** hơn cần thiết: chủ quán được cảnh báo an toàn hơn một chút so với mức danh nghĩa, đổi lại P90 hơi cao. Sai lệch này là một trong các nguyên nhân của kết quả ở mục 13.4.`));
 
   /* 14.3 */
   const A = W.all, Rn = W.rain, Dr = W.dry, ci = W.gain_ci95_pct;
@@ -60,12 +60,12 @@ function ch14() {
   ], [3, 2.6, 2.6, 1.9, 1.7], { center: [1, 2, 3, 4] }));
   o.push(note(`**Trả lời CH2:** newsvendor có dấu hiệu lãi hơn, nhưng chưa chắc chắn. Lãi gộp tăng **${num(af.gain_pct, 1)}%**, ba khoảng lần lượt ${af.gain_pct_by_fold.map(x => sgn(x, 1) + '%').join(', ')}; khoảng tin cậy 95% (bootstrap theo quán) từ ${sgn(af.gain_ci95_pct[0], 1)}% đến ${num(af.gain_ci95_pct[1], 1)}% vẫn chạm 0, và chỉ ${af.restaurants_better} quán lãi hơn.`));
   o.push(P(`**Bản đầu cho kết luận ngược lại.** Mô hình dự báo ra một phân phối nhị thức âm, nhưng bản đầu chỉ giữ ba phân vị 10%, 50%, 90% rồi nối thẳng để tìm số phần. Phân phối lệch phải nên cách nối thẳng cho số cao hơn đúng, hệ thống khuyên chuẩn bị dư: tiền hàng thừa tăng ${num(od.waste_cost_change_pct, 0)}% và lãi giảm ${num(Math.abs(od.gain_pct), 1)}%. Bản hiện tại lấy phân vị trực tiếp từ phân phối và có kiểm thử giữ điều này. Bài học về phương pháp: một kết quả xấu cần được truy nguyên nhân trước khi kết luận rằng phương pháp không có ích.`));
-  o.push(P(`Mức tăng nhỏ là hợp lý, vì hệ số 1,1 của cách làm hiện tại vốn đã gần phân vị tối ưu của nhiều món. Phần lợi chủ yếu đến từ việc bớt hàng thừa (${sgn(af.waste_cost_change_pct, 1)}% tiền hàng thừa) trong khi số phần bán gần như không đổi. Khoảng dự báo hơi rộng (mục 14.2) và bước bù cầu còn cộng dư (mục 14.5) có thể còn kéo kết quả xuống. Trên sản phẩm, số phần đề xuất được trình bày như gợi ý, đặt cạnh khoảng dự báo và mức hiện tại để chủ quán so.`));
+  o.push(P(`Mức tăng nhỏ là hợp lý, vì hệ số 1,1 của cách làm hiện tại vốn đã gần phân vị tối ưu của nhiều món. Phần lợi chủ yếu đến từ việc bớt hàng thừa (${sgn(af.waste_cost_change_pct, 1)}% tiền hàng thừa) trong khi số phần bán gần như không đổi. Khoảng dự báo hơi rộng (mục 13.2) và bước bù cầu còn cộng dư (mục 13.5) có thể còn kéo kết quả xuống. Trên sản phẩm, số phần đề xuất được trình bày như gợi ý, đặt cạnh khoảng dự báo và mức hiện tại để chủ quán so.`));
 
   /* 14.5 */
   const e = s4.estimation_on_stockout_cells, fw = s4.forecast_wape_vs_true_demand;
   o.push(H2('Bù nhu cầu bị che khi hết hàng'));
-  o.push(P(`Khi món hết giữa ngày, số bán thấp hơn nhu cầu. Bộ mô phỏng ghi lại số khách muốn mua mà không mua được, nên đo được bước bù ở mục 11.3.1 đúng đến đâu trên ${int(e.all.censored_cells)} ô món–ngày có hết hàng (${tref('s4res')}).`, { keepNext: true }));
+  o.push(P(`Khi món hết giữa ngày, số bán thấp hơn nhu cầu. Bộ mô phỏng ghi lại số khách muốn mua mà không mua được, nên đo được bước bù ở mục 9.3.1 đúng đến đâu trên ${int(e.all.censored_cells)} ô món–ngày có hết hàng (${tref('s4res')}).`, { keepNext: true }));
   o.push(...table('s4res', 'Tác dụng của bước bù nhu cầu bị che', ['Chỉ số', 'Không bù', 'Có bù'], [
     ['Độ lệch của nhu cầu ước lượng so với thật', sgn(e.all.bias_pct_raw, 1) + '%', sgn(e.all.bias_pct_compensated, 1) + '%'],
     ['Sai số tuyệt đối trung bình mỗi ô (phần)', num(e.all.mae_per_cell_raw, 2), num(e.all.mae_per_cell_compensated, 2)],
@@ -98,17 +98,17 @@ function ch14() {
   o.push(P(`Mã yếu nhất là ${worst[0][0]} (recall ${num(worst[0][1].recall, 2)} trên ${worst[0][1].support} lượt) và ${worst[1][0]} (${num(worst[1][1].recall, 2)}): từ điển thiếu một số cách nói. Precision bằng 1 là dấu hiệu của **cận trên**, không phải của một bộ trích xuất hoàn hảo: mẫu câu đánh giá và từ điển do cùng một nhóm viết. Mục tiếp theo đo trên bộ nhãn độc lập hơn.`));
 
   /* 14.9 */
-  const D = c3.dictionary, Z = c3.llm_zero_shot, F = c3.llm_few_shot, m = x => x.issues.micro;
-  const lowD = Object.entries(D.issues.per_code).filter(([, v]) => v.support >= 5 || v.f1 < 0.8).sort((a, b) => a[1].f1 - b[1].f1).slice(0, 3);
+  const D = c3.dictionary, D0 = c3.dictionary_no_dish_names, Z = c3.llm_zero_shot, F = c3.llm_few_shot, m = x => x.issues.micro;
+  const lowD = Object.entries(D.issues.per_code).filter(([, v]) => v.f1 < 1).sort((a, b) => a[1].f1 - b[1].f1).slice(0, 3);
   o.push(H2('Trích xuất bằng mô hình ngôn ngữ lớn (CH3)'));
-  o.push(P('Bộ đo gồm 400 đánh giá lấy phân tầng theo số sao và quán. **Nhãn chuẩn do một mô hình khác (Claude) gán theo bản hướng dẫn gán nhãn, không phải do người gán**; mô hình gán nhãn không được xem đáp án của bộ mô phỏng, kết quả của từ điển hay của Gemini. Việc dùng mô hình ngôn ngữ làm người chấm đã được nghiên cứu cùng các thiên lệch của nó [36], nên kết quả ở đây chỉ là tham khảo cho tới khi có nhãn do người gán. ' + tref('ch3res') + ' và ' + fref('c-ch3') + ' so ba cách trích xuất trên cùng bộ nhãn.', { keepNext: true }));
+  o.push(P('Bộ đo gồm 400 đánh giá lấy phân tầng theo số sao và quán. **Nhãn chuẩn do một mô hình khác (Claude) gán theo bản hướng dẫn gán nhãn, không phải do người gán**; mô hình gán nhãn không được xem đáp án của bộ mô phỏng, kết quả của từ điển hay của Gemini. Việc dùng mô hình ngôn ngữ làm người chấm đã được nghiên cứu cùng các thiên lệch của nó [36], nên kết quả ở đây chỉ là tham khảo cho tới khi có nhãn do người gán. ' + tref('ch3res') + ' và ' + fref('c-ch3') + ' so các cách trích xuất trên cùng bộ nhãn.', { keepNext: true }));
   const r3 = (l, x) => [l, num(m(x).precision, 3), num(m(x).recall, 3), num(m(x).f1, 3), num(x.aspect_sentiment_pairs.micro.f1, 3), num(x.sentiment_accuracy, 3), num(x.issue_set_exact_match, 3)];
-  o.push(...table('ch3res', 'Ba cách trích xuất trên 400 đánh giá (nhãn do mô hình gán)', ['Cách trích xuất', 'Precision', 'Recall', 'F1 vấn đề', 'F1 cặp khía cạnh–cảm xúc', 'Đúng cảm xúc', 'Khớp cả tập vấn đề'], [r3('Từ điển', D), r3('Gemini, không ví dụ', Z), r3('Gemini, ba ví dụ', F)], [2.8, 1.9, 1.5, 1.5, 2.2, 1.6, 1.9], { center: [1, 2, 3, 4, 5, 6], size: 24 }));
+  o.push(...table('ch3res', 'Các cách trích xuất trên 400 đánh giá (nhãn do mô hình gán)', ['Cách trích xuất', 'Precision', 'Recall', 'F1 vấn đề', 'F1 cặp khía cạnh–cảm xúc', 'Đúng cảm xúc', 'Khớp cả tập vấn đề'], [r3('Từ điển, chưa bỏ tên món', D0), r3('Từ điển, có bỏ tên món (đang dùng)', D), r3('Gemini, không ví dụ', Z), r3('Gemini, ba ví dụ', F)], [2.8, 1.9, 1.5, 1.5, 2.2, 1.6, 1.9], { center: [1, 2, 3, 4, 5, 6], size: 24 }));
   o.push(...figure('c-ch3', 'F1 của từ điển và của mô hình ngôn ngữ lớn trên cùng bộ nhãn', FIG + 'c-ch3.png', { width: 13.5 }));
   const u = Z.usage.total;
-  o.push(note(`**Trả lời CH3:** mô hình ngôn ngữ lớn trích đúng vấn đề với F1 **${num(m(Z).f1, 3)}**, cao hơn từ điển (${num(m(D).f1, 3)}), chủ yếu nhờ ít gán nhầm: precision ${num(m(Z).precision, 3)} so với ${num(m(D).precision, 3)}. Thêm ví dụ không giúp gì đo được.`));
-  o.push(P(`Từ điển nhầm nhiều nhất ở ${lowD.map(([k, v]) => `${k} (F1 ${num(v.f1, 2)})`).join(', ')}, vì sau khi bỏ dấu, tên món như “thịt nguội”, “xôi mặn” trông giống lời chê; mô hình ngôn ngữ lớn hiểu ngữ cảnh nên tránh được. Ở chiều ngược lại, mô hình nêu nhiều cặp khía cạnh–cảm xúc hơn nhãn nên F1 cặp thấp hơn (${num(Z.aspect_sentiment_pairs.micro.f1, 3)} so với ${num(D.aspect_sentiment_pairs.micro.f1, 3)}). Chi phí cho 400 đánh giá là ${u.calls} lần gọi và ${int(u.total_tokens)} token, ước tính ${num(u.cost_usd, 2)} USD theo đơn giá cấu hình.`));
-  o.push(P('Ba lý do để đọc các con số gần 1 này một cách dè dặt: văn bản do mẫu câu sinh ra nên sạch hơn đánh giá thật; nhãn chuẩn cũng do một mô hình ngôn ngữ lớn gán, hai mô hình dễ hiểu câu giống nhau; và chưa có người kiểm lại nhãn. Đây là mức đồng thuận giữa hai mô hình trên văn bản mô phỏng. Khi có đánh giá thật, việc đầu tiên cần làm là cho hai người gán nhãn độc lập một mẫu và đo lại.'));
+  o.push(note(`**Trả lời CH3:** mô hình ngôn ngữ lớn trích đúng vấn đề với F1 **${num(m(Z).f1, 3)}**, ngang bộ từ điển đang dùng (**${num(m(D).f1, 3)}**). Trên văn bản mô phỏng này, chưa có lý do về độ chính xác để thay từ điển bằng mô hình.`));
+  o.push(P(`Bước có tác dụng lớn nhất của từ điển là **bỏ tên món của quán khỏi câu trước khi dò**. Không có bước này, “thịt nguội” hay “xôi mặn” bị đọc thành lời chê, số lần gán nhầm là ${m(D0).fp} và F1 chỉ ${num(m(D0).f1, 3)}; có bước này thì không còn lần gán nhầm nào. Phần sai còn lại của từ điển là bỏ sót ${m(D).fn} vấn đề, ở ${lowD.map(([k, v]) => `${k} (F1 ${num(v.f1, 2)})`).join(' và ')}. Mô hình ngôn ngữ lớn bỏ sót ${m(Z).fn} và gán nhầm ${m(Z).fp} mà không cần biết trước danh sách món. Nó đọc đúng cảm xúc chung thường hơn (${num(Z.sentiment_accuracy, 3)} so với ${num(D.sentiment_accuracy, 3)}), nhưng nêu nhiều cặp khía cạnh–cảm xúc hơn nhãn nên F1 cặp thấp hơn (${num(Z.aspect_sentiment_pairs.micro.f1, 3)} so với ${num(D.aspect_sentiment_pairs.micro.f1, 3)}). Chi phí cho 400 đánh giá là ${u.calls} lần gọi và ${int(u.total_tokens)} token, ước tính ${num(u.cost_usd, 2)} USD theo đơn giá cấu hình.`));
+  o.push(P('Ba lý do để đọc các con số gần 1 này một cách dè dặt: văn bản do mẫu câu sinh ra nên sạch hơn đánh giá thật; nhãn chuẩn cũng do một mô hình ngôn ngữ lớn gán, hai mô hình dễ hiểu câu giống nhau; và chưa có người kiểm lại nhãn. Lợi thế có thể có của mô hình ngôn ngữ là đọc được cách nói mà từ điển chưa khai báo, điều mà văn bản sinh từ mẫu câu không đo được. Đây là mức đồng thuận giữa hai mô hình trên văn bản mô phỏng. Khi có đánh giá thật, việc đầu tiên cần làm là cho hai người gán nhãn độc lập một mẫu và đo lại.'));
 
   /* 14.10 */
   o.push(...require('./ch14_ch4').section(c4));
@@ -152,8 +152,8 @@ function ch14() {
     ['Bù cầu bị che', `Sai số dự báo giảm ${num(fw.all_rows.relative_gain_pct, 0)}%`, 'Dùng mặc định'],
     ['Phát hiện sự cố qua đánh giá', `Trễ ${Math.min(...dl)}–${Math.max(...dl)} ngày, nhầm ${pct(inc.false_alarm_rate, 1)}`, 'Dùng mặc định'],
     ['Phát hiện hao hụt (CUSUM)', `Trễ ${sh.s9.cusum['Đùi gà'].delay_days} ngày; bắt ${pct(ip['0.04'].cusum.rate, 0)} ở mức 4%`, 'Dùng mặc định; vẫn có thể bỏ sót'],
-    ['CH3: LLM trích xuất', `F1 ${num(m(Z).f1, 3)} so với ${num(m(D).f1, 3)}`, 'Tốt hơn từ điển; cần đo lại trên đánh giá thật'],
     { group: 'Có ích ít hoặc có điều kiện' },
+    ['CH3: LLM trích xuất', `F1 ${num(m(Z).f1, 3)}, từ điển ${num(m(D).f1, 3)}`, 'Ngang nhau; giữ từ điển làm mặc định, đo lại trên đánh giá thật'],
     ['Dự báo LightGBM', `WAPE ${num(f.wape_model, 3)} so với ${num(f.wape_roll7, 3)}`, 'Dùng; giá trị chính là khoảng dự báo'],
     ['CH1: thời tiết', `Sai số giảm ${num(A.relative_gain_pct, 1)}%`, 'Giữ đặc trưng, không quảng bá'],
     ['CH4: đa tác tử', `Độ phủ ${pct(X.fact_recall, 0)} so với ${pct(B.fact_recall, 0)}`, require('./ch14_ch4').verdict(c4)],

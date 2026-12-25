@@ -1,4 +1,4 @@
-// ch14_ch4.js - mục 14.10 (CH4) và các câu kết luận dùng lại trong slide, lời thoại; số lấy từ eval/llm_eval.json và eval/critic_eval.json
+// ch14_ch4.js - mục 13.10 (CH4) và các câu kết luận dùng lại trong slide, lời thoại; số lấy từ eval/llm_eval.json và eval/critic_eval.json
 const ox = require('../ox'), res = require('../res');
 const { P, H2, bullets, table, figure, note, tref, fref } = ox; const { num, pct, int, rj } = res;
 const FIG = require('path').join(__dirname, '..', 'figs') + '/';
