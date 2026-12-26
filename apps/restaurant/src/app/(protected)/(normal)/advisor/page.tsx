@@ -38,7 +38,9 @@ export default function AdvisorPage() {
   useEffect(() => { hide(); }, [hide]);
 
   const briefing = useQuery<AdvisorBriefing>({ queryKey: ['advisor', 'briefing'], queryFn: () => advisorApi.getBriefing(), staleTime: 5 * 60_000 });
-  const audit = useQuery<AdvisorAuditAction[]>({ queryKey: ['advisor', 'actions'], queryFn: () => advisorApi.getActions('PROPOSED') });
+  // The backend saves today's actions while it builds the briefing, so ask for their status only after the briefing arrives.
+  const asOf = briefing.data?.as_of;
+  const audit = useQuery<AdvisorAuditAction[]>({ queryKey: ['advisor', 'actions', asOf], queryFn: () => advisorApi.getActions('PROPOSED'), enabled: !!asOf });
   const refresh = useMutation({
     mutationFn: () => advisorApi.getBriefing(true),
     onSuccess: (d) => { qc.setQueryData(['advisor', 'briefing'], d); qc.invalidateQueries({ queryKey: ['advisor', 'actions'] }); },
@@ -100,7 +102,11 @@ export default function AdvisorPage() {
                       <button onClick={() => decide.mutate({ id: rec.id, status: 'APPLIED' })} className="inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg bg-[#78C841] text-white"><CheckCircle2 className="w-4 h-4" /> Đã áp dụng</button>
                       <button onClick={() => decide.mutate({ id: rec.id, status: 'REJECTED' })} className="inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700"><X className="w-4 h-4" /> Bỏ qua</button>
                     </>
-                  ) : <span className="text-xs text-gray-400">Đã xử lý</span>}
+                  ) : (
+                    <span className="text-xs text-gray-400">
+                      {audit.isSuccess ? 'Đã xử lý' : audit.isError ? 'Chưa tải được trạng thái' : 'Đang tải trạng thái...'}
+                    </span>
+                  )}
                 </div>
               </div>
             );

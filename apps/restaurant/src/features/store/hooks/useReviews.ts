@@ -1,6 +1,7 @@
 'use client';
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMemo } from 'react';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import { reviewApi, ReviewDTO } from '@repo/api';
 import { sileo } from '@/components/DynamicIslandToast';
 import { useReviewsReport } from '@/features/reports/hooks/useReviewsReport';
@@ -34,31 +35,64 @@ export interface UseMyRestaurantReviewsResult {
   unrepliedCount: number;
 }
 
+// ======== Fetching ========
+
+const PAGE_SIZE = 100; // the server maximum
+const PARALLEL_PAGES = 4;
+
+async function fetchReviewPage(page: number) {
+  const response = await reviewApi.getMyRestaurantReviews(page, PAGE_SIZE);
+  if (response.statusCode === 200 && response.data) return response.data;
+  throw new Error(response.message || 'Failed to fetch reviews');
+}
+
+/** Everything after the newest page, a few requests at a time. */
+async function fetchOlderReviews(total: number) {
+  const older: ReviewDTO[] = [];
+  const lastPage = Math.ceil(total / PAGE_SIZE);
+  for (let next = 2; next <= lastPage; next += PARALLEL_PAGES) {
+    const count = Math.min(PARALLEL_PAGES, lastPage - next + 1);
+    const pages = await Promise.all(Array.from({ length: count }, (_, i) => fetchReviewPage(next + i)));
+    pages.forEach(p => older.push(...p.result));
+  }
+  return older;
+}
+
 // ======== Hooks ========
 
 /**
- * Hook to fetch reviews for current owner's restaurant
+ * Hook to fetch all reviews for current owner's restaurant, newest first.
+ * Search and filters run on the client, so older pages are loaded too. Only the newest page is polled.
  */
 export function useMyRestaurantReviews(): UseMyRestaurantReviewsResult {
   const summary = useReviewsReport();
+  // Overall scores come from the full-dataset aggregate, not from the pages loaded so far.
+  const totalReviews = summary.data?.totalReviews ?? 0;
+
   const query = useQuery({
     queryKey: reviewKeys.myRestaurant(),
-    queryFn: async () => {
-      const response = await reviewApi.getMyRestaurantReviews();
-      if (response.statusCode === 200 && response.data) {
-        return Array.isArray(response.data.result) ? response.data.result : [];
-      }
-      throw new Error(response.message || 'Failed to fetch reviews');
-    },
+    queryFn: async () => (await fetchReviewPage(1)).result,
     staleTime: 2000,
     refetchInterval: 2000,
     gcTime: 10 * 60 * 1000,
   });
 
-  const reviews = query.data || [];
+  // A new review pushes one item from the newest page to page 2, so the total is part of the key.
+  const older = useQuery({
+    queryKey: [...reviewKeys.myRestaurant(), 'older', totalReviews],
+    queryFn: () => fetchOlderReviews(totalReviews),
+    enabled: totalReviews > PAGE_SIZE,
+    placeholderData: keepPreviousData,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+  });
 
-  // The list is one bounded page. Overall scores must come from the full-dataset aggregate.
-  const totalReviews = summary.data?.totalReviews ?? 0;
+  // The newest copy wins when a review is on both sides of the page boundary.
+  const reviews = useMemo(
+    () => Array.from(new Map([...(older.data ?? []), ...(query.data ?? [])].map(r => [r.id, r])).values())
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id - a.id),
+    [older.data, query.data]
+  );
   const averageRating = summary.data?.averageRating ?? 0;
 
   const ratingDistribution = {
@@ -74,9 +108,13 @@ export function useMyRestaurantReviews(): UseMyRestaurantReviewsResult {
   return {
     reviews,
     isLoading: query.isLoading || summary.isLoading,
-    isFetching: query.isFetching || summary.isFetching,
-    error: query.error || summary.error,
-    refetch: () => { void query.refetch(); void summary.refetch(); },
+    isFetching: query.isFetching || older.isFetching || summary.isFetching,
+    error: query.error || older.error || summary.error,
+    refetch: () => {
+      void query.refetch();
+      void summary.refetch();
+      if (totalReviews > PAGE_SIZE) void older.refetch();
+    },
     totalReviews,
     averageRating,
     ratingDistribution,

@@ -27,14 +27,15 @@ test('invalid target IDs and a closed reviews modal cannot poll or submit a targ
  const f=fixture();f.hook(7,{}, {enabled:false});assert.equal(f.queries[0].enabled,false);
 });
 
-function ownerFixture(summaryError=null){
+function ownerFixture(summaryError=null,older=null,queries=[]){
  const file=path.resolve(__dirname,'../apps/restaurant/src/features/store/hooks/useReviews.ts');
  const mod=new Module(file);mod.filename=file;
- const list={data:[{id:1,rating:1,reply:null}],isLoading:false,isFetching:false,error:null,refetch:async()=>{}};
+ const list={data:[{id:1,rating:1,reply:null,createdAt:'2026-12-01T00:00:00Z'}],isLoading:false,isFetching:false,error:null,refetch:async()=>{}};
  const summary={data:{totalReviews:120,averageRating:4.5,ratingDistribution:{oneStar:1,twoStar:2,threeStar:7,fourStar:36,fiveStar:74}},isLoading:false,isFetching:false,error:summaryError,refetch:async()=>{}};
  mod.require=id=>{
-  if(id==='@tanstack/react-query')return {useQuery:()=>list};
-  if(id==='@repo/api')return {};
+  if(id==='react')return {useMemo:fn=>fn()};
+  if(id==='@tanstack/react-query')return {useQuery:options=>{queries.push(options);return options.queryKey.includes('older')&&older?older:list;}};
+  if(id==='@repo/api')return {reviewApi:{getMyRestaurantReviews:async(page,size)=>({statusCode:200,data:{result:[{id:page,size}]}})}};
   if(id==='@/components/DynamicIslandToast')return {};
   if(id==='@/features/reports/hooks/useReviewsReport')return {useReviewsReport:()=>summary};
   throw Error('Unexpected dependency '+id);
@@ -49,6 +50,17 @@ test('owner overall ratings include reviews beyond the loaded page',()=>{
  assert.equal(result.averageRating,4.5);
  assert.equal(result.ratingDistribution.fiveStar,74);
  assert.equal(result.ratingDistribution.oneStar,1);
+});
+test('owner list merges older pages once and polls only the newest page',async()=>{
+ const review=(id,createdAt,reply=null)=>({id,createdAt,reply,rating:5});
+ const older={data:[review(2,'2026-12-02T00:00:00Z'),review(1,'2026-12-01T00:00:00Z','stale copy')],isLoading:false,isFetching:false,error:null,refetch:async()=>{}};
+ const queries=[],result=ownerFixture(null,older,queries);
+ assert.deepEqual(result.reviews.map(r=>r.id).sort(),[1,2]);
+ assert.equal(result.reviews.find(r=>r.id===1).reply,null);
+ assert.equal(queries[0].refetchInterval,2000);
+ assert.equal(queries[1].refetchInterval,undefined);
+ assert.equal(queries[1].enabled,true);
+ assert.deepEqual(await queries[1].queryFn(),[{id:2,size:100}]);
 });
 test('failed overall rating fetch is surfaced instead of displaying partial-page totals as complete',()=>{
  const error=Error('summary unavailable');

@@ -425,7 +425,7 @@ export default function MobileReviews({
 
                         {/* Review Content */}
                         <p className="font-medium text-[#1A1A1A] leading-relaxed text-[15px] tracking-tight">
-                          {review.content}
+                          {review.content || <span className="text-gray-400 italic font-normal">No comment</span>}
                         </p>
 
                         {/* Admin Reply - Airbnb style nested flat layout */}
@@ -559,7 +559,7 @@ export default function MobileReviews({
 
                   {/* Review Content */}
                   <p className="font-medium text-[#1A1A1A] leading-relaxed text-[14px] mt-3 italic tracking-tight">
-                    "{selectedReview.content}"
+                    {selectedReview.content ? `"${selectedReview.content}"` : <span className="text-gray-400 italic font-normal">No comment</span>}
                   </p>
                 </div>
 

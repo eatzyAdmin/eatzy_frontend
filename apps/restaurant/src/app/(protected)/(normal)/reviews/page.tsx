@@ -57,7 +57,7 @@ export default function ReviewsPage() {
       authorName: review.customer.name,
       rating: review.rating,
       date: formatRelativeDate(review.createdAt),
-      content: review.comment,
+      content: review.comment ?? '',
       reply: review.reply,
       orderId: String(review.order.id),
     }));
@@ -352,9 +352,13 @@ export default function ReviewsPage() {
                       {/* Content */}
                       <div className="pl-16">
                         <div className="bg-gray-50/50 rounded-2xl p-4 relative">
-                          <p className="text-[#1A1A1A] leading-relaxed font-medium">
-                            "{review.content}"
-                          </p>
+                          {review.content ? (
+                            <p className="text-[#1A1A1A] leading-relaxed font-medium">
+                              "{review.content}"
+                            </p>
+                          ) : (
+                            <p className="text-gray-400 italic">No comment</p>
+                          )}
                         </div>
 
                         {/* Reply Section */}

@@ -107,7 +107,7 @@ const ReviewCard = ({ review }: { review: ReviewReportItemDTO }) => {
 
       {/* Comment */}
       <p className="text-sm text-gray-750 leading-relaxed mb-3 max-md:mb-1.5 max-md:text-[14px] max-md:font-medium max-md:text-[#1A1A1A] max-md:leading-relaxed max-md:tracking-tight">
-        "{review.comment}"
+        {review.comment ? `"${review.comment}"` : <span className="text-gray-400 italic font-normal">No comment</span>}
       </p>
 
       {/* Dishes */}

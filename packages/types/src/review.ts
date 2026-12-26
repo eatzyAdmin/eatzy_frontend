@@ -12,7 +12,7 @@ export interface ReviewDTO {
   reviewTarget: 'restaurant' | 'driver';
   targetName: string;
   rating: number;
-  comment: string;
+  comment: string | null; // null when the customer only gave stars
   reply: string | null;
   createdAt: string;
 }

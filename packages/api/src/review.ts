@@ -72,9 +72,9 @@ export const reviewApi = {
    * Get reviews for current owner's restaurant
    * GET /api/v1/reviews/my-restaurant
    */
-  getMyRestaurantReviews: () => {
+  getMyRestaurantReviews: (page = 1, size = 100) => {
     return http.get<IBackendRes<{ result: ReviewDTO[]; meta: { page: number; pages: number; total: number } }>>(
-      `/api/v1/reviews/my-restaurant`
+      `/api/v1/reviews/my-restaurant?page=${page}&size=${size}&sort=createdAt,desc&sort=id,desc`
     ) as unknown as Promise<IBackendRes<{ result: ReviewDTO[]; meta: { page: number; pages: number; total: number } }>>;
   },
 

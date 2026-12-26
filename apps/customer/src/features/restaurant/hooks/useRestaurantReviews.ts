@@ -29,7 +29,7 @@ function toReviewDisplayItem(dto: ReviewDTO): ReviewDisplayItem {
       month: 'long',
       day: 'numeric'
     }),
-    content: dto.comment,
+    content: dto.comment ?? '',
     reply: dto.reply,
   };
 }
