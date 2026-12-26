@@ -212,7 +212,7 @@ function activitySection(o) {
   o.push(H2('Sơ đồ hoạt động'));
   o.push(P('Hai sơ đồ dưới đây mô tả hai luồng phát hiện bất thường của Advisor. Luồng dự báo và đề xuất số phần được vẽ cùng phương pháp ở mục 9.1.'));
   o.push(H3('Phát hiện hao hụt nguyên liệu'));
-  o.push(P('Mỗi nguyên liệu có mức hao hụt bình thường khác nhau, nên luồng ở ' + fref('a-act-haohut') + ' so mỗi kỳ với trung vị các kỳ trước của chính nguyên liệu đó rồi cộng dồn độ lệch (CUSUM). Cộng dồn giúp phát hiện sớm một thay đổi nhỏ nhưng kéo dài; điều kiện cao hơn nền ít nhất 3 điểm phần trăm chặn những báo động quá nhỏ để đáng xử lý.'));
+  o.push(P('Mỗi nguyên liệu có mức hao hụt bình thường khác nhau, nên luồng ở ' + fref('a-act-haohut') + ' so mỗi kỳ với trung vị các kỳ trước của chính nguyên liệu đó rồi cộng dồn độ lệch (CUSUM). Cộng dồn giúp phát hiện sớm một thay đổi nhỏ nhưng kéo dài; điều kiện cao hơn nền ít nhất 3 điểm phần trăm chặn những báo động quá nhỏ để đáng xử lý. Nguyên liệu chưa đủ 6 kỳ thì chưa được kiểm định vì chưa có mức nền; khi các kỳ sau trở lại bình thường thì cảnh báo tự tắt. Công thức và cách chọn tham số nằm ở mục 9.2.3.'));
   o.push(...F('a-act-haohut', 'Sơ đồ hoạt động: phát hiện hao hụt nguyên liệu', 'a-act-haohut', 10.5));
   o.push(H3('Phát hiện vấn đề đang tăng từ đánh giá'));
   o.push(P('Mỗi mã vấn đề ở ' + fref('a-act-vandedangtang') + ' phải qua hai cổng: đủ số lượt (ít nhất 4) để không cảnh báo từ vài đánh giá ngẫu nhiên, và đủ ý nghĩa thống kê (z từ 2,5) để không báo khi tỉ lệ cao nhưng không khác trước. Hàm chỉ nhìn dữ liệu đến ngày xét nên cũng dùng được để đo độ trễ phát hiện trên dữ liệu quá khứ.'));
@@ -232,10 +232,8 @@ function sequenceSection(o) {
 
 function stateSection(o) {
   o.push(H2('Sơ đồ trạng thái'));
-  o.push(P('Hai đối tượng có vòng đời đáng chú ý là hành động đề xuất và tình trạng hao hụt của một nguyên liệu. Hành động đề xuất (' + fref('a-st-hanhdong') + ') bắt đầu ở PROPOSED; chỉ ở trạng thái này việc làm mới bản tin mới được cập nhật nội dung. Khi chủ quán đã quyết định, nội dung được giữ nguyên làm bằng chứng cho điều họ đã thấy.'));
+  o.push(P('Đối tượng có vòng đời đáng chú ý nhất của Advisor là hành động đề xuất (' + fref('a-st-hanhdong') + '). Hành động bắt đầu ở PROPOSED; chỉ ở trạng thái này việc làm mới bản tin mới được cập nhật nội dung. Khi chủ quán đã quyết định, nội dung được giữ nguyên làm bằng chứng cho điều họ đã thấy.'));
   o.push(...F('a-st-hanhdong', 'Sơ đồ trạng thái: hành động đề xuất', 'a-st-hanhdong', 12));
-  o.push(P('Tình trạng hao hụt (' + fref('a-st-haohut') + ') được suy ra từ chuỗi kỳ kiểm kê, không lưu thành cột. Chưa đủ 6 kỳ thì chưa kiểm định vì chưa có mức nền; sau khi chủ quán khắc phục và các kỳ kiểm kê trở lại bình thường thì cảnh báo tự tắt.'));
-  o.push(...F('a-st-haohut', 'Sơ đồ trạng thái: tình trạng hao hụt của nguyên liệu', 'a-st-haohut', 7.8));
 }
 
 function ch10a() {

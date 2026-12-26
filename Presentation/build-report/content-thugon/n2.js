@@ -114,7 +114,7 @@ exports.make = () => [
   ...D('n-uc-hethong', 'Sơ đồ Use Case của các xử lý tự động', 'n-uc-hethong'),
 
   H2('Một số Use Case tiêu biểu của hệ thống'),
-  P('Mục này trình bày bảy use case của luồng đặt món, giao hàng và quản lý quán; các use case hỗ trợ ra quyết định được đặc tả ở chương 8. Sáu use case đầu có bảng đặc tả theo cùng mẫu. Ba use case phức tạp có cả sơ đồ hoạt động và sơ đồ tuần tự; các use case còn lại chỉ vẽ sơ đồ nói được nhiều nhất.'),
+  P('Mục này trình bày bảy use case của luồng đặt món, giao hàng và quản lý quán; các use case hỗ trợ ra quyết định được đặc tả ở chương 8. Bốn use case nhiều bước nhất có bảng đặc tả theo cùng mẫu, ba use case đơn giản hơn được mô tả bằng lời. Mỗi use case chỉ vẽ loại sơ đồ nói được nhiều nhất: sơ đồ tuần tự khi nhiều dịch vụ phối hợp, sơ đồ hoạt động khi có nhiều nhánh quyết định.'),
 
   // 2.4.1
   H3('Đặt hàng và Thanh toán (Place Order / Checkout)'),
@@ -128,10 +128,7 @@ exports.make = () => [
     'A1. Khách bấm hai lần hoặc mạng gửi lại: cùng khóa và cùng nội dung thì trả đơn cũ; cùng khóa mà khác nội dung thì báo lỗi.\nA2. Quán đóng cửa, món hết hoặc tùy chọn sai số lượng: báo lỗi, không tạo đơn.\nA3. Ví không đủ tiền hoặc không giữ được món: đơn chuyển REJECTED, số phần và mã giảm giá được trả lại.\nA4. Trả bằng VNPay: khách được chuyển sang trang thanh toán; quá 15 phút chưa trả tiền thì đơn tự hủy.\nA5. Mapbox lỗi khi tính phí: dùng phí cơ bản.',
     '• Tổng tiền phải lớn hơn 0; tối đa 10 mã trong một yêu cầu, giao diện cho chọn hai mã khác loại.\n• Giá lấy tại máy chủ ở thời điểm đặt và được lưu lại trong dòng món.\n• Quán không phản hồi trong 15 phút thì đơn tự hủy và hoàn tiền.',
   ]),
-  P('Sơ đồ hoạt động được tách theo hai pha. Pha đầu (' + fref('n-act-dathang1') + ') chạy trong lúc khách chờ: kiểm tra, tính tiền và lưu đơn. Pha sau (' + fref('n-act-dathang2') + ') do Saga chạy và có thể lặp lại nếu gặp lỗi mạng.'),
-  P(fref('n-seq-dathang1') + ' và ' + fref('n-seq-dathang2') + ' cho thấy cùng hai pha đó ở mức thông điệp giữa các dịch vụ. Điểm cần chú ý là đơn và lệnh Saga được lưu cùng lúc: nếu máy chủ dừng ngay sau khi lưu, lệnh vẫn còn đó và được chạy tiếp khi khởi động lại.'),
-  ...D('n-act-dathang1', 'Sơ đồ hoạt động đặt hàng, pha kiểm tra và lưu đơn', 'n-2-act-dathang1'),
-  ...D('n-act-dathang2', 'Sơ đồ hoạt động đặt hàng, pha giữ món và thu tiền', 'n-2-act-dathang2'),
+  P('Việc đặt hàng chia làm hai pha. Pha đầu (' + fref('n-seq-dathang1') + ') chạy trong lúc khách chờ: kiểm tra, tính tiền và lưu đơn. Pha sau (' + fref('n-seq-dathang2') + ') do Saga chạy và có thể lặp lại nếu gặp lỗi mạng: đơn COD được ghi nhận là chưa thu tiền, đơn trả bằng ví được chuyển tiền sang ví quỹ, còn đơn VNPay chờ khách trả trên trang của VNPay. Điểm cần chú ý là đơn và lệnh Saga được lưu cùng lúc: nếu máy chủ dừng ngay sau khi lưu, lệnh vẫn còn đó và được chạy tiếp khi khởi động lại.'),
   ...D('n-seq-dathang1', 'Sơ đồ tuần tự đặt hàng, pha kiểm tra và lưu đơn', 'n-2-seq-dathang1'),
   ...D('n-seq-dathang2', 'Sơ đồ tuần tự đặt hàng, pha giữ món và thu tiền', 'n-2-seq-dathang2'),
 
@@ -148,42 +145,33 @@ exports.make = () => [
     '• Trạng thái chỉ đi theo sơ đồ ở mục 4.4.1.\n• Vị trí được nhận tối đa một lần mỗi 2 giây cho mỗi tài xế và chỉ gửi cho khách của đơn đó.\n• Tài xế không gửi vị trí trong 60 giây thì không được gợi ý đơn mới.',
   ]),
   P('Phần khó của use case này là chọn tài xế (' + fref('n-seq-gantaixe') + '). Hệ thống lọc dần từ rẻ đến đắt: Redis tìm tối đa 10 người gần nhất trong bán kính, cơ sở dữ liệu loại người không đủ điều kiện, và chỉ tối đa 5 người còn lại mới được đo quãng đường thật bằng Mapbox.'),
-  ...D('n-act-theodoi', 'Sơ đồ hoạt động theo dõi đơn hàng', 'n-2-act-theodoi'),
-  ...D('n-seq-gantaixe', 'Sơ đồ tuần tự tìm và gợi ý đơn cho tài xế', 'n-2-seq-gantaixe'),
   P(fref('n-seq-theodoi') + ' cho thấy hai loại tin đi hai đường khác nhau. Trạng thái đơn đi qua Kafka vì không được mất. Vị trí tài xế đi thẳng qua dịch vụ truyền thông vì chỉ vị trí mới nhất có giá trị.'),
+  ...D('n-seq-gantaixe', 'Sơ đồ tuần tự tìm và gợi ý đơn cho tài xế', 'n-2-seq-gantaixe'),
   ...D('n-seq-theodoi', 'Sơ đồ tuần tự cập nhật trạng thái và vị trí khi giao hàng', 'n-2-seq-theodoi'),
-
-  // 2.4.3
-  H3('Điều chỉnh Thực đơn (Edit Menu Items)'),
-  P('Chủ quán dùng use case này hằng ngày để sửa giá, món và số phần còn bán ('  + fref('n-act-thucdon') + ' và ' + tref('n-uc-thucdon') + ').'),
-  ...D('n-act-thucdon', 'Sơ đồ hoạt động điều chỉnh thực đơn', 'n-2-act-thucdon'),
-  ...UC('thucdon', 'Điều chỉnh thực đơn', [
-    'Chủ quán quản lý danh mục, món, nhóm tùy chọn, giá và số phần còn bán được của quán mình.',
-    'Chủ quán.',
-    'Đã đăng nhập bằng tài khoản chủ quán; quán đã tồn tại.',
-    'Thực đơn mới có hiệu lực với đơn đặt sau đó. Đơn cũ giữ giá tại thời điểm đặt.',
-    '1. Chủ quán mở trang Thực đơn, chọn thêm hoặc sửa món.\n2. Nhập tên, mô tả, giá, danh mục, số phần, ảnh và các nhóm tùy chọn.\n3. Giao diện gọi `POST /dishes` hoặc `PUT /dishes`.\n4. Máy chủ kiểm quyền sở hữu, tên trùng, giá và giới hạn chọn của từng nhóm.\n5. Lưu món, nhóm, tùy chọn trong một giao dịch.\n6. Nếu số phần thay đổi, ghi thêm sự kiện tồn món vào bảng outbox.',
-    'A1. Món thuộc quán khác: từ chối.\nA2. Số chọn tối thiểu lớn hơn tối đa: báo lỗi, không lưu gì.\nA3. Hai người sửa cùng một món: cột version phát hiện bản ghi đã đổi và từ chối bản lưu sau.',
-    '• Mỗi nhóm tùy chọn có số chọn tối thiểu và tối đa; máy chủ kiểm lại khi khách đặt hàng.\n• Số phần bằng 0 thì khách không đặt được món.',
-  ]),
 
   // 2.4.4
   H3('Quản lý trạng thái Mở/Đóng cửa (Manage Availability)'),
-  P('Khi bếp quá tải hoặc nghỉ đột xuất, chủ quán đóng cửa bằng một nút bấm (' + tref('n-uc-sansang') + ').'),
-  ...UC('sansang', 'Mở và đóng cửa hàng', [
-    'Chủ quán bật hoặc tắt việc nhận đơn mới của quán.',
-    'Chủ quán (chính); Quản trị viên (duyệt quán trước đó).',
-    'Quán đã được quản trị viên duyệt.',
-    'Trạng thái quán là OPEN hoặc CLOSED. Đơn đã nhận trước đó không bị ảnh hưởng.',
-    '1. Chủ quán bấm nút mở hoặc đóng cửa ở trang Đơn hàng.\n2. Giao diện gọi `POST /restaurants/open` hoặc `/restaurants/close`.\n3. Máy chủ xác định quán theo tài khoản, kiểm quán đã được duyệt.\n4. Lưu trạng thái mới.\n5. Khách không còn đặt được đơn mới khi quán đóng.',
-    'A1. Quán đang PENDING (chưa duyệt): từ chối mở cửa.\nA2. Khách đang ở trang thanh toán khi quán đóng: lúc đặt hàng, máy chủ đọc lại trạng thái và từ chối.',
-    '• Thứ tự trạng thái: PENDING, APPROVED, rồi OPEN hoặc CLOSED.\n• Trạng thái mở cửa do chủ quán quyết định bằng tay.',
-  ]),
+  P('Khi bếp quá tải hoặc nghỉ đột xuất, chủ quán đóng cửa bằng một nút bấm ở trang Đơn hàng (' + fref('n-seq-sansang') + '). Giao diện gọi `POST /restaurants/open` hoặc `/restaurants/close`; máy chủ xác định quán theo tài khoản và chỉ cho mở khi quán đã được quản trị viên duyệt. Trạng thái đi theo thứ tự PENDING, APPROVED, rồi OPEN hoặc CLOSED.'),
+  P('Đơn đã nhận không bị ảnh hưởng. Khách đang ở trang thanh toán cũng không đặt được nữa, vì máy chủ đọc lại trạng thái quán khi nhận yêu cầu. Việc mở, đóng do chủ quán bấm tay, hệ thống không tự đổi theo giờ.'),
   ...D('n-seq-sansang', 'Sơ đồ tuần tự đóng cửa và chặn đơn mới', 'n-2-seq-sansang'),
+
+  // 2.4.3
+  H3('Điều chỉnh Thực đơn (Edit Menu Items)'),
+  P('Chủ quán dùng use case này hằng ngày (' + tref('n-uc-thucdon') + ' và ' + fref('n-act-thucdon') + ').'),
+  ...UC('thucdon', 'Điều chỉnh thực đơn', [
+    'Chủ quán quản lý danh mục, món, nhóm tùy chọn, giá và số phần còn bán.',
+    'Chủ quán.',
+    'Đã đăng nhập bằng tài khoản chủ quán; quán đã tồn tại.',
+    'Thực đơn mới áp dụng cho đơn đặt sau đó; đơn cũ giữ giá lúc đặt.',
+    '1. Chủ quán mở trang Thực đơn, chọn thêm hoặc sửa món.\n2. Nhập tên, mô tả, giá, danh mục, số phần, ảnh và các nhóm tùy chọn.\n3. Giao diện gọi `POST /dishes` hoặc `PUT /dishes`.\n4. Máy chủ kiểm quyền sở hữu, tên trùng, giá và giới hạn chọn.\n5. Lưu món, nhóm, tùy chọn trong một giao dịch.\n6. Nếu số phần thay đổi, ghi thêm sự kiện tồn món vào bảng outbox.',
+    'A1. Món thuộc quán khác: từ chối.\nA2. Số chọn tối thiểu lớn hơn tối đa: báo lỗi, không lưu gì.\nA3. Hai người sửa cùng một món: cột version giúp từ chối bản lưu sau.',
+    '• Nhóm tùy chọn có số chọn tối thiểu, tối đa; được kiểm lại khi đặt hàng.\n• Số phần bằng 0 thì khách không đặt được món.',
+  ]),
+  ...D('n-act-thucdon', 'Sơ đồ hoạt động điều chỉnh thực đơn', 'n-2-act-thucdon', 9.8),
 
   // 2.4.5
   H3('Gợi ý Nhà hàng Cá nhân hóa (Personalized Recommendation)'),
-  P('Use case này quyết định thứ tự quán ở trang chủ (' + tref('n-uc-goiy') + '). Công thức điểm nằm ở mục 4.4.2.'),
+  P('Use case này quyết định thứ tự quán ở trang chủ (' + tref('n-uc-goiy') + '). ' + fref('n-seq-goiy') + ' vẽ các bước đó giữa các dịch vụ; công thức điểm nằm ở mục 4.4.2.'),
   ...UC('goiy', 'Gợi ý nhà hàng cá nhân hóa', [
     'Hệ thống trả danh sách quán gần khách, xếp theo sở thích với khách đã đăng nhập hoặc theo khoảng cách với khách vãng lai.',
     'Khách hàng (chính); Mapbox (phụ).',
@@ -197,21 +185,12 @@ exports.make = () => [
   ...table('n-diem', 'Điểm cộng, trừ theo hành vi của khách', ['Hành vi', 'Điểm loại quán', 'Điểm riêng của quán'], [
     ['Tìm kiếm rồi mở quán', '+2', '+2'], ['Tìm món rồi mở món', '+2', '0'], ['Xem trang quán', '+1', '+1'], ['Thêm món vào giỏ', '+3', '+3'], ['Đặt đơn', '+5', '+10'], ['Đánh giá 5 sao', '+3', '+5'], ['Đánh giá 4 sao', '+1', '+3'], ['Đánh giá 3 sao', '0', '0'], ['Đánh giá 2 sao', '0', '−10'], ['Đánh giá 1 sao', '0', '−50'],
   ], [4, 3, 3], { center: [1, 2] }),
-  ...D('n-act-goiy', 'Sơ đồ hoạt động gợi ý nhà hàng', 'n-2-act-goiy'),
   ...D('n-seq-goiy', 'Sơ đồ tuần tự gợi ý nhà hàng', 'n-2-seq-goiy'),
 
   // 2.4.6
   H3('Theo dõi thu nhập và lịch sử chuyến (Driver Earnings)'),
-  P('Tài xế theo dõi thu nhập qua ví và lịch sử chuyến, được đặc tả ở ' + tref('n-uc-thunhap') + '.'),
-  ...UC('thunhap', 'Theo dõi thu nhập và lịch sử chuyến', [
-    'Tài xế xem số dư ví, từng lần tiền vào ra, các chuyến đã chạy và phần thực nhận của mỗi chuyến.',
-    'Tài xế.',
-    'Tài xế đã đăng nhập.',
-    'Không thay đổi dữ liệu; đây là chức năng chỉ đọc.',
-    '1. Tài xế mở trang Ví; giao diện đọc số dư và danh sách giao dịch.\n2. Tài xế lọc tiền vào hoặc tiền ra, cuộn để tải thêm.\n3. Tài xế mở trang Lịch sử; giao diện đọc các đơn của tài xế.\n4. Chọn một đơn để xem phí giao hàng, hoa hồng và phần thực nhận.',
-    'A1. Chưa có giao dịch hoặc chuyến nào: hiện trạng thái trống.\nA2. Đơn chưa có bảng chia tiền (chưa giao xong): giao diện ước tính theo tỷ lệ cấu hình và số có thể khác số cuối cùng.',
-    '• Phần thực nhận bằng phí giao hàng trừ hoa hồng nền tảng (mặc định 15%).\n• Mỗi giao dịch lưu số dư sau giao dịch để đối chiếu.',
-  ]),
+  P('Đây là chức năng chỉ đọc (' + fref('n-seq-thunhap') + '). Trang Ví hiện số dư và từng lần tiền vào, tiền ra; mỗi giao dịch lưu số dư sau giao dịch để đối chiếu. Trang Lịch sử liệt kê các chuyến, mở một chuyến để xem phí giao hàng, hoa hồng và phần thực nhận.'),
+  P('Phần thực nhận bằng phí giao hàng trừ hoa hồng nền tảng (mặc định 15%). Đơn chưa giao xong thì chưa có bảng chia tiền, nên giao diện ước tính theo tỷ lệ cấu hình và số này có thể khác số cuối cùng.'),
   ...D('n-seq-thunhap', 'Sơ đồ tuần tự theo dõi thu nhập', 'n-2-seq-thunhap'),
 
   // 2.4.8

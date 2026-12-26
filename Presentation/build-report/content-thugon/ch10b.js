@@ -11,36 +11,21 @@ function kienTruc() {
   o.push(H2('Kiến trúc tổng thể của Eatzy Advisor'));
   o.push(P('Eatzy Advisor là một phân hệ của Eatzy, gồm ba phần: mô-đun phân tích trong dịch vụ AI (Python, FastAPI), nhóm API vận hành quán trong dịch vụ nhà hàng (Java, Spring Boot) và hai trang mới trong ứng dụng chủ quán (Next.js).'));
   o.push(H3('Sơ đồ thành phần'));
-  o.push(P('Theo ' + fref('b-h-context') + ', mọi lời gọi từ giao diện đi qua API Gateway: `/api/v1/ai/**` tới dịch vụ AI, `/api/v1/restaurants/my/**` tới dịch vụ nhà hàng. Bên trong dịch vụ AI có ba tầng: tuyến API và xác thực, các bộ phân tích, và tầng LLM chỉ gọi lại các bộ phân tích chứ không tự truy vấn dữ liệu. Open-Meteo, Gemini và Redis là phụ thuộc mềm (vẽ nét đứt): thiếu chúng thì từng chức năng suy giảm chứ không làm sập cả dịch vụ.'));
+  o.push(P('Theo ' + fref('b-h-context') + ', mọi lời gọi từ giao diện đi qua API Gateway: `/api/v1/ai/**` tới dịch vụ AI, `/api/v1/restaurants/my/**` tới dịch vụ nhà hàng. Bên trong dịch vụ AI có ba tầng: tuyến API và xác thực, các bộ phân tích, và tầng LLM chỉ gọi lại các bộ phân tích chứ không tự truy vấn dữ liệu; trách nhiệm từng phần ở ' + tref('b-t-thanh-phan') + '. Open-Meteo, Gemini và Redis là phụ thuộc mềm (vẽ nét đứt): thiếu chúng thì từng chức năng suy giảm chứ không làm sập cả dịch vụ.'));
+  o.push(P('Dữ liệu đi theo hai nhánh. __Nhánh giao dịch__ chạy qua Kafka: đơn chuyển sang DELIVERED thì dịch vụ nhà hàng nhận sự kiện và trừ nguyên liệu theo định mức. __Nhánh phân tích__ đọc trực tiếp cơ sở dữ liệu: khi chủ quán mở trang, dịch vụ AI đọc đơn hàng, đánh giá, tồn kho và thời tiết, chạy các bộ phân tích rồi ghép thành bản tin; bản tin và từng hành động được lưu lại để truy vết. Lượt xem theo giờ và ảnh chụp tồn món hiện do bộ mô phỏng nạp thẳng vào cơ sở dữ liệu của Advisor, không đi qua Kafka.'));
+  o.push(...F('b-h-context', 'Sơ đồ thành phần của Eatzy Advisor trong hệ thống Eatzy', 'b-context', 14.5));
   o.push(...table('b-t-thanh-phan', 'Các thành phần của Advisor và trách nhiệm', ['Thành phần', 'Trách nhiệm'], [
     ['Tuyến API, xác thực', 'Nhận yêu cầu, kiểm JWT, suy ra quán của người gọi, trả JSON.'],
     ['Truy cập dữ liệu', 'Đọc dữ liệu các dịch vụ khác bằng SQL chỉ đọc; dựng bảng nhu cầu theo ngày có bù phần bị che do hết hàng.'],
-    ['Dự báo và chuẩn bị', 'LightGBM Poisson cho khoảng 10/50/90; newsvendor tính số phần nên chuẩn bị.'],
-    ['Nguyên liệu', 'Nhu cầu nguyên liệu, gợi ý nhập hàng, phát hiện hao hụt bằng CUSUM.'],
-    ['Đánh giá', 'Trích 13 mã vấn đề bằng từ điển, phát hiện vấn đề đang tăng, soạn nháp phản hồi.'],
-    ['Giá, thực đơn, giờ mở cửa', 'Độ co giãn và khuyến mãi; ma trận thực đơn và combo; nhu cầu bị bỏ lỡ và giờ mở không đủ bù chi phí.'],
+    ['Các bộ phân tích', 'Dự báo và số phần nên chuẩn bị; nguyên liệu; đánh giá; giá, thực đơn và giờ mở cửa. Mỗi bộ là một mô-đun độc lập nên kiểm thử riêng được, và lớp LLM dùng lại đúng các hàm này làm công cụ. Phương pháp ở chương 9.'],
     ['Bản tin và hỏi đáp', 'Ghép kết quả thành danh sách hành động có bằng chứng, ghi vết; trả lời câu hỏi theo ý định.'],
     ['Mô-đun LLM', 'Gọi Gemini có hạn mức; công cụ chỉ đọc; đa tác tử; phản biện bằng mã; trích xuất đánh giá có bằng chứng.'],
-    ['Vận hành quán (dịch vụ nhà hàng)', 'Nhập nguyên liệu, định mức, phiếu kho, giờ mở cửa, ca làm, giá vốn; trừ kho khi đơn được giao.'],
-    ['Sự kiện đơn (dịch vụ đơn hàng)', 'Ghi mốc thời gian và phát sự kiện mỗi lần đơn đổi trạng thái.'],
-    ['Khuyến mãi (dịch vụ thanh toán)', 'Mã giảm giá có thêm món, khung giờ và ngày áp dụng.'],
-    ['Giao diện chủ quán', 'Trang Cố vấn AI và trang Kho và vận hành.'],
+    ['Phần thêm ở dịch vụ khác', 'Nhà hàng: nguyên liệu, định mức, phiếu kho, giờ mở cửa, ca làm, giá vốn, trừ kho khi đơn được giao. Đơn hàng: phát sự kiện mỗi lần đơn đổi trạng thái. Thanh toán: mã giảm giá theo món, khung giờ và ngày.'],
   ], [3.6, 9], { size: 21 }));
-  o.push(P('Trong ' + tref('b-t-thanh-phan') + ', mỗi bộ phân tích là một mô-đun độc lập, nhận mã quán và trả kết quả có cấu trúc. Nhờ vậy có thể kiểm thử từng bộ riêng, và lớp LLM dùng lại đúng các hàm đó làm công cụ.'));
-  o.push(...F('b-h-context', 'Sơ đồ thành phần của Eatzy Advisor trong hệ thống Eatzy', 'b-context', 14.5));
 
   o.push(H3('Sơ đồ triển khai'));
   o.push(P(fref('b-h-deploy') + ' mô tả các container khi chạy bằng Docker Compose. Dịch vụ AI chạy ở cổng 8089, đăng ký với Eureka để API Gateway (cổng 8080) định tuyến tới; dữ liệu nằm ở MariaDB, sự kiện đi qua Kafka, còn Redis giữ hạn mức và kết quả tổng hợp đánh giá. Đây là cấu hình chạy trên một máy cho phát triển và trình diễn, chưa đo trên nhiều bản sao.'));
   o.push(...F('b-h-deploy', 'Sơ đồ triển khai Docker Compose của Eatzy Advisor', 'b-deploy', 14));
-
-  o.push(H3('Luồng dữ liệu'));
-  o.push(P('Có hai nhánh dữ liệu trong ' + fref('b-h-dataflow') + ':'));
-  o.push(...bullets([
-    '**Nhánh giao dịch qua Kafka:** đơn chuyển sang DELIVERED thì dịch vụ nhà hàng nhận sự kiện và trừ nguyên liệu theo định mức.',
-    '**Nhánh phân tích đọc trực tiếp cơ sở dữ liệu:** khi chủ quán mở trang, dịch vụ AI đọc đơn hàng, đánh giá, tồn kho và thời tiết, chạy các bộ phân tích rồi ghép thành bản tin. Bản tin và từng hành động được lưu lại để truy vết.',
-  ]));
-  o.push(P('Lượt xem theo giờ và ảnh chụp tồn món hiện do bộ mô phỏng nạp thẳng vào cơ sở dữ liệu của Advisor, không đi qua Kafka.'));
-  o.push(...F('b-h-dataflow', 'Luồng dữ liệu của Advisor từ đơn hàng đến giao diện', 'b-dataflow', 11.5));
 
   o.push(H3('Các quyết định kiến trúc'));
   o.push(P(tref('b-t-adr') + ' ghi lại các quyết định kiến trúc quan trọng, lý do và cái giá phải trả.'));
@@ -71,15 +56,15 @@ function kienTruc() {
 function duLieu() {
   const o = [];
   o.push(H2('Thiết kế dữ liệu'));
-  o.push(P('Dữ liệu của Advisor nằm ở ba nơi: lược đồ riêng `eatzy_ai_db` (bản tin, vết quyết định, dữ liệu hành vi), các bảng vận hành mới trong cơ sở dữ liệu nhà hàng (nguyên liệu, kho, giờ, ca), và các bảng của dịch vụ khác mà Advisor chỉ đọc (đơn, đánh giá, voucher). Liên kết giữa các lược đồ là liên kết logic, không có khóa ngoại thật, vì mỗi dịch vụ sở hữu lược đồ riêng. Các sự kiện Kafka mà Advisor dùng đã liệt kê ở mục 5.4.'));
+  o.push(P('Dữ liệu của Advisor nằm ở ba nơi: lược đồ riêng `eatzy_ai_db` (bản tin, vết quyết định, dữ liệu hành vi), các bảng vận hành mới trong cơ sở dữ liệu nhà hàng (nguyên liệu, kho, giờ, ca), và các bảng của dịch vụ khác mà Advisor chỉ đọc (đơn, đánh giá, voucher). Liên kết giữa các lược đồ là liên kết logic, không có khóa ngoại thật. Sự kiện Kafka đã nêu ở mục 5.4.'));
   o.push(H3('Sơ đồ quan hệ thực thể'));
-  o.push(P(fref('b-h-er-rep') + ' vẽ ba bảng kết quả. Bản tin là ảnh chụp tại thời điểm tính, còn `action_audit` giữ trạng thái đang sống của từng hành động nên được tách thành bảng riêng.'));
+  o.push(P(fref('b-h-er-rep') + ' vẽ ba bảng kết quả. Bản tin là ảnh chụp tại thời điểm tính; `action_audit` tách riêng để giữ trạng thái hiện tại của từng hành động.'));
   o.push(...F('b-h-er-rep', 'Các bảng kết quả của Advisor trong eatzy_ai_db', 'b-er-rep', 13));
-  o.push(P(fref('b-h-er-sched') + ' vẽ ba bảng giờ mở cửa, ngày nghỉ và ca làm, đầu vào của bài toán giờ mở cửa.'));
+  o.push(P(fref('b-h-er-sched') + ' vẽ ba bảng đầu vào của bài toán giờ mở cửa: giờ, ngày nghỉ và ca làm.'));
   o.push(...F('b-h-er-sched', 'Nhóm bảng giờ mở cửa, ngày nghỉ và ca làm', 'b-er-sched', 9.8));
-  o.push(P(fref('b-h-er-sim') + ' vẽ các bảng hành vi. `browse_hourly` dùng để ước lượng nhu cầu lúc đóng cửa; `dish_stock_snapshot` cho biết món hết lúc mấy giờ để bù phần nhu cầu bị che, nếu không mô hình sẽ học nhu cầu thấp hơn thực tế.'));
-  o.push(...F('b-h-er-sim', 'Các bảng hành vi và tồn món trong eatzy_ai_db', 'b-er-sim', 12.5));
-  o.push(P(fref('b-h-er-ops') + ' vẽ nhóm nguyên liệu và kho. `dish_ingredients` là bảng định mức; `ingredient_stock` giữ tồn hiện tại; mọi biến động đều nằm ở `stock_transactions` nên tồn luôn dựng lại được từ lịch sử.'));
+  o.push(P(fref('b-h-er-sim') + ' vẽ các bảng hành vi. `browse_hourly` dùng để ước lượng nhu cầu lúc đóng cửa; `dish_stock_snapshot` cho biết món hết lúc mấy giờ để bù phần nhu cầu bị che.'));
+  o.push(...F('b-h-er-sim', 'Các bảng hành vi và tồn món trong eatzy_ai_db', 'b-er-sim', 11.9));
+  o.push(P(fref('b-h-er-ops') + ' vẽ nhóm kho: nguyên liệu, định mức, tồn hiện tại và sổ giao dịch kho.'));
   o.push(...F('b-h-er-ops', 'Nhóm bảng nguyên liệu, định mức và tồn kho của restaurant-service', 'b-er-ops', 13));
   o.push(P(fref('b-h-er-src') + ' vẽ các bảng nguồn, chỉ giữ những cột mà mã phân tích thực sự đọc.'));
   o.push(...F('b-h-er-src', 'Các bảng của dịch vụ khác mà Advisor đọc', 'b-er-src', 14));

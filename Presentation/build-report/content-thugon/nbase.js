@@ -4,7 +4,7 @@ const ox = require('../ox');
 const { fit } = require('../figpt');
 const FIG = path.join(__dirname, '..', 'figs'), OLD = path.join(__dirname, '..', 'x1_', 'word', 'media');
 // sơ đồ: bề rộng theo cỡ chữ (xem figpt.js)
-const D = (key, caption, name) => { const f = path.join(FIG, name + '.png'); return ox.figure(key, caption, f, { width: fit(f), maxH: 20 }); };
+const D = (key, caption, name, w) => { const f = path.join(FIG, name + '.png'); return ox.figure(key, caption, f, { width: w || fit(f), maxH: 20 }); };
 // ảnh chụp màn hình (imageN.png); hai ảnh điện thoại đặt cạnh nhau
 const shot = n => path.join(OLD, `image${n}.png`);
 // Ảnh máy tính: một ảnh một hàng để đọc được chữ. Ảnh điện thoại: gom 2 đến 4 ảnh một hàng.
