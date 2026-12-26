@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"diagramPadding": 4, "wrappingWidth": 600, "padding": 3}}}%%
+%% sp 20
+flowchart TD
+  S([Tài xế mở trang Ví hoặc Lịch sử]) --> A{"Muốn xem gì?"}
+  A -- "Số dư, giao dịch" --> B["Đọc ví và sổ cái<br/>wallet_transactions"]
+  B --> B1["Lọc tiền vào, tiền ra,<br/>cuộn để tải thêm"]
+  A -- "Chuyến đã chạy" --> C["Đọc danh sách đơn của tài xế"]
+  C --> C1["Lọc theo trạng thái,<br/>chọn một đơn"]
+  C1 --> C2["Hiện phí giao hàng, hoa hồng<br/>và phần thực nhận của đơn"]
+  B1 --> Z([Kết thúc])
+  C2 --> Z

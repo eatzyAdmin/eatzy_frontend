@@ -1,0 +1,57 @@
+classDiagram
+  direction LR
+  class routes {
+    <<APIRouter>>
+    +get_briefing()
+    +get_forecast()
+    +inv_plan()
+    +rev_summary()
+    +decide()
+    +post_chat()
+  }
+  class routes_llm {
+    <<APIRouter>>
+    +chat_llm()
+    +extract_llm()
+    +llm_client()
+  }
+  class auth {
+    <<module>>
+    +current_user()
+    +current_restaurant()
+  }
+  class briefing {
+    <<module>>
+    +build()
+    +persist()
+    +narrate()
+  }
+  class chat {
+    <<module>>
+    +answer()
+    +metric()
+  }
+  class bo_phan_tich {
+    <<6 mô-đun>>
+    forecast
+    inventory
+    reviews
+    pricing
+    menu
+    hours
+  }
+  class db {
+    <<module>>
+    +q()
+    +run()
+    +ensure_ai_schema()
+  }
+  routes ..> auth
+  routes_llm ..> auth
+  routes ..> briefing
+  routes ..> chat
+  routes ..> bo_phan_tich
+  chat ..> briefing
+  briefing ..> bo_phan_tich
+  auth ..> db
+  routes ..> db

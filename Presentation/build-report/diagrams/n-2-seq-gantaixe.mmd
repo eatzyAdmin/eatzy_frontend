@@ -1,0 +1,26 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant O as order-service
+  participant X as Redis GEO
+  participant A as auth-service
+  participant W as payment-<br/>service
+  participant M as Mapbox
+  actor T as Tài xế
+  Note over O,X: quét 10 giây một lần,<br/>hoặc khi có tài xế<br/>trực tuyến
+  O->>X: tìm trong<br/>bán kính
+  X-->>O: tối đa 10 người
+  O->>O: bỏ người<br/>đã từ chối
+  O->>A: còn rảnh, hồ sơ hợp lệ, hạn mức COD
+  O->>W: số dư ví lớn hơn 0
+  O->>M: quãng đường của tối đa 5 người
+  O->>O: chọn người<br/>gần nhất
+  O->>A: RESERVE_DRIVER: giữ chỗ tài xế
+  O-->>T: gợi ý đơn (qua Kafka và WebSocket)
+  alt nhận đơn
+    T->>O: PATCH /orders/{id}/driver/accept
+    O->>O: lệnh<br/>ACCEPT_DRIVER
+  else từ chối
+    T->>O: PATCH /orders/{id}/driver/reject
+    O->>X: ghi người<br/>đã từ chối
+    O->>A: RELEASE_DRIVER: nhả tài xế
+  end

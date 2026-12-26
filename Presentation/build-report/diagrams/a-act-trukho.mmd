@@ -1,0 +1,9 @@
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 28, "wrappingWidth": 600, "padding": 5}}}%%
+flowchart TD
+  B1([Nhận sự kiện trạng thái đơn từ Kafka]) --> B2{"Trạng thái là DELIVERED?"}
+  B2 -- Không --> B9([Bỏ qua])
+  B2 -- Có --> B3{"Đơn đã trừ kho chưa?"}
+  B3 -- Có --> B9
+  B3 -- Không --> B4["Với mỗi món trong đơn, đọc định mức<br/>nhu cầu nguyên liệu = định lượng 1 phần<br/>x số phần x (1 + % hao hụt chế biến), cộng dồn theo nguyên liệu"]
+  B4 --> B7["Ghi mỗi nguyên liệu một giao dịch tiêu hao gắn mã đơn<br/>và trừ vào bảng tồn kho"]
+  B7 --> B8([Hoàn tất, chạy lại không trừ lần hai])

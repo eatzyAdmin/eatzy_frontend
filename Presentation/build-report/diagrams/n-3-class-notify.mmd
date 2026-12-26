@@ -1,0 +1,26 @@
+%% sp 36
+classDiagram
+  direction LR
+  class NotificationFactory {
+    -creatorRegistry
+    +create(type)
+  }
+  class INotificationCreator {
+    <<interface>>
+    +getType()
+    +createNotification()
+  }
+  class OrderNotificationCreator
+  class ChatNotificationCreator
+  class DriverLocationNotificationCreator
+  class SystemNotificationCreator
+  class Notification {
+    <<abstract>>
+    +getDestination()
+  }
+  NotificationFactory --> INotificationCreator
+  INotificationCreator ..> Notification
+  INotificationCreator <|.. OrderNotificationCreator
+  INotificationCreator <|.. ChatNotificationCreator
+  INotificationCreator <|.. DriverLocationNotificationCreator
+  INotificationCreator <|.. SystemNotificationCreator

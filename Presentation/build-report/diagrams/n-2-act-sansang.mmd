@@ -1,0 +1,10 @@
+%%{init: {"flowchart": {"diagramPadding": 4, "wrappingWidth": 600, "padding": 3}}}%%
+%% sp 20
+flowchart TD
+  S([Chủ quán bấm mở hoặc đóng cửa]) --> A{"Đã được duyệt?"}
+  A -- "Chưa" --> X(["Từ chối: quán phải<br/>được duyệt trước"])
+  A -- "Rồi" --> B{"Yêu cầu"}
+  B -- "Mở cửa" --> C["Trạng thái = OPEN"]
+  B -- "Đóng cửa" --> D["Trạng thái = CLOSED"]
+  C --> E([Khách tìm thấy và đặt được hàng])
+  D --> F([Khách không đặt được đơn mới,<br/>đơn đang chạy vẫn tiếp tục])

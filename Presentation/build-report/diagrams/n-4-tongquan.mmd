@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"wrappingWidth": 600, "padding": 8}}}%%
+%% sp 28
+flowchart LR
+  S1["auth"] --> D1[("eatzy_auth_db<br/>15 bảng")]
+  S2["restaurant"] --> D2[("eatzy_restaurant_db<br/>19 bảng")]
+  S3["order"] --> D3[("eatzy_order_db<br/>7 bảng")]
+  S4["cart"] --> D4[("eatzy_cart_db<br/>4 bảng")]
+  D1 ~~~ S5["payment"] --> D5[("eatzy_payment_db<br/>8 bảng")]
+  D2 ~~~ S6["interaction"] --> D6[("eatzy_interaction_db<br/>6 bảng")]
+  D3 ~~~ S7["communication"] --> D7[("eatzy_communication_db<br/>2 bảng")]
+  D4 ~~~ S8["system-config"] --> D8[("eatzy_system_config_db<br/>1 bảng")]

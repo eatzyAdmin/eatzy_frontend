@@ -1,0 +1,25 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 104, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor U as Chủ quán
+  participant W as Next.js (<br/>advisor/<br/>page.tsx)
+  participant G as API<br/>Gateway
+  participant R as routes.get_<br/>briefing
+  participant A as auth.<br/>current_<br/>restaurant
+  participant B as briefing.build
+  participant DB as MariaDB
+  U->>W: mở trang Cố<br/>vấn AI
+  W->>G: GET /api/v1/<br/>ai/advisor/<br/>briefing
+  G->>R: chuyển tiếp<br/>kèm token
+  R->>A: kiểm tra JWT<br/>bằng JWKS
+  A->>DB: tìm quán theo owner_id trong<br/>token
+  A-->>R: restaurant_id
+  alt bản tin hôm nay đã có trong bộ nhớ
+    R-->>W: JSON đã lưu tạm
+  else chưa có
+    R->>B: build(restaurant_id)
+    B->>DB: dự báo, nhập<br/>hàng, đánh<br/>giá, giá, thực<br/>đơn, giờ mở<br/>cửa
+    B-->>R: bản tin + danh sách việc nên<br/>làm
+    R->>DB: lưu advisor_report và action_audit
+    R-->>W: JSON
+  end
+  W-->>U: hiển thị thẻ<br/>việc nên làm

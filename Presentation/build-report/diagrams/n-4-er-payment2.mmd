@@ -1,0 +1,23 @@
+%% sp 32
+erDiagram
+  direction LR
+  vouchers ||--o{ voucher_restaurant : ""
+  vouchers |o..o{ voucher_reservations : ""
+  vouchers {
+    bigint id PK
+    varchar code
+    varchar discount_type
+    decimal discount_value
+    int remaining_quantity
+    datetime end_date
+  }
+  voucher_restaurant {
+    bigint voucher_id FK
+    bigint restaurant_id
+  }
+  voucher_reservations {
+    bigint id PK
+    bigint voucher_id
+    bigint order_id
+    bit active
+  }

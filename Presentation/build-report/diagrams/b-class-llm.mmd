@@ -1,0 +1,59 @@
+classDiagram
+  direction LR
+  class LLMClient {
+    <<abstract>>
+    +generate()
+    +report()
+  }
+  class GeminiClient {
+    -_body()
+    -_call()
+    -_parse()
+  }
+  class FakeClient {
+    +responder
+  }
+  class Budget {
+    +max_calls
+    +max_total_tokens
+  }
+  class Usage {
+    +calls
+    +cost_usd
+  }
+  class Tool {
+    +name
+    +agent
+    +run()
+  }
+  class Run {
+    +results
+    +trace
+    +call_tools()
+    +select()
+    +write()
+    +review()
+  }
+  class critic {
+    <<module>>
+    +verify()
+    +redact()
+  }
+  class agents {
+    <<module>>
+    +run_multi()
+    +run_single()
+  }
+  class extract {
+    <<module>>
+    +extract_reviews()
+  }
+  LLMClient <|-- GeminiClient
+  LLMClient <|-- FakeClient
+  LLMClient o-- Budget
+  LLMClient o-- Usage
+  agents ..> Run
+  Run --> LLMClient
+  Run ..> Tool
+  Run ..> critic
+  extract --> LLMClient

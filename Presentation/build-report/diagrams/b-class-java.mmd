@@ -1,0 +1,44 @@
+classDiagram
+  direction LR
+  class OpsController {
+    <<RestController>>
+    +dishOps()
+    +ingredients()
+    +receipt()
+    +stocktake()
+    +variance()
+  }
+  class OpsService {
+    <<Service>>
+    +myRestaurant()
+    +record()
+    +consumeForOrder()
+    +replaceBom()
+    +isOpenAt()
+  }
+  class OrderStatusStockListener {
+    <<KafkaListener>>
+    +onOrderStatus()
+  }
+  class StockTransaction {
+    +type
+    +qty
+    +ts
+  }
+  class Ingredient
+  class DishIngredient
+  class IngredientStock
+  class Supplier
+  class OpeningHours
+  class RestaurantClosure
+  class StaffShift
+  OpsController --> OpsService
+  OrderStatusStockListener --> OpsService
+  OpsService ..> StockTransaction
+  OpsService ..> Ingredient
+  OpsService ..> DishIngredient
+  OpsService ..> IngredientStock
+  OpsService ..> Supplier
+  OpsService ..> OpeningHours
+  OpsService ..> RestaurantClosure
+  OpsService ..> StaffShift

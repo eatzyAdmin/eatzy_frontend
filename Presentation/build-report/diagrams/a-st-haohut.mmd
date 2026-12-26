@@ -1,0 +1,11 @@
+%%{init: {"state": {"useMaxWidth": false}, "flowchart": {"wrappingWidth": 420}}}%%
+stateDiagram-v2
+  [*] --> ChuaDuKy: nguyên liệu mới, ít hơn 6 kỳ
+  ChuaDuKy --> BinhThuong: từ kỳ thứ 7, C <= 5
+  BinhThuong --> BinhThuong: z nhỏ, C hồi về 0
+  BinhThuong --> CanhBao: C > 5 và vượt nền >= 3 điểm phần trăm
+  CanhBao --> BinhThuong: C <= 5 hoặc kỳ cuối về mức nền
+  CanhBao --> CanhBao: kỳ mới vẫn cao
+  state "Chưa đủ kỳ (warm-up)" as ChuaDuKy
+  state "Bình thường" as BinhThuong
+  state "Cảnh báo hao hụt (active)" as CanhBao

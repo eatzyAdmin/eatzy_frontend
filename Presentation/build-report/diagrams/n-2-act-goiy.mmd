@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"diagramPadding": 4, "wrappingWidth": 600, "padding": 3}}}%%
+%% sp 20
+flowchart TD
+  S(["Khách gửi vị trí và từ khóa (nếu có)"]) --> A["Lọc quán đang hoạt động trong ô ±10 km,<br/>tối đa 200 quán, khớp tên quán, món hoặc danh mục"]
+  A --> B["Đo quãng đường bằng Mapbox theo lô,<br/>bỏ quán xa hơn 10 km"]
+  B --> C{"Khách đã<br/>đăng nhập?"}
+  C -- "Chưa" --> D["Xếp theo khoảng cách tăng dần"]
+  C -- "Rồi" --> E["Lấy điểm sở thích theo loại quán<br/>và điểm gắn bó với từng quán"]
+  E --> F["Tính điểm tổng hợp S,<br/>xếp giảm dần"]
+  D --> G([Trả danh sách quán])
+  F --> G

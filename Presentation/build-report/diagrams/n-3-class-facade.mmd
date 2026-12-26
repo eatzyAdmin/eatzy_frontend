@@ -1,0 +1,32 @@
+%% sp 30
+classDiagram
+  direction LR
+  class OrderCreationFacade {
+    +createOrder()
+  }
+  class OrderValidationHandler {
+    <<abstract>>
+    -next
+    +setNext(next)
+    +handle(context)
+  }
+  class CustomerValidationHandler
+  class RestaurantValidationHandler
+  class DeliveryFeeValidationHandler
+  class OrderItemsValidationHandler
+  class OrderSagaService {
+    <<Service>>
+    +create()
+    +runForOrder()
+  }
+  class PaymentServiceClient {
+    <<FeignClient>>
+    +calculateCommissions()
+  }
+  OrderCreationFacade --> OrderValidationHandler
+  OrderCreationFacade --> PaymentServiceClient
+  OrderCreationFacade --> OrderSagaService
+  OrderValidationHandler <|-- CustomerValidationHandler
+  OrderValidationHandler <|-- RestaurantValidationHandler
+  OrderValidationHandler <|-- DeliveryFeeValidationHandler
+  OrderValidationHandler <|-- OrderItemsValidationHandler

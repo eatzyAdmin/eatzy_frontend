@@ -1,0 +1,17 @@
+%% sp 30
+stateDiagram-v2
+  direction TB
+  [*] --> PENDING : khách đặt đơn
+  PENDING --> PREPARING : quán nhận
+  PREPARING --> DRIVER_ASSIGNED : tài xế nhận
+  PREPARING --> READY : món xong trước
+  DRIVER_ASSIGNED --> READY : món xong
+  DRIVER_ASSIGNED --> PICKED_UP : lấy hàng
+  READY --> PICKED_UP : lấy hàng
+  PICKED_UP --> ARRIVED : đến điểm giao
+  ARRIVED --> DELIVERED : giao xong
+  PENDING --> REJECTED : từ chối, hủy
+  PREPARING --> REJECTED : hủy
+  DRIVER_ASSIGNED --> REJECTED : quán hoặc hệ thống hủy
+  DELIVERED --> [*]
+  REJECTED --> [*]

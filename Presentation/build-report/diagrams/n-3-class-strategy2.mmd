@@ -1,0 +1,19 @@
+%% sp 46
+classDiagram
+  direction TB
+  class PaymentStrategyFactory {
+    -strategies
+    +getStrategy(method)
+  }
+  class PaymentStrategy {
+    <<interface>>
+    +initiatePayment(request)
+    +processCallback(params)
+  }
+  class CodStrategy
+  class WalletStrategy
+  class VNPayStrategy
+  PaymentStrategyFactory --> PaymentStrategy
+  PaymentStrategy <|.. CodStrategy
+  PaymentStrategy <|.. WalletStrategy
+  PaymentStrategy <|.. VNPayStrategy

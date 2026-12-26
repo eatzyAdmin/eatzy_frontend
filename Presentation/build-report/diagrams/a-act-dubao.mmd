@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 28, "wrappingWidth": 600, "padding": 5}}}%%
+flowchart TD
+  S([Bắt đầu: yêu cầu dự báo cho quán]) --> K{"Đã có mô hình trong ngày?"}
+  K -- Có --> P
+  K -- Không --> D["Đọc đơn đã giao, ảnh chụp tồn món, danh sách món<br/>rồi bù nhu cầu bị che ở các ngày món hết hàng"]
+  D --> F["Lấy thời tiết lịch sử Open-Meteo, dựng đặc trưng theo ngày và món<br/>lịch, thời tiết, giá, khuyến mãi, trung bình trượt, trận bóng"]
+  F --> T["Huấn luyện LightGBM Poisson, ước lượng độ phân tán<br/>trên 21 ngày cuối, lưu mô hình vào bộ nhớ tiến trình"]
+  T --> P["Lấy dự báo thời tiết các ngày tới<br/>nếu Open-Meteo lỗi thì dùng mặc định: mưa 0 mm, 32 độ C"]
+  P --> E["Với mỗi món và mỗi ngày: dựng đặc trưng,<br/>dự báo phân vị 10, 50, 90 theo phân phối nhị thức âm"]
+  E --> N["Tính số phần nên chuẩn bị bằng newsvendor"]
+  N --> R([Trả bảng dự báo])

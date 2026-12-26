@@ -1,0 +1,18 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor T as Tài xế
+  participant O as order-service<br/>(Saga)
+  participant R as restaurant-<br/>service
+  participant P as payment-<br/>service
+  participant A as auth-service
+  Note over T: thu tiền mặt của khách
+  T->>O: driver/<br/>delivered
+  O->>O: lưu lệnh<br/>DELIVER
+  O->>R: /{orderId}/<br/>consume
+  R-->>O: đã chốt số phần
+  O->>P: /operations/{key} (SETTLE)
+  P->>P: ví quỹ trả ví<br/>tài xế và ví<br/>chủ quán
+  P-->>O: success, SETTLED
+  O->>A: ghi chuyến hoàn thành, nhả tài xế
+  O->>O: DELIVERED, lưu<br/>order_earnings_<br/>summary
+  O-->>T: đơn hoàn tất

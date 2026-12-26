@@ -14,6 +14,8 @@ import {
   User,
   LogOut,
   BarChart3,
+  Sparkles,
+  Package,
 } from '@repo/ui/icons';
 import RestaurantNavItem from '../../../components/RestaurantNavItem';
 import BottomNav from '../../../components/BottomNav';
@@ -29,6 +31,8 @@ const restaurantMenuItems = [
   { id: 'reviews', icon: Star, text: 'Đánh giá' },
   { id: 'store', icon: Store, text: 'Cửa hàng' },
   { id: 'reports', icon: BarChart3, text: 'Báo cáo' },
+  { id: 'advisor', icon: Sparkles, text: 'Cố vấn AI' },
+  { id: 'inventory', icon: Package, text: 'Kho & vận hành' },
   { id: 'wallet', icon: Wallet, text: 'Ví cửa hàng' }
 ];
 

@@ -1,0 +1,28 @@
+erDiagram
+  restaurants ||--o{ advisor_report : "bản tin"
+  restaurants ||--o{ action_audit : "hành động"
+  restaurants ||--o{ model_metric : "chỉ số mô hình"
+  restaurants {
+    bigint id PK
+  }
+  advisor_report {
+    bigint id PK
+    bigint restaurant_id
+    varchar kind
+    date as_of
+    longtext payload
+  }
+  action_audit {
+    bigint id PK
+    bigint restaurant_id
+    varchar action_key
+    varchar status
+    bigint decided_by
+  }
+  model_metric {
+    bigint id PK
+    bigint restaurant_id
+    varchar model
+    varchar metric
+    double value
+  }

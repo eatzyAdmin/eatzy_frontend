@@ -1,0 +1,23 @@
+%%{init: {"flowchart": {"padding": 6}}}%%
+flowchart TB
+%% sp 24
+  R["routes.py, routes_llm.py<br/>(FastAPI router)"]
+  A["auth.py<br/>JWT, chủ quán"]
+  B["briefing.py<br/>bản tin, sổ hành động"]
+  C["chat.py<br/>hỏi đáp"]
+  AN["Bộ phân tích<br/>forecast.py, inventory.py, reviews.py<br/>pricing.py, menu.py, hours.py"]
+  D["data.py<br/>bảng nhu cầu"]
+  W["weather.py, calendar.py,<br/>events.py"]
+  PB["playbook.py<br/>sổ tay"]
+  DB["db.py, config.py<br/>SQLAlchemy"]
+  R --> A
+  R --> B
+  R --> C
+  R --> AN
+  C --> B
+  B --> AN
+  AN --> D
+  AN -->|"forecast"| W
+  AN -->|"reviews"| PB
+  D --> DB
+  A --> DB

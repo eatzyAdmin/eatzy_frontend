@@ -1,0 +1,25 @@
+erDiagram
+  restaurants ||--o{ opening_hours : "giờ mở"
+  restaurants ||--o{ restaurant_closures : "ngày nghỉ"
+  restaurants ||--o{ staff_shifts : "ca làm"
+  restaurants {
+    bigint id PK
+    bigint owner_id
+  }
+  opening_hours {
+    bigint id PK
+    int day_of_week
+    varchar open_time
+    varchar close_time
+  }
+  restaurant_closures {
+    bigint id PK
+    date closure_date
+  }
+  staff_shifts {
+    bigint id PK
+    int day_of_week
+    varchar role
+    int headcount
+    decimal hourly_wage
+  }

@@ -1,0 +1,22 @@
+%%{init: {"flowchart": {"wrappingWidth": 600, "padding": 8}}}%%
+%% sp 28
+flowchart TB
+  subgraph APP["Ứng dụng (apps)"]
+    direction LR
+    P1["customer<br/>:3000"] ~~~ P2["driver<br/>:3001"] ~~~ P3["restaurant<br/>:3002"] ~~~ P4["super-admin<br/>:3003"]
+  end
+  subgraph UI["Gói giao diện"]
+    direction LR
+    K1["@repo/ui"] ~~~ K2["@repo/fonts"] ~~~ K3["@repo/hooks"]
+  end
+  subgraph DT["Gói dữ liệu"]
+    direction LR
+    K4["@repo/api"] ~~~ K5["@repo/store"] ~~~ K6["@repo/socket"] ~~~ K7["@repo/models"]
+  end
+  subgraph LB["Gói nền"]
+    direction LR
+    K8["@repo/types"] ~~~ K9["@repo/lib"] ~~~ K10["@repo/validation"]
+  end
+  APP --> UI --> DT --> LB
+  LB ~~~ GW["API Gateway :8080"]
+  DT -->|"HTTP,<br/>STOMP"| GW

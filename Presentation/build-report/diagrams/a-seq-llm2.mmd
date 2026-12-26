@@ -1,0 +1,22 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 152, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant C as Client
+  participant R as routes_llm<br/>chat_llm
+  participant A as agents run_multi
+  participant G as GeminiClient
+  participant CR as critic
+  A->>G: người viết gộp, trích<br/>dẫn [tên_công_cụ]
+  G-->>A: bản nháp
+  A->>CR: verify(đáp án, kết quả công cụ)
+  loop tối đa 2 vòng nếu còn số sai
+    CR-->>A: số không có nguồn
+    A->>G: viết lại theo phản<br/>biện
+    G-->>A: bản sửa
+    A->>CR: verify lại
+  end
+  opt vẫn còn số sai
+    A->>CR: redact: lược bỏ số
+  end
+  A-->>R: answer, critic, tools,<br/>trace, usage
+  R-->>C: 200 JSON
+  Note over A,G: LLM lỗi giữa chừng:<br/>dùng chat.answer,<br/>trả fallback = true

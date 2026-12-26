@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 28, "wrappingWidth": 600, "padding": 5}}}%%
+flowchart TD
+  S([Bắt đầu: yêu cầu nháp trả lời]) --> T["Đoán giọng văn của quán từ phản hồi cũ<br/>tải đánh giá 30 ngày gần nhất, trích mã vấn đề"]
+  T --> F["Lọc: có chữ, chưa có phản hồi, từ 3 sao trở xuống<br/>mới nhất trước, giới hạn số lượng"]
+  F --> M{"Có câu khắc phục?"}
+  M -- Có --> C1["Lấy tối đa 2 câu khắc phục theo mã"]
+  M -- Không --> C2["Dùng câu ghi nhận chung"]
+  C1 --> B["Ghép lời mở, lời xin lỗi, vấn đề, câu khắc phục, lời kết theo giọng văn"]
+  C2 --> B
+  B --> V["Kiểm tra bằng mã: không hứa hoàn tiền, đền, tặng, voucher<br/>độ dài dưới 400 ký tự, gắn kết quả kiểm tra vào nháp"]
+  V --> R(["Trả danh sách nháp, chủ quán đọc, sửa và tự gửi"])

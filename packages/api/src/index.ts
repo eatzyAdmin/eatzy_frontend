@@ -44,5 +44,8 @@ export { walletApi } from "./wallet";
 export * from "./wallet/mappers/wallet.mapper";
 
 export { chatApi } from "./chat";
+
+// Eatzy Advisor + vận hành quán
+export * from "./advisor";
 export { notificationApi, type InboxNotification, type NotificationPage } from "./notification";
 export { toVoucherWriteRequest, type VoucherFormInput } from "./voucher-write";

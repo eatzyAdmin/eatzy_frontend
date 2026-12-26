@@ -5,6 +5,8 @@ import withSerwistInit from "@serwist/next";
 const withSerwist = withSerwistInit({
   swSrc: "src/sw.ts",
   swDest: "public/sw.js",
+  // Offline caching is for the built app only: in dev it can serve stale code, and it rewrites public/sw.js on each compile.
+  disable: process.env.NODE_ENV === "development",
 });
 
 /** @type {import('next').NextConfig} */

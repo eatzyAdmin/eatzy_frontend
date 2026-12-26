@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Reorder, AnimatePresence, motion } from '@repo/ui/motion';
 import { Dish, OptionGroup, OptionChoice } from '@repo/types';
 import { Plus, Trash2, GripVertical, X, ChevronDown, ChevronUp } from '@repo/ui/icons';
+import RecipeEditor from '@/features/inventory/RecipeEditor';
 
 interface DishEditModalProps {
   dish: Dish;
@@ -15,6 +16,9 @@ interface DishEditModalProps {
 export default function DishEditModal({ dish, onDraftChange, onClose }: DishEditModalProps) {
   const optionGroups = dish.optionGroups || [];
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
+  const [view, setView] = useState<'options' | 'recipe'>('options');
+  const dishId = Number(dish.id); // món mới chưa lưu có id tạm, chưa khai nguyên liệu được
+  const canRecipe = Number.isInteger(dishId) && dishId > 0;
 
   // Initialize expanded state only once or when new groups are added
   useEffect(() => {
@@ -135,17 +139,22 @@ export default function DishEditModal({ dish, onDraftChange, onClose }: DishEdit
       {/* Header */}
       <div className="px-8 py-6 border-b border-gray-200 bg-white/50 backdrop-blur-sm flex items-center justify-between sticky top-0 z-10">
         <div>
-          <h2 className="text-2xl font-anton font-bold text-[#1A1A1A]">TUỲ CHỌN MÓN</h2>
-          <p className="text-xs text-gray-500">Quản lý các nhóm tùy chọn (Size, Topping...)</p>
+          <h2 className="text-2xl font-anton font-bold text-[#1A1A1A]">{view === 'recipe' ? 'NGUYÊN LIỆU' : 'TUỲ CHỌN MÓN'}</h2>
+          <p className="text-xs text-gray-500">{view === 'recipe' ? 'Một phần món dùng bao nhiêu nguyên liệu' : 'Quản lý các nhóm tùy chọn (Size, Topping...)'}</p>
+          {canRecipe && (
+            <button type="button" onClick={() => setView(view === 'recipe' ? 'options' : 'recipe')} className="mt-1 text-xs font-bold text-[var(--primary)] underline">
+              {view === 'recipe' ? 'Quay lại tùy chọn món' : 'Khai nguyên liệu cho món này'}
+            </button>
+          )}
         </div>
         <div className="flex items-center gap-3">
-          <button
+          {view === 'options' && <button
             onClick={handleAddGroup}
             className="bg-[var(--primary)] text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wide shadow-lg hover:bg-[var(--primary)] hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             <span>Thêm nhóm</span>
-          </button>
+          </button>}
           <button
             onClick={onClose}
             className="w-10 h-10 flex items-center justify-center bg-white rounded-full shadow-md text-gray-500 hover:text-[#1A1A1A] hover:bg-gray-100 transition-all border border-gray-100"
@@ -157,7 +166,7 @@ export default function DishEditModal({ dish, onDraftChange, onClose }: DishEdit
 
       {/* List content */}
       <div className="flex-1 overflow-y-auto p-8 space-y-6 scroll-smooth">
-        {optionGroups.length === 0 ? (
+        {view === 'recipe' && canRecipe ? <RecipeEditor dishId={dishId} /> : optionGroups.length === 0 ? (
           <div className="h-40 flex flex-col items-center justify-center text-gray-400 border-2 border-dashed border-gray-200 rounded-3xl">
             <p className="text-sm font-medium">Chưa có nhóm tùy chọn nào</p>
             <p className="text-xs mt-1">Bấm &quot;Thêm nhóm&quot; để bắt đầu</p>

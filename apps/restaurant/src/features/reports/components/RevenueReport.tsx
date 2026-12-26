@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { motion } from '@repo/ui/motion';
 import { RevenueReportItemDTO } from '@repo/types';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { ArrowUp, DollarSign, Wallet, Percent, ArrowDown } from 'lucide-react';
+import { DollarSign, Wallet, Percent, ArrowDown } from 'lucide-react';
 
 interface RevenueReportProps {
   data: RevenueReportItemDTO[];
@@ -96,9 +96,6 @@ export default function RevenueReport({ data = [] }: RevenueReportProps) {
                 đ
               </span>
             </div>
-            <span className="text-xs font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded mb-1 flex items-center shrink-0">
-              <ArrowUp className="w-3 h-3 mr-0.5" /> +12.5%
-            </span>
           </div>
         </div>
 

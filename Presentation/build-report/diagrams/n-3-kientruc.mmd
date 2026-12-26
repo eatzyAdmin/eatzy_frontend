@@ -1,0 +1,27 @@
+%%{init: {"flowchart": {"wrappingWidth": 600, "padding": 8}}}%%
+%% sp 28
+flowchart TB
+  FE["Ứng dụng web Next.js: khách hàng, tài xế, chủ quán, quản trị viên"]
+  FE -->|"REST, STOMP/SockJS"| GW["API Gateway (cổng 8080)<br/>CORS, chặn đường dẫn nội bộ,<br/>định tuyến, cân bằng tải"]
+  EU["Eureka<br/>Config Server"] -.->|"địa chỉ, cấu hình"| GW
+  GW --> SV
+  subgraph SV["Dịch vụ nghiệp vụ, mỗi dịch vụ tự kiểm JWT"]
+    direction LR
+    subgraph G1[" "]
+      direction TB
+      S1["auth"] ~~~ S2["restaurant"] ~~~ S3["order"]
+    end
+    subgraph G2[" "]
+      direction TB
+      S4["cart"] ~~~ S5["payment"] ~~~ S6["interaction"]
+    end
+    subgraph G3[" "]
+      direction TB
+      S7["communication"] ~~~ S8["system-config"] ~~~ S9["AI (FastAPI)"]
+    end
+    G1 ~~~ G2 ~~~ G3
+  end
+  SV --> DB[("MariaDB<br/>8 lược đồ")]
+  SV --> RD[("Redis<br/>GEO, đệm, chat")]
+  SV <--> KF(["Apache Kafka<br/>sự kiện"])
+  SV -.-> EX["Mapbox, VNPay,<br/>OpenWeatherMap,<br/>Gemini"]

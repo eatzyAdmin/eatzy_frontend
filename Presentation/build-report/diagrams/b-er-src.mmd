@@ -1,0 +1,54 @@
+erDiagram
+  restaurants ||--o{ orders : "nhận"
+  orders ||--|{ order_items : "gồm"
+  orders ||--o{ reviews : "được đánh giá"
+  restaurants ||--o{ reviews : "nhận đánh giá"
+  vouchers ||--o{ voucher_restaurant : "áp dụng cho"
+  restaurants ||--o{ voucher_restaurant : "tham gia"
+  dishes ||--o{ order_items : "được gọi"
+  orders {
+    bigint id PK
+    bigint restaurant_id
+    varchar order_status
+    decimal subtotal
+    decimal discount_amount
+    datetime created_at
+    datetime delivered_at
+  }
+  order_items {
+    bigint id PK
+    bigint order_id FK
+    bigint dish_id
+    int quantity
+    decimal price_at_purchase
+  }
+  reviews {
+    bigint id PK
+    bigint order_id
+    bigint restaurant_id
+    int rating
+    text comment
+    text reply
+    varchar review_target
+  }
+  vouchers {
+    bigint id PK
+    varchar code
+    decimal discount_value
+    datetime start_date
+    datetime end_date
+  }
+  voucher_restaurant {
+    bigint voucher_id FK
+    bigint restaurant_id
+  }
+  restaurants {
+    bigint id PK
+    bigint owner_id
+    varchar name
+  }
+  dishes {
+    bigint id PK
+    bigint restaurant_id
+    decimal price
+  }

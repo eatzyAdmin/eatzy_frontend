@@ -1,0 +1,38 @@
+%% sp 32
+erDiagram
+  direction LR
+  users ||--o| driver_profiles : ""
+  driver_profiles ||--o{ driver_kyc_revisions : ""
+  users |o..o{ driver_reservations : ""
+  users |o..o{ driver_completed_trips : ""
+  users |o..o| driver_geo_projections : ""
+  users {
+    bigint id PK
+  }
+  driver_profiles {
+    bigint id PK
+    bigint user_id FK
+    varchar status
+    decimal cod_limit
+  }
+  driver_kyc_revisions {
+    bigint id PK
+    bigint driver_profile_id FK
+    varchar revision_status
+    longtext documents
+  }
+  driver_reservations {
+    varchar id PK
+    bigint driver_user_id
+    bigint order_id
+    varchar status
+  }
+  driver_completed_trips {
+    bigint order_id PK
+    bigint driver_user_id
+  }
+  driver_geo_projections {
+    bigint user_id PK
+    bit online
+    datetime observed_at
+  }

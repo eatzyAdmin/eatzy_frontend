@@ -1,0 +1,27 @@
+%%{init: {"state": {"useMaxWidth": false}, "flowchart": {"wrappingWidth": 420}}}%%
+stateDiagram-v2
+  [*] --> DieuPhoi: nhận câu hỏi hợp lệ
+  state "Điều phối" as DieuPhoi
+  state "Gọi công cụ" as CongCu
+  state "Viết phát hiện" as PhatHien
+  state "Viết câu trả lời" as Viet
+  state "Phản biện bằng mã" as PhanBien
+  state "Viết lại" as VietLai
+  state "Lược số sai" as Luoc
+  state "Quy tắc dự phòng" as DuPhong
+  state "Hoàn tất" as Xong
+  DieuPhoi --> CongCu: chọn 1-3 chuyên gia
+  CongCu --> PhatHien: mỗi chuyên gia
+  PhatHien --> CongCu: chuyên gia kế tiếp
+  PhatHien --> Viet: hết chuyên gia
+  Viet --> PhanBien
+  PhanBien --> Xong: mọi số đều có nguồn
+  PhanBien --> VietLai: còn số sai, dưới 2 vòng
+  VietLai --> PhanBien
+  PhanBien --> Luoc: hết 2 vòng vẫn sai
+  Luoc --> Xong
+  DieuPhoi --> DuPhong: lỗi LLM
+  CongCu --> DuPhong: lỗi LLM
+  Viet --> DuPhong: lỗi LLM hoặc hết hạn mức
+  DuPhong --> Xong
+  Xong --> [*]

@@ -1,11 +1,11 @@
 import { motion } from '@repo/ui/motion';
 import { CreditCard, TrendingUp, DollarSign, ArrowUpRight } from '@repo/ui/icons';
 import { formatCurrency } from '@repo/lib';
+import { useTodayEarnings } from '../hooks';
 
 
 interface WalletStatsCardsProps {
   balance: number;
-  todayEarnings?: number;
   onWithdraw?: () => void;
   isLoading?: boolean;
   children?: React.ReactNode;
@@ -13,11 +13,12 @@ interface WalletStatsCardsProps {
 
 export default function WalletStatsCards({
   balance,
-  todayEarnings = 0,
   onWithdraw,
   isLoading = false,
   children
 }: WalletStatsCardsProps) {
+  const earnings = useTodayEarnings();
+  const change = earnings.changePercent;
 
   return (
     <div className="flex gap-6 pb-6 snap-x scrollbar-hide">
@@ -73,20 +74,26 @@ export default function WalletStatsCards({
             <span className="text-sm font-bold text-gray-400 uppercase tracking-wider">Today&apos;s Earnings</span>
           </div>
           <div className="text-3xl font-anton text-[#1A1A1A] relative z-10">
-            {isLoading ? (
+            {earnings.isLoading ? (
               <div className="h-9 w-40 bg-gray-200 animate-pulse rounded-lg" />
+            ) : earnings.isError ? (
+              '--'
             ) : (
-              formatCurrency(todayEarnings)
+              formatCurrency(earnings.todayEarnings)
             )}
           </div>
         </div>
 
         <div className="text-sm text-gray-500 font-medium relative z-10">
-          {isLoading ? (
+          {earnings.isLoading ? (
             <div className="h-4 w-24 bg-gray-100 animate-pulse rounded mt-1" />
+          ) : earnings.isError ? (
+            'Could not load earnings'
+          ) : change === null ? (
+            'No earnings yesterday'
           ) : (
-            <span className="text-green-600 font-bold flex items-center gap-1">
-              <ArrowUpRight className="w-3 h-3" /> +12.5%
+            <span className={`${change >= 0 ? 'text-green-600' : 'text-gray-600'} font-bold flex items-center gap-1`}>
+              {change >= 0 ? '+' : ''}{change.toFixed(1)}%
               <span className="text-gray-500 font-medium ml-1">vs yesterday</span>
             </span>
           )}

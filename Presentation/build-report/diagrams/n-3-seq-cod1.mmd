@@ -1,0 +1,24 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor T as Tài xế
+  participant O as order-service<br/>(Saga)
+  participant P as payment-<br/>service
+  participant D as MariaDB<br/>payment_db
+  T->>O: driver/accept
+  O->>O: lưu lệnh<br/>ACCEPT_DRIVER
+  O->>P: /operations/{key}<br/>(COD_COLLECT)
+  P->>D: đã có kết quả của khóa này?
+  alt đã xử lý
+    P-->>O: trả lại kết quả cũ
+  else lần đầu
+    P->>D: khóa hai ví theo thứ tự
+    alt ví tài xế đủ tiền
+      P->>D: ví tài xế - tổng tiền đơn<br/>ví quỹ + tổng tiền đơn
+      P->>D: ghi 2 dòng sổ cái,<br/>COD_COLLECTED
+      P-->>O: success = true
+      O->>O: tài xế nhận<br/>đơn, ghi outbox
+    else không đủ
+      P-->>O: success = false
+      O->>O: REQUIRES_REVIEW,<br/>chờ xử lý tay
+    end
+  end

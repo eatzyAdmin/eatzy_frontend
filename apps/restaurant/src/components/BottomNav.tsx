@@ -12,6 +12,7 @@ import {
   BarChart3,
   Wallet,
   User,
+  Sparkles,
 } from '@repo/ui/icons';
 import { useBottomNav } from '@/app/(protected)/(normal)/context/BottomNavContext';
 
@@ -35,6 +36,7 @@ export default function BottomNav() {
     { id: 'reviews', icon: Star, text: 'Đánh giá', path: '/reviews' },
     { id: 'store', icon: Store, text: 'Cửa hàng', path: '/store' },
     { id: 'reports', icon: BarChart3, text: 'Báo cáo', path: '/reports' },
+    { id: 'advisor', icon: Sparkles, text: 'Cố vấn AI', path: '/advisor' },
     { id: 'wallet', icon: Wallet, text: 'Ví', path: '/wallet' },
     { id: 'profile', icon: User, text: 'Tài khoản', path: '/profile' }
   ];

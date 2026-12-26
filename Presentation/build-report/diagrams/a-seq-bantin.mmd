@@ -1,0 +1,22 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 124, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor CQ as Chủ quán
+  participant FE as Next.js<br/>advisor/page.<br/>tsx
+  participant GW as API Gateway
+  participant AI as eatzy-ai-service
+  participant AS as auth-service
+  participant DB as MariaDB
+  CQ->>FE: Mở trang Cố vấn<br/>AI
+  FE->>GW: GET /api/v1/ai/<br/>advisor/briefing<br/>(Bearer JWT)
+  GW->>AI: Path=<br/>/api/v1/ai/**
+  AI->>AS: lấy JWKS (lần<br/>đầu)
+  AS-->>AI: khóa công khai
+  AI->>AI: kiểm chữ ký,<br/>hạn token
+  AI->>DB: restaurants where owner_id =<br/>user.id
+  alt không sở hữu quán
+    AI-->>FE: 403
+  else có quán
+    AI->>AI: lấy hoặc dựng<br/>bản tin (hình<br/>sau)
+    AI-->>FE: 200 JSON bản tin
+  end
+  FE-->>CQ: Bản tin hoặc<br/>thông báo lỗi

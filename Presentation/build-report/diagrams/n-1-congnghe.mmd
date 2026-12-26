@@ -1,0 +1,28 @@
+%%{init: {"flowchart": {"wrappingWidth": 600, "padding": 8}}}%%
+%% sp 28
+flowchart TB
+  subgraph L1["Giao diện"]
+    direction LR
+    A1["Next.js 15<br/>React 19"] ~~~ A2["TanStack Query<br/>Zustand"] ~~~ A3["Tailwind CSS<br/>Framer Motion"] ~~~ A4["Mapbox GL<br/>Recharts"]
+  end
+  subgraph L2["Cổng vào và hạ tầng dịch vụ"]
+    direction LR
+    B1["Spring Cloud<br/>Gateway"] ~~~ B2["Netflix<br/>Eureka"] ~~~ B3["Spring Cloud<br/>Config"]
+  end
+  subgraph L3["Dịch vụ nghiệp vụ"]
+    direction LR
+    C1["8 dịch vụ Java 17<br/>Spring Boot 4"] ~~~ C2["Dịch vụ AI<br/>Python, FastAPI"]
+  end
+  subgraph L4["Dữ liệu và thông điệp"]
+    direction LR
+    D1[("MariaDB 10.11")] ~~~ D2[("Redis 7")] ~~~ D3(["Apache Kafka"])
+  end
+  subgraph L5["Dịch vụ bên ngoài"]
+    direction LR
+    E1["Mapbox"] ~~~ E2["OpenWeatherMap"] ~~~ E3["VNPay"] ~~~ E4["Gemini API"]
+  end
+  L1 -->|"HTTP, WebSocket"| L2
+  L2 --> L3
+  L3 --> L4
+  L4 ~~~ L5
+  L3 -.->|"gọi khi cần"| L5

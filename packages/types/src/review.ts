@@ -12,7 +12,7 @@ export interface ReviewDTO {
   reviewTarget: 'restaurant' | 'driver';
   targetName: string;
   rating: number;
-  comment: string;
+  comment: string | null; // null when the customer only gave stars
   reply: string | null;
   createdAt: string;
 }
@@ -20,6 +20,8 @@ export interface ReviewDTO {
 export interface ReviewReplyRequest {
   id: number;
   reply: string;
+  /** AI_ASSISTED khi chủ quán gửi từ nháp do Cố vấn AI soạn. */
+  replySource?: 'MANUAL' | 'AI_ASSISTED';
 }
 
 export interface CreateReviewRequest {

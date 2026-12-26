@@ -1,0 +1,16 @@
+%%{init: {"flowchart": {"padding": 6}}}%%
+flowchart TB
+%% sp 24
+  FEA["Next.js<br/>(3000 đến 3004)"] --> GWY["eatzy-api-gateway<br/>:8080"]
+  GWY --> AIS["eatzy-ai-service :8089<br/>python:3.12-slim,<br/>uvicorn"]
+  GWY --> RS["eatzy-restaurant-<br/>service"]
+  GWY --> OS["eatzy-order-<br/>service"]
+  GWY --> MORE["config, cart, payment,<br/>interaction,<br/>communication,<br/>system-config"]
+  AIS -.->|"JWKS"| AU["auth-service<br/>:8081"]
+  AIS -.->|"Eureka"| DS["discovery<br/>:8761"]
+  AIS --> RD["redis:7-alpine<br/>:6379"]
+  AIS --> MDB["eatzy-mariadb<br/>mariadb:10.11<br/>:3307"]
+  RS --> MDB
+  OS --> MDB
+  OS --> KF["kafka :9092<br/>zookeeper :2181"]
+  KF --> RS

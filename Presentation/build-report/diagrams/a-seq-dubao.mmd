@@ -1,0 +1,20 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 124, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant BR as briefing.build
+  participant FC as forecast.py
+  participant DT as data.py
+  participant WX as weather.py
+  participant OM as Open-Meteo
+  participant DB as MariaDB
+  BR->>FC: predict(rid,<br/>horizon=3)
+  alt chưa có _cache của (rid, hôm nay)
+    FC->>DT: demand_table(<br/>rid)
+    DT->>DB: orders, order_items, dish_stock_snapshot, dishes
+    DT-->>FC: nhu cầu theo<br/>(ngày, món) đã<br/>bù phần bị che
+    FC->>WX: history(ngày đầu, hôm qua)
+    WX->>OM: GET /v1/archive
+    OM-->>WX: thời tiết theo giờ
+    WX-->>FC: thời tiết theo ngày
+    FC->>DB: vouchers của quán
+    FC->>FC: _fit: LightGBM<br/>Poisson và độ<br/>phân tán alpha
+  end

@@ -1,0 +1,24 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 152, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant C as Client
+  participant R as routes_llm<br/>chat_llm
+  participant A as agents run_multi
+  participant G as GeminiClient
+  participant T as tools.TOOLS
+  C->>R: POST<br/>.../advisor/chat/llm<br/>{message, mode,<br/>critic}
+  R->>R: current_restaurant,<br/>tối đa 1000 ký tự
+  R->>R: Budget: 24 lần gọi,<br/>80.000 token
+  alt chưa có khóa API
+    R-->>C: 503
+  else có khóa
+    R->>A: run_multi(client, rid,<br/>message)
+    A->>G: điều phối (schema<br/>JSON)
+    G-->>A: tối đa 3 chuyên gia
+    loop mỗi chuyên gia
+      A->>G: chọn công cụ<br/>(schema JSON)
+      G-->>A: calls: tool, days,<br/>day_offset
+      A->>T: run(rid, args), chỉ công cụ của chuyên gia
+      T-->>A: kết quả đã cắt gọn
+      A->>G: viết phát hiện
+    end
+  end

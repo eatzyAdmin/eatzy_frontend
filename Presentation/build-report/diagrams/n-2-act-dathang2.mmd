@@ -1,0 +1,20 @@
+%%{init: {"flowchart": {"diagramPadding": 4, "wrappingWidth": 600, "padding": 3}}}%%
+%% sp 20
+flowchart TD
+  S([Saga chạy lệnh INITIATE]) --> A{"Đủ số phần?"}
+  A -- "Không" --> R["Đơn REJECTED"]
+  A -- "Có, giữ món" --> B{"Phương thức"}
+  B -- "COD" --> C["Ghi nhận<br/>UNPAID"]
+  B -- "WALLET" --> D{"Ví đủ tiền?"}
+  D -- "Đủ" --> D1["Ví khách sang<br/>ví quỹ, PAID"]
+  D -- "Thiếu" --> R
+  B -- "VNPAY" --> E["Trả đường dẫn<br/>và chờ"]
+  E --> E1{"Đã trả tiền?"}
+  E1 -- "Rồi" --> D2["Ghi nhận<br/>PAID"]
+  E1 -- "Quá 15 phút" --> R
+  C --> G["Phát sự kiện tạo đơn, báo cho quán"]
+  D1 --> G
+  D2 --> G
+  G --> G1([Đơn chờ quán nhận])
+  R --> R1["Lệnh CANCEL: hoàn tiền nếu đã trừ,<br/>trả mã giảm giá và số phần đã giữ"]
+  R1 --> R2([Báo khách đơn không thành công])

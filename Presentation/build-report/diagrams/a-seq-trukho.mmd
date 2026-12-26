@@ -1,0 +1,19 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 152, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant OS as order-service (lệnh<br/>đơn, Saga)
+  participant OB as OrderEvent-<br/>Producer
+  participant PB as OrderOutbox-<br/>Publisher
+  participant K as Kafka<br/>order_status_<br/>events_topic
+  participant LS as OrderStatus-<br/>StockListener
+  OS->>OS: OrderStatusEvents.<br/>record: mốc thời<br/>gian, items
+  OS->>OB: publishOrder<br/>StatusEvent
+  OB->>OB: append vào outbox,<br/>cùng giao dịch
+  PB->>PB: đọc outbox theo<br/>lịch (1 giây)
+  PB-)K: gửi sự kiện, khóa =<br/>orderId
+  K-)LS: onOrderStatus<br/>(event)
+  alt chưa giao xong
+    LS->>LS: bỏ qua
+  else đã giao
+    LS->>LS: trừ kho (hình sau)
+  end
+  Note over K,LS: lỗi: thử lại 4 lần<br/>rồi sang DLT

@@ -1,0 +1,20 @@
+%% sp 32
+erDiagram
+  direction LR
+  stock_reservations ||--o{ stock_reservation_items : "gồm"
+  dishes |o..o{ stock_reservation_items : "trừ số phần"
+  stock_reservations {
+    bigint order_id PK
+    bigint restaurant_id
+    varchar state
+    varchar fingerprint
+  }
+  stock_reservation_items {
+    bigint order_id FK
+    bigint dish_id
+    int quantity
+  }
+  dishes {
+    bigint id PK
+    int availability_quantity
+  }

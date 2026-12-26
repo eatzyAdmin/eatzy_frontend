@@ -1,0 +1,18 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 118, "height": 50, "messageMargin": 28, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  actor T as Tài xế
+  participant A as auth-service
+  participant M as Máy chủ thư
+  actor Q as Quản trị viên
+  T->>A: POST /auth/register
+  A->>A: tạo tài khoản, mã OTP<br/>băm BCrypt
+  A->>M: gửi mã sau khi ghi xong
+  M-->>T: thư chứa mã 6 số
+  T->>A: POST /email/verify-otp
+  T->>A: POST /driver-profiles<br/>(giấy tờ, phương tiện)
+  Q->>A: GET /driver-profiles
+  Q->>A: PUT /driver-profiles<br/>(kết quả từng nhóm giấy tờ)
+  A->>A: đủ và còn hạn thì<br/>lưu bản duyệt đầu tiên
+  T->>A: POST .../kyc-revisions<br/>(bản sửa đổi)
+  Q->>A: POST .../kyc-revisions/<br/>{revisionId}/review
+  A->>A: APPROVE: áp dụng bản mới<br/>REJECT: giữ bản đang dùng

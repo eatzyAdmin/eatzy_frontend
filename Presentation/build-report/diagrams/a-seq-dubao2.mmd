@@ -1,0 +1,18 @@
+%%{init: {"sequence": {"diagramMarginX": 10, "diagramMarginY": 6, "actorMargin": 14, "width": 193, "height": 50, "messageMargin": 24, "boxMargin": 6, "noteMargin": 6, "wrap": false, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant BR as briefing.build
+  participant FC as forecast.py
+  participant WX as weather.py
+  participant OM as Open-Meteo
+  FC->>WX: forecast(horizon + 3)
+  WX->>OM: GET /v1/forecast
+  alt Open-Meteo lỗi
+    WX-->>FC: bảng rỗng (dùng mưa 0,<br/>32 độ C)
+  else thành công
+    OM-->>WX: dự báo theo giờ
+    WX-->>FC: tổng hợp theo ngày
+  end
+  loop mỗi món, mỗi ngày
+    FC->>FC: _pred: phân vị 10, 50, 90<br/>newsvendor,<br/>expected_profit
+  end
+  FC-->>BR: DataFrame dự báo
