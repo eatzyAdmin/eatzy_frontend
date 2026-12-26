@@ -47,24 +47,19 @@ export function useRestaurantShippingInfo(restaurantId: number | null) {
   const bestFreeshipVoucher = useMemo(() => {
     if (!vouchers) return null;
 
-    // Filter FREESHIP vouchers and find the one with highest maxDiscountAmount (or if null, it covers full baseFee)
+    // payment-service takes discountValue off the delivery fee for a FREESHIP voucher, never more than the fee itself
     const freeshipVouchers = vouchers.filter(v => v.discountType === 'FREESHIP');
     if (freeshipVouchers.length === 0) return null;
 
     return freeshipVouchers.reduce((prev: Voucher | null, curr) => {
       if (!prev) return curr;
-      const prevMax = prev.maxDiscountAmount ?? Infinity;
-      const currMax = curr.maxDiscountAmount ?? Infinity;
-      return currMax > prevMax ? curr : prev;
+      return curr.discountValue > prev.discountValue ? curr : prev;
     }, null);
   }, [vouchers]);
 
   const maxShippingDiscount = useMemo(() => {
     if (!bestFreeshipVoucher) return 0;
-    if (bestFreeshipVoucher.maxDiscountAmount) {
-      return Math.min(baseFee, bestFreeshipVoucher.maxDiscountAmount);
-    }
-    return baseFee;
+    return Math.min(baseFee, bestFreeshipVoucher.discountValue);
   }, [bestFreeshipVoucher, baseFee]);
 
   const finalFee = Math.max(0, baseFee - maxShippingDiscount);

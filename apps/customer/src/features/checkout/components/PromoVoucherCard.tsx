@@ -31,7 +31,7 @@ export default function PromoVoucherCard({
     if (isFreeship) {
       return (
         <>
-          off {formatVnd(voucher.maxDiscountAmount || 0)} delivery fee
+          off {formatVnd(voucher.discountValue)} delivery fee
         </>
       );
     }
@@ -55,14 +55,12 @@ export default function PromoVoucherCard({
     if (!disabled) onSelect();
   };
 
-  const primaryValue = isFreeship && voucher.maxDiscountAmount
-    ? formatVnd(voucher.maxDiscountAmount)
-    : isFreeship ? 'FREE SHIP' :
-      voucher.discountType === 'PERCENTAGE' ? `${voucher.discountValue}%` :
-        formatVnd(voucher.discountValue);
+  const primaryValue = voucher.discountType === 'PERCENTAGE'
+    ? `${voucher.discountValue}%`
+    : formatVnd(voucher.discountValue);
 
   const subValueInfo = isFreeship
-    ? (voucher.maxDiscountAmount ? 'OFF SHIPPING' : null)
+    ? 'OFF SHIPPING'
     : (voucher.discountType === 'PERCENTAGE' && voucher.maxDiscountAmount)
       ? `OFF FOOD, Up to ${formatVnd(voucher.maxDiscountAmount)}`
       : 'OFF FOOD';

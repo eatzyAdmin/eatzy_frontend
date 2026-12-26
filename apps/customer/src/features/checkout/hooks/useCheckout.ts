@@ -154,12 +154,8 @@ export function useCheckout() {
     if (!selectedShippingVoucher) return 0;
     if (!isVoucherEligible(selectedShippingVoucher, subtotal, new Date())) return 0;
 
-    // Default to baseFee if no max limit is set, otherwise use the smaller of the two
-    if (selectedShippingVoucher.maxDiscountAmount) {
-      return Math.min(baseFee, selectedShippingVoucher.maxDiscountAmount);
-    }
-
-    return baseFee;
+    // Same rule as payment-service: discountValue off the delivery fee, never more than the fee itself
+    return Math.min(baseFee, selectedShippingVoucher.discountValue);
   }, [selectedShippingVoucher, subtotal, baseFee]);
 
   const fee = baseFee - shippingDiscount;
@@ -198,11 +194,11 @@ export function useCheckout() {
 
     const now = new Date();
 
-    // 1. Find best shipping voucher (Highest maxDiscountAmount)
+    // 1. Find best shipping voucher (highest discountValue)
     let maxShippingVal = -1;
     sortedShippingVouchers.forEach(v => {
       if (!isVoucherEligible(v, subtotal, now)) return;
-      const val = v.maxDiscountAmount || 0;
+      const val = v.discountValue || 0;
       if (val > maxShippingVal) {
         maxShippingVal = val;
         ids.shipping = v.id;
