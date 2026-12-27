@@ -155,6 +155,17 @@ export interface CreateDriverProfileDto {
   // ... other fields for creation if needed
 }
 
+/** What an applicant sends: who they are and their documents. Approval flags are the admin's. */
+export type DriverApplicationDto = {
+  user: { id: number; name: string; phoneNumber: string; address?: string; gender?: 'MALE' | 'FEMALE' | 'OTHER'; age?: number };
+} & Partial<Pick<DriverProfile,
+  | 'national_id_front' | 'national_id_back' | 'national_id_number' | 'profile_photo'
+  | 'driver_license_image' | 'driver_license_number' | 'driver_license_class' | 'driver_license_expiry'
+  | 'bank_name' | 'bank_branch' | 'bank_account_holder' | 'bank_account_number' | 'tax_code' | 'bank_account_image'
+  | 'vehicle_type' | 'vehicle_brand' | 'vehicle_model' | 'vehicle_license_plate' | 'vehicle_year'
+  | 'vehicle_registration_image' | 'vehicle_insurance_image' | 'vehicle_insurance_expiry' | 'vehicle_photo'
+  | 'criminal_record_image' | 'criminal_record_number' | 'criminal_record_issue_date'>>;
+
 export interface UpdateDriverProfileDto extends Partial<DriverProfile> {
   id: number;
 }

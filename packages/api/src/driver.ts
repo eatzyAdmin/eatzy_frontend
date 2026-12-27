@@ -1,5 +1,5 @@
 import { http } from "./http";
-import { IBackendRes, DriverProfile, CreateDriverProfileDto, UpdateDriverProfileDto, ResultPaginationDTO, DriverKycRevision, SubmitDriverKycRevision } from "../../types/src";
+import { IBackendRes, DriverProfile, CreateDriverProfileDto, DriverApplicationDto, UpdateDriverProfileDto, ResultPaginationDTO, DriverKycRevision, SubmitDriverKycRevision } from "../../types/src";
 
 export const driverApi = {
   // Go online
@@ -34,6 +34,11 @@ export const driverApi = {
 
   // Admin: Create driver profile
   createDriverProfile: (data: CreateDriverProfileDto) => {
+    return http.post<IBackendRes<DriverProfile>>("/api/v1/driver-profiles", data) as unknown as Promise<IBackendRes<DriverProfile>>;
+  },
+
+  // Somebody who wants to drive: sends the whole application, an admin approves it later
+  applyAsDriver: (data: DriverApplicationDto) => {
     return http.post<IBackendRes<DriverProfile>>("/api/v1/driver-profiles", data) as unknown as Promise<IBackendRes<DriverProfile>>;
   },
 

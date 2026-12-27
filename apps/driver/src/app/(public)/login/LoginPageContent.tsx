@@ -15,6 +15,7 @@ import MobileLoginDrawer from "@/features/auth/components/MobileLoginDrawer";
 import MobileRegisterDrawer from "@/features/auth/components/MobileRegisterDrawer";
 import MobileForgotPasswordDrawer from "@/features/auth/components/MobileForgotPasswordDrawer";
 import DriverLoginForm from "@/features/auth/components/DriverLoginForm";
+import { firstPage } from "@/features/auth/applicationState";
 
 export default function LoginPageContent() {
   const router = useRouter();
@@ -69,8 +70,9 @@ export default function LoginPageContent() {
         title: "Đăng nhập thành công!",
         duration: 3000
       });
-      show("Đang chuyển hướng về trang chủ...");
-      router.push("/home");
+      const page = await firstPage().catch(() => "/home" as const);
+      if (page === "/home") show("Đang chuyển hướng về trang chủ...");
+      router.push(page);
     }
   };
 

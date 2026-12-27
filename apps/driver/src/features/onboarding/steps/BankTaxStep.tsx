@@ -101,8 +101,8 @@ export default function BankTaxStep() {
           <div className="bg-gray-50/50 p-6 rounded-[32px] border border-gray-100/50">
              <UploadCard 
                 label="Bank Statement / Card Photo (Optional)" 
-                value={undefined} 
-                onChange={() => { }} 
+                value={data.bankAccountImageUrl}
+                onChange={(u) => setField("bankAccountImageUrl", u)}
               />
               <div className="bg-teal-50/50 mt-4 p-4 rounded-[20px] border border-teal-100/50">
                  <p className="text-[10px] text-teal-700 font-bold italic text-center px-2">Verifying your payout account ensures faster earnings distribution.</p>

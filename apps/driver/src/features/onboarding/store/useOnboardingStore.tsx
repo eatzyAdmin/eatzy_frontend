@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useMemo, useState, useCallback } from 'react';
+import { apiMessage, authApi, driverApi } from '@repo/api';
 import { DriverOnboardingData, OnboardingStepId, ONBOARDING_STEPS } from '../types';
+import { driverApplication } from '../application';
 
 type OnboardingState = {
   stepIndex: number;
@@ -12,6 +14,7 @@ type OnboardingState = {
   validSteps: Partial<Record<OnboardingStepId, boolean>>;
   setStepValid: (id: OnboardingStepId, valid: boolean) => void;
   isSubmitting: boolean;
+  submitError: string;
   submitApplication: (router: any) => Promise<void>;
 };
 
@@ -23,6 +26,7 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
   const [data, setData] = useState<DriverOnboardingData>({ driverProfileStatus: 'DRAFT' });
   const [validSteps, setValidSteps] = useState<Partial<Record<OnboardingStepId, boolean>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const setField = useCallback((key: keyof DriverOnboardingData, value: unknown) => {
     setData((prev) => ({ ...prev, [key]: value }));
@@ -54,13 +58,21 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
 
   const submitApplication = useCallback(async (router: any) => {
     setIsSubmitting(true);
-    // Simulate encryption and transmission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setField('submittedAt', new Date().toISOString());
-    setField('applicationStatus', 'PENDING_REVIEW');
-    setIsSubmitting(false);
-    router.push('/pending-review');
-  }, [setField]);
+    setSubmitError('');
+    try {
+      const userId = (await authApi.getAccount()).data?.user?.id;
+      if (!userId) throw new Error('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+      await driverApi.applyAsDriver(driverApplication(Number(userId), data));
+      router.push('/pending-review');
+    } catch (error) {
+      const message = apiMessage(error);
+      // Sent twice, for example after a lost answer: the application is already there
+      if (message.startsWith('Driver profile already exists')) router.push('/pending-review');
+      else setSubmitError(message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, [data]);
 
   const guardedNext = useCallback(() => {
     const current = ONBOARDING_STEPS[stepIndex]?.id;
@@ -80,8 +92,9 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
     validSteps, 
     setStepValid,
     isSubmitting,
+    submitError,
     submitApplication
-  }), [stepIndex, data, guardedNext, back, setStepById, reset, setField, validSteps, setStepValid, isSubmitting, submitApplication]);
+  }), [stepIndex, data, guardedNext, back, setStepById, reset, setField, validSteps, setStepValid, isSubmitting, submitError, submitApplication]);
 
   return <OnboardingContext.Provider value={value}>{children}</OnboardingContext.Provider>;
 }

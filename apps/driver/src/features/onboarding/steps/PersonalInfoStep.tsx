@@ -1,6 +1,6 @@
 "use client";
 import { useOnboardingStore } from "../store/useOnboardingStore";
-import { User, Mail, Calendar, MapPin, Building2 as City } from "@repo/ui/icons";
+import { User, Phone, Calendar, MapPin, Building2 as City } from "@repo/ui/icons";
 import { useForm, zodResolver } from "@repo/lib/form";
 import { personalSchema, type PersonalData } from "../schemas/forms";
 import { VN_PROVINCES } from "../data/vn";
@@ -16,6 +16,7 @@ export default function PersonalInfoStep() {
     mode: "onChange",
     defaultValues: {
       fullName: data.fullName ?? "",
+      phoneNumber: data.phoneNumber ?? "",
       dob: data.dob ?? "",
       gender: (data.gender ?? "male") as "male" | "female" | "other",
       address: data.address ?? "",
@@ -51,6 +52,17 @@ export default function PersonalInfoStep() {
           error={form.formState.errors.fullName?.message}
           {...form.register("fullName", { 
             onChange: (e: React.ChangeEvent<HTMLInputElement>) => setField("fullName", e.target.value) 
+          })}
+        />
+
+        <AuthInput
+          label="Phone Number"
+          type="tel"
+          placeholder="e.g. 0901234567"
+          icon={<Phone size={16} strokeWidth={3} />}
+          error={form.formState.errors.phoneNumber?.message}
+          {...form.register("phoneNumber", {
+            onChange: (e: React.ChangeEvent<HTMLInputElement>) => setField("phoneNumber", e.target.value)
           })}
         />
 

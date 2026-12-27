@@ -129,12 +129,14 @@ export default function CreateRestaurantModal({
       // Only upload if new files are selected
       if (avatarFile) {
         const uploadedAvatar = await uploadFile(avatarFile, 'restaurants');
-        if (uploadedAvatar) avatarUrl = uploadedAvatar;
+        if (!uploadedAvatar) return; // the reason is already on screen
+        avatarUrl = uploadedAvatar;
       }
 
       if (coverFile) {
         const uploadedCover = await uploadFile(coverFile, 'restaurants');
-        if (uploadedCover) coverImageUrl = uploadedCover;
+        if (!uploadedCover) return;
+        coverImageUrl = uploadedCover;
       }
 
       await onSave({

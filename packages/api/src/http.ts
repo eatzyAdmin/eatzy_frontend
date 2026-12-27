@@ -24,9 +24,15 @@ function updateAccessToken(token: string | null) {
   accessTokenListeners.forEach((listener) => listener());
 }
 
+/** Pages for people without a session: finding none there is normal, not an expired sign-in. */
+const SIGNED_OUT_PAGES = ["/login", "/register", "/forgot-password", "/onboarding"];
+
 const usesOwnCredentials = (url = "") => {
   const path = url.split("?")[0];
-  return ["/api/v1/auth/login", "/api/v1/auth/register", "/api/v1/auth/refresh"].includes(path)
+  return [
+    "/api/v1/auth/login", "/api/v1/auth/register", "/api/v1/auth/register/driver", "/api/v1/auth/refresh",
+    "/api/v1/auth/password/forgot", "/api/v1/auth/password/check", "/api/v1/auth/password/reset",
+  ].includes(path)
     || path.startsWith("/api/v1/email/");
 };
 
@@ -68,7 +74,7 @@ function refreshAccessToken(): Promise<string> {
       }
       if (!(error instanceof SessionChangedError)) {
         setAccessToken(null);
-        if (typeof window !== "undefined" && !window.location.pathname.startsWith("/login")) {
+        if (typeof window !== "undefined" && !SIGNED_OUT_PAGES.some((page) => window.location.pathname.startsWith(page))) {
           window.localStorage.setItem("auth_expired", "true");
           window.location.href = "/login";
         }

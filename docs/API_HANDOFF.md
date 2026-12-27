@@ -99,6 +99,10 @@ Lỗi thường gặp: 400 input/validation, 401 token/phiên không hợp lệ,
 | `GET /api/v1/auth/refresh` | Gửi cookie, **không gửi bearer cũ**; đọc access token mới và lưu Set-Cookie mới |
 | `POST /api/v1/auth/logout` | Bearer hiện tại; backend thu hồi session và xóa cookie |
 | `POST /api/v1/auth/register` | Đăng ký mới; public registration chỉ cấp CUSTOMER, không cho client tự chọn ADMIN |
+| `POST /api/v1/auth/register/driver` | `{email,password}`; tài khoản DRIVER, xác thực bằng OTP như khách. Web driver: `/onboarding` |
+| `POST /api/v1/auth/password/{forgot,check,reset}` | Quên mật khẩu bằng mã 6 số qua email; không cần đăng nhập. Màn hình chung `packages/ui/src/auth` |
+| `POST /api/v1/auth/password/change` | Bearer, `{currentPassword,newPassword}`; phiên hiện tại tiếp tục |
+| `POST /api/v1/files` | Bearer, multipart `file`+`folder`; `data.fileName` là địa chỉ đầy đủ. JPEG/PNG/WebP, tối đa 5 MB; web tự thu nhỏ ảnh trước khi gửi |
 
 Access token không được persist trong Zustand/localStorage của web; chỉ user info được persist. Mobile cần quyết định kho credential và cookie jar phù hợp nền tảng, không copy Zustand/Next proxy. Refresh cookie là HttpOnly, Secure, Path `/`; không có refresh token trong JSON. Nếu RN networking không giữ/gửi Set-Cookie đúng, refresh sẽ thất bại dù login thành công. **Chưa có bằng chứng tích hợp cookie trên repo mobile mới.**
 

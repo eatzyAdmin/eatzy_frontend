@@ -8,6 +8,7 @@ import { ImageWithFallback, useSwipeConfirmation } from '@repo/ui';
 import { formatVnd } from '@repo/lib';
 import { useMobileBackHandler } from '@/hooks/useMobileBackHandler';
 import { sileo } from '@/components/DynamicIslandToast';
+import { usePicture } from '@/features/store/hooks/usePicture';
 
 interface MobileDishDrawerProps {
   open: boolean;
@@ -46,11 +47,13 @@ export default function MobileDishDrawer({
   // Intercept mobile back button to close drawer
   useMobileBackHandler(open, onClose);
 
-  if (!draftDish) return null;
-
   const updateDraft = (updates: Partial<Dish>) => {
     setDraftDish(prev => prev ? { ...prev, ...updates } : null);
   };
+
+  const picture = usePicture('dishes', (imageUrl) => updateDraft({ imageUrl }));
+
+  if (!draftDish) return null;
 
   const handleStockChange = (delta: number) => {
     const current = draftDish.availableQuantity || 0;
@@ -371,10 +374,11 @@ export default function MobileDishDrawer({
                             <span className="text-[10px] font-bold uppercase tracking-tight opacity-60">Chưa có ảnh</span>
                           </div>
                         )}
-                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 active:opacity-100 transition-opacity">
-                          <button className="bg-white text-[#1A1A1A] px-4 py-2 rounded-xl text-xs font-bold shadow-md tracking-tight">
-                            {draftDish.imageUrl ? 'Đổi ảnh' : 'Thêm ảnh'}
-                          </button>
+                        <div className="absolute inset-0 flex items-end justify-center pb-3 bg-gradient-to-t from-black/40 to-transparent">
+                          <button type="button" disabled={picture.busy} onClick={picture.choose} className="bg-white text-[#1A1A1A] px-4 py-2 rounded-xl text-xs font-bold shadow-md tracking-tight">
+                {picture.busy ? 'Đang tải ảnh…' : draftDish.imageUrl ? 'Đổi ảnh' : 'Thêm ảnh'}
+              </button>
+              {picture.input}
                         </div>
                       </div>
                     </div>

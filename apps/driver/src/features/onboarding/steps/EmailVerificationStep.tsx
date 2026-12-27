@@ -1,36 +1,112 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { apiMessage, authApi, setAccessToken } from "@repo/api";
 import { useForm, zodResolver } from "@repo/lib/form";
 import { motion, AnimatePresence } from "@repo/ui/motion";
-import { Mail, CheckCircle, ShieldCheck, ChevronRight } from "@repo/ui/icons";
+import { Key, Mail, CheckCircle, ChevronRight } from "@repo/ui/icons";
 import AuthInput from "../../auth/components/AuthInput";
 import OTPInput from "../../auth/components/OTPInput";
-import { emailVerificationSchema, type EmailVerificationData } from "../schemas/onboardingSchema";
+import { accountSchema, type AccountData } from "../schemas/onboardingSchema";
+import { firstPage, myDriverProfile } from "../../auth/applicationState";
+import { useAuth } from "../../auth/hooks/useAuth";
+import { useLogin } from "../../auth/hooks/useLogin";
 import { useOnboardingStore } from "../store/useOnboardingStore";
 
 type SubStep = "email" | "otp" | "success";
 
+/** Account first: e-mail and password, then the code. The rest of the form needs a session, because pictures are sent as they are chosen. */
 export default function EmailVerificationStep() {
+  const router = useRouter();
   const { setField, setStepValid, setStepById } = useOnboardingStore();
+  const { handleLogin } = useLogin();
   const [currentStep, setCurrentStep] = useState<SubStep>("email");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [otpError, setOtpError] = useState("");
+  const [formError, setFormError] = useState("");
+  const [wait, setWait] = useState(0);
 
-  const emailForm = useForm<EmailVerificationData>({
-    resolver: zodResolver(emailVerificationSchema),
+  const emailForm = useForm<AccountData>({
+    resolver: zodResolver(accountSchema),
     mode: "onChange"
   });
 
-  const handleEmailSubmit = async (data: EmailVerificationData) => {
+  useEffect(() => {
+    if (wait <= 0) return;
+    const timer = setTimeout(() => setWait((seconds) => seconds - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [wait]);
+
+  /** The account works: on to the form, or to the review page when an application was already sent. */
+  const continueSignedIn = useCallback(async () => {
+    const account = (await authApi.getAccount()).data?.user;
+    if (!account) throw new Error("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+    if ((account.role as { name?: string } | undefined)?.name !== "DRIVER") {
+      await authApi.logout().catch(() => undefined);
+      setAccessToken(null);
+      throw new Error("Email này thuộc tài khoản khác, không phải tài xế. Hãy dùng email khác.");
+    }
+    if (await myDriverProfile()) {
+      router.replace(await firstPage());
+      return;
+    }
+    setField("email", account.email);
+    setField("isPhoneVerified", true);
+    setStepValid("otp", true);
+    setCurrentStep("success");
+  }, [router, setField, setStepValid]);
+
+  // Somebody who signed in and has no application yet goes on where they stopped
+  const { isAuthenticated } = useAuth();
+  const resumed = useRef(false);
+  useEffect(() => {
+    if (!isAuthenticated || resumed.current) return;
+    resumed.current = true;
+    continueSignedIn().catch((error) => setFormError(apiMessage(error)));
+  }, [isAuthenticated, continueSignedIn]);
+
+  const handleEmailSubmit = async (data: AccountData) => {
     setIsLoading(true);
+    setFormError("");
+    resumed.current = true;
     setEmail(data.email);
-    setField("email", data.email);
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    setIsLoading(false);
-    setCurrentStep("otp");
+    setPassword(data.password);
+    try {
+      await authApi.registerDriver({ email: data.email, password: data.password });
+      setWait(60);
+      setCurrentStep("otp");
+    } catch (error) {
+      if (!/already exists/i.test(apiMessage(error))) setFormError(apiMessage(error));
+      else await continueExisting(data);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  /** This address has an account: right password means it is theirs, so go on from where it is. */
+  const continueExisting = async (data: AccountData) => {
+    try {
+      await signIn(data);
+      await continueSignedIn();
+    } catch (error) {
+      if (/kích hoạt/i.test(apiMessage(error))) {
+        await authApi.resendVerification(data.email).catch(() => undefined); // a code sent less than a minute ago still works
+        setWait(60);
+        setCurrentStep("otp");
+      } else {
+        setFormError(/Email này/.test(apiMessage(error)) ? apiMessage(error) : "Email này đã có tài khoản và mật khẩu không khớp. Hãy đăng nhập hoặc dùng email khác.");
+      }
+    }
+  };
+
+  const signIn = async (data: AccountData) => {
+    // Asked once directly to learn why it is refused, then through the app's own sign-in
+    await authApi.login({ username: data.email, password: data.password });
+    if (!await handleLogin({ email: data.email, password: data.password, rememberMe: false })) throw new Error("Đăng nhập thất bại");
   };
 
   const handleOTPVerify = async () => {
@@ -40,14 +116,25 @@ export default function EmailVerificationStep() {
     }
     setIsLoading(true);
     setOtpError("");
-    await new Promise((resolve) => setTimeout(resolve, 800));
+    try {
+      await authApi.verifyEmailOtp(email, otp);
+      await signIn({ email, password });
+      await continueSignedIn();
+    } catch (error) {
+      setOtpError(apiMessage(error));
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
-    // Success simulation
-    setField("otpCode", otp);
-    setField("isPhoneVerified", true);
-    setStepValid("otp", true);
-    setIsLoading(false);
-    setCurrentStep("success");
+  const handleResend = async () => {
+    setOtpError("");
+    try {
+      await authApi.resendVerification(email);
+      setWait(60);
+    } catch (error) {
+      setOtpError(apiMessage(error));
+    }
   };
 
   return (
@@ -69,7 +156,7 @@ export default function EmailVerificationStep() {
                 </div>
                 <h2 className="text-4xl font-anton font-bold text-gray-900 uppercase tracking-tight leading-none">Fleet Access</h2>
                 <p className="text-sm text-gray-400 font-medium mt-3 italic px-4 leading-relaxed">
-                  Enter your professional email to begin the partner validation protocol.
+                  Choose the e-mail and password you will sign in with. We send a code to that address.
                 </p>
               </div>
 
@@ -83,6 +170,16 @@ export default function EmailVerificationStep() {
                     error={emailForm.formState.errors.email?.message}
                     {...emailForm.register("email")}
                   />
+                  <AuthInput
+                    label="Password"
+                    placeholder="At least 8 characters"
+                    type="password"
+                    autoComplete="new-password"
+                    icon={<Key size={16} strokeWidth={3} />}
+                    error={emailForm.formState.errors.password?.message}
+                    {...emailForm.register("password")}
+                  />
+                  {formError && <p role="alert" className="text-center text-sm font-bold text-red-500">{formError}</p>}
 
                   <button
                     type="submit"
@@ -139,7 +236,7 @@ export default function EmailVerificationStep() {
 
                   <div className="text-center">
                     <p className="text-xs text-gray-400 font-medium italic mb-2">Didn&apos;t receive the pulse?</p>
-                    <button className="text-[11px] font-bold text-lime-600 hover:text-lime-700 transition-all tracking-tight border-b border-lime-200/50">Resend Code</button>
+                    <button type="button" disabled={wait > 0} onClick={handleResend} className="text-[11px] font-bold text-lime-600 hover:text-lime-700 transition-all tracking-tight border-b border-lime-200/50 disabled:text-gray-400">Resend Code{wait > 0 ? ` (${wait}s)` : ""}</button>
                   </div>
 
                   <button
@@ -188,7 +285,7 @@ export default function EmailVerificationStep() {
 
                   <h2 className="text-5xl font-anton font-bold text-gray-900 uppercase tracking-tight mb-4 leading-none">ACCESS GRANTED</h2>
                   <p className="text-gray-500 font-medium italic mb-10 px-6 leading-relaxed">
-                    Your identity has been verified. You are now authorized to continue with the partner onboarding.
+                    Your e-mail is confirmed. Next: your details and document photos.
                   </p>
 
                   <button

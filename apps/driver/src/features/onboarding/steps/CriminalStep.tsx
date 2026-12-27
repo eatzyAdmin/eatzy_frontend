@@ -1,6 +1,7 @@
 "use client";
 import UploadCard from "../components/UploadCard";
-import { FloatingLabelInput, CalendarDatePicker } from "@repo/ui";
+import { FloatingLabelInput } from "@repo/ui";
+import AuthDatePicker from "../../auth/components/AuthDatePicker";
 import { useOnboardingStore } from "../store/useOnboardingStore";
 import { FileWarning } from "@repo/ui/icons";
 import { useForm } from "@repo/lib/form";
@@ -45,13 +46,13 @@ export default function CriminalStep() {
           error={form.formState.errors.criminalRecordNumber?.message}
           {...form.register("criminalRecordNumber", { onChange: (e: React.ChangeEvent<HTMLInputElement>) => setField("criminalRecordNumber", e.target.value) })}
         />
-        <CalendarDatePicker
+        <AuthDatePicker
           label="Ngày cấp"
-          value={w.criminalRecordIssueDate || null}
+          placeholder="YYYY-MM-DD"
+          value={w.criminalRecordIssueDate}
           onChange={(v) => {
-            const val = typeof v === 'string' ? v : (v ? (v as Date).toISOString().slice(0, 10) : '');
-            form.setValue("criminalRecordIssueDate", val, { shouldValidate: true });
-            setField("criminalRecordIssueDate", val);
+            form.setValue("criminalRecordIssueDate", v, { shouldValidate: true });
+            setField("criminalRecordIssueDate", v);
           }}
           error={form.formState.errors.criminalRecordIssueDate?.message}
         />

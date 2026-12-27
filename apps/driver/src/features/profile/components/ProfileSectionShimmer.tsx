@@ -4,7 +4,7 @@ import React from "react";
 import { Skeleton, SkeletonGroup } from "@repo/ui";
 import { motion } from "@repo/ui/motion";
 
-export const ProfileSectionShimmer = ({ type }: { type: 'personal' | 'vehicle' | 'bank' | 'notifications' }) => {
+export const ProfileSectionShimmer = ({ type }: { type: 'personal' | 'vehicle' | 'bank' | 'notifications' | 'password' }) => {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { 

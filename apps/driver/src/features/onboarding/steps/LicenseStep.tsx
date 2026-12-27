@@ -18,7 +18,7 @@ export default function LicenseStep() {
     defaultValues: {
       driverLicenseNumber: data.driverLicenseNumber ?? "",
       driverLicenseClass: (data.driverLicenseClass as "A1" | "A2") ?? "A1",
-      driverLicenseIssueDate: data.driverLicenseIssueDate ?? "",
+      driverLicenseExpiry: data.driverLicenseExpiry ?? "",
       driverLicenseImageUrl: data.driverLicenseImageUrl ?? "",
     },
   });
@@ -68,15 +68,15 @@ export default function LicenseStep() {
           />
           
           <AuthDatePicker
-            label="Issue Date"
+            label="Valid Until (leave empty if it does not expire)"
             placeholder="YYYY-MM-DD"
             icon={<Calendar size={16} strokeWidth={3} />}
-            value={w.driverLicenseIssueDate}
+            value={w.driverLicenseExpiry}
             onChange={(v) => {
-              form.setValue("driverLicenseIssueDate", v, { shouldValidate: true });
-              setField("driverLicenseIssueDate", v);
+              form.setValue("driverLicenseExpiry", v, { shouldValidate: true });
+              setField("driverLicenseExpiry", v);
             }}
-            error={form.formState.errors.driverLicenseIssueDate?.message}
+            error={form.formState.errors.driverLicenseExpiry?.message}
           />
         </div>
 

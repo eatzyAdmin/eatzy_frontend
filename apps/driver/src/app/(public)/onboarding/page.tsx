@@ -20,7 +20,7 @@ import TermsSubmitStep from "../../../features/onboarding/steps/TermsSubmitStep"
 function OnboardingContent() {
   const router = useRouter();
   const store = useOnboardingStore();
-  const { stepIndex, next, back, setStepById, validSteps, isSubmitting, submitApplication } = store;
+  const { stepIndex, next, back, setStepById, validSteps, isSubmitting, submitError, submitApplication } = store;
   const { hide } = useLoading();
   
   useEffect(() => {
@@ -73,6 +73,12 @@ function OnboardingContent() {
 
   const handleNextAction = () => {
     if (isLastStep) {
+      // The step bar lets people jump ahead: go back to the first step that is not filled in
+      const open = ONBOARDING_STEPS.slice(otpIdx + 1).find(({ id }) => validSteps[id] !== true);
+      if (open) {
+        setStepById(open.id);
+        return;
+      }
       submitApplication(router);
     } else {
       next();
@@ -139,7 +145,9 @@ function OnboardingContent() {
       {/* Synchronized Footer - Premium Drawer Elite Style */}
       {isAfterOTP && (
         <div className="fixed bottom-0 left-0 right-0 p-8 pt-6 bg-white/90 backdrop-blur-xl border-t border-gray-100 z-50 flex justify-center shadow-[0_-15px_40px_rgba(0,0,0,0.03)]">
-          <div className="w-full max-w-md flex items-center gap-4">
+          <div className="w-full max-w-md">
+          {submitError && isLastStep && <p role="alert" className="mb-4 rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{submitError}</p>}
+          <div className="flex items-center gap-4">
             <button
               onClick={back}
               disabled={isSubmitting}
@@ -168,6 +176,7 @@ function OnboardingContent() {
                 </>
               )}
             </button>
+          </div>
           </div>
         </div>
       )}

@@ -21,12 +21,13 @@ import { useMobileBackHandler } from "@/hooks/useMobileBackHandler";
 
 import MagazineProfileContent from "@/features/profile/components/MagazineProfileContent";
 import PersonalInfoSection from "@/features/profile/components/sections/PersonalInfoSection";
+import SecurityPrivacySection from "@/features/profile/components/sections/SecurityPrivacySection";
 import SavedAddressesSection from "@/features/profile/components/sections/SavedAddressesSection";
 import PaymentMethodsSection from "@/features/profile/components/sections/PaymentMethodsSection";
 import WalletManageView from "@/features/profile/components/sections/WalletManageView";
 import { useCustomerWalletTransactions } from "@/features/profile/hooks/useCustomerWalletTransactions";
 
-type MobileSection = 'personal' | 'addresses' | 'payment';
+type MobileSection = 'personal' | 'addresses' | 'payment' | 'password';
 
 export default function ProfilePage() {
   const { confirm } = useSwipeConfirmation();
@@ -177,10 +178,10 @@ export default function ProfilePage() {
                       </button>
                       <div>
                         <h1 className="text-[32px] md:text-[56px] font-bold leading-tight text-[#1A1A1A] font-anton uppercase tracking-tight">
-                          {activeMobileSection === 'personal' ? "PERSONAL INFO" : activeMobileSection === 'addresses' ? "SAVED ADDRESSES" : "WALLET & PAYMENT"}
+                          {activeMobileSection === 'personal' ? "PERSONAL INFO" : activeMobileSection === 'addresses' ? "SAVED ADDRESSES" : activeMobileSection === 'password' ? "PASSWORD" : "WALLET & PAYMENT"}
                         </h1>
                         <p className="text-sm font-medium md:text-base text-gray-500 mt-0.5">
-                          {activeMobileSection === 'personal' ? "Manage your biography and profile" : activeMobileSection === 'addresses' ? "Your delivery locations" : "Manage your balance and transactions"}
+                          {activeMobileSection === 'personal' ? "Manage your biography and profile" : activeMobileSection === 'addresses' ? "Your delivery locations" : activeMobileSection === 'password' ? "Choose a new password" : "Manage your balance and transactions"}
                         </p>
                       </div>
                     </div>
@@ -190,6 +191,7 @@ export default function ProfilePage() {
                   <div className="pb-20">
                     {activeMobileSection === 'personal' && <PersonalInfoSection profile={displayProfile} />}
                     {activeMobileSection === 'addresses' && <SavedAddressesSection />}
+                    {activeMobileSection === 'password' && <SecurityPrivacySection />}
                     {activeMobileSection === 'payment' && (
                       <PaymentMethodsSection
                         onOpenManage={(type) => setWalletView(type === 'TOPUP' ? 'topup' : 'withdraw')}
@@ -286,7 +288,7 @@ export default function ProfilePage() {
                     <h3 className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4 pl-2">App</h3>
                     <div className="space-y-1">
                       <ProfileMenuItem icon={<Bell className="w-5 h-5" />} label="Notification Settings" />
-                      <ProfileMenuItem icon={<ShieldCheck className="w-5 h-5" />} label="Security & Privacy" />
+                      <ProfileMenuItem icon={<ShieldCheck className="w-5 h-5" />} label="Security & Privacy" subLabel="Change password" onClick={() => setActiveMobileSection('password')} />
                       <ProfileMenuItem icon={<HelpCircle className="w-5 h-5" />} label="Help Center" />
                     </div>
                   </motion.div>

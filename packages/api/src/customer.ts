@@ -11,6 +11,7 @@ export function customerProfileWrite(data: Partial<ResCustomerProfileDTO>) {
       phoneNumber: user.phoneNumber && user.phoneNumber !== "No data" ? user.phoneNumber : undefined,
       gender: user.gender || undefined,
       address: user.address,
+      avatar: user.avatar,
     } : undefined,
   };
 }

@@ -22,7 +22,7 @@
     "test:finance-export": "node scripts/test-finance-export.cjs",
     "test:inbox": "node scripts/test-inbox-recovery.cjs",
     "test:addresses": "node scripts/test-customer-addresses.cjs",
-    "test:registration": "node scripts/test-registration-contract.cjs",
+    "test:registration": "node scripts/test-registration-contract.cjs && node scripts/test-account-features.cjs",
     "test:report-export": "node scripts/test-order-report-export.cjs"
   },
   "devDependencies": {

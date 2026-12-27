@@ -8,7 +8,7 @@ export { driverApi } from "./driver";
 export { driverKycFields, makeDriverKycSubmission, driverProfileError, makeDriverProfilePatch } from "./driver-kyc";
 export { reportApi } from "./report";
 export { systemConfigApi } from "./system-config";
-export { fileApi } from "./file";
+export { fileApi, uploadPicture, apiMessage } from "./file";
 export { userApi } from "./user";
 export { customerApi } from "./customer";
 export { addressApi } from "./address";

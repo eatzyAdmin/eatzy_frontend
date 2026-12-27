@@ -1,18 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { useZodForm, z, emailVerificationSchema, type EmailVerificationData } from "@repo/lib";
 import { motion, AnimatePresence } from "@repo/ui/motion";
 import { Mail, ArrowLeft, Key, CheckCircle, ChevronRight } from "@repo/ui/icons";
-import { useRouter } from "next/navigation";
+import { authApi } from "@repo/api";
+import { usePasswordReset } from "@repo/ui";
 import OTPInput from "./OTPInput";
 import AuthInput from "./AuthInput";
 
 interface MobileForgotPasswordDrawerProps {
   onBackToLogin: () => void;
 }
-
-type Step = "email" | "otp" | "password" | "success";
 
 const resetPasswordSchema = z.object({
   password: z.string().min(8, "Mật khẩu phải có ít nhất 8 ký tự"),
@@ -25,12 +23,8 @@ const resetPasswordSchema = z.object({
 type ResetPasswordData = z.infer<typeof resetPasswordSchema>;
 
 export default function MobileForgotPasswordDrawer({ onBackToLogin }: MobileForgotPasswordDrawerProps) {
-  const router = useRouter();
-  const [currentStep, setCurrentStep] = useState<Step>("email");
-  const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [otpError, setOtpError] = useState("");
+  const reset = usePasswordReset(authApi, "vi");
+  const { step: currentStep, email, code: otp, setCode: setOtp, busy: isLoading, error, wait } = reset;
 
   const emailForm = useZodForm<EmailVerificationData>({
     schema: emailVerificationSchema,
@@ -42,40 +36,9 @@ export default function MobileForgotPasswordDrawer({ onBackToLogin }: MobileForg
     mode: "all",
   });
 
-  const handleEmailSubmit = async (data: EmailVerificationData) => {
-    setIsLoading(true);
-    setEmail(data.email);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsLoading(false);
-    setCurrentStep("otp");
-  };
-
-  const handleOTPVerify = async () => {
-    if (otp.length !== 6) {
-      setOtpError("Vui lòng nhập đầy đủ 6 số OTP");
-      return;
-    }
-    setIsLoading(true);
-    setOtpError("");
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    if (otp === "123456") {
-      setIsLoading(false);
-      setCurrentStep("password");
-    } else {
-      setIsLoading(false);
-      setOtpError("Mã OTP không chính xác");
-    }
-  };
-
-  const handlePasswordSubmit = async (data: ResetPasswordData) => {
-    setIsLoading(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsLoading(false);
-    setCurrentStep("success");
-  };
+  const handleEmailSubmit = (data: EmailVerificationData) => reset.sendCode(data.email);
+  const handlePasswordSubmit = (data: ResetPasswordData) => reset.savePassword(data.password, data.confirmPassword);
+  const problem = error && <p role="alert" className="mt-4 text-center text-sm font-bold text-red-500">{error}</p>;
 
   const renderStep = () => {
     switch (currentStep) {
@@ -104,6 +67,7 @@ export default function MobileForgotPasswordDrawer({ onBackToLogin }: MobileForg
                 />
               </div>
 
+              {problem}
               <div className="mt-8">
                 <button
                   type="submit"
@@ -143,7 +107,7 @@ export default function MobileForgotPasswordDrawer({ onBackToLogin }: MobileForg
           >
             <div className="mb-2">
               <button
-                onClick={() => setCurrentStep("email")}
+                onClick={reset.changeEmail}
                 className="flex items-center gap-1 text-gray-400 font-bold text-[10px] uppercase tracking-widest mb-4 hover:text-black transition-colors"
               >
                 <ArrowLeft size={12} />
@@ -154,15 +118,15 @@ export default function MobileForgotPasswordDrawer({ onBackToLogin }: MobileForg
             </div>
 
             <div className="flex flex-col items-center space-y-6">
-              <OTPInput value={otp} onChange={setOtp} error={otpError} />
+              <OTPInput value={otp} onChange={setOtp} error={error} />
 
               <div className="text-center">
                   <p className="text-xs text-gray-400 font-medium italic mb-2">Didn&apos;t receive the pulse?</p>
-                  <button className="text-[11px] font-bold text-lime-600 hover:text-lime-700 transition-all tracking-tight border-b border-lime-200/50">Resend Code</button>
+                  <button type="button" disabled={wait > 0 || isLoading} onClick={reset.resend} className="text-[11px] font-bold text-lime-600 hover:text-lime-700 transition-all tracking-tight border-b border-lime-200/50 disabled:text-gray-400">Resend Code{wait > 0 ? ` (${wait}s)` : ""}</button>
               </div>
 
               <button
-                onClick={handleOTPVerify}
+                onClick={reset.checkCode}
                 disabled={isLoading || otp.length !== 6}
                 className={`w-full h-16 rounded-full font-black text-lg transition-all duration-300 flex items-center justify-center gap-3 active:scale-[0.98] ${isLoading
                   ? "bg-gray-100 text-black cursor-not-allowed"
@@ -220,6 +184,7 @@ export default function MobileForgotPasswordDrawer({ onBackToLogin }: MobileForg
                 />
               </div>
 
+              {problem}
               <div className="mt-8">
                 <button
                   type="submit"
@@ -290,7 +255,7 @@ export default function MobileForgotPasswordDrawer({ onBackToLogin }: MobileForg
     >
       <div className="flex items-center justify-between mb-10">
         <span className="text-gray-400 font-bold text-sm tracking-tight opacity-60">Drive Eatzy, Earn Easy!</span>
-        {(currentStep as string) !== "success" && (
+        {currentStep !== "success" && (
           <button
             onClick={onBackToLogin}
             className="text-gray-900 font-black text-lg tracking-tighter flex items-center gap-1 active:scale-95 transition-all group"

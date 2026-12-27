@@ -38,7 +38,7 @@ export default function TermsSubmitStep() {
               <span className="text-sm font-bold text-gray-900 mt-0.5 italic">Ready for Fleet Review</span>
             </div>
             <div className="px-4 py-1.5 bg-white border border-gray-100 rounded-full text-[10px] font-bold text-lime-600 uppercase tracking-widest shadow-sm">
-               Verified 100%
+               All files in
             </div>
           </div>
 
@@ -91,7 +91,7 @@ export default function TermsSubmitStep() {
           <ShieldCheck className="w-6 h-6 text-lime-600" />
         </div>
         <p className="text-xs text-lime-700 leading-relaxed font-bold italic">
-          Encryption Active: Your partner portfolio is encrypted using AES-256 protocols before being transmitted to our review center.
+          Only you and the Eatzy admins who review applications see your files in the app.
         </p>
       </div>
     </div>

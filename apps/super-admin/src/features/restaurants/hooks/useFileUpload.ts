@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { fileApi } from '@repo/api';
+import { apiMessage, uploadPicture } from '@repo/api';
 import { useNotification } from '@repo/ui';
 
 export function useFileUpload() {
@@ -11,14 +11,10 @@ export function useFileUpload() {
   const uploadFile = async (file: File, folder: string = 'general') => {
     setIsUploading(true);
     try {
-      const res = await fileApi.uploadFile(file, folder);
-      if (res.data?.fileName) {
-        return res.data.fileName;
-      }
-      throw new Error('Upload failed: No file name returned');
-    } catch (error: any) {
+      return await uploadPicture(file, folder);
+    } catch (error) {
       showNotification({
-        message: error.message || 'Upload failed',
+        message: apiMessage(error, 'Upload failed'),
         type: 'error'
       });
       return null;

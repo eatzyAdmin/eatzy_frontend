@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { driverApi, driverKycFields, makeDriverKycSubmission, driverProfileError } from "@repo/api";
 import type { DriverProfile, DriverKycRevision } from "@repo/types";
+import UploadCard from "@/features/onboarding/components/UploadCard";
+
+const PICTURES: ReadonlySet<string> = new Set(["profile_photo", "national_id_front", "national_id_back", "driver_license_image", "bank_account_image",
+  "vehicle_registration_image", "vehicle_insurance_image", "vehicle_photo", "criminal_record_image"]);
 
 export default function DriverKycPanel({ profile, onSaved }: { profile: DriverProfile; onSaved: () => Promise<unknown> }) {
   const [editing, setEditing] = useState<DriverProfile | null>(null);
@@ -56,9 +60,10 @@ export default function DriverKycPanel({ profile, onSaved }: { profile: DriverPr
     {message && <p role="status" className="text-sm break-words">{message}</p>}
     {!editing && <button disabled={!approved || busy} onClick={edit} className="rounded-xl bg-black text-white px-4 py-3 disabled:opacity-50">{pending ? 'Edit pending revision' : 'Submit document changes'}</button>}
     {editing && <form onSubmit={event => { event.preventDefault(); void save(); }} className="space-y-4">
-      <p className="text-sm">Edit document URLs and details. Blank fields explicitly clear the value in this draft.</p>
+      <p className="text-sm">Change photos and details. Blank fields explicitly clear the value in this draft.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {driverKycFields.map(field => <label key={field} className="text-sm break-words">{field.replaceAll('_', ' ')}
+        {driverKycFields.map(field => PICTURES.has(field) ? <UploadCard key={field} label={field.replaceAll('_', ' ')} value={String(draft[field] ?? '') || undefined}
+          onChange={address => setDraft(current => ({ ...current, [field]: address }))} /> : <label key={field} className="text-sm break-words">{field.replaceAll('_', ' ')}
           <input disabled={busy} className="mt-1 w-full rounded-lg border p-2" value={draft[field] ?? ''}
             type={field === 'vehicle_year' ? 'number' : field.endsWith('expiry') || field.endsWith('_date') ? 'date' : 'text'}
             maxLength={255} min={field === 'vehicle_year' ? 1000 : undefined} max={field === 'vehicle_year' ? 9999 : undefined}

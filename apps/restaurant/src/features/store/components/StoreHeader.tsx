@@ -1,20 +1,26 @@
 import { motion } from "@repo/ui/motion";
 import { ImageWithFallback, StatusBadge } from "@repo/ui";
 import { MapPin, Star, Phone, Camera } from "@repo/ui/icons";
+import { usePicture } from "../hooks/usePicture";
+import { useUpdateStore } from "../hooks";
 
 interface StoreHeaderProps {
-  store: { imageUrl?: string; name: string; status: string; rating: number; reviewCount: number; address: string; phone: string;[key: string]: unknown };
+  store: { imageUrl?: string; coverImageUrl?: string; name: string; status: string; rating: number; reviewCount: number; address: string; phone: string;[key: string]: unknown };
   isMobile?: boolean;
 }
 
 export default function StoreHeader({ store, isMobile }: StoreHeaderProps) {
+  const { updateStore } = useUpdateStore();
+  const cover = usePicture("restaurants", (coverImageUrl) => updateStore({ coverImageUrl }));
+  const coverLabel = cover.busy ? "Đang tải ảnh…" : "Thay đổi ảnh bìa";
   if (isMobile) {
     return (
       <div className="px-4 pt-4 shrink-0">
+        {cover.input}
         <div className="relative h-[200px] w-full group rounded-[36px] overflow-hidden shadow-sm">
           <div className="absolute inset-0">
             <ImageWithFallback
-              src={store.imageUrl || ''}
+              src={store.coverImageUrl || store.imageUrl || ''}
               alt={store.name}
               fill
               className="object-cover"
@@ -49,11 +55,12 @@ export default function StoreHeader({ store, isMobile }: StoreHeaderProps) {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => alert("Mock feature: Change Cover Image")}
+            onClick={cover.choose}
+          disabled={cover.busy}
             className="absolute top-4 right-5 bg-white/20 backdrop-blur-md text-white px-2.5 py-1.5 rounded-xl font-bold text-[10px] flex items-center gap-1.5 hover:bg-white/30 transition-colors border border-white/20"
           >
             <Camera className="w-3.5 h-3.5" />
-            <span>Thay đổi ảnh bìa</span>
+            <span>{coverLabel}</span>
           </motion.button>
         </div>
       </div>
@@ -61,9 +68,10 @@ export default function StoreHeader({ store, isMobile }: StoreHeaderProps) {
   }
   return (
     <div className="relative h-[220px] sm:h-[300px] w-full shrink-0 group rounded-b-[40px] overflow-hidden">
+      {cover.input}
       <div className="absolute inset-0">
         <ImageWithFallback
-          src={store.imageUrl || ''}
+          src={store.coverImageUrl || store.imageUrl || ''}
           alt={store.name}
           fill
           className="object-cover"
@@ -98,11 +106,12 @@ export default function StoreHeader({ store, isMobile }: StoreHeaderProps) {
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => alert("Mock feature: Change Cover Image")}
+          onClick={cover.choose}
+          disabled={cover.busy}
           className="absolute top-4 right-4 sm:static bg-white/20 backdrop-blur-md text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl font-bold text-[10px] sm:text-xs flex items-center gap-2 hover:bg-white/30 transition-colors border border-white/30"
         >
           <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-          <span>Thay đổi ảnh bìa</span>
+          <span>{coverLabel}</span>
         </motion.button>
       </div>
     </div>

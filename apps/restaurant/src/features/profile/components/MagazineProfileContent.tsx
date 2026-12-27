@@ -6,7 +6,8 @@ import {
   User, ShieldCheck, HelpCircle,
   LogOut, ChevronRight
 } from "@repo/ui/icons";
-import { ImageWithFallback, useHoverHighlight, HoverHighlightOverlay } from "@repo/ui";
+import { authApi } from "@repo/api";
+import { ChangePasswordForm, ImageWithFallback, useHoverHighlight, HoverHighlightOverlay } from "@repo/ui";
 import { useUserProfile } from "../hooks/useUserProfile";
 import PersonalInfoSection from "./sections/PersonalInfoSection";
 
@@ -41,6 +42,7 @@ export default function MagazineProfileContent({ onLogout }: { onLogout: () => v
       title: "Account Settings",
       items: [
         { id: "01", icon: User, label: "Personal Info" },
+        { id: "02", icon: ShieldCheck, label: "Password" },
       ]
     },
     {
@@ -54,6 +56,10 @@ export default function MagazineProfileContent({ onLogout }: { onLogout: () => v
   const renderContent = () => {
     if (activeId === "01") {
       return <PersonalInfoSection user={user} />;
+    }
+
+    if (activeId === "02") {
+      return <div className="max-w-lg"><ChangePasswordForm change={authApi.changePassword} /></div>;
     }
 
     if (activeId === "06") {

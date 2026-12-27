@@ -1,6 +1,8 @@
 import { motion } from "@repo/ui/motion";
-import { FileText, Phone, Mail, Edit2, ShieldCheck, Star } from "@repo/ui/icons";
+import { Camera, FileText, Phone, Mail, Edit2, ShieldCheck, Star } from "@repo/ui/icons";
 import { ImageWithFallback } from "@repo/ui";
+import { usePicture } from "../hooks/usePicture";
+import { useUpdateStore } from "../hooks";
 
 interface StoreGeneralInfoProps {
   store: { name: string; imageUrl?: string; commissionRate: number; description: string; phone: string; email: string; rating: number; reviewCount: number;[key: string]: unknown };
@@ -10,6 +12,8 @@ interface StoreGeneralInfoProps {
 }
 
 export default function StoreGeneralInfo({ store, onEdit, layoutId, isMobile }: StoreGeneralInfoProps) {
+  const { updateStore } = useUpdateStore();
+  const logo = usePicture("restaurants", (imageUrl) => updateStore({ imageUrl }));
   if (isMobile) {
     return (
       <motion.div
@@ -36,6 +40,17 @@ export default function StoreGeneralInfo({ store, onEdit, layoutId, isMobile }: 
 
         {/* Info Stack without the Profile Card */}
         <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-4">
+            <div className="relative w-16 h-16 shrink-0 rounded-full overflow-hidden bg-white border-2 border-white shadow-sm">
+              <ImageWithFallback src={store.imageUrl || ''} alt={store.name} fill className="object-cover" />
+            </div>
+            <button type="button" onClick={logo.choose} disabled={logo.busy} className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-sm font-bold text-[#1A1A1A] shadow-sm border border-gray-100 disabled:opacity-60">
+              <Camera className="w-4 h-4" />
+              {logo.busy ? 'Đang tải ảnh…' : 'Đổi ảnh đại diện'}
+            </button>
+            {logo.input}
+          </div>
+
           <div>
             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5">About {store.name}</h4>
             <p className="text-sm font-medium text-[#1A1A1A] leading-relaxed">{store.description}</p>
@@ -124,9 +139,17 @@ export default function StoreGeneralInfo({ store, onEdit, layoutId, isMobile }: 
                   className="object-cover"
                 />
               </div>
-              <div className="absolute bottom-1 right-1 bg-[var(--primary)] text-white p-1.5 rounded-full border-4 border-white shadow-sm flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
+              <button
+                type="button"
+                onClick={logo.choose}
+                disabled={logo.busy}
+                aria-label="Đổi ảnh đại diện"
+                title="Đổi ảnh đại diện"
+                className={`absolute bottom-0 right-0 w-11 h-11 bg-[var(--primary)] text-white rounded-full border-4 border-white shadow-sm flex items-center justify-center hover:brightness-95 ${logo.busy ? "animate-pulse" : ""}`}
+              >
+                <Camera className="w-4 h-4" />
+              </button>
+              {logo.input}
             </div>
 
             {/* Store Name & Badge */}

@@ -2,29 +2,12 @@
 
 import { motion, AnimatePresence } from "@repo/ui/motion";
 import { useRouter } from "next/navigation";
-import { useZodForm, emailVerificationSchema, type EmailVerificationData } from "@repo/lib";
-import { ImageWithFallback } from "@repo/ui";
-import { useState } from "react";
-import { ArrowLeft, Mail, ShieldCheck, ChevronRight } from "@repo/ui/icons";
-import AuthInput from "@/features/auth/components/AuthInput";
+import { authApi } from "@repo/api";
+import { ForgotPasswordPanel, ImageWithFallback } from "@repo/ui";
+import { ShieldCheck } from "@repo/ui/icons";
 
 export default function ForgotPasswordPageContent({ isOpen }: { isOpen: boolean }) {
   const router = useRouter();
-  const [isSent, setIsSent] = useState(false);
-
-  const form = useZodForm<EmailVerificationData>({
-    schema: emailVerificationSchema,
-    mode: "onChange",
-    defaultValues: { email: "" },
-  });
-
-  const handleBack = () => {
-    router.back();
-  };
-
-  const onSubmit = (data: EmailVerificationData) => {
-    setIsSent(Boolean(data.email));
-  };
 
   return (
     <AnimatePresence mode="wait">
@@ -108,71 +91,8 @@ export default function ForgotPasswordPageContent({ isOpen }: { isOpen: boolean 
 
               <div className="flex-1 flex flex-col justify-center px-8 md:px-16 lg:px-24 py-8">
                 <div className="max-w-xl w-full mx-auto">
-                    {/* Header for Desktop */}
-                    {!isSent && (
-                        <div className="hidden lg:block mt-10 mb-3">
-                            <h2 className="text-6xl font-anton font-bold text-black uppercase tracking-tighter leading-none mb-4">LOST <span className="text-gray-200">KEY?</span></h2>
-                            <p className="text-gray-400 font-medium italic">Enter your credentials to receive a recovery link.</p>
-                        </div>
-                    )}
-
                   <div className="bg-white p-8 md:p-10 rounded-[32px] shadow-[0_15px_50px_rgba(0,0,0,0.02)] border border-gray-100 relative group overflow-y-auto max-h-[70vh] no-scrollbar">
-                    {isSent ? (
-                        <div className="space-y-8 text-center py-4">
-                            <div className="w-20 h-20 bg-lime-50 text-lime-600 rounded-[28px] flex items-center justify-center mx-auto mb-6 shadow-sm">
-                                <Mail className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <h3 className="text-3xl font-black text-black tracking-tight mb-3">Check your inbox</h3>
-                                <p className="text-gray-500 font-medium leading-relaxed">
-                                    We&apos;ve sent a recovery link to your email address. It may take a few minutes to arrive.
-                                </p>
-                            </div>
-                            <div className="pt-4">
-                                <button
-                                    onClick={() => router.push("/login")}
-                                    className="w-full h-14 bg-[#1A1A1A] text-white font-bold rounded-[22px] hover:bg-black hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 shadow-xl flex items-center justify-center gap-3"
-                                >
-                                    <span className="tracking-tight text-lg">Back to Login</span>
-                                    <ChevronRight className="w-5 h-5" />
-                                </button>
-                            </div>
-                        </div>
-                    ) : (
-                        <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-6">
-                            <AuthInput
-                                label="Email Address"
-                                type="email"
-                                placeholder="name@example.com"
-                                error={form.formState.errors.email?.message}
-                                {...form.register("email")}
-                            />
-
-                            <div className="pt-2 flex flex-col gap-4">
-                                <button
-                                    type="submit"
-                                    disabled={!form.formState.isValid}
-                                    className={`w-full h-14 rounded-[22px] font-bold transition-all duration-300 flex items-center justify-center gap-3 active:scale-[0.98] ${
-                                        !form.formState.isValid
-                                        ? "bg-gray-100 text-gray-400 cursor-not-allowed shadow-none"
-                                        : "bg-[#1A1A1A] text-white hover:bg-black hover:scale-[1.01] hover:shadow-xl hover:shadow-black/10 shadow-[0_15px_30px_rgba(0,0,0,0.1)]"
-                                    }`}
-                                >
-                                    <span className="tracking-tight text-lg">Send Recovery Link</span>
-                                    <ChevronRight className={`w-5 h-5 transition-transform duration-300 ${!form.formState.isValid ? 'opacity-30' : 'group-hover:translate-x-1'}`} />
-                                </button>
-                                
-                                <button
-                                    type="button"
-                                    onClick={handleBack}
-                                    className="w-full h-14 rounded-[22px] font-bold text-gray-400 hover:text-black hover:bg-gray-50 transition-all duration-300 flex items-center justify-center gap-2 group"
-                                >
-                                    <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
-                                    <span className="tracking-tight">Go Back</span>
-                                </button>
-                            </div>
-                        </form>
-                    )}
+                    <ForgotPasswordPanel api={authApi} onDone={() => router.push("/login")} />
                   </div>
                 </div>
               </div>

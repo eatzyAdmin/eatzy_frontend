@@ -4,13 +4,14 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "@repo/ui/motion";
 import {
   User, Wallet, ShieldCheck,
-  MapPin, Bell, HelpCircle,
+  MapPin, Bell, Camera, HelpCircle,
   LogOut, ChevronRight
 } from "@repo/ui/icons";
 import { ImageWithFallback, useHoverHighlight, HoverHighlightOverlay } from "@repo/ui";
 import { ICustomerProfileDisplay } from "@repo/types";
 import { mockCustomerProfile } from "../data/mockProfileData";
 import { useCustomerProfile } from "../hooks/useCustomerProfile";
+import { useProfilePicture } from "../hooks/useProfilePicture";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { ProfileAvatarCardShimmer, PersonalInfoShimmer } from "@repo/ui";
 
@@ -26,6 +27,7 @@ export default function MagazineProfileContent({ onLogout }: { onLogout: () => v
   const [activeId, setActiveId] = useState("01");
   const { user } = useAuth();
   const { profile, isLoading } = useCustomerProfile();
+  const picture = useProfilePicture();
   const { containerRef, rect, style, moveHighlight, clearHover } = useHoverHighlight<HTMLDivElement>();
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -63,6 +65,7 @@ export default function MagazineProfileContent({ onLogout }: { onLogout: () => v
       title: "App & Support",
       items: [
         { id: "04", icon: Bell, label: "Notification Settings" },
+        { id: "05", icon: ShieldCheck, label: "Password" },
         { id: "06", icon: HelpCircle, label: "Help Center" },
       ]
     }
@@ -105,9 +108,17 @@ export default function MagazineProfileContent({ onLogout }: { onLogout: () => v
               <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-[#F7F7F7] shadow-xl relative z-10 transition-transform group-hover:scale-105 duration-500">
                 <ImageWithFallback src={profileData.profilePhoto} alt={profileData.name} fill className="object-cover" />
               </div>
-              <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-lime-500 text-white rounded-xl border-4 border-white flex items-center justify-center shadow-lg z-20">
-                <ShieldCheck size={12} strokeWidth={3} />
-              </div>
+              <button
+          type="button"
+          onClick={picture.choose}
+          disabled={picture.busy}
+          aria-label="Change profile picture"
+          title="Change profile picture"
+          className={`absolute -bottom-1 -right-1 w-9 h-9 bg-lime-500 text-white rounded-xl border-4 border-white flex items-center justify-center shadow-lg z-20 ${picture.busy ? "animate-pulse" : ""}`}
+              >
+                <Camera size={14} strokeWidth={2.5} />
+              </button>
+              {picture.input}
             </div>
 
             <div className="text-left relative z-10 min-w-0 flex-1">

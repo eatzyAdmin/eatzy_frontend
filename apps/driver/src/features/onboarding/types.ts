@@ -38,7 +38,7 @@ export type DriverOnboardingData = {
   idVerificationStatus?: DocumentStatus;
   driverLicenseNumber?: string;
   driverLicenseClass?: 'A1' | 'A2';
-  driverLicenseIssueDate?: string;
+  driverLicenseExpiry?: string;
   driverLicenseImageUrl?: string;
   vehicleType?: VehicleType;
   brand?: string;
@@ -58,6 +58,7 @@ export type DriverOnboardingData = {
   bankBranch?: string;
   bankAccountName?: string;
   bankAccountNumber?: string;
+  bankAccountImageUrl?: string;
   taxCode?: string;
   hasAcceptedTerms?: boolean;
   hasConfirmedAccuracy?: boolean;

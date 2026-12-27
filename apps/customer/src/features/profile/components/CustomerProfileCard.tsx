@@ -1,10 +1,12 @@
 import { ImageWithFallback } from "@repo/ui";
-import { ShieldCheck } from "@repo/ui/icons";
+import { Camera } from "@repo/ui/icons";
 import { ICustomerProfileDisplay } from "@repo/types";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useProfilePicture } from "../hooks/useProfilePicture";
 
 export default function CustomerProfileCard({ profile }: { profile: ICustomerProfileDisplay }) {
   const { user } = useAuth();
+  const picture = useProfilePicture();
 
   const displayName = user?.name || profile.name;
   const displayEmail = user?.email || profile.email;
@@ -24,9 +26,17 @@ export default function CustomerProfileCard({ profile }: { profile: ICustomerPro
             className="object-cover"
           />
         </div>
-        <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-lime-500 text-white rounded-xl border-4 border-white flex items-center justify-center shadow-lg">
-          <ShieldCheck size={12} strokeWidth={3} />
-        </div>
+        <button
+          type="button"
+          onClick={picture.choose}
+          disabled={picture.busy}
+          aria-label="Change profile picture"
+          title="Change profile picture"
+          className={`absolute -bottom-1 -right-1 w-9 h-9 bg-lime-500 text-white rounded-xl border-4 border-white flex items-center justify-center shadow-lg z-20 ${picture.busy ? "animate-pulse" : ""}`}
+        >
+          <Camera size={14} strokeWidth={2.5} />
+        </button>
+        {picture.input}
       </div>
 
       {/* Name & Info */}

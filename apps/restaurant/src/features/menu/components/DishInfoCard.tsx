@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from '@repo/ui/motion';
 import { ImageWithFallback, useSwipeConfirmation } from '@repo/ui';
 import { sileo } from '@/components/DynamicIslandToast';
+import { usePicture } from '@/features/store/hooks/usePicture';
 import { Dish, MenuCategory } from '@repo/types';
 import { Camera, Save, ChevronDown } from '@repo/ui/icons';
 
@@ -29,6 +30,8 @@ export default function DishInfoCard({ dish, originalDish, onUpdate, onDraftChan
       onDraftChange(updates);
     }
   };
+
+  const picture = usePicture('dishes', (imageUrl) => updateDraft({ imageUrl }));
 
   const handleStockChange = (delta: number) => {
     const current = dish.availableQuantity || 0;
@@ -204,10 +207,11 @@ export default function DishInfoCard({ dish, originalDish, onUpdate, onDraftChan
               <Camera className="w-8 h-8 opacity-50" />
             </div>
           )}
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-            <button className="bg-white/90 text-[#1A1A1A] px-4 py-2 rounded-full text-xs font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all">
-              {dish.imageUrl ? 'Đổi ảnh' : 'Thêm ảnh'}
-            </button>
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center justify-center">
+            <button type="button" disabled={picture.busy} onClick={picture.choose} className="bg-white/90 text-[#1A1A1A] px-4 py-2 rounded-full text-xs font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all">
+                {picture.busy ? 'Đang tải ảnh…' : dish.imageUrl ? 'Đổi ảnh' : 'Thêm ảnh'}
+              </button>
+              {picture.input}
           </div>
         </div>
       </div>
@@ -216,7 +220,7 @@ export default function DishInfoCard({ dish, originalDish, onUpdate, onDraftChan
       <div className="mt-4 pt-4 border-t border-gray-200/50">
         <button
           onClick={handleSaveDetails}
-          disabled={isSaving || !hasChanges()}
+          disabled={isSaving || picture.busy || !hasChanges()}
           className={`w-full py-4 text-white rounded-2xl font-bold shadow-lg flex items-center justify-center gap-2 transition-all ${isSaving || !hasChanges()
             ? 'bg-gray-300 shadow-none cursor-not-allowed opacity-70'
             : 'bg-[var(--primary)] shadow-[var(--primary)]/30 hover:shadow-[var(--primary)]/50 hover:scale-[1.02] active:scale-[0.98]'

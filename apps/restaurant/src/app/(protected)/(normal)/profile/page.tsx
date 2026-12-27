@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "@repo/ui/motion";
-import { useSwipeConfirmation, useLoading } from "@repo/ui";
+import { authApi } from "@repo/api";
+import { ChangePasswordForm, useSwipeConfirmation, useLoading } from "@repo/ui";
 import { useRouter } from "next/navigation";
 import {
   User, CreditCard, ShieldCheck,
@@ -17,7 +18,7 @@ import { useMobileBackHandler } from "@/hooks/useMobileBackHandler";
 import { PullToRefresh } from "@repo/ui";
 import { useLogout } from "@/features/auth/hooks/useLogout";
 
-type MobileSection = 'personal';
+type MobileSection = 'personal' | 'password';
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -106,7 +107,7 @@ export default function ProfilePage() {
                   </button>
                   <div>
                     <h1 className="text-[28px] font-bold leading-tight text-[#1A1A1A] font-anton uppercase tracking-tight">
-                      PERSONAL INFO
+                      {activeMobileSection === 'password' ? 'PASSWORD' : 'PERSONAL INFO'}
                     </h1>
                     <p className="text-xs font-semibold text-gray-500 mt-0.5 uppercase tracking-wide">
                       Manage your account details
@@ -118,6 +119,7 @@ export default function ProfilePage() {
               {/* Sub-page Content */}
               <div className="px-1 mt-4">
                 {activeMobileSection === 'personal' && <PersonalInfoSection user={user} />}
+                {activeMobileSection === 'password' && <ChangePasswordForm change={authApi.changePassword} />}
               </div>
             </div>
           </PullToRefresh>
@@ -190,7 +192,7 @@ export default function ProfilePage() {
                     <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 pl-2">App</h3>
                     <div className="space-y-2">
                       <ProfileMenuItem icon={<Bell className="w-5 h-5" />} label="Notification Settings" />
-                      <ProfileMenuItem icon={<ShieldCheck className="w-5 h-5" />} label="Security & Privacy" />
+                      <ProfileMenuItem icon={<ShieldCheck className="w-5 h-5" />} label="Security & Privacy" subLabel="Change password" onClick={() => setActiveMobileSection('password')} />
                       <ProfileMenuItem icon={<HelpCircle className="w-5 h-5" />} label="Help Center" />
                     </div>
                   </motion.div>

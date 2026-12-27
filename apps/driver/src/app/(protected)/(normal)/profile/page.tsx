@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, AnimatePresence } from "@repo/ui/motion";
-import { useSwipeConfirmation, useLoading } from "@repo/ui";
+import { authApi } from "@repo/api";
+import { ChangePasswordForm, useSwipeConfirmation, useLoading } from "@repo/ui";
 import {
   User, ShieldCheck,
   LogOut, Bike, Bell, HelpCircle,
@@ -24,7 +25,7 @@ import { ProfileSectionShimmer } from "@/features/profile/components/ProfileSect
 import { useBottomNav } from "../context/BottomNavContext";
 import { useMobileBackHandler } from "@/hooks/useMobileBackHandler";
 
-type MobileSection = 'personal' | 'vehicle' | 'bank' | 'notifications';
+type MobileSection = 'personal' | 'vehicle' | 'bank' | 'notifications' | 'password';
 
 export default function ProfilePage() {
   const { confirm } = useSwipeConfirmation();
@@ -160,7 +161,7 @@ export default function ProfilePage() {
                       subLabel="Tùy chỉnh các loại cảnh báo"
                       onClick={() => setActiveMobileSection('notifications')}
                     />
-                    <ProfileMenuItem icon={<ShieldCheck className="w-5 h-5" />} label="Bảo mật & Quyền riêng tư" />
+                    <ProfileMenuItem icon={<ShieldCheck className="w-5 h-5" />} label="Bảo mật & Quyền riêng tư" subLabel="Đổi mật khẩu" onClick={() => setActiveMobileSection('password')} />
                     <ProfileMenuItem icon={<HelpCircle className="w-5 h-5" />} label="Trung tâm trợ giúp" />
                   </div>
                 </motion.div>
@@ -210,10 +211,10 @@ export default function ProfilePage() {
                     </button>
                     <div>
                       <h1 className="text-[32px] md:text-[56px] font-bold leading-tight text-[#1A1A1A] font-anton uppercase tracking-tight">
-                        {activeMobileSection === 'personal' ? "PERSONAL INFO" : activeMobileSection === 'vehicle' ? "VEHICLE DETAILS" : activeMobileSection === 'bank' ? "BANKING DETAILS" : "NOTIFICATION SETTINGS"}
+                        {activeMobileSection === 'personal' ? "PERSONAL INFO" : activeMobileSection === 'vehicle' ? "VEHICLE DETAILS" : activeMobileSection === 'bank' ? "BANKING DETAILS" : activeMobileSection === 'password' ? "PASSWORD" : "NOTIFICATION SETTINGS"}
                       </h1>
                       <p className="text-sm font-medium md:text-base text-gray-500 mt-0.5">
-                        {activeMobileSection === 'personal' ? "Manage your biography and profile" : activeMobileSection === 'vehicle' ? "Your registered vehicle information" : activeMobileSection === 'bank' ? "Manage your payment and withdrawal account" : "Configure how you receive app alerts"}
+                        {activeMobileSection === 'personal' ? "Manage your biography and profile" : activeMobileSection === 'vehicle' ? "Your registered vehicle information" : activeMobileSection === 'bank' ? "Manage your payment and withdrawal account" : activeMobileSection === 'password' ? "Choose a new password" : "Configure how you receive app alerts"}
                       </p>
                     </div>
                   </div>
@@ -245,6 +246,7 @@ export default function ProfilePage() {
                       {activeMobileSection === 'vehicle' && <VehicleInfoSection profile={profile} />}
                       {activeMobileSection === 'bank' && <BankInfoSection profile={profile} />}
                       {activeMobileSection === 'notifications' && <NotificationSettingsSection />}
+                      {activeMobileSection === 'password' && <ChangePasswordForm language="vi" change={authApi.changePassword} />}
                     </>
                   )}
                 </div>
