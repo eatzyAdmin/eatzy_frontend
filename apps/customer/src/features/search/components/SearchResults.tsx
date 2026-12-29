@@ -76,7 +76,7 @@ export default function SearchResults({
     },
   });
 
-  // Client-side filtering logic
+  // Client-side price filter. The server has sorted already.
   const filteredResults = useMemo(() => {
     return results.filter(item => {
 
@@ -91,21 +91,6 @@ export default function SearchResults({
       }
 
       return true;
-    }).sort((a, b) => {
-      const sortBy = filters?.sort || 'recommended';
-      switch (sortBy) {
-        case 'rating':
-          return (b.restaurant.rating || 0) - (a.restaurant.rating || 0);
-        case 'cheapest':
-          const minA = a.dishes?.length ? Math.min(...a.dishes.map(d => d.price)) : 999999;
-          const minB = b.dishes?.length ? Math.min(...b.dishes.map(d => d.price)) : 999999;
-          return minA - minB;
-        case 'bestseller':
-          return (b.restaurant.totalOrders || 0) - (a.restaurant.totalOrders || 0);
-        case 'nearest':
-          return (a.distance || 999) - (b.distance || 999);
-        default: return 0;
-      }
     });
   }, [results, filters]);
 

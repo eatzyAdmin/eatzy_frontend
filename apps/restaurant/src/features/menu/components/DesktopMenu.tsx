@@ -319,7 +319,9 @@ export default function DesktopMenu({
                             </div>
 
                             <div className="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-[10px] font-bold shadow-sm text-gray-700">
-                              Qty: {dish.availableQuantity}
+                              {dish.availableQuantity > 0 && dish.cookableQuantity === 0
+                                ? 'Hết nguyên liệu'
+                                : `Qty: ${Math.min(dish.availableQuantity, dish.cookableQuantity ?? Infinity)}`}
                             </div>
                           </div>
                           <div className="p-5">

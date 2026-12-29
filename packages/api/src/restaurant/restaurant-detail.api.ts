@@ -28,6 +28,7 @@ export type BackendMenuDishDTO = {
   description: string;
   price: number;
   availabilityQuantity: number;
+  cookableQuantity?: number | null;
   imageUrl: string;
   menuOptionGroupCount: number;
   menuOptionGroups: BackendMenuOptionGroupDTO[];

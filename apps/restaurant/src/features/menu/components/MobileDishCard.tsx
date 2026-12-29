@@ -20,6 +20,8 @@ export default function MobileDishCard({
   onUpdateStock
 }: MobileDishCardProps) {
   const isOutOfStock = !dish.isAvailable || (dish.availableQuantity ?? 0) <= 0;
+  // The store may still want to sell it while the kitchen has nothing left to cook it from
+  const noIngredients = (dish.availableQuantity ?? 0) > 0 && dish.cookableQuantity === 0;
 
   return (
     <motion.div
@@ -50,7 +52,7 @@ export default function MobileDishCard({
                   <Package className="w-3 h-3" strokeWidth={2.5} />
                 </div>
                 <span className="pt-0.5">
-                  Quantity: {dish.availableQuantity}
+                  Quantity: {Math.min(dish.availableQuantity, dish.cookableQuantity ?? Infinity)}
                 </span>
               </div>
             </div>
@@ -92,7 +94,7 @@ export default function MobileDishCard({
         >
           <div className="flex items-center gap-2 bg-red-600 text-white pl-4 pr-5 py-2 rounded-r-2xl shadow-xl border-y border-r border-white/20">
             <Package size={14} strokeWidth={3} />
-            <span className="text-[12px] font-black font-anton uppercase tracking-widest pt-0.5">HẾT HÀNG</span>
+            <span className="text-[12px] font-black font-anton uppercase tracking-widest pt-0.5">{noIngredients ? 'HẾT NGUYÊN LIỆU' : 'HẾT HÀNG'}</span>
           </div>
           <div className="absolute left-[1px] -bottom-2 w-0 h-0 border-t-[8px] border-t-red-900 border-l-[8px] border-l-transparent" />
         </motion.div>

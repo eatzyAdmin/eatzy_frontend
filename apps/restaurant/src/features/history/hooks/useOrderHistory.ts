@@ -55,6 +55,10 @@ export function useOrderHistory(search?: string, filterStr?: string) {
         },
         initialPageParam: 1,
         getNextPageParam: (lastPage) => lastPage.nextPage,
+        // New rows come in while the page is open. Every loaded page is read again, so not on a timer further down
+        staleTime: 0,
+        refetchInterval: (query) => ((query.state.data?.pages.length ?? 0) > 3 ? false : 15_000),
+        refetchOnWindowFocus: true,
     });
 
     // Flatten all pages into single array

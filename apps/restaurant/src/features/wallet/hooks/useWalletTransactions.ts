@@ -110,6 +110,10 @@ export function useWalletTransactions(
         },
         initialPageParam: 1,
         getNextPageParam: (lastPage: { nextPage?: number }) => lastPage.nextPage,
+        // New rows come in while the page is open. Every loaded page is read again, so not on a timer further down
+        staleTime: 0,
+        refetchInterval: (query) => ((query.state.data?.pages.length ?? 0) > 3 ? false : 15_000),
+        refetchOnWindowFocus: true,
         enabled: isLoggedIn
     });
 

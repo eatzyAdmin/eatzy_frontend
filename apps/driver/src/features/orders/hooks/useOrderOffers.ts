@@ -1,9 +1,11 @@
 "use client";
-import { useCallback, useEffect, useState, useMemo } from "react";
+import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { DriverOrderOffer, DriverActiveOrder, DriverEarningsSummary, PaymentMethod } from "@repo/types";
 import { orderApi } from "@repo/api";
 import { useOrderNotifications } from "@repo/socket";
+import { sileo } from "@/components/DynamicIslandToast";
+import { driverStatusKeys } from "@/features/online/hooks/useDriverStatus";
 
 export const orderOffersKeys = {
   all: ["order-offers"] as const,
@@ -15,6 +17,8 @@ export default function useOrderOffers(online: boolean) {
   const [countdown, setCountdown] = useState(0);
   const refreshOffers = useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: orderOffersKeys.myOffers() });
+    // An offer that ran out can take the driver offline
+    void queryClient.invalidateQueries({ queryKey: driverStatusKeys.all });
   }, [queryClient]);
   const { connected } = useOrderNotifications(refreshOffers, refreshOffers);
 
@@ -37,7 +41,8 @@ export default function useOrderOffers(online: boolean) {
   });
 
   const { currentOffer, activeOrder } = useMemo(() => {
-    const orders = ordersData?.result ?? [];
+    // The last answer of the server stays in the cache after going offline
+    const orders = online ? ordersData?.result ?? [] : [];
     // Current Panel statuses: AFTER PREPARING
     const CURRENT_PANEL_STATUSES = ['DRIVER_ASSIGNED', 'READY', 'PICKED_UP', 'ARRIVED'];
 
@@ -113,7 +118,7 @@ export default function useOrderOffers(online: boolean) {
     }
 
     return { currentOffer: null, activeOrder: null };
-  }, [ordersData]);
+  }, [online, ordersData]);
 
   const acceptMutation = useMutation({
     mutationFn: async (orderId: string) => {
@@ -137,7 +142,8 @@ export default function useOrderOffers(online: boolean) {
   const expireSeconds = currentOffer?.expireSeconds;
   const expiresAt = currentOffer?.expiresAt;
 
-  // The backend accepts unresponded offers. This timer only updates the display.
+  // The backend settles an offer without an answer: it accepts it, or gives it to another driver when
+  // auto-accept is off. This timer only updates the display.
   useEffect(() => {
     if (!offerId || !expireSeconds) {
       setCountdown(0);
@@ -156,14 +162,44 @@ export default function useOrderOffers(online: boolean) {
     return () => clearInterval(timer);
   }, [offerId, expireSeconds, expiresAt]);
 
+  // Ask for the outcome once the time is over, also when the live connection is down
+  const unanswered = useRef<{ id: string; deadline: number } | null>(null);
+  useEffect(() => {
+    if (!offerId || !expiresAt) return;
+    const deadline = Date.parse(expiresAt);
+    unanswered.current = { id: offerId, deadline };
+    let timer = setTimeout(function ask() {
+      refreshOffers();
+      timer = setTimeout(ask, 4_000);
+    }, Math.max(0, deadline - Date.now()) + 1_000);
+    return () => {
+      clearTimeout(timer);
+      if (Date.now() >= deadline) setTimeout(refreshOffers, 1_500);
+    };
+  }, [offerId, expiresAt, refreshOffers]);
+
+  useEffect(() => {
+    const offer = unanswered.current;
+    if (online || !offer) return;
+    unanswered.current = null;
+    const late = Date.now() - offer.deadline;
+    if (late >= 0 && late < 60_000)
+      sileo.info({
+        title: "Bạn đã về Offline",
+        description: `Đơn #${offer.id} đã chuyển sang tài xế khác vì bạn chưa trả lời kịp.`,
+      });
+  }, [online]);
+
   const acceptOffer = useCallback(() => {
     if (currentOffer) {
+      unanswered.current = null;
       acceptMutation.mutate(currentOffer.id);
     }
   }, [currentOffer, acceptMutation]);
 
   const rejectOffer = useCallback(() => {
     if (currentOffer) {
+      unanswered.current = null;
       rejectMutation.mutate(currentOffer.id);
     }
   }, [currentOffer, rejectMutation]);

@@ -11,6 +11,7 @@ export type BackendDishDTO = {
   price: number;
   imageUrl: string;
   availabilityQuantity: number;
+  cookableQuantity?: number | null;
   restaurant?: { id: number };
   category?: { id: number; name: string };
   menuOptionGroupCount?: number;

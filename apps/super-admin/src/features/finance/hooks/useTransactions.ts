@@ -52,5 +52,9 @@ export const useTransactions = ({
       return meta.page < meta.pages ? meta.page + 1 : undefined;
     },
     initialPageParam: 1,
+    // New rows come in while the page is open. Every loaded page is read again, so not on a timer further down
+    staleTime: 0,
+    refetchInterval: (query) => ((query.state.data?.pages.length ?? 0) > 3 ? false : 15_000),
+    refetchOnWindowFocus: true,
   });
 };

@@ -10,13 +10,13 @@ import { useDriverProfile } from "@/features/profile/hooks/useDriverProfile";
 
 export default function SettingsPage() {
   const { profile, updateProfile, isUpdating } = useDriverProfile();
+  const autoAccept = profile?.autoAccept ?? true;
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
   const [showScrollToTop, setShowScrollToTop] = useState(false);
 
   // Local states for settings
-  const [autoAccept, setAutoAccept] = useState(true);
   const [codLimit, setCodLimit] = useState(profile?.codLimit || 2000000);
 
   useEffect(() => {
@@ -90,13 +90,17 @@ export default function SettingsPage() {
                 <div className="flex items-center gap-6">
                   <div className="max-w-[200px] md:max-w-xs">
                     <p className="font-extrabold text-lg tracking-tight text-[#1A1A1A]">Tự động nhận đơn</p>
-                    <p className="text-xs text-gray-400 font-semibold mt-1 leading-relaxed">Hệ thống sẽ tự động gán đơn hàng mới cho bạn</p>
+                    <p className="text-xs text-gray-400 font-semibold mt-1 leading-relaxed">{autoAccept
+                      ? "Hết 30 giây chưa trả lời thì hệ thống nhận đơn giúp bạn"
+                      : "Hết 30 giây chưa trả lời thì đơn chuyển sang tài xế khác và bạn về Offline"}</p>
                   </div>
                 </div>
                 <div className="pl-4">
                   <Switch
                     active={autoAccept}
-                    onToggle={() => setAutoAccept(!autoAccept)}
+                    onToggle={() => {
+                      if (profile && !isUpdating) updateProfile({ id: profile.id, autoAccept: !autoAccept });
+                    }}
                   />
                 </div>
               </div>

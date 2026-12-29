@@ -30,7 +30,9 @@ export function useMyWallet() {
       }
       return response.data;
     },
-    staleTime: 2 * 60 * 1000, // 2 minutes
+    staleTime: 0,
+    refetchInterval: 15_000, // the same pace as the transactions below it
+    refetchOnWindowFocus: true,
     gcTime: 5 * 60 * 1000,    // 5 minutes
   });
 
