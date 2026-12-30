@@ -18,6 +18,7 @@
     "test:socket": "node scripts/test-socket-lifecycle.cjs",
     "test:notifications": "node scripts/test-notification-contract.cjs",
     "test:vouchers": "node scripts/test-voucher-contract.cjs",
+    "test:vnpay": "node scripts/test-vnpay-return.cjs",
     "test:wallet": "node scripts/test-wallet-contract.cjs",
     "test:finance-export": "node scripts/test-finance-export.cjs",
     "test:inbox": "node scripts/test-inbox-recovery.cjs",

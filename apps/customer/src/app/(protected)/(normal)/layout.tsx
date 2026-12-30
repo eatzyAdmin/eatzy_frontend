@@ -15,6 +15,7 @@ import { BottomNavProvider } from "@/features/navigation/context/BottomNavContex
 import { useMobileExitGuard } from "@/hooks/useMobileExitGuard";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useUIStore } from "@/store/uiStore";
+import { useVnpayReturn } from "@/features/payment/useVnpayReturn";
 import { Suspense } from "react";
 
 function LayoutContent({ children }: { children: React.ReactNode }) {
@@ -118,6 +119,9 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
       window.history.replaceState(null, '', newPath);
     }
   }, [searchParams, setOrdersDrawerOpen]);
+
+  // After the effect above that closes the drawers of the page before
+  useVnpayReturn();
 
   const handleSearch = (query: string, filters?: { minPrice?: number; maxPrice?: number; sort?: string; category?: string | null }) => {
     performSearch(query, filters);

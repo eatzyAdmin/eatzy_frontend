@@ -1,7 +1,21 @@
 import { FileText, CreditCard, Clock, Banknote, CheckCircle2 } from "@repo/ui/icons";
 import type { OrderResponse } from "@repo/types";
 
+const LOOKS = {
+  PAID: { label: "Paid", look: "bg-lime-50 text-lime-600 border-lime-100" },
+  REFUNDED: { label: "Refunded", look: "bg-blue-50 text-blue-600 border-blue-100" },
+  CANCELLED: { label: "Not charged", look: "bg-gray-50 text-gray-500 border-gray-200" },
+  UNPAID: { label: "Unpaid", look: "bg-orange-50 text-orange-600 border-orange-100" },
+};
+
+/** What happened to the money. An order that ended before anybody paid was never charged. */
+function lookOf({ paymentStatus, orderStatus }: OrderResponse) {
+  if (paymentStatus === "PAID" || paymentStatus === "REFUNDED") return LOOKS[paymentStatus];
+  return LOOKS[orderStatus === "REJECTED" || orderStatus === "CANCELLED" ? "CANCELLED" : "UNPAID"];
+}
+
 export function PaymentSummary({ order }: { order: OrderResponse }) {
+  const { label, look } = lookOf(order);
   return (
     <div className="bg-white rounded-[28px] md:rounded-[40px] overflow-hidden shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-gray-100/50 shrink-0">
       <div className="px-6 pt-4 md:pt-6 ob-2 flex items-center gap-2.5">
@@ -28,9 +42,9 @@ export function PaymentSummary({ order }: { order: OrderResponse }) {
             <Banknote className="w-4.5 h-4.5" />
             <span className="text-[10px] font-black uppercase tracking-widest leading-none">Status</span>
           </div>
-          <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase ${order.paymentStatus === 'PAID' ? 'bg-lime-50 text-lime-600 border border-lime-100' : 'bg-orange-50 text-orange-600 border border-orange-100'}`}>
+          <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase border ${look}`}>
             <CheckCircle2 className="w-3 h-3" strokeWidth={3} />
-            {order.paymentStatus === 'PAID' ? 'Paid' : 'Unpaid'}
+            {label}
           </div>
         </div>
       </div>
