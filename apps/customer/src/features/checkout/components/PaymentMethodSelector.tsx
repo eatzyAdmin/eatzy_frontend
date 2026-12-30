@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "@repo/ui/motion";
 import type { PaymentMethod } from "@repo/types";
-import { Wallet, CreditCard, Banknote, Check, ChevronRight } from "@repo/ui/icons";
+import { Wallet, CreditCard, QrCode, Banknote, Check, ChevronRight } from "@repo/ui/icons";
 import { useWallet } from "@/features/wallet/hooks/useWallet";
 import { formatVnd } from "@repo/lib";
 import { TextShimmer } from "@repo/ui";
@@ -10,7 +10,8 @@ import PaymentMethodDrawer from "./PaymentMethodDrawer";
 
 const METHODS: { key: PaymentMethod; label: string; icon: React.ReactNode; color: string; sub: string }[] = [
   { key: "EATZYPAY", label: "EatzyPay", icon: <Wallet className="w-5 h-5" />, color: "lime", sub: "E-Wallet" },
-  { key: "VNPAY", label: "VnPay", icon: <CreditCard className="w-5 h-5" />, color: "blue", sub: "QR Code" },
+  { key: "SEPAY", label: "Bank transfer", icon: <QrCode className="w-5 h-5" />, color: "lime", sub: "Scan QR" },
+  { key: "VNPAY", label: "VnPay", icon: <CreditCard className="w-5 h-5" />, color: "blue", sub: "Card & Banking" },
   { key: "CASH", label: "By Cash", icon: <Banknote className="w-5 h-5" />, color: "lime", sub: "COD" },
 ];
 
@@ -49,7 +50,7 @@ export default function PaymentMethodSelector({ value, onChange }: { value: Paym
 
         <div className="p-5 pt-0 pb-2 md:pt-5 md:pb-5">
           {/* 🟢 DESKTOP GRID */}
-          <div className="hidden md:grid grid-cols-3 gap-3">
+          <div className="hidden md:grid grid-cols-2 xl:grid-cols-4 gap-3">
             {METHODS.map((m, index) => {
               const isSelected = value === m.key;
 
@@ -105,7 +106,7 @@ export default function PaymentMethodSelector({ value, onChange }: { value: Paym
                   <div className="flex-1">
                     <div className={`text-[14px] font-bold ${isSelected ? 'text-[#1A1A1A]' : 'text-gray-600'}`}>{m.label}</div>
                     <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-0.5">
-                      {m.key === 'EATZYPAY' ? 'E-Wallet' : m.key === 'VNPAY' ? 'QR Code' : 'COD'}
+                      {m.sub}
                     </div>
                   </div>
 

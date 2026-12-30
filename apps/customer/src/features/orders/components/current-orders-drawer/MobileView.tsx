@@ -1,3 +1,4 @@
+import { stageOf } from "@/features/bank-transfer/awaitsTransfer";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform, useDragControls } from "@repo/ui/motion";
 import { X, ClipboardList, ArrowLeft, Loader2, ShoppingBag, Compass, FileText, ChevronRight } from "@repo/ui/icons";
@@ -202,7 +203,7 @@ export default function MobileView({
                   <div>
                     <h3 className="text-2xl font-anton font-bold text-[#1A1A1A] uppercase leading-none tracking-tight">Order #{activeOrder?.id}</h3>
                     <div className="text-xs font-medium text-gray-500 mt-0.5">
-                      {statusLabel(activeOrder?.orderStatus || "")}
+                      {activeOrder ? statusLabel(stageOf(activeOrder)) : ""}
                     </div>
                   </div>
                 </div>
@@ -214,7 +215,7 @@ export default function MobileView({
               {activeOrder && (
                 <div className="px-1">
                   <div className="bg-gray-300 rounded-[40px] md:rounded-[46px] p-3 md:p-4 border-4 border-white/50 shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden">
-                    <OrderStatusSteps status={activeOrder.orderStatus} createdAt={activeOrder.createdAt} />
+                    <OrderStatusSteps status={stageOf(activeOrder)} createdAt={activeOrder.createdAt} />
                   </div>
                 </div>
               )}

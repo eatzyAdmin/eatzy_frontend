@@ -1,4 +1,4 @@
-import { Clock, ClipboardList, ChefHat, Bike, BadgeCheck, X } from "@repo/ui/icons";
+import { Clock, QrCode, ClipboardList, ChefHat, Bike, BadgeCheck, X } from "@repo/ui/icons";
 
 export const statusConfigs: Record<string, { label: string; icon: any; color: string; bg: string; border: string; iconBg: string }> = {
   PENDING: { label: "Pending", icon: Clock, color: "text-amber-700", bg: "bg-amber-50/95", border: "border-amber-100/50", iconBg: "bg-amber-200/50" },
@@ -13,6 +13,7 @@ export const statusConfigs: Record<string, { label: string; icon: any; color: st
 
 export function getStatusIcon(status: string) {
   switch (status) {
+    case "UNPAID": return <QrCode className="w-3.5 h-3.5" />;
     case "PENDING": return <Clock className="w-3.5 h-3.5" />;
     case "PLACED": return <ClipboardList className="w-3.5 h-3.5" />;
     case "PREPARING": return <ChefHat className="w-3.5 h-3.5" />;
@@ -24,6 +25,7 @@ export function getStatusIcon(status: string) {
 
 export function statusLabel(status: string): string {
   switch (status) {
+    case "UNPAID": return "Chờ thanh toán";
     case "PENDING": return "Chờ xác nhận";
     case "PLACED": return "Đã đặt";
     case "PREPARING": return "Đang chuẩn bị";

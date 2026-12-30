@@ -1,12 +1,14 @@
 import { useRouter } from "next/navigation";
 import { motion } from "@repo/ui/motion";
 import { ImageWithFallback, useHoverHighlight, HoverHighlightOverlay } from "@repo/ui";
-import { Store, MapPin, ChefHat, Bike, BadgeCheck, ClipboardList, X, Clock, ChevronRight, MessageCircle } from "@repo/ui/icons";
+import { QrCode, Store, MapPin, ChefHat, Bike, BadgeCheck, ClipboardList, X, Clock, ChevronRight, MessageCircle } from "@repo/ui/icons";
 import type { OrderResponse } from "@repo/types";
+import { stageOf } from "@/features/bank-transfer/awaitsTransfer";
 import { formatVnd } from "@repo/lib";
 import { useOrderChatCount } from "../../messages/hooks/useOrderChatCount";
 
 const statusConfig: Record<string, { label: string; icon: any; color: string; bg: string; border: string; iconBg: string }> = {
+  UNPAID: { label: "Unpaid", icon: QrCode, color: "text-amber-700", bg: "bg-amber-200/30", border: "border-amber-100/50", iconBg: "bg-amber-200/40" },
   PENDING: { label: "Pending", icon: Clock, color: "text-gray-700", bg: "bg-gray-200/30", border: "border-gray-100/50", iconBg: "bg-gray-200/40" },
   PLACED: { label: "Placed", icon: ClipboardList, color: "text-amber-700", bg: "bg-amber-200/30", border: "border-amber-100/50", iconBg: "bg-amber-200/40" },
   PREPARING: { label: "Preparing", icon: ChefHat, color: "text-amber-700", bg: "bg-amber-200/30", border: "border-amber-100/50", iconBg: "bg-amber-200/40" },
@@ -20,7 +22,8 @@ const statusConfig: Record<string, { label: string; icon: any; color: string; bg
 
 export default function CurrentOrderCard({ order, onClick }: { order: OrderResponse; onClick: () => void }) {
   const router = useRouter();
-  const config = statusConfig[order.orderStatus] || statusConfig.PENDING;
+  const stage = stageOf(order);
+  const config = statusConfig[stage] || statusConfig.PENDING;
   const StatusIcon = config.icon;
 
   const { msgCount } = useOrderChatCount(order.id, !!order.driver);
@@ -43,6 +46,7 @@ export default function CurrentOrderCard({ order, onClick }: { order: OrderRespo
 
   const getStatusDisplay = (status: string) => {
     switch (status) {
+      case "UNPAID": return "Đang chờ thanh toán";
       case "PENDING": return "Đang chờ xác nhận";
       case "PLACED": return "Đã đặt hàng thành công";
       case "PREPARING": return "Nhà hàng đang chuẩn bị";
@@ -172,7 +176,7 @@ export default function CurrentOrderCard({ order, onClick }: { order: OrderRespo
               </span>
               <div className="w-1 h-1 rounded-full bg-gray-300 mx-1" />
               <span className="text-[11px] font-bold text-gray-500 tracking-tight leading-none italic opacity-80 flex items-center gap-0.5 shrink-0 whitespace-nowrap">
-                {getStatusDisplay(order.orderStatus)}
+                {getStatusDisplay(stage)}
               </span>
               {!["DELIVERED", "CANCELLED", "REJECTED"].includes(order.orderStatus?.toUpperCase().trim()) && (
                 <span key={`dots-v3-${order.id}`} className="inline-flex items-center gap-0.5 not-italic font-black text-gray-500 translate-y-[-0px] ml-0.5 shrink-0 select-none overflow-visible">

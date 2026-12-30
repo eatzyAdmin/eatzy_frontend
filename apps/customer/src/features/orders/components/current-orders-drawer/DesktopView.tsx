@@ -1,4 +1,5 @@
 "use client";
+import { stageOf } from "@/features/bank-transfer/awaitsTransfer";
 import { motion } from "@repo/ui/motion";
 import { X, ClipboardList, Loader2, Compass, FileText, ChevronRight } from "@repo/ui/icons";
 import { formatVnd } from "@repo/lib";
@@ -121,8 +122,8 @@ export default function DesktopView({
                       inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wide
                       ${active ? 'bg-lime-50 text-lime-700' : 'bg-gray-50 text-gray-500'}
                     `}>
-                      {getStatusIcon(o.orderStatus)}
-                      {statusLabel(o.orderStatus)}
+                      {getStatusIcon(stageOf(o))}
+                      {statusLabel(stageOf(o))}
                     </div>
                   </motion.div>
                 );

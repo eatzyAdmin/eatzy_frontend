@@ -87,6 +87,7 @@ export default function CurrentOrderPanel({ order, onExpandedChange }: { order: 
   const paymentMethodLabel = {
     'EATZYPAY': 'Ví Eatzy',
     'VNPAY': 'VNPay',
+    'SEPAY': 'Bank transfer',
     'CASH': 'Tiền mặt'
   }[order.paymentMethod] || order.paymentMethod;
 

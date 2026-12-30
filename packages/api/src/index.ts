@@ -2,6 +2,7 @@
 export { http, getAccessToken, setAccessToken, subscribeAccessToken } from "./http";
 export { authApi } from "./auth";
 export { cartApi } from "./cart";
+export { bankTransferApi } from "./bank-transfer";
 export { voucherApi } from "./voucher";
 export { favoriteApi } from "./favorite";
 export { driverApi } from "./driver";

@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { orderApi } from "@repo/api";
 import { sileo } from "@/components/DynamicIslandToast";
 import { useRouter } from "next/navigation";
+import { awaitsTransfer } from "@/features/bank-transfer/awaitsTransfer";
+import { openTransfer } from "@/features/bank-transfer/openTransfer";
 import type { CreateOrderRequest, OrderResponse } from "@repo/types";
 
 interface UseCreateOrderOptions {
@@ -39,6 +41,14 @@ export function useCreateOrder(options: UseCreateOrderOptions = {}) {
       }
       // Invalidate cart queries since cart items become order
       queryClient.invalidateQueries({ queryKey: ["carts"] });
+
+      // The QR code comes up on the next page, and says itself what is left to do
+      if (data && awaitsTransfer(data)) {
+        openTransfer(data.id);
+        router.push("/home");
+        options.onSuccess?.(data);
+        return;
+      }
 
       const awaitingPayment = data?.workflowStatus === "WAITING_PAYMENT";
       const initializing = data?.workflowStatus === "INITIATE_PENDING";

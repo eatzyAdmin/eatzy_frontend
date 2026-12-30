@@ -245,6 +245,7 @@ export default function OrderHistoryFilterModal({ isOpen, onClose, filterFields,
                           { key: '', label: 'All Methods', icon: <List size={18} /> },
                           { key: 'COD', label: 'Cash on Delivery', icon: <Banknote size={18} /> },
                           { key: 'VNPAY', label: 'VNPAY Gateway', icon: <CreditCard size={18} /> },
+                          { key: 'SEPAY', label: 'Bank Transfer', icon: <CreditCard size={18} /> },
                           { key: 'WALLET', label: 'Eatzy Wallet', icon: <Wallet size={18} /> },
                         ].map((item) => {
                           const active = isPaymentSelected(item.key);

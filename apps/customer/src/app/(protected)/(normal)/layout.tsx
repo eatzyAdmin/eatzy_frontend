@@ -6,6 +6,7 @@ import CartOverlay from "@/features/cart/components/CartOverlay";
 import ProtectedMenuOverlay from "@/features/navigation/components/ProtectedMenuOverlay";
 import dynamic from "next/dynamic";
 const CurrentOrdersDrawer = dynamic(() => import("@/features/orders/components/CurrentOrdersDrawer"), { ssr: false });
+const TransferModal = dynamic(() => import("@/features/bank-transfer/TransferModal"), { ssr: false });
 const DeliveryLocationButton = dynamic(() => import("@/features/location/components/DeliveryLocationButton"), { ssr: false });
 import SearchOverlay from "@/features/search/components/SearchOverlay";
 import { motion, AnimatePresence } from "@repo/ui/motion";
@@ -222,6 +223,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
         {children}
         {!isRestaurantDetail && !effectiveSearchMode && !isReviewPage && <BottomNav onCurrentOrdersClick={() => setOrdersDrawerOpen(true)} isOrdersOpen={ordersOpen} />}
         <DeliveryLocationButton variant="listener" />
+        <TransferModal />
       </div>
     </BottomNavProvider>
   );

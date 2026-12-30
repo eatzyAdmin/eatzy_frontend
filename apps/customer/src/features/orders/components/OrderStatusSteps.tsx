@@ -66,6 +66,7 @@ export default function OrderStatusSteps({ status }: { status: string; createdAt
   // Status text based on current status
   const getStatusDisplay = (status: string) => {
     switch (status) {
+      case "UNPAID": return "Đang chờ thanh toán...";
       case "PENDING": return "Đang chờ xác nhận...";
       case "PLACED": return "Đã đặt hàng thành công";
       case "PREPARING": return "Nhà hàng đang chuẩn bị";

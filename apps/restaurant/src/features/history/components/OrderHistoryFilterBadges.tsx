@@ -48,7 +48,7 @@ export default function OrderHistoryFilterBadges({ filterFields, onApplyFilters 
           if (f.paymentMethod.length > 0) {
             return f.paymentMethod.map(m => {
               if (m === 'COD') return <Banknote size={16} />;
-              if (m === 'VNPAY') return <CreditCard size={16} />;
+              if (m === 'VNPAY' || m === 'SEPAY') return <CreditCard size={16} />;
               if (m === 'WALLET') return <Wallet size={16} />;
               return <CreditCard size={16} />;
             });
@@ -61,6 +61,7 @@ export default function OrderHistoryFilterBadges({ filterFields, onApplyFilters 
           const labels: Record<string, string> = {
             'COD': 'COD',
             'VNPAY': 'VNPAY',
+            'SEPAY': 'Bank transfer',
             'WALLET': 'Wallet'
           };
           return f.paymentMethod.map(m => labels[m] || m).join(', ');

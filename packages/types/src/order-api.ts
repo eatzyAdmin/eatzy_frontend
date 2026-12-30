@@ -128,7 +128,7 @@ export type OrderStatusType =
   | 'CANCELLED';
 
 // ======== Payment Method Enum ========
-export type PaymentMethodType = 'COD' | 'VNPAY';
+export type PaymentMethodType = 'COD' | 'VNPAY' | 'SEPAY';
 
 // ======== Payment Status Enum ========
 export type PaymentStatusType = 'PENDING' | 'COMPLETED' | 'FAILED' | 'REFUNDED';

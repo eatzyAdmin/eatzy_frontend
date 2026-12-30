@@ -5,6 +5,8 @@ import { formatVnd } from "@repo/lib";
 import type { OrderResponse, OrderItemResponse } from "@repo/types";
 import OrderStatusSteps from "@/features/orders/components/OrderStatusSteps";
 import dynamic from "next/dynamic";
+import { awaitsTransfer, stageOf } from "@/features/bank-transfer/awaitsTransfer";
+import TransferCard from "@/features/bank-transfer/TransferCard";
 import { useRouter } from "next/navigation";
 import { useOrderChatCount } from "@/features/messages/hooks/useOrderChatCount";
 
@@ -41,7 +43,7 @@ export default function OrderDetailsContent({
       {/* Status Steps Card - Premium Dark Style */}
       {!hideHeader && (
         <div className="bg-gray-300 rounded-[40px] md:rounded-[46px] p-3 md:p-4 border-4 border-white/50 shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden">
-          <OrderStatusSteps status={order.orderStatus} createdAt={order.createdAt} />
+          <OrderStatusSteps status={stageOf(order)} createdAt={order.createdAt} />
         </div>
       )}
 
@@ -64,59 +66,63 @@ export default function OrderDetailsContent({
         </div>
       )}
 
-      {/* Driver Info Card */}
-      <div className="bg-white rounded-[28px] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/50">
-        {order.orderStatus === 'PENDING' || order.orderStatus === 'PLACED' ? (
-          <div className="flex flex-col items-center text-center py-2">
-            <div className="relative w-12 h-12 mb-3">
-              <div className="absolute inset-0 bg-lime-100 rounded-full animate-ping opacity-20" />
-              <div className="relative bg-lime-50 w-full h-full rounded-full flex items-center justify-center">
-                <Bike className="w-6 h-6 text-lime-600" />
+      {awaitsTransfer(order) && <TransferCard order={order} />}
+
+      {/* Driver Info Card: nobody looks for a driver before the order is paid */}
+      {!awaitsTransfer(order) && (
+        <div className="bg-white rounded-[28px] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/50">
+          {order.orderStatus === 'PENDING' || order.orderStatus === 'PLACED' ? (
+            <div className="flex flex-col items-center text-center py-2">
+              <div className="relative w-12 h-12 mb-3">
+                <div className="absolute inset-0 bg-lime-100 rounded-full animate-ping opacity-20" />
+                <div className="relative bg-lime-50 w-full h-full rounded-full flex items-center justify-center">
+                  <Bike className="w-6 h-6 text-lime-600" />
+                </div>
               </div>
+              <h4 className="font-bold text-[#1A1A1A] text-sm">Finding driver...</h4>
+              <p className="text-xs text-gray-400 mt-1 max-w-[200px]">We are connecting to the nearest driver</p>
             </div>
-            <h4 className="font-bold text-[#1A1A1A] text-sm">Finding driver...</h4>
-            <p className="text-xs text-gray-400 mt-1 max-w-[200px]">We are connecting to the nearest driver</p>
-          </div>
-        ) : order.driver ? (
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-4 flex-1 min-w-0">
+          ) : order.driver ? (
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-4 flex-1 min-w-0">
+                <div className="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center flex-shrink-0 border border-gray-200">
+                  <User className="w-6 h-6 text-gray-400" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Driver</h4>
+                  <div className="font-bold text-[#1A1A1A] text-base truncate">{order.driver.name}</div>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    {order.driver.vehicleType && <span className="text-xs font-medium text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded">{order.driver.vehicleType}</span>}
+                    {order.driver.vehicleLicensePlate && <span className="text-xs font-bold text-[#1A1A1A]">{order.driver.vehicleLicensePlate}</span>}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                onClick={() => router.push(`/messages?orderId=${order.id}&from=detail`)}
+                className="relative w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200/60 flex items-center justify-center text-gray-600 hover:text-black active:scale-95 transition-all shadow-sm border border-gray-200"
+              >
+                <MessageSquare size={18} strokeWidth={2.4} />
+                {msgCount > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--primary)] text-black text-[9px] font-black flex items-center justify-center border border-white shadow-sm">
+                    {msgCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center flex-shrink-0 border border-gray-200">
                 <User className="w-6 h-6 text-gray-400" />
               </div>
               <div className="flex-1 min-w-0">
                 <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Driver</h4>
-                <div className="font-bold text-[#1A1A1A] text-base truncate">{order.driver.name}</div>
-                <div className="flex items-center gap-2 mt-0.5">
-                  {order.driver.vehicleType && <span className="text-xs font-medium text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded">{order.driver.vehicleType}</span>}
-                  {order.driver.vehicleLicensePlate && <span className="text-xs font-bold text-[#1A1A1A]">{order.driver.vehicleLicensePlate}</span>}
-                </div>
+                <div className="font-bold text-gray-500 text-sm">Waiting for assignment...</div>
               </div>
             </div>
-
-            <button
-              onClick={() => router.push(`/messages?orderId=${order.id}&from=detail`)}
-              className="relative w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200/60 flex items-center justify-center text-gray-600 hover:text-black active:scale-95 transition-all shadow-sm border border-gray-200"
-            >
-              <MessageSquare size={18} strokeWidth={2.4} />
-              {msgCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--primary)] text-black text-[9px] font-black flex items-center justify-center border border-white shadow-sm">
-                  {msgCount}
-                </span>
-              )}
-            </button>
-          </div>
-        ) : (
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center flex-shrink-0 border border-gray-200">
-              <User className="w-6 h-6 text-gray-400" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Driver</h4>
-              <div className="font-bold text-gray-500 text-sm">Waiting for assignment...</div>
-            </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
 
       {/* Delivery Route */}
       <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/50">

@@ -219,7 +219,7 @@ export default function CheckoutPage() {
       deliveryLongitude: selectedLocation.longitude,
       specialInstructions: notes || undefined,
       deliveryFee: baseFee,
-      paymentMethod: paymentMethod === "EATZYPAY" ? "WALLET" : (paymentMethod === "CASH" ? "COD" : "VNPAY"),
+      paymentMethod: paymentMethod === "EATZYPAY" ? "WALLET" : (paymentMethod === "CASH" ? "COD" : paymentMethod),
       orderItems: cartItems.map(item => ({
         dish: { id: item.dish.id },
         quantity: item.quantity,
